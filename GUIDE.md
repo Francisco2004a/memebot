@@ -1,0 +1,58 @@
+# 📱 Guide — MemeBot Pro Multi-Marchés (tout depuis le téléphone)
+
+## Ce que fait le bot
+Toutes les 15 minutes, GitHub lance le bot gratuitement sur ses serveurs :
+1. il récupère les prix (Kraken pour les cryptos, Yahoo pour les actions, DexScreener pour les memecoins) ;
+2. il vérifie les stops et les objectifs des positions ouvertes et vend si besoin ;
+3. il cherche de nouvelles entrées qui remplissent **tous** les critères ;
+4. il applique les coupe-circuits (−3 % sur la journée, −10 % sur le mois) ;
+5. il met à jour le tableau de bord (`README.md`), que tu lis dans l'appli GitHub.
+
+Tout se fait en **argent fictif** (1000 $ au départ, réglable). Aucune clé d'exchange, aucun wallet, aucun risque.
+
+## Coût : 0 €
+- GitHub Actions est gratuit et illimité pour un dépôt **public**.
+- Si tu veux un dépôt **privé** : 2000 minutes gratuites par mois. Dans ce cas, passe le bot à 30 min : dans `.github/workflows/bot.yml`, remplace `*/15` par `*/30`.
+- Toutes les sources de données utilisées sont gratuites et sans clé.
+
+## Suivre le bot
+- Ouvre le dépôt dans l'appli GitHub : la page d'accueil **est** le tableau de bord (capital, résultat du mois, positions, raison de chaque achat et de chaque vente, statistiques).
+- Optionnel : alertes Telegram à chaque trade + un rapport chaque soir (voir plus bas).
+
+## Les commandes (onglet Actions → « Bot » → Run workflow)
+| Action | Effet |
+|---|---|
+| `run` | lance un passage tout de suite |
+| `resume` | lève une pause (drawdown) et réactive les stratégies coupées |
+| `reset` | remet le portefeuille fictif à zéro |
+
+## Changer les réglages
+Ouvre `config.yaml` → icône crayon → modifie → Commit. Le changement est pris en compte au passage suivant.
+Exemples : `capital_depart`, `allocation`, critères d'achat et de vente, liste des cryptos et des actions.
+
+## Alertes Telegram (optionnel, 5 min)
+1. Sur Telegram, écris à **@BotFather** → `/newbot` → choisis un nom → copie le **token**.
+2. Écris un message à ton nouveau bot, puis écris à **@userinfobot** pour obtenir ton **chat id**.
+3. Sur GitHub, dans le dépôt : Settings → Secrets and variables → Actions → New repository secret :
+   - `TELEGRAM_TOKEN` = le token
+   - `TELEGRAM_CHAT_ID` = ton chat id
+
+## Les règles de sécurité intégrées
+- Risque fixe par trade (1 % du capital du marché) et taille de position calculée à partir du stop
+- Positions max : 4 cryptos, 5 actions, 3 memecoins
+- Perte du jour > 3 % → plus d'achats jusqu'au lendemain
+- Perte du mois > 10 % → pause totale, relance manuelle (`resume`)
+- Stratégie avec une espérance négative après 30 trades → coupée automatiquement
+- Frais et slippage simulés sur chaque trade : un résultat sans frais ne compte pas
+
+## Limites (à connaître honnêtement)
+- **Aucun gain n'est garanti.** Le bot applique des règles ; il mesure ensuite honnêtement si elles gagnent et coupe celles qui perdent.
+- Un passage toutes les 15 min : un memecoin peut s'effondrer entre deux passages, et le stop se déclenche alors plus bas que prévu. C'est simulé tel quel, sans tricher.
+- Les dates de résultats trimestriels des actions ne sont pas filtrées (pas de source gratuite fiable).
+- GitHub peut décaler un passage de quelques minutes aux heures chargées.
+- Si un memecoin disparaît (rug), il est compté comme perte totale.
+
+## Avant de passer un jour en argent réel
+Attends au moins 1 à 2 mois de résultats fictifs **positifs après frais**, sur un nombre de trades suffisant. Le passage en réel demandera un module dédié (clés API sans droit de retrait, wallet séparé, plafonds), qui n'est volontairement pas inclus dans cette version.
+
+_Les plus-values réelles en crypto et en actions se déclarent aux impôts en France._

@@ -1,0 +1,109 @@
+"""Sources de données gratuites, sans clé API.
+
+- Kraken (cryptos)     : https://api.kraken.com
+- Yahoo Finance (actions)
+- DexScreener (memecoins Solana)
+- RugCheck (sécurité des tokens)
+- Jupiter (cotations achat/revente -> test anti-honeypot)
+"""
+from .http import SourceError, get_json
+
+SOL_MINT = "So11111111111111111111111111111111111111112"
+
+
+# ---------------- Kraken ----------------
+def kraken_ohlc(pair, interval):
+    """Retourne (bougies_closes, prix_actuel). Bougie = dict(t,o,h,l,c,v)."""
+    data = get_json("https://api.kraken.com/0/public/OHLC",
+                    {"pair": pair, "interval": interval})
+    if data.get("error"):
+        raise SourceError(f"Kraken {pair}: {data['error']}")
+    res = data["result"]
+    key = next(k for k in res if k != "last")
+    rows = res[key]
+    candles = [dict(t=int(r[0]), o=float(r[1]), h=float(r[2]), l=float(r[3]),
+                    c=float(r[4]), v=float(r[6])) for r in rows]
+    if len(candles) < 2:
+        raise SourceError(f"Kraken {pair}: pas assez de bougies")
+    current_price = candles[-1]["c"]
+    return candles[:-1], current_price  # la dernière bougie n'est pas encore close
+
+
+# ---------------- Yahoo Finance ----------------
+def yahoo_daily(symbol):
+    """Retourne (bougies_daily, prix_actuel, marché_ouvert)."""
+    data = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",
+                    {"range": "2y", "interval": "1d"})
+    res = (data.get("chart") or {}).get("result")
+    if not res:
+        raise SourceError(f"Yahoo {symbol}: pas de données")
+    res = res[0]
+    q = res["indicators"]["quote"][0]
+    candles = []
+    for i, t in enumerate(res.get("timestamp", [])):
+        o, h, l, c, v = q["open"][i], q["high"][i], q["low"][i], q["close"][i], q["volume"][i]
+        if None in (o, h, l, c):
+            continue
+        candles.append(dict(t=int(t), o=o, h=h, l=l, c=c, v=v or 0))
+    meta = res.get("meta", {})
+    price = meta.get("regularMarketPrice") or (candles[-1]["c"] if candles else None)
+    if not candles or price is None:
+        raise SourceError(f"Yahoo {symbol}: données vides")
+    return candles, float(price)
+
+
+# ---------------- DexScreener ----------------
+def dex_candidates():
+    """Adresses de tokens Solana récemment mis en avant (profils + boosts)."""
+    mints = []
+    for url in ("https://api.dexscreener.com/token-profiles/latest/v1",
+                "https://api.dexscreener.com/token-boosts/latest/v1",
+                "https://api.dexscreener.com/token-boosts/top/v1"):
+        try:
+            for item in get_json(url) or []:
+                if item.get("chainId") == "solana" and item.get("tokenAddress"):
+                    if item["tokenAddress"] not in mints:
+                        mints.append(item["tokenAddress"])
+        except SourceError:
+            continue
+    return mints
+
+
+def dex_best_pairs(mints):
+    """Pour chaque token, la paire la plus liquide. Retourne {mint: pair_dict}."""
+    best = {}
+    for i in range(0, len(mints), 30):
+        chunk = mints[i:i + 30]
+        pairs = get_json("https://api.dexscreener.com/tokens/v1/solana/" + ",".join(chunk)) or []
+        for p in pairs:
+            mint = (p.get("baseToken") or {}).get("address")
+            if not mint:
+                continue
+            liq = (p.get("liquidity") or {}).get("usd") or 0
+            if mint not in best or liq > ((best[mint].get("liquidity") or {}).get("usd") or 0):
+                best[mint] = p
+    return best
+
+
+# ---------------- RugCheck ----------------
+def rugcheck_summary(mint):
+    return get_json(f"https://api.rugcheck.xyz/v1/tokens/{mint}/report/summary")
+
+
+# ---------------- Jupiter ----------------
+def jupiter_quote(input_mint, output_mint, amount):
+    return get_json("https://lite-api.jup.ag/swap/v1/quote",
+                    {"inputMint": input_mint, "outputMint": output_mint,
+                     "amount": int(amount), "slippageBps": 300})
+
+
+def roundtrip_loss_pct(mint, sol_lamports=500_000_000):
+    """Simule achat 0,5 SOL -> token puis revente token -> SOL.
+    Retourne la perte en % (taxes cachées / honeypot si énorme)."""
+    buy = jupiter_quote(SOL_MINT, mint, sol_lamports)
+    out_tokens = int(buy["outAmount"])
+    if out_tokens <= 0:
+        raise SourceError("Jupiter: achat impossible")
+    sell = jupiter_quote(mint, SOL_MINT, out_tokens)
+    back = int(sell["outAmount"])
+    return (1 - back / sol_lamports) * 100

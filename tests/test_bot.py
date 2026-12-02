@@ -1,0 +1,224 @@
+"""Tests : gestion du risque, comptabilité, stratégies et simulation complète hors ligne."""
+import math
+import random
+import unittest
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from bot import risk, state
+from bot.broker import PaperBroker
+from bot.indicators import crossed_up_recently, ema, rsi
+from bot.main import run_once
+from bot.strategies import memecoins
+
+CFG = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+
+
+def fresh():
+    return state.new_state(CFG)
+
+
+class TestRisk(unittest.TestCase):
+    def test_position_size_risk_and_caps(self):
+        st = fresh()  # crypto = 400 $
+        # risque 1 % = 4 $, stop à 10 % -> ~40 $ de position
+        qty = risk.position_size(st, CFG, "crypto", 100, 90, {}, 0.26, 0.1)
+        fill = 100 * 1.001
+        self.assertAlmostEqual(qty * (fill - 90), 4, delta=0.01)
+        # stop très serré -> plafonné à 30 % du capital crypto
+        qty = risk.position_size(st, CFG, "crypto", 100, 99.95, {}, 0.26, 0.1)
+        self.assertAlmostEqual(qty * fill, 120, delta=0.01)
+        # stop au-dessus du prix -> rien
+        self.assertEqual(risk.position_size(st, CFG, "crypto", 100, 101, {}, 0.26, 0.1), 0)
+        # trop petit -> rien
+        st["markets"]["crypto"]["cash"] = 3
+        self.assertEqual(risk.position_size(st, CFG, "crypto", 100, 90, {}, 0.26, 0.1), 0)
+
+    def test_never_spend_more_than_cash(self):
+        st = fresh()
+        st["markets"]["memecoins"]["cash"] = 10
+        qty = risk.position_size(st, CFG, "memecoins", 1, 0.8, {}, 0.3, 1)
+        self.assertLessEqual(qty * 1.01 * 1.003, 10 + 1e-9)
+
+    def test_daily_and_monthly_breakers(self):
+        st = fresh()
+        ok, _ = risk.update_periods(st, CFG, {})
+        self.assertTrue(ok)
+        st["markets"]["crypto"]["cash"] -= 35  # -3,5 % du total
+        ok, why = risk.update_periods(st, CFG, {})
+        self.assertFalse(ok)
+        self.assertIn("jour", why)
+        self.assertFalse(st["paused"])
+        st["markets"]["actions"]["cash"] -= 80  # -11,5 % sur le mois
+        ok, why = risk.update_periods(st, CFG, {})
+        self.assertFalse(ok)
+        self.assertTrue(st["paused"])
+
+    def test_strategy_cut_on_negative_expectancy(self):
+        st = fresh()
+        for i in range(30):
+            st["closed_trades"].append({"market": "crypto", "pnl": -1 if i % 3 else 1.5, "fees": 0})
+        risk.judge_strategies(st, CFG)
+        self.assertFalse(st["markets"]["crypto"]["enabled"])
+        self.assertTrue(st["markets"]["actions"]["enabled"])
+
+
+class TestBroker(unittest.TestCase):
+    def test_round_trip_accounting(self):
+        st = fresh()
+        b = PaperBroker(st)
+        b.buy("crypto", "BTC", 100, 1, 0.26, 0.1, 90, "test")
+        cost = 100.1 * 1.0026
+        self.assertAlmostEqual(st["markets"]["crypto"]["cash"], 400 - cost, places=6)
+        b.sell("crypto", "BTC", 110, 0.26, 0.1, "test", fraction=0.5)
+        b.sell("crypto", "BTC", 120, 0.26, 0.1, "test")
+        proceeds = 0.5 * 109.89 * 0.9974 + 0.5 * 119.88 * 0.9974
+        self.assertAlmostEqual(sum(t["pnl"] for t in st["closed_trades"]), proceeds - cost, places=6)
+        self.assertAlmostEqual(st["markets"]["crypto"]["cash"], 400 - cost + proceeds, places=6)
+        self.assertEqual(st["markets"]["crypto"]["positions"], {})
+
+
+class TestIndicators(unittest.TestCase):
+    def test_ema_rsi_cross(self):
+        vals = list(range(1, 60))
+        e = ema(vals, 10)
+        self.assertIsNone(e[8])
+        self.assertAlmostEqual(e[9], 5.5)
+        self.assertEqual(rsi(vals, 14)[-1], 100.0)
+        fast = [None, 1, 1, 2, 3]
+        slow = [None, 2, 2, 1.5, 1.5]
+        self.assertTrue(crossed_up_recently(fast, slow, 3))
+        self.assertFalse(crossed_up_recently(slow, fast, 3))
+
+
+GOOD_PAIR = {
+    "baseToken": {"address": "MINT1", "symbol": "TEST"}, "priceUsd": "0.001",
+    "liquidity": {"usd": 80000}, "pairCreatedAt": 5 * 3_600_000, "fdv": 800000,
+    "volume": {"h1": 60000, "h6": 180000}, "txns": {"h1": {"buys": 400, "sells": 250}},
+    "priceChange": {"h1": 15, "m5": 1}, "url": "https://dexscreener.com/solana/x",
+}
+
+
+class TestMemeFilters(unittest.TestCase):
+    def test_pair_filters(self):
+        now_ms = 10 * 3_600_000
+        ok, _ = memecoins.check_pair(CFG["memecoins"], GOOD_PAIR, now_ms)
+        self.assertTrue(ok)
+        pump = dict(GOOD_PAIR, priceChange={"h1": 150, "m5": 3})
+        self.assertFalse(memecoins.check_pair(CFG["memecoins"], pump, now_ms)[0])
+        young = dict(GOOD_PAIR, pairCreatedAt=now_ms - 600_000)
+        self.assertFalse(memecoins.check_pair(CFG["memecoins"], young, now_ms)[0])
+        thin = dict(GOOD_PAIR, liquidity={"usd": 5000})
+        self.assertFalse(memecoins.check_pair(CFG["memecoins"], thin, now_ms)[0])
+
+    def test_rug_filters(self):
+        c = CFG["memecoins"]
+        self.assertTrue(memecoins.check_rug(c, {"risks": [{"name": "Mutable metadata", "level": "warn"}], "lpLockedPct": 100})[0])
+        self.assertFalse(memecoins.check_rug(c, {"risks": [{"name": "Freeze Authority still enabled", "level": "warn"}]})[0])
+        self.assertFalse(memecoins.check_rug(c, {"risks": [{"name": "Anything", "level": "danger"}]})[0])
+        self.assertFalse(memecoins.check_rug(c, {"risks": [], "lpLockedPct": 20})[0])
+        self.assertFalse(memecoins.check_rug(c, None)[0])
+
+
+class FakeMarket:
+    """Marchés synthétiques (marche aléatoire avec tendances) pour simuler des semaines de trading hors ligne."""
+
+    def __init__(self, seed):
+        self.rng = random.Random(seed)
+        self.step = 0
+        self.series = {}
+        self.meme_prices = {}
+        self.meme_liq = {}
+        self.meme_born = {}
+        self.meme_counter = 0
+
+    def _path(self, key, n=800):
+        if key not in self.series:
+            p, out, drift = 100.0, [], 0
+            for i in range(n + 3000):
+                if i % 150 == 0:
+                    drift = self.rng.choice([-0.004, 0.0, 0.006])
+                p *= math.exp(drift + self.rng.gauss(0, 0.02))
+                out.append(p)
+            self.series[key] = out
+        return self.series[key]
+
+    def _candles(self, key, idx, step_s):
+        path = self._path(key)
+        return [dict(t=i * step_s, o=path[i - 1], h=max(path[i - 1], path[i]) * 1.005,
+                     l=min(path[i - 1], path[i]) * 0.995, c=path[i], v=1000 + self.rng.random() * 2000)
+                for i in range(max(1, idx - 720), idx)]
+
+    def kraken_ohlc(self, pair, interval):
+        idx = 800 + self.step // (16 if interval == 240 else 96)
+        cs = self._candles(f"k{pair}{interval}", idx + 1, interval * 60)
+        return cs[:-1], cs[-1]["c"]
+
+    def yahoo_daily(self, sym):
+        idx = 800 + self.step // 26
+        cs = self._candles(f"y{sym}", idx, 86400)
+        return cs, cs[-1]["c"]
+
+    def dex_candidates(self):
+        self.meme_counter += 1
+        mint = f"M{self.meme_counter}"
+        self.meme_prices[mint] = 0.001
+        self.meme_liq[mint] = 80000
+        self.meme_born[mint] = self.now_ms - 5 * 3_600_000
+        return [mint]
+
+    def dex_best_pairs(self, mints):
+        out = {}
+        for m in mints:
+            if m not in self.meme_prices:
+                continue
+            if self.rng.random() < 0.01:  # rug
+                del self.meme_prices[m]
+                continue
+            self.meme_prices[m] *= math.exp(self.rng.gauss(0.002, 0.08))
+            out[m] = dict(GOOD_PAIR, baseToken={"address": m, "symbol": m},
+                          priceUsd=str(self.meme_prices[m]), pairCreatedAt=self.meme_born[m],
+                          liquidity={"usd": self.meme_liq[m]})
+        return out
+
+    def rugcheck_summary(self, mint):
+        return {"risks": [] if self.rng.random() < 0.6 else [{"name": "Freeze Authority still enabled", "level": "warn"}],
+                "lpLockedPct": 100}
+
+    def roundtrip_loss_pct(self, mint):
+        return self.rng.choice([2.0, 3.5, 40.0])
+
+
+class TestSimulation(unittest.TestCase):
+    def test_weeks_of_trading_invariants(self):
+        for seed in range(3):
+            fm = FakeMarket(seed)
+            st = fresh()
+            ny = ZoneInfo("America/New_York")
+            for step in range(1200):
+                fm.step = step
+                fm.now_ms = 10_000_000_000 + step * 900_000
+                day = step // 26
+                now_ny = datetime(2026, 1, 5, 10, 0, tzinfo=ny).replace(day=1 + day % 28, hour=10 + (step % 26) // 4)
+                st, prices, _, _ = run_once(CFG, st, src=fm,
+                                            ctx_extra={"now_ny": now_ny, "now_ms": fm.now_ms})
+                for m in state.MARKETS:
+                    self.assertGreaterEqual(st["markets"][m]["cash"], -1e-6, f"cash négatif {m}")
+                    self.assertLessEqual(len(st["markets"][m]["positions"]), CFG[m]["positions_max"])
+            # identité comptable : équité = départ + P&L réalisé + P&L latent
+            realized = sum(t["pnl"] for t in st["closed_trades"])
+            unreal = 0
+            for m in state.MARKETS:
+                for sym, p in st["markets"][m]["positions"].items():
+                    unreal += p["qty"] * prices.get(f"{m}:{sym}", p["last_price"]) - p["cost"]
+            total = risk.total_equity(st, prices)
+            self.assertAlmostEqual(total, CFG["capital_depart"] + realized + unreal, places=4)
+            markets_traded = {t["market"] for t in st["closed_trades"]}
+            print(f"seed {seed}: {len(st['closed_trades'])} trades {sorted(markets_traded)}, total {total:.2f}$, paused={st['paused']}")
+            self.assertTrue(len(st["closed_trades"]) > 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

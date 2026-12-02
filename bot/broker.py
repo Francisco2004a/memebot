@@ -1,0 +1,70 @@
+"""Courtier fictif : exécute les ordres avec frais et slippage réalistes.
+Un résultat paper sans frais ne compte pas."""
+from .state import iso, log
+
+
+class PaperBroker:
+    def __init__(self, state, notifier=None):
+        self.st = state
+        self.notify = notifier or (lambda msg: None)
+
+    def buy(self, market, symbol, price, qty, fee_pct, slip_pct, stop, reason, extra=None):
+        mk = self.st["markets"][market]
+        fill = price * (1 + slip_pct / 100)
+        cost = fill * qty
+        fee = cost * fee_pct / 100
+        if cost + fee > mk["cash"] + 1e-9:
+            log(self.st, f"[{market}] achat {symbol} refusé : cash insuffisant")
+            return None
+        mk["cash"] -= cost + fee
+        pos = {
+            "symbol": symbol, "qty": qty, "entry_price": fill, "signal_price": price,
+            "cost": cost + fee, "fees": fee, "stop": stop, "initial_stop": stop,
+            "highest": fill, "opened": iso(), "reason": reason, "tp_done": False,
+            "realized": 0.0,
+        }
+        if extra:
+            pos.update(extra)
+        mk["positions"][symbol] = pos
+        msg = (f"🟢 ACHAT [{market}] {symbol} {qty:.6g} @ {fill:.6g} "
+               f"(≈{cost:.2f}$, stop {stop:.6g}) — {reason}")
+        log(self.st, msg)
+        self.notify(msg)
+        return pos
+
+    def sell(self, market, symbol, price, fee_pct, slip_pct, reason, fraction=1.0):
+        mk = self.st["markets"][market]
+        pos = mk["positions"].get(symbol)
+        if not pos:
+            return None
+        qty = pos["qty"] * fraction
+        fill = price * (1 - slip_pct / 100)
+        gross = fill * qty
+        fee = gross * fee_pct / 100
+        proceeds = gross - fee
+        cost_part = pos["cost"] * fraction
+        pnl = proceeds - cost_part
+        mk["cash"] += proceeds
+        trade = {
+            "market": market, "symbol": symbol, "qty": qty,
+            "entry": pos["entry_price"], "exit": fill,
+            "cost": cost_part, "proceeds": proceeds, "pnl": pnl,
+            "pnl_pct": pnl / cost_part * 100 if cost_part else 0,
+            "fees": pos["fees"] * fraction + fee,
+            "opened": pos["opened"], "closed": iso(),
+            "reason_in": pos["reason"], "reason_out": reason,
+            "partial": fraction < 0.999,
+        }
+        self.st["closed_trades"].append(trade)
+        if fraction >= 0.999:
+            del mk["positions"][symbol]
+        else:
+            pos["qty"] -= qty
+            pos["cost"] -= cost_part
+            pos["fees"] *= (1 - fraction)
+        emoji = "✅" if pnl >= 0 else "🔴"
+        msg = (f"{emoji} VENTE [{market}] {symbol} {qty:.6g} @ {fill:.6g} "
+               f"P&L {pnl:+.2f}$ ({trade['pnl_pct']:+.1f} %) — {reason}")
+        log(self.st, msg)
+        self.notify(msg)
+        return trade

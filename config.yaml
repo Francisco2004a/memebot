@@ -1,0 +1,104 @@
+# ============================================================
+#  MemeBot Pro Multi-Marchés — configuration
+#  Tout se règle ici. Aucun chiffre n'est codé en dur ailleurs.
+# ============================================================
+
+mode: paper            # paper = argent fictif. Le mode réel n'existe pas dans cette version.
+capital_depart: 1000   # capital fictif total en USD
+devise: USD
+
+# Répartition du capital entre les marchés (doit faire 1.0)
+allocation:
+  crypto: 0.40
+  actions: 0.40
+  memecoins: 0.20
+
+# ---------------- RISQUE GLOBAL (prioritaire sur tout) ----------------
+risque:
+  perte_jour_max_pct: 3        # perte du jour > 3 % du total -> plus aucun achat jusqu'au lendemain
+  drawdown_mois_max_pct: 10    # perte du mois > 10 % -> pause totale, relance manuelle
+  ordre_min_usd: 2             # en dessous, on n'ouvre pas la position
+  trades_min_avant_jugement: 30  # nb de trades avant de juger une stratégie
+  # Si l'espérance par trade (après frais) est négative après ce nombre de trades -> stratégie coupée
+
+# ---------------- CRYPTOS (Kraken, bougies 4h) ----------------
+crypto:
+  actif: true
+  paires:                      # nom affiché: code Kraken
+    BTC: XBTUSD
+    ETH: ETHUSD
+    SOL: SOLUSD
+    XRP: XRPUSD
+    ADA: ADAUSD
+    AVAX: AVAXUSD
+    LINK: LINKUSD
+    DOT: DOTUSD
+    LTC: LTCUSD
+    DOGE: XDGUSD
+  risque_par_trade_pct: 1.0
+  position_max_pct: 30         # une position ne dépasse jamais 30 % du capital crypto
+  positions_max: 4
+  frais_pct: 0.26              # frais taker Kraken
+  slippage_pct: 0.10
+  ema_rapide: 20
+  ema_lente: 50
+  ema_tendance: 200
+  rsi_min: 45
+  rsi_max: 70
+  croisement_recent_bougies: 3 # le croisement EMA20/EMA50 doit dater de 3 bougies max
+  stop_atr: 2.0
+  trailing_atr: 3.0
+
+# ---------------- ACTIONS / ETF US (Yahoo Finance, daily) ----------------
+actions:
+  actif: true
+  univers: [SPY, QQQ, AAPL, MSFT, NVDA, AMZN, GOOGL, META, AVGO, TSLA,
+            JPM, V, MA, LLY, UNH, COST, HD, XOM, NFLX, AMD, ORCL, CRM, PEP, KO, WMT]
+  risque_par_trade_pct: 1.0
+  position_max_pct: 25
+  positions_max: 5
+  top_momentum: 5              # on n'achète que les 5 meilleurs momentum 3 mois
+  sortie_si_hors_top: 10       # rebalancing du lundi : on sort si l'action tombe hors du top 10
+  frais_pct: 0.10
+  slippage_pct: 0.05
+  ema_tendance: 200
+  ema_sortie: 50
+  stop_atr: 2.0
+  trailing_atr: 3.0
+
+# ---------------- MEMECOINS SOLANA (DexScreener + RugCheck + Jupiter) ----------------
+# Le bot passe toutes les 15 min : pas de snipe au lancement, on vise des tokens
+# de 1 h à 72 h qui ont déjà survécu et montrent un vrai flux acheteur.
+memecoins:
+  actif: true
+  risque_par_trade_pct: 1.0    # 1 % du capital memecoins (= 0,2 % du total)
+  position_max_pct: 15
+  positions_max: 3
+  frais_pct: 0.30              # frais de pool + priority fees
+  slippage_base_pct: 1.0       # + impact calculé selon la liquidité
+  liquidite_min_usd: 30000
+  age_min_heures: 1
+  age_max_heures: 72
+  volume_h1_min_usd: 20000
+  acceleration_volume_min: 1.2 # volume 1h > 1.2x la moyenne horaire des 6 dernières heures
+  ratio_achats_ventes_min: 1.2
+  achats_h1_min: 50
+  hausse_h1_min_pct: 0
+  hausse_h1_max_pct: 60        # on ne court pas après un token qui a déjà fait x2 dans l'heure
+  fdv_sur_liquidite_max: 25
+  lp_verrouillee_min_pct: 80
+  aller_retour_max_perte_pct: 10   # test anti-honeypot : achat+revente simulés sur Jupiter
+  stop_pct: 20
+  tp_partiel_pct: 40           # à +40 % on vend la moitié
+  tp_partiel_part: 0.5
+  trailing_pct: 20             # le reste suit un trailing stop de 20 %
+  time_stop_heures: 24         # sortie après 24 h si la position fait moins de +10 %
+  time_stop_gain_min_pct: 10
+  sortie_chute_liquidite_pct: 30
+  pause_rachat_jours: 7        # on ne rachète pas le même token avant 7 jours
+
+# ---------------- NOTIFICATIONS (optionnel, gratuit) ----------------
+# Mettre TELEGRAM_TOKEN et TELEGRAM_CHAT_ID dans les "Secrets" du dépôt GitHub.
+telegram:
+  actif: true                  # ignoré si les secrets ne sont pas définis
+  rapport_quotidien_heure_utc: 20

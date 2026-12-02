@@ -1,0 +1,201 @@
+"""Stratégie memecoins Solana (DexScreener + RugCheck + Jupiter).
+
+Le bot passe toutes les ~15 min : pas de snipe au lancement. On cherche des tokens
+de 1 h à 72 h qui ont survécu, sont sûrs et montrent un vrai flux acheteur.
+
+ACHAT (tout doit être vrai) :
+  - liquidité ≥ 30 000 $, âge entre 1 h et 72 h
+  - volume 1 h ≥ 20 000 $ et en accélération (> 1,2x la moyenne horaire sur 6 h)
+  - ratio achats/ventes 1 h ≥ 1,2 avec au moins 50 achats
+  - hausse 1 h entre 0 et +60 % (on ne court pas après un pump)
+  - FDV / liquidité ≤ 25
+  - RugCheck : aucun risque « danger », mint et freeze authority révoquées,
+    pas de concentration des holders, LP verrouillée ≥ 80 %
+  - Jupiter : achat + revente simulés avec moins de 10 % de perte (anti-honeypot / taxes)
+VENTE :
+  - stop-loss à −20 %
+  - à +40 % : vente de la moitié, stop remonté au prix d'entrée, puis trailing stop 20 %
+  - time stop : après 24 h, sortie si la position fait moins de +10 %
+  - sortie immédiate si la liquidité chute de 30 %
+  - token introuvable pendant 1 h -> considéré comme perdu (on compte 0, honnêtement)
+"""
+import time
+
+from .. import risk
+from ..state import iso, log, now_utc
+
+BAD_RISK_WORDS = ("mint authority", "freeze authority", "top 10 holders", "single holder",
+                  "high holder", "lp unlocked", "large amount of lp", "low liquidity",
+                  "copycat", "honeypot", "transfer fee")
+
+
+def _num(d, *keys, default=0.0):
+    for k in keys:
+        if not isinstance(d, dict):
+            return default
+        d = d.get(k)
+    try:
+        return float(d)
+    except (TypeError, ValueError):
+        return default
+
+
+def _slip(c, value, liquidity):
+    impact = (value / liquidity * 100) if liquidity > 0 else 50
+    return c["slippage_base_pct"] + impact
+
+
+def check_pair(c, p, now_ms):
+    """Filtres de marché. Retourne (ok, raison_ou_resume)."""
+    liq = _num(p, "liquidity", "usd")
+    created = p.get("pairCreatedAt") or 0
+    age_h = (now_ms - created) / 3_600_000 if created else -1
+    v1, v6 = _num(p, "volume", "h1"), _num(p, "volume", "h6")
+    buys, sells = _num(p, "txns", "h1", "buys"), _num(p, "txns", "h1", "sells")
+    ch1, ch5 = _num(p, "priceChange", "h1"), _num(p, "priceChange", "m5")
+    fdv = _num(p, "fdv") or _num(p, "marketCap")
+    accel = v1 / (v6 / 6) if v6 > 0 else 0
+    ratio = buys / sells if sells > 0 else (buys if buys > 0 else 0)
+    checks = [
+        (liq >= c["liquidite_min_usd"], f"liquidité {liq:.0f}$"),
+        (c["age_min_heures"] <= age_h <= c["age_max_heures"], f"âge {age_h:.1f} h"),
+        (v1 >= c["volume_h1_min_usd"], f"volume 1h {v1:.0f}$"),
+        (accel >= c["acceleration_volume_min"], f"accélération volume {accel:.2f}x"),
+        (ratio >= c["ratio_achats_ventes_min"] and buys >= c["achats_h1_min"], f"achats/ventes {ratio:.2f}"),
+        (c["hausse_h1_min_pct"] <= ch1 <= c["hausse_h1_max_pct"], f"hausse 1h {ch1:+.0f} %"),
+        (ch5 > -5, f"5 min {ch5:+.1f} %"),
+        (fdv > 0 and fdv / liq <= c["fdv_sur_liquidite_max"] if liq else False, "FDV/liquidité"),
+    ]
+    for ok, label in checks:
+        if not ok:
+            return False, label
+    return True, (f"liq {liq / 1000:.0f}k$, âge {age_h:.0f} h, volume 1h {v1 / 1000:.0f}k$ "
+                  f"({accel:.1f}x), achats/ventes {ratio:.1f}, 1h {ch1:+.0f} %")
+
+
+def check_rug(c, report):
+    """Filtres de sécurité RugCheck. Échoue fermé : dans le doute, on refuse."""
+    if not isinstance(report, dict):
+        return False, "rapport RugCheck absent"
+    for r in report.get("risks") or []:
+        name = str(r.get("name", "")).lower()
+        if str(r.get("level", "")).lower() == "danger":
+            return False, f"RugCheck danger : {r.get('name')}"
+        if any(w in name for w in BAD_RISK_WORDS):
+            return False, f"RugCheck : {r.get('name')}"
+    lp = report.get("lpLockedPct")
+    if lp is not None and float(lp) < c["lp_verrouillee_min_pct"]:
+        return False, f"LP verrouillée {float(lp):.0f} %"
+    return True, "RugCheck OK"
+
+
+def run(ctx):
+    st, cfg, broker, prices, src = ctx["st"], ctx["cfg"], ctx["broker"], ctx["prices"], ctx["src"]
+    c = cfg["memecoins"]
+    mk = st["markets"]["memecoins"]
+    now = now_utc()
+    now_ms = ctx.get("now_ms") or int(time.time() * 1000)
+
+    # ---- gestion des positions ----
+    held = list(mk["positions"].keys())
+    pairs = {}
+    if held:
+        try:
+            pairs = src.dex_best_pairs(held)
+        except Exception as e:  # noqa: BLE001
+            log(st, f"[memecoins] prix indisponibles ({e})")
+            pairs = None
+    for mint in held:
+        pos = mk["positions"][mint]
+        if pairs is None:
+            break
+        p = pairs.get(mint)
+        if not p or _num(p, "priceUsd") <= 0:
+            pos["missing"] = pos.get("missing", 0) + 1
+            if pos["missing"] >= 4:
+                log(st, f"[memecoins] {pos['name']} introuvable depuis 1 h -> compté comme perdu")
+                broker.sell("memecoins", mint, 1e-12, 0, 0, "token introuvable (rug probable) — perte totale")
+            continue
+        pos["missing"] = 0
+        price, liq = _num(p, "priceUsd"), _num(p, "liquidity", "usd")
+        prices[f"memecoins:{mint}"] = price
+        pos["last_price"] = price
+        pos["highest"] = max(pos["highest"], price)
+        gain = (price / pos["entry_price"] - 1) * 100
+        slip = _slip(c, pos["qty"] * price, liq)
+        # take profit partiel
+        if not pos["tp_done"] and gain >= c["tp_partiel_pct"]:
+            broker.sell("memecoins", mint, price, c["frais_pct"], slip,
+                        f"take profit partiel à {gain:+.0f} %", fraction=c["tp_partiel_part"])
+            pos = mk["positions"].get(mint)
+            if not pos:
+                continue
+            pos["tp_done"] = True
+            pos["stop"] = max(pos["stop"], pos["entry_price"])
+        if pos["tp_done"]:
+            pos["stop"] = max(pos["stop"], pos["highest"] * (1 - c["trailing_pct"] / 100))
+        age_h = (now_ms - pos["opened_ms"]) / 3_600_000
+        reason = None
+        if price <= pos["stop"]:
+            reason = "trailing stop touché" if pos["tp_done"] else f"stop-loss touché ({gain:+.0f} %)"
+        elif liq < pos["entry_liquidity"] * (1 - c["sortie_chute_liquidite_pct"] / 100):
+            reason = f"liquidité en chute ({liq / 1000:.0f}k$)"
+        elif age_h >= c["time_stop_heures"] and gain < c["time_stop_gain_min_pct"]:
+            reason = f"time stop {c['time_stop_heures']} h ({gain:+.0f} %)"
+        if reason:
+            broker.sell("memecoins", mint, price, c["frais_pct"], slip, reason)
+
+    # ---- recherche d'entrées ----
+    if not risk.can_open(st, cfg, "memecoins", ctx["buys_allowed"]):
+        return
+    seen = st["memes_seen"]
+    cutoff = now_ms - c["pause_rachat_jours"] * 86_400_000
+    for k in [k for k, t in seen.items() if t < cutoff]:
+        del seen[k]
+    try:
+        mints = [m for m in src.dex_candidates() if m not in mk["positions"] and m not in seen]
+        cand_pairs = src.dex_best_pairs(mints[:90]) if mints else {}
+    except Exception as e:  # noqa: BLE001
+        log(st, f"[memecoins] scan impossible ({e})")
+        return
+
+    passed = []
+    for mint, p in cand_pairs.items():
+        ok, info = check_pair(c, p, now_ms)
+        if ok:
+            accel = _num(p, "volume", "h1") / max(_num(p, "volume", "h6") / 6, 1)
+            passed.append((accel, mint, p, info))
+    st["last_eval"]["memecoins_scan"] = {"t": iso(now), "scannés": len(cand_pairs), "filtrés": len(passed)}
+
+    checks_done = 0
+    for _, mint, p, info in sorted(passed, reverse=True, key=lambda x: x[0]):
+        if checks_done >= 8 or not risk.can_open(st, cfg, "memecoins", ctx["buys_allowed"]):
+            break
+        checks_done += 1
+        name = (p.get("baseToken") or {}).get("symbol", mint[:6])
+        try:
+            ok, why = check_rug(c, src.rugcheck_summary(mint))
+            if ok:
+                loss = src.roundtrip_loss_pct(mint)
+                ok = loss <= c["aller_retour_max_perte_pct"]
+                why = f"aller-retour Jupiter −{loss:.1f} %"
+        except Exception as e:  # noqa: BLE001
+            ok, why = False, f"vérification impossible ({e})"
+        seen[mint] = now_ms
+        if not ok:
+            log(st, f"[memecoins] {name} refusé : {why}")
+            continue
+        price, liq = _num(p, "priceUsd"), _num(p, "liquidity", "usd")
+        stop = price * (1 - c["stop_pct"] / 100)
+        qty = risk.position_size(st, cfg, "memecoins", price, stop, prices, c["frais_pct"], c["slippage_base_pct"])
+        if qty <= 0:
+            log(st, f"[memecoins] {name} validé mais position trop petite (capital insuffisant)")
+            continue
+        slip = _slip(c, qty * price, liq)
+        pos = broker.buy("memecoins", mint, price, qty, c["frais_pct"], slip, stop,
+                         f"${name} : {info}, {why}",
+                         extra={"name": f"${name}", "entry_liquidity": liq, "opened_ms": now_ms,
+                                "pair_url": p.get("url", "")})
+        if pos:
+            pos["last_price"] = price
+            prices[f"memecoins:{mint}"] = price
