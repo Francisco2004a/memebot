@@ -5,28 +5,29 @@ mêmes frais) sur l'historique, pour savoir si elles gagnent avant d'y croire.
 
 Cryptos : ~3 ans de bougies 1h Coinbase regroupées en 4h (les 200 premiers jours servent à
 calculer les moyennes mobiles, le test porte sur le reste).
-Actions : 5 ans de daily Yahoo (la première année sert au calcul du momentum 12 mois).
+Actions/ETF : 5 ans de daily Yahoo (la première année sert au calcul du momentum 12 mois).
 Memecoins : pas de backtest possible (aucun historique gratuit fiable des tokens morts).
 
 Limites honnêtes :
   - le bot réel vérifie ses stops toutes les 15 min, le backtest toutes les 4 h (cryptos)
     ou une fois par jour (actions) : les sorties y sont un peu plus tardives ;
-  - l'univers d'actions est celui d'aujourd'hui (biais du survivant : les grandes
-    capitalisations actuelles ont forcément bien monté) -> résultats actions optimistes.
+  - si tu remplaces les ETF par des actions individuelles, l'univers sera celui d'aujourd'hui
+    (biais du survivant) -> résultats trop optimistes.
 """
 import argparse
 import bisect
 import copy
+import json
 import os
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import history, report, risk, state
+from . import charts, history, report, risk, state
 from .broker import PaperBroker
-from .notify import make_notifier
 from .strategies import actions, crypto
+from .telegram import Telegram
 
 NY = ZoneInfo("America/New_York")
 H4, D1 = 14400, 86400
@@ -185,6 +186,68 @@ def section(title, st, market, m, pauses, bench_label, bench, cfg):
     return L
 
 
+# ---------------- chargement + exécution (réutilisés par l'optimiseur) ----------------
+def load_crypto(cfg, days=1095):
+    h4, btc_d1 = {}, []
+    for name in cfg["crypto"]["paires"]:
+        try:
+            hourly = history.coinbase_hourly(f"{name}-USD", days)
+            h4[name] = history.aggregate(hourly, H4)
+            if name == "BTC":
+                btc_d1 = history.aggregate(hourly, D1)
+            print(f"crypto {name}: {len(h4[name])} bougies 4h")
+        except Exception as e:  # noqa: BLE001
+            print(f"crypto {name}: indisponible ({e})")
+    return h4, btc_d1
+
+
+def crypto_window(h4, btc_d1, start_frac=0.0, end_frac=1.0):
+    """Pas de 4h de la période testée (après 205 jours de chauffe), découpable en fractions."""
+    t_start = btc_d1[0]["t"] + 205 * D1
+    t_end = max(cs[-1]["t"] + H4 for cs in h4.values())
+    steps = list(range(t_start - t_start % H4, t_end + 1, H4))
+    return steps[int(len(steps) * start_frac):int(len(steps) * end_frac)]
+
+
+def run_crypto(cfg, h4, btc_d1, steps):
+    rep = CryptoReplay(cfg, h4, btc_d1)
+
+    def set_t(t):
+        rep.now = t
+        state.CLOCK = datetime.fromtimestamp(t, timezone.utc)
+    return simulate(cfg, "crypto", crypto, rep, steps, set_t)
+
+
+def load_stocks(cfg):
+    c = cfg["actions"]
+    daily = {}
+    for sym in list(dict.fromkeys(list(c["univers"]) + [c.get("reference_cash", "SHY"), "SPY"])):
+        try:
+            daily[sym] = history.yahoo_history(sym, "5y")
+        except Exception as e:  # noqa: BLE001
+            print(f"action {sym}: indisponible ({e})")
+    return daily
+
+
+def stock_window(daily, start_frac=0.0, end_frac=1.0, ref="SPY"):
+    ref = ref if ref in daily else next(iter(daily))
+    dates = [datetime.fromtimestamp(c["t"], NY).date() for c in daily[ref]][265:]
+    return dates[int(len(dates) * start_frac):int(len(dates) * end_frac)]
+
+
+def run_stocks(cfg, daily, days):
+    rep = StockReplay(daily)
+
+    def set_d(d):
+        rep.today = d
+        state.CLOCK = datetime(d.year, d.month, d.day, 15, 0, tzinfo=NY).astimezone(timezone.utc)
+    return simulate(cfg, "actions", actions, rep, days, set_d)
+
+
+def bench_curve(candles, t0, t1):
+    return [(datetime.fromtimestamp(c["t"], timezone.utc), c["c"]) for c in candles if t0 <= c["t"] <= t1]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jours-crypto", type=int, default=1095)
@@ -193,60 +256,46 @@ def main():
         cfg = yaml.safe_load(f)
     out = ["# 🧪 Backtest — les règles du bot rejouées sur l'historique\n",
            f"_Généré le {state.iso()} (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._\n"]
-    summary = []
+    summary, tg_lines, pngs = {}, ["<b>🧪 Backtest terminé</b>", "<i>règles actuelles, frais inclus</i>", ""], {}
+    os.makedirs("backtest", exist_ok=True)
 
     # ---- cryptos ----
-    h4, btc_d1 = {}, []
-    for name in cfg["crypto"]["paires"]:
-        try:
-            hourly = history.coinbase_hourly(f"{name}-USD", args.jours_crypto)
-            h4[name] = history.aggregate(hourly, H4)
-            if name == "BTC":
-                btc_d1 = history.aggregate(hourly, D1)
-            print(f"crypto {name}: {len(h4[name])} bougies 4h")
-        except Exception as e:  # noqa: BLE001
-            print(f"crypto {name}: indisponible ({e})")
+    h4, btc_d1 = load_crypto(cfg, args.jours_crypto)
     if h4 and btc_d1:
-        rep = CryptoReplay(cfg, h4, btc_d1)
-        t_start = btc_d1[0]["t"] + 205 * D1
-        t_end = max(cs[-1]["t"] + H4 for cs in h4.values())
-        steps = range(t_start - t_start % H4, t_end + 1, H4)
-
-        def set_t(t):
-            rep.now = t
-            state.CLOCK = datetime.fromtimestamp(t, timezone.utc)
-        st, curve, pauses = simulate(cfg, "crypto", crypto, rep, steps, set_t)
+        steps = crypto_window(h4, btc_d1)
+        st, curve, pauses = run_crypto(cfg, h4, btc_d1, steps)
         m = metrics(curve, st["markets"]["crypto"]["start_capital"])
-        bench = buy_hold(btc_d1, t_start, t_end)
+        bench = buy_hold(btc_d1, steps[0], steps[-1])
         out += section("₿ Cryptos — suivi de tendance 4h", st, "crypto", m, pauses, "Bitcoin", bench, cfg)
         if m:
-            summary.append(f"Cryptos {pct(m['total'])} (BTC {pct(bench)}), {m['mois_positifs'] * 100:.0f} % de mois positifs")
+            summary["crypto"] = {k: v for k, v in m.items() if k != "monthly"} | {"btc": bench}
+            tg_lines.append(f"₿ <b>Cryptos</b> : {pct(m['total'])} (Bitcoin {pct(bench)}) · pire baisse "
+                            f"{pct(m['mdd'])} · {m['mois_positifs'] * 100:.0f} % de mois positifs")
+            pngs["crypto.png"] = charts.backtest_chart(
+                {"Bot cryptos": (curve, charts.ORANGE),
+                 "Bitcoin": (bench_curve(btc_d1, steps[0], steps[-1]), charts.MUTED)},
+                "Backtest cryptos vs Bitcoin")
     else:
         out += ["## ₿ Cryptos\n", "_Historique indisponible._\n"]
 
     # ---- actions ----
-    c = cfg["actions"]
-    daily = {}
-    for sym in list(c["univers"]) + [c.get("reference_cash", "SHY")]:
-        try:
-            daily[sym] = history.yahoo_history(sym, "5y")
-        except Exception as e:  # noqa: BLE001
-            print(f"action {sym}: indisponible ({e})")
-    ref = "SPY" if "SPY" in daily else (next(iter(daily)) if daily else None)
-    if ref:
-        rep = StockReplay(daily)
-        days = rep.dates[ref][265:]
-
-        def set_d(d):
-            rep.today = d
-            state.CLOCK = datetime(d.year, d.month, d.day, 15, 0, tzinfo=NY).astimezone(timezone.utc)
-        st, curve, pauses = simulate(cfg, "actions", actions, rep, days, set_d)
+    daily = load_stocks(cfg)
+    if daily:
+        days = stock_window(daily)
+        st, curve, pauses = run_stocks(cfg, daily, days)
         m = metrics(curve, st["markets"]["actions"]["start_capital"])
-        t0 = daily[ref][265]["t"]
+        ref = "SPY" if "SPY" in daily else next(iter(daily))
+        t0 = int(curve[0][0].timestamp()) - 86400 if curve else 0
         bench = buy_hold(daily[ref], t0, daily[ref][-1]["t"])
-        out += section("📈 Actions — Dual Momentum", st, "actions", m, pauses, ref, bench, cfg)
+        out += section("📈 Actions/ETF — Dual Momentum mensuel", st, "actions", m, pauses, ref, bench, cfg)
         if m:
-            summary.append(f"Actions {pct(m['total'])} ({ref} {pct(bench)}), {m['mois_positifs'] * 100:.0f} % de mois positifs")
+            summary["actions"] = {k: v for k, v in m.items() if k != "monthly"} | {"spy": bench}
+            tg_lines.append(f"📈 <b>Actions/ETF</b> : {pct(m['total'])} ({ref} {pct(bench)}) · pire baisse "
+                            f"{pct(m['mdd'])} · {m['mois_positifs'] * 100:.0f} % de mois positifs")
+            pngs["actions.png"] = charts.backtest_chart(
+                {"Bot actions/ETF": (curve, charts.BLUE),
+                 ref: (bench_curve(daily[ref], t0, daily[ref][-1]["t"]), charts.MUTED)},
+                f"Backtest Dual Momentum vs {ref}")
     else:
         out += ["## 📈 Actions\n", "_Historique indisponible._\n"]
 
@@ -254,16 +303,28 @@ def main():
             "_Pas de backtest possible : aucun historique gratuit des tokens morts (rugs). "
             "Leur performance se juge uniquement en réel fictif, sur le tableau de bord._\n",
             "---\n### Comment lire ces résultats",
-            "- Une stratégie qui ne bat pas « acheter et garder » n'apporte que de la protection en cas de krach.",
+            "- Une stratégie qui ne bat pas « acheter et garder » apporte surtout de la protection en cas de krach (pire baisse plus faible).",
             "- Si la 1re et la 2e moitié de la période donnent des résultats très différents, la stratégie est fragile.",
-            "- **Les actions sont avantagées** : l'univers testé est composé des gagnants d'aujourd'hui (biais du survivant).",
             "- Le passé ne garantit rien. Un backtest sert surtout à éliminer les règles qui perdent.\n"]
-    os.makedirs("backtest", exist_ok=True)
+    for name in pngs:
+        out.insert(2, f"![{name}]({name})\n")
     with open(os.path.join("backtest", "RESULTATS.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
-    msg = "🧪 Backtest terminé : " + (" | ".join(summary) if summary else "pas de données")
-    print(msg)
-    make_notifier(cfg)(msg + "\nDétails : backtest/RESULTATS.md")
+    for name, png in pngs.items():
+        with open(os.path.join("backtest", name), "wb") as f:
+            f.write(png)
+    tg_lines += ["", "Détails : backtest/RESULTATS.md sur GitHub · /backtest pour revoir"]
+    summary["telegram"] = "\n".join(tg_lines)
+    summary["date"] = state.iso()
+    with open(os.path.join("backtest", "summary.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=1, default=str)
+    print(summary["telegram"])
+    if os.environ.get("BACKTEST_TELEGRAM", "1") == "1":
+        tg = Telegram(cfg)
+        if pngs:
+            tg.album(list(pngs.values()), summary["telegram"])
+        else:
+            tg.send(summary["telegram"])
 
 
 if __name__ == "__main__":

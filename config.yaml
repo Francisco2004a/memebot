@@ -51,25 +51,23 @@ crypto:
   volatilite_cible_pct: 60     # au-delà, la mise est réduite proportionnellement
   mise_min_facteur: 0.25       # jamais moins de 25 % de la mise normale
 
-# ---------------- ACTIONS / ETF US (Yahoo Finance, daily) ----------------
+# ---------------- ACTIONS / ETF (Yahoo Finance) — Dual Momentum mensuel ----------------
+# Univers d'ETF : indices US, secteurs, international, or, obligations.
+# (pas de biais du survivant, pas de risque d'une seule entreprise)
 actions:
   actif: true
-  univers: [SPY, QQQ, AAPL, MSFT, NVDA, AMZN, GOOGL, META, AVGO, TSLA,
-            JPM, V, MA, LLY, UNH, COST, HD, XOM, NFLX, AMD, ORCL, CRM, PEP, KO, WMT]
-  risque_par_trade_pct: 1.0
-  position_max_pct: 25
-  positions_max: 5
-  # Dual Momentum (Antonacci) : momentum = moyenne des rendements 3, 6 et 12 mois
-  momentum_periodes_jours: [63, 126, 252]
-  reference_cash: SHY          # momentum absolu : rendement 12 mois > celui des T-bills (SHY)
-  top_momentum: 5              # on n'achète que les 5 meilleurs momentum
-  sortie_si_hors_top: 10       # rebalancing du lundi : on sort si l'action tombe hors du top 10
+  univers: [SPY, QQQ, IWM, DIA, EFA, EEM, VGK, EWJ,
+            XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, SMH,
+            GLD, TLT, IEF]
+  momentum_periodes_jours: [63, 126, 252]   # moyenne des rendements 3, 6 et 12 mois
+  reference_cash: SHY          # momentum absolu : 12 mois > T-bills, sinon on reste en cash
+  top_momentum: 3              # nombre d'ETF détenus (poids égaux)
+  positions_max: 3
+  stop_catastrophe_pct: 15     # seule sortie possible entre deux rebalancings
+  risque_par_trade_pct: 1.0    # (non utilisé : poids égaux)
+  position_max_pct: 100
   frais_pct: 0.10
   slippage_pct: 0.05
-  ema_tendance: 200
-  ema_sortie: 50
-  stop_atr: 2.0
-  trailing_atr: 3.0
 
 # ---------------- MEMECOINS SOLANA (DexScreener + RugCheck + Jupiter) ----------------
 # Le bot passe toutes les 15 min : pas de snipe au lancement, on vise des tokens

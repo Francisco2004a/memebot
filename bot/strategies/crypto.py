@@ -70,7 +70,8 @@ def run(ctx):
             elif closes[-1] < e_slow[-1]:
                 reason = "clôture 4h sous l'EMA50"
             if reason:
-                broker.sell("crypto", name, price, c["frais_pct"], c["slippage_pct"], reason)
+                broker.sell("crypto", name, price, c["frais_pct"], c["slippage_pct"], reason,
+                            chart={"candles": candles[-120:], "tf": "bougies 4h"})
                 last_exit[name] = candles[-1]["t"]
             continue
 
@@ -88,15 +89,16 @@ def run(ctx):
             mult = vol_multiplier(closes, c)
             if mult < 0.999:
                 reason += f", mise réduite à {mult * 100:.0f} % (forte volatilité)"
-            candidates.append((r[-1], name, price, stop, reason, mult))
+            candidates.append((r[-1], name, price, stop, reason, mult, candles[-120:]))
 
     # Les signaux les plus « frais » (RSI le plus bas dans la zone) d'abord
-    for _, name, price, stop, reason, mult in sorted(candidates, key=lambda x: x[0]):
+    for _, name, price, stop, reason, mult, hist in sorted(candidates, key=lambda x: x[0]):
         if not risk.can_open(st, cfg, "crypto", ctx["buys_allowed"]):
             break
         qty = risk.position_size(st, cfg, "crypto", price, stop, prices, c["frais_pct"], c["slippage_pct"], mult)
         if qty > 0:
-            p = broker.buy("crypto", name, price, qty, c["frais_pct"], c["slippage_pct"], stop, reason)
+            p = broker.buy("crypto", name, price, qty, c["frais_pct"], c["slippage_pct"], stop, reason,
+                           chart={"candles": hist, "tf": "bougies 4h"})
             if p:
                 p["last_price"] = price
 

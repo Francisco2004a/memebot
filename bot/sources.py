@@ -107,3 +107,13 @@ def roundtrip_loss_pct(mint, sol_lamports=500_000_000):
     sell = jupiter_quote(mint, SOL_MINT, out_tokens)
     back = int(sell["outAmount"])
     return (1 - back / sol_lamports) * 100
+
+
+# ---------------- GeckoTerminal (graphiques des memecoins) ----------------
+def gecko_ohlcv(pool, aggregate=15, limit=96):
+    """Bougies 15 min d'un pool Solana (gratuit, sans clé). Retourne une liste triée."""
+    data = get_json(f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute",
+                    {"aggregate": aggregate, "limit": limit}, retries=1)
+    rows = (((data or {}).get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
+    return sorted((dict(t=int(r[0]), o=float(r[1]), h=float(r[2]), l=float(r[3]), c=float(r[4]),
+                        v=float(r[5])) for r in rows), key=lambda x: x["t"])

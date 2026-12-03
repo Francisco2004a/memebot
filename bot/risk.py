@@ -36,6 +36,8 @@ def update_periods(st, cfg, prices):
         log(st, f"⛔ PAUSE TOTALE : {st['pause_reason']} — relance manuelle requise")
     if st["paused"]:
         return False, f"pause : {st['pause_reason']}"
+    if st.get("manual_pause"):
+        return False, "pause manuelle (commande /pause) — /reprendre pour relancer"
 
     day_pnl = (total / st["day"]["start_equity"] - 1) * 100
     if day_pnl <= -r["perte_jour_max_pct"]:

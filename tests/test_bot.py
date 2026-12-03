@@ -222,3 +222,59 @@ class TestSimulation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestOptimizeConfigEdit(unittest.TestCase):
+    def test_set_value_keeps_comments(self):
+        from bot.optimize import set_value
+        text = open("config.yaml", encoding="utf-8").read()
+        new = set_value(text, "crypto", "stop_atr", 3.0)
+        new = set_value(new, "actions", "momentum_periodes_jours", "[126, 252]")
+        cfg = yaml.safe_load(new)
+        self.assertEqual(cfg["crypto"]["stop_atr"], 3.0)
+        self.assertEqual(cfg["actions"]["momentum_periodes_jours"], [126, 252])
+        self.assertEqual(cfg["actions"]["stop_atr"] if "stop_atr" in cfg["actions"] else None, None)
+        self.assertIn("# moyenne des rendements 3, 6 et 12 mois", new)
+        self.assertEqual(len(new.split("\n")), len(text.split("\n")))
+
+
+class FakeTG:
+    enabled = True
+    chat = "42"
+
+    def __init__(self, ups):
+        self.ups, self.sent = ups, []
+
+    def send(self, t):
+        self.sent.append(t)
+
+    def photo(self, png, cap=""):
+        self.sent.append(cap)
+
+    def album(self, pngs, cap=""):
+        self.sent.append(cap)
+
+    def updates(self, off):
+        u, self.ups = self.ups, []
+        return u
+
+    def set_commands(self):
+        return {"ok": True}
+
+
+class TestTelegramCommands(unittest.TestCase):
+    def test_only_owner_can_pause(self):
+        from bot import tgbot
+        st = fresh()
+        tg = FakeTG([{"update_id": 1, "message": {"chat": {"id": 7}, "text": "/pause"}}])
+        tgbot.handle_commands(tg, st, CFG, {})
+        self.assertFalse(st.get("manual_pause"))
+        tg = FakeTG([{"update_id": 2, "message": {"chat": {"id": 42}, "text": "/pause"}}])
+        tgbot.handle_commands(tg, st, CFG, {})
+        self.assertTrue(st["manual_pause"])
+        ok, why = risk.update_periods(st, CFG, {})
+        self.assertFalse(ok)
+        tg = FakeTG([{"update_id": 3, "message": {"chat": {"id": 42}, "text": "/reprendre"}}])
+        tgbot.handle_commands(tg, st, CFG, {})
+        self.assertFalse(st["manual_pause"])
+        self.assertEqual(st["tg_offset"], 4)

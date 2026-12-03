@@ -95,6 +95,12 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     else:
         L.append("_Aucune position. Le bot attend que tous les critères soient réunis._")
 
+    sel = st["last_eval"].get("actions_selection")
+    if sel:
+        top = ", ".join(f"{s_} {m_:+.1f} %" for s_, m_ in sel["top"])
+        L.append(f"\n**Sélection ETF de {sel['mois']}** : {', '.join(sel['cible']) or 'aucun ETF éligible → cash'} "
+                 f"(T-bills 12 mois {sel['cash_r12'] * 100:+.1f} %)  \n_Classement momentum : {top}_")
+
     L.append("\n## Statistiques (frais inclus)\n")
     L.append("| Marché | Trades | Réussite | Gain moy. | Perte moy. | Profit factor | Espérance/trade | P&L | Frais payés |\n|---|---|---|---|---|---|---|---|---|")
     for m in list(MARKETS) + ["total"]:

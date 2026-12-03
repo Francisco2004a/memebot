@@ -143,7 +143,8 @@ def run(ctx):
         elif age_h >= c["time_stop_heures"] and gain < c["time_stop_gain_min_pct"]:
             reason = f"time stop {c['time_stop_heures']} h ({gain:+.0f} %)"
         if reason:
-            broker.sell("memecoins", mint, price, c["frais_pct"], slip, reason)
+            broker.sell("memecoins", mint, price, c["frais_pct"], slip, reason,
+                        chart={"pool": pos.get("pool")})
 
     # ---- recherche d'entrées ----
     if not risk.can_open(st, cfg, "memecoins", ctx["buys_allowed"]):
@@ -195,7 +196,8 @@ def run(ctx):
         pos = broker.buy("memecoins", mint, price, qty, c["frais_pct"], slip, stop,
                          f"${name} : {info}, {why}",
                          extra={"name": f"${name}", "entry_liquidity": liq, "opened_ms": now_ms,
-                                "pair_url": p.get("url", "")})
+                                "pair_url": p.get("url", ""), "pool": p.get("pairAddress")},
+                         chart={"pool": p.get("pairAddress")})
         if pos:
             pos["last_price"] = price
             prices[f"memecoins:{mint}"] = price

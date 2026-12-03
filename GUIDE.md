@@ -32,18 +32,41 @@ Il se relance tout seul chaque dimanche et à chaque modification des règles (`
 
 ## Changer les réglages
 Ouvre `config.yaml` → icône crayon → modifie → Commit. Le changement est pris en compte au passage suivant.
-Exemples : `capital_depart`, `allocation`, critères d'achat et de vente, liste des cryptos et des actions.
+Exemples : `capital_depart`, `allocation`, critères d'achat et de vente, liste des cryptos et des ETF.
 
-## Alertes Telegram (optionnel, 5 min)
-1. Sur Telegram, écris à **@BotFather** → `/newbot` → choisis un nom → copie le **token**.
-2. Écris un message à ton nouveau bot, puis écris à **@userinfobot** pour obtenir ton **chat id**.
-3. Sur GitHub, dans le dépôt : Settings → Secrets and variables → Actions → New repository secret :
-   - `TELEGRAM_TOKEN` = le token
-   - `TELEGRAM_CHAT_ID` = ton chat id
+## Telegram (alertes, graphiques, commandes)
+**Configuration** : secrets `TELEGRAM_TOKEN` et `TELEGRAM_CHAT_ID` (Settings → Secrets and variables → Actions).
+
+**Ce que tu reçois automatiquement :**
+- chaque achat et chaque vente, avec un **graphique** (bougies, moyennes mobiles, entrée, stop, sortie) et la raison ;
+- un **rapport chaque soir** vers 21h (courbe du capital 30 jours, résultats mensuels, positions, statistiques) ; le dimanche c'est le rapport de la semaine ;
+- un **bilan le 1er de chaque mois** : mois en bénéfice ou en perte, meilleur et pire trade ;
+- les alertes de sécurité : pause pour drawdown, stratégie coupée ;
+- les résultats du **backtest** (graphiques vs Bitcoin / S&P 500) et de l'**optimisation**.
+
+**Commandes** (tape `/` dans la conversation avec ton bot) :
+| Commande | Effet |
+|---|---|
+| /statut | capital, résultat du jour et du mois |
+| /positions | positions ouvertes et leur P&L |
+| /graph | graphique du capital |
+| /rapport | rapport complet avec graphiques |
+| /backtest | derniers résultats du backtest |
+| /pause | plus aucun nouvel achat (les stops continuent de protéger) |
+| /reprendre | relance après une pause |
+| /aide | liste des commandes |
+
+Le bot lit tes commandes à chaque passage : la réponse arrive en quelques minutes, pas instantanément.
+
+## Optimisation automatique (walk-forward)
+Le 1er de chaque mois, `Optimisation` teste des dizaines de combinaisons de réglages :
+entraînement sur 60 % de l'historique, puis validation sur les 40 % restants, que les réglages n'ont jamais vus.
+Les nouveaux réglages ne sont appliqués **que** s'ils battent les actuels sur la validation **et** gagnent de l'argent. Sinon rien ne change.
+Rapport : `backtest/OPTIMISATION.md` + message Telegram.
 
 ## Les règles de sécurité intégrées
 - Risque fixe par trade (1 % du capital du marché) et taille de position calculée à partir du stop
-- Positions max : 4 cryptos, 5 actions, 3 memecoins
+- Positions max : 4 cryptos, 3 ETF, 3 memecoins
 - Perte du jour > 3 % → plus d'achats jusqu'au lendemain
 - Perte du mois > 10 % → pause totale, relance manuelle (`resume`)
 - Stratégie avec une espérance négative après 30 trades → coupée automatiquement
@@ -52,7 +75,7 @@ Exemples : `capital_depart`, `allocation`, critères d'achat et de vente, liste 
 ## Limites (à connaître honnêtement)
 - **Aucun gain n'est garanti.** Le bot applique des règles ; il mesure ensuite honnêtement si elles gagnent et coupe celles qui perdent.
 - Un passage toutes les 15 min : un memecoin peut s'effondrer entre deux passages, et le stop se déclenche alors plus bas que prévu. C'est simulé tel quel, sans tricher.
-- Les dates de résultats trimestriels des actions ne sont pas filtrées (pas de source gratuite fiable).
+- Les actions sont traitées via des ETF (Dual Momentum mensuel) : moins de trades, pas de biais du survivant.
 - GitHub peut décaler un passage de quelques minutes aux heures chargées.
 - Si un memecoin disparaît (rug), il est compté comme perte totale.
 

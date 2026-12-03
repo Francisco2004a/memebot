@@ -1,23 +1,21 @@
-"""Stratégie actions/ETF US : Dual Momentum (Antonacci) + tendance, en daily (Yahoo Finance).
+"""Stratégie actions/ETF : Dual Momentum (Gary Antonacci), rebalancing MENSUEL.
 
-MOMENTUM = moyenne des rendements sur 3, 6 et 12 mois.
-ACHAT (une fois par jour, après 10h heure de New York) :
-  - prix > EMA200 (tendance de fond haussière)
-  - momentum relatif : dans le top 5 de l'univers
-  - momentum absolu : rendement 12 mois > celui des T-bills (ETF SHY)
-VENTE :
-  - stop à 2×ATR, remonté en trailing à 3×ATR sous le plus haut
-  - clôture daily sous l'EMA50
-  - rebalancing du lundi : sortie si l'action tombe hors du top 10,
-    ou si son rendement 12 mois passe sous celui des T-bills
-Hors des heures de marché, le bot ne fait rien sur les actions.
-Limite connue : les dates de résultats trimestriels ne sont pas filtrées (pas de source gratuite fiable).
+Univers par défaut : ETF (indices, secteurs, international, or, obligations) -> pas de biais
+du survivant et pas de risque d'une seule entreprise.
+
+Le premier jour de bourse de chaque mois (après 10h heure de New York) :
+  1. MOMENTUM de chaque ETF = moyenne des rendements sur 3, 6 et 12 mois
+  2. MOMENTUM ABSOLU : on ne garde que ceux dont le rendement 12 mois bat les T-bills (SHY)
+  3. MOMENTUM RELATIF : on achète les N meilleurs, à poids égaux
+  4. on vend ceux qui ne sont plus dans la sélection
+  S'il y a moins de N ETF éligibles, la part restante reste en cash (protection en marché baissier).
+Entre deux rebalancings : seul un stop « catastrophe » (−15 % depuis l'entrée) peut faire sortir.
+Hors des heures de marché, le bot ne fait rien sur ce marché.
 """
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from .. import risk
-from ..indicators import atr, ema
 from ..state import log
 
 NY = ZoneInfo("America/New_York")
@@ -30,6 +28,44 @@ def market_open(now_ny):
     return 9 * 60 + 30 <= minutes < 16 * 60
 
 
+def _ret(closes, n):
+    return closes[-1] / closes[-1 - n] - 1 if len(closes) > n and closes[-1 - n] > 0 else None
+
+
+def _done(candles, today):
+    """Bougies terminées (la bougie du jour est en cours pendant la séance)."""
+    last_day = datetime.fromtimestamp(candles[-1]["t"], NY).strftime("%Y-%m-%d")
+    return candles[:-1] if last_day == today else candles
+
+
+def scores(src, c, today, st):
+    """Calcule le momentum de tout l'univers. Retourne (classement, données, rendement 12m du cash)."""
+    periods = c["momentum_periodes_jours"]
+    longest = max(periods)
+    cash_r12 = 0.0
+    if c.get("reference_cash"):
+        try:
+            cc, _ = src.yahoo_daily(c["reference_cash"])
+            cash_r12 = _ret([x["c"] for x in _done(cc, today)], longest) or 0.0
+        except Exception as e:  # noqa: BLE001
+            log(st, f"[actions] {c['reference_cash']} indisponible ({e}), référence cash = 0 %")
+    data = {}
+    for sym in c["univers"]:
+        try:
+            candles, price = src.yahoo_daily(sym)
+        except Exception as e:  # noqa: BLE001
+            log(st, f"[actions] {sym}: données indisponibles ({e})")
+            continue
+        closes = [x["c"] for x in _done(candles, today)]
+        rs = [_ret(closes, n) for n in periods]
+        if None in rs:
+            continue
+        data[sym] = {"price": price, "mom": sum(rs) / len(rs), "r12": _ret(closes, longest),
+                     "candles": candles[-130:]}
+    ranked = sorted(data, key=lambda s: data[s]["mom"], reverse=True)
+    return ranked, data, cash_r12
+
+
 def run(ctx):
     st, cfg, broker, prices, src = ctx["st"], ctx["cfg"], ctx["broker"], ctx["prices"], ctx["src"]
     c = cfg["actions"]
@@ -38,91 +74,61 @@ def run(ctx):
     if not market_open(now_ny):
         return
     today = now_ny.strftime("%Y-%m-%d")
-    week = now_ny.strftime("%G-W%V")
+    month = now_ny.strftime("%Y-%m")
+    rebalance = st["last_eval"].get("actions_rebal_month") != month and now_ny.hour >= 10
 
-    periods = c.get("momentum_periodes_jours", [63, 126, 252])
-    longest = max(periods)
+    if rebalance:
+        ranked, data, cash_r12 = scores(src, c, today, st)
+        if not data:
+            return
+        st["last_eval"]["actions_rebal_month"] = month
+        rank = {s: i + 1 for i, s in enumerate(ranked)}
+        eligible = [s for s in ranked if data[s]["r12"] > cash_r12 and data[s]["mom"] > 0]
+        targets = eligible[:c["top_momentum"]]
+        st["last_eval"]["actions_selection"] = {
+            "mois": month, "cible": targets, "cash_r12": round(cash_r12, 4),
+            "top": [(s, round(data[s]["mom"] * 100, 1)) for s in ranked[:8]]}
+        for sym, d in data.items():
+            prices[f"actions:{sym}"] = d["price"]
+        for sym in list(mk["positions"]):  # ventes : ce qui sort de la sélection
+            if sym in targets or sym not in data:
+                continue
+            d = data[sym]
+            why = ("momentum absolu négatif (12 mois < T-bills)" if d["r12"] <= cash_r12
+                   else f"rebalancing mensuel : rang {rank.get(sym, '?')}, hors du top {c['top_momentum']}")
+            broker.sell("actions", sym, d["price"], c["frais_pct"], c["slippage_pct"], why,
+                        chart={"candles": d["candles"], "tf": "daily"})
+        if not ctx["buys_allowed"]:
+            return
+        eq = risk.market_equity(st, "actions", prices)
+        slot = eq / c["top_momentum"]
+        for sym in targets:  # achats : poids égaux
+            if sym in mk["positions"]:
+                continue
+            d = data[sym]
+            fill = d["price"] * (1 + c["slippage_pct"] / 100)
+            value = min(slot, mk["cash"] / (1 + c["frais_pct"] / 100))
+            if value < cfg["risque"]["ordre_min_usd"]:
+                continue
+            stop = d["price"] * (1 - c["stop_catastrophe_pct"] / 100)
+            reason = (f"dual momentum : rang {rank[sym]}, moyenne 3/6/12 mois {d['mom'] * 100:+.1f} %, "
+                      f"12 mois {d['r12'] * 100:+.0f} % > T-bills {cash_r12 * 100:+.1f} %")
+            p = broker.buy("actions", sym, d["price"], value / fill, c["frais_pct"], c["slippage_pct"], stop,
+                           reason, chart={"candles": d["candles"], "tf": "daily"})
+            if p:
+                p["last_price"] = d["price"]
+        return
 
-    def returns(closes, n):
-        return closes[-1] / closes[-1 - n] - 1 if len(closes) > n else None
-
-    cash_ref = c.get("reference_cash")
-    cash_r12 = 0.0
-    if cash_ref:
-        try:
-            cc, _ = src.yahoo_daily(cash_ref)
-            cash_r12 = returns([x["c"] for x in cc], longest) or 0.0
-        except Exception as e:  # noqa: BLE001
-            log(st, f"[actions] {cash_ref} indisponible ({e}), référence cash = 0 %")
-
-    data = {}
-    for sym in c["univers"]:
+    for sym, pos in list(mk["positions"].items()):  # entre deux rebalancings : stop catastrophe
         try:
             candles, price = src.yahoo_daily(sym)
         except Exception as e:  # noqa: BLE001
-            log(st, f"[actions] {sym}: données indisponibles ({e})")
+            log(st, f"[actions] {sym}: prix indisponible ({e})")
             continue
-        # bougies terminées seulement (la bougie du jour est en cours)
-        last_day = datetime.fromtimestamp(candles[-1]["t"], NY).strftime("%Y-%m-%d")
-        done = candles[:-1] if last_day == today else candles
-        if len(done) < max(c["ema_tendance"], 252) + 5:
-            continue
-        closes = [x["c"] for x in done]
-        e_trend, e_exit = ema(closes, c["ema_tendance"]), ema(closes, c["ema_sortie"])
-        a = atr([x["h"] for x in done], [x["l"] for x in done], closes, 14)
-        rs = [returns(closes, n) for n in periods]
-        mom = sum(rs) / len(rs) if None not in rs else None
-        r12 = returns(closes, longest)
         prices[f"actions:{sym}"] = price
-        data[sym] = dict(price=price, close=closes[-1], ema_trend=e_trend[-1],
-                         ema_exit=e_exit[-1], atr=a[-1], mom=mom, r12=r12)
-
-    ranked = sorted((s for s in data if data[s]["mom"] is not None),
-                    key=lambda s: data[s]["mom"], reverse=True)
-    rank = {s: i + 1 for i, s in enumerate(ranked)}
-
-    # ---- gestion des positions (à chaque passage) ----
-    is_rebalance = now_ny.weekday() == 0 and st["last_eval"].get("actions_rebal_week") != week
-    for sym, pos in list(mk["positions"].items()):
-        d = data.get(sym)
-        if not d:
-            continue
-        price = d["price"]
         pos["last_price"] = price
         pos["highest"] = max(pos["highest"], price)
-        trail = pos["highest"] - c["trailing_atr"] * d["atr"]
-        if trail > pos["stop"]:
-            pos["stop"] = trail
-        reason = None
         if price <= pos["stop"]:
-            reason = "trailing stop touché" if pos["stop"] > pos["initial_stop"] else "stop-loss touché"
-        elif d["close"] < d["ema_exit"]:
-            reason = "clôture daily sous l'EMA50"
-        elif is_rebalance and rank.get(sym, 999) > c["sortie_si_hors_top"]:
-            reason = f"rebalancing : sorti du top {c['sortie_si_hors_top']} momentum"
-        elif is_rebalance and d["r12"] is not None and d["r12"] < cash_r12:
-            reason = "rebalancing : momentum absolu négatif (12 mois < T-bills)"
-        if reason:
-            broker.sell("actions", sym, price, c["frais_pct"], c["slippage_pct"], reason)
-    if is_rebalance:
-        st["last_eval"]["actions_rebal_week"] = week
-
-    # ---- entrées : une fois par jour, après 10h NY ----
-    if st["last_eval"].get("actions_entry_date") == today or now_ny.hour < 10:
-        return
-    st["last_eval"]["actions_entry_date"] = today
-    for sym in ranked[:c["top_momentum"]]:
-        d = data[sym]
-        if (sym in mk["positions"] or d["mom"] <= 0 or d["close"] <= d["ema_trend"]
-                or d["r12"] is None or d["r12"] <= cash_r12):
-            continue
-        if not risk.can_open(st, cfg, "actions", ctx["buys_allowed"]):
-            break
-        stop = d["price"] - c["stop_atr"] * d["atr"]
-        qty = risk.position_size(st, cfg, "actions", d["price"], stop, prices, c["frais_pct"], c["slippage_pct"])
-        if qty > 0:
-            reason = (f"dual momentum : moyenne 3/6/12 mois {d['mom'] * 100:+.1f} % (rang {rank[sym]}), "
-                      f"12 mois {d['r12'] * 100:+.0f} % > T-bills {cash_r12 * 100:+.1f} %, au-dessus de l'EMA200")
-            p = broker.buy("actions", sym, d["price"], qty, c["frais_pct"], c["slippage_pct"], stop, reason)
-            if p:
-                p["last_price"] = d["price"]
+            broker.sell("actions", sym, price, c["frais_pct"], c["slippage_pct"],
+                        f"stop catastrophe (−{c['stop_catastrophe_pct']} % depuis l'entrée)",
+                        chart={"candles": candles[-130:], "tf": "daily"})

@@ -11,10 +11,10 @@ import traceback
 
 import yaml
 
-from . import report, risk, sources, state
+from . import report, risk, sources, state, tgbot
 from .broker import PaperBroker
-from .notify import make_notifier
 from .state import iso, log, now_utc
+from .telegram import Telegram, esc
 from .strategies import actions, crypto, memecoins
 
 STRATEGIES = {"crypto": crypto, "actions": actions, "memecoins": memecoins}
@@ -31,30 +31,40 @@ def load_config(path="config.yaml"):
     return cfg
 
 
-def run_once(cfg, st, src=sources, action="run", ctx_extra=None):
-    notify = make_notifier(cfg)
+def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
+    tg = tg or Telegram(cfg)
     if action == "test":
         from .notify import test_telegram
         log(st, test_telegram())
+        tg.send(tgbot.help_text())
     if action == "reset":
         st = state.new_state(cfg)
         log(st, "♻️ Remise à zéro du portefeuille fictif")
     elif action == "resume":
-        st["paused"], st["pause_reason"] = False, ""
+        st["paused"], st["pause_reason"], st["manual_pause"] = False, "", False
         for m in state.MARKETS:
             st["markets"][m]["enabled"], st["markets"][m]["disabled_reason"] = True, ""
-        # le mois repart de l'équité actuelle pour ne pas re-déclencher la pause immédiatement
-        st["month"] = {}
-        st["day"] = {}
+        st["month"], st["day"] = {}, {}  # le mois repart du capital actuel
         log(st, "▶️ Relance manuelle : pause levée, stratégies réactivées")
 
     prices = dict(st.get("last_prices", {}))
+    tgbot.handle_commands(tg, st, cfg, prices)  # avant les stratégies : /pause s'applique tout de suite
+
+    # bilan du mois écoulé
+    prev_month, prev_start = st["month"].get("month"), st["month"].get("start_equity")
+    prev_total = risk.total_equity(st, prices)
     buys_allowed, block_reason = risk.update_periods(st, cfg, prices)
-    broker = PaperBroker(st, notify)
+    if prev_month and prev_start and st["month"].get("month") != prev_month:
+        ret = prev_total / prev_start - 1
+        st.setdefault("month_history", []).append(
+            {"mois": prev_month, "rendement": ret, "debut": prev_start, "fin": prev_total})
+        log(st, f"Bilan {prev_month} : {ret * 100:+.2f} %")
+        tgbot.send_month_review(tg, st, cfg, prev_month, ret, prev_start, prev_total)
+
+    broker = PaperBroker(st, record=True)
     ctx = {"st": st, "cfg": cfg, "broker": broker, "prices": prices, "src": src,
            "buys_allowed": buys_allowed}
     ctx.update(ctx_extra or {})
-
     for name, module in STRATEGIES.items():
         try:
             module.run(ctx)
@@ -62,7 +72,9 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None):
             log(st, f"[{name}] ERREUR : {e}")
             traceback.print_exc()
 
-    # Coupe-circuits après les mouvements de prix de ce passage
+    # coupe-circuits après les mouvements de prix de ce passage
+    was_paused = st["paused"]
+    enabled_before = {m: st["markets"][m]["enabled"] for m in state.MARKETS}
     buys_allowed, block_reason = risk.update_periods(st, cfg, prices)
     risk.judge_strategies(st, cfg)
 
@@ -71,15 +83,20 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None):
                                  **{m: round(risk.market_equity(st, m, prices), 4) for m in state.MARKETS}})
     st["last_prices"] = prices
 
-    # Rapport quotidien Telegram
+    # Telegram
+    tgbot.send_events(tg, broker.events)
+    if st["paused"] and not was_paused:
+        tg.send(f"⛔ <b>PAUSE TOTALE</b>\n{esc(st['pause_reason'])}\n"
+                "Les positions restent protégées par leurs stops. /reprendre pour relancer.")
+    for m in state.MARKETS:
+        if enabled_before[m] and not st["markets"][m]["enabled"]:
+            tg.send(f"🚫 <b>Stratégie {esc(m)} coupée</b>\n{esc(st['markets'][m]['disabled_reason'])}")
     now = now_utc()
     today = now.strftime("%Y-%m-%d")
     if now.hour >= cfg.get("telegram", {}).get("rapport_quotidien_heure_utc", 20) and st.get("last_daily_report") != today:
         st["last_daily_report"] = today
-        m_pct = (total / st["month"]["start_equity"] - 1) * 100
-        d_pct = (total / st["day"]["start_equity"] - 1) * 100
-        npos = sum(len(st["markets"][m]["positions"]) for m in state.MARKETS)
-        notify(f"📊 Rapport du jour : {total:.2f} $ | jour {d_pct:+.2f} % | mois {m_pct:+.2f} % | {npos} positions")
+        title = "📊 Rapport de la semaine" if now.weekday() == 6 else "📊 Rapport du jour"
+        tgbot.send_report(tg, st, cfg, prices, title)
     return st, prices, buys_allowed, block_reason
 
 

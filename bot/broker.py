@@ -4,11 +4,12 @@ from .state import iso, log
 
 
 class PaperBroker:
-    def __init__(self, state, notifier=None):
+    def __init__(self, state, record=False):
         self.st = state
-        self.notify = notifier or (lambda msg: None)
+        self.record = record
+        self.events = []  # achats/ventes de ce passage -> alertes Telegram avec graphique
 
-    def buy(self, market, symbol, price, qty, fee_pct, slip_pct, stop, reason, extra=None):
+    def buy(self, market, symbol, price, qty, fee_pct, slip_pct, stop, reason, extra=None, chart=None):
         mk = self.st["markets"][market]
         fill = price * (1 + slip_pct / 100)
         cost = fill * qty
@@ -29,10 +30,14 @@ class PaperBroker:
         msg = (f"🟢 ACHAT [{market}] {symbol} {qty:.6g} @ {fill:.6g} "
                f"(≈{cost:.2f}$, stop {stop:.6g}) — {reason}")
         log(self.st, msg)
-        self.notify(msg)
+        if self.record:
+            self.events.append({"kind": "ACHAT", "market": market, "symbol": symbol,
+                                "name": pos.get("name", symbol), "price": fill, "qty": qty,
+                                "value": cost, "stop": stop, "reason": reason, "chart": chart,
+                                "pair_url": pos.get("pair_url", "")})
         return pos
 
-    def sell(self, market, symbol, price, fee_pct, slip_pct, reason, fraction=1.0):
+    def sell(self, market, symbol, price, fee_pct, slip_pct, reason, fraction=1.0, chart=None):
         mk = self.st["markets"][market]
         pos = mk["positions"].get(symbol)
         if not pos:
@@ -45,6 +50,7 @@ class PaperBroker:
         cost_part = pos["cost"] * fraction
         pnl = proceeds - cost_part
         mk["cash"] += proceeds
+        name = pos.get("name", symbol)
         trade = {
             "market": market, "symbol": symbol, "qty": qty,
             "entry": pos["entry_price"], "exit": fill,
@@ -66,5 +72,11 @@ class PaperBroker:
         msg = (f"{emoji} VENTE [{market}] {symbol} {qty:.6g} @ {fill:.6g} "
                f"P&L {pnl:+.2f}$ ({trade['pnl_pct']:+.1f} %) — {reason}")
         log(self.st, msg)
-        self.notify(msg)
+        if self.record:
+            self.events.append({"kind": "VENTE", "market": market, "symbol": symbol, "name": name,
+                                "price": fill, "entry": trade["entry"], "stop": pos.get("stop"),
+                                "pnl": pnl, "pnl_pct": trade["pnl_pct"], "reason": reason,
+                                "reason_in": trade["reason_in"], "partial": trade["partial"],
+                                "opened": trade["opened"], "chart": chart,
+                                "pair_url": pos.get("pair_url", "")})
         return trade
