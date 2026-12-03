@@ -39,12 +39,12 @@ jobs:
           end=$(( $(date +%s) + 20400 ))   # 5 h 40
           while [ "$(date +%s)" -lt "$end" ]; do
             start=$(date +%s)
-            git pull --rebase -X theirs -q || true
-            python -m bot.main --action run || echo "passage en erreur, on continue"
-            git add data/state.json README.md equity.svg docs/index.html
+            git pull --rebase --autostash -X theirs -q || true
+            timeout 300 python -m bot.main --action run || echo "passage en erreur, on continue"
+            git add -A data docs README.md equity.svg
             if ! git diff --cached --quiet; then
               git commit -q -m "bot: passage $(date -u +%Y-%m-%dT%H:%MZ)"
-              for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
+              for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
             fi
             wait=$(( 900 - ( $(date +%s) - start ) ))
             [ "$wait" -gt 0 ] && sleep "$wait"
