@@ -205,11 +205,19 @@ def main():
     tg += ["", "Détails : backtest/OPTIMISATION.md"]
     print("\n".join(tg))
     Telegram(cfg).send("\n".join(tg))
+    try:
+        with open(os.path.join("backtest", "optimisation.json"), encoding="utf-8") as f:
+            old_meta = json.load(f).get("marches", {})
+    except (OSError, ValueError):
+        old_meta = {}
     meta = {"date": state.iso(), "marches": {
         r["market"]: {"applique": bool(r["apply"]),
                       "validation_nouveau": r["best_valid"]["total"] if r["best_valid"] else None,
                       "validation_ancien": r["cur_valid"]["total"] if r["cur_valid"] else None}
         for r in results}}
+    for r in results:  # réglages déjà issus d'une optimisation précédente : on garde l'avertissement
+        if not r["apply"] and r["best"] == r["cur"] and (old_meta.get(r["market"]) or {}).get("applique"):
+            meta["marches"][r["market"]] = old_meta[r["market"]]
     with open(os.path.join("backtest", "optimisation.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=1)
     with open(os.path.join("backtest", "applied.txt"), "w", encoding="utf-8") as f:
