@@ -1,15 +1,15 @@
 # 🔧 Optimisation walk-forward
 
-_Générée le 2026-12-03T11:04:33Z (UTC). Entraînement sur 60 % de l'historique, validation sur les 40 % restants. Un réglage n'est appliqué que s'il gagne aussi sur la validation._
+_Générée le 2026-12-03T12:10:23Z (UTC). Entraînement sur 60 % de l'historique, validation sur les 40 % restants. Un réglage n'est appliqué que s'il gagne aussi sur la validation._
 
 ## ₿ Cryptos
 
-36 combinaisons testées sur l'entraînement (60 % de la période), minimum 20 trades.
+60 combinaisons testées sur l'entraînement (60 % de la période), minimum 20 trades.
 
 | | Réglages | Entraînement | Validation (jamais vue) | Pire baisse (valid.) |
 |---|---|---|---|---|
-| Actuels | stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | +4.3 % | -12.2 % |
-| Meilleurs à l'entraînement | stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | **+4.3 %** | -12.2 % |
+| Actuels | mode=tendance_4h, stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | +4.3 % | -12.2 % |
+| Meilleurs à l'entraînement | mode=tendance_4h, stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | **+4.3 %** | -12.2 % |
 
 **✅ Les réglages actuels sont déjà les meilleurs.**
 
@@ -17,14 +17,14 @@ _Générée le 2026-12-03T11:04:33Z (UTC). Entraînement sur 60 % de l'historiqu
 
 | Réglages | Rendement | Annuel | Pire baisse | Trades |
 |---|---|---|---|---|
-| stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | +80.2 % | -26.8 % | 103 |
-| stop_atr=1.5, trailing_atr=4.0, rsi_max=70, ema=(20, 50) | +133.4 % | +78.6 % | -27.8 % | 92 |
-| stop_atr=2.0, trailing_atr=4.0, rsi_max=70, ema=(20, 50) | +113.6 % | +68.1 % | -24.1 % | 92 |
-| stop_atr=2.0, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +122.5 % | +72.8 % | -26.0 % | 102 |
-| stop_atr=3.0, trailing_atr=4.0, rsi_max=70, ema=(20, 50) | +77.4 % | +48.0 % | -19.4 % | 92 |
-| stop_atr=3.0, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +83.0 % | +51.2 % | -20.8 % | 102 |
-| stop_atr=1.5, trailing_atr=3.0, rsi_max=80, ema=(20, 50) | +74.0 % | +46.1 % | -27.6 % | 104 |
-| stop_atr=2.0, trailing_atr=3.0, rsi_max=80, ema=(20, 50) | +65.2 % | +41.0 % | -27.2 % | 103 |
+| mode=tendance_4h, stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | +80.2 % | -26.8 % | 103 |
+| mode=tendance_4h, stop_atr=1.5, trailing_atr=4.0, rsi_max=70, ema=(20, 50) | +133.4 % | +78.6 % | -27.8 % | 92 |
+| mode=tendance_4h, stop_atr=2.0, trailing_atr=4.0, rsi_max=70, ema=(20, 50) | +113.6 % | +68.1 % | -24.1 % | 92 |
+| mode=tendance_4h, stop_atr=2.0, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +122.5 % | +72.8 % | -26.0 % | 102 |
+| mode=tendance_4h, stop_atr=3.0, trailing_atr=4.0, rsi_max=70, ema=(20, 50) | +77.4 % | +48.0 % | -19.4 % | 92 |
+| mode=tendance_4h, stop_atr=3.0, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +83.0 % | +51.2 % | -20.8 % | 102 |
+| mode=tendance_4h, stop_atr=1.5, trailing_atr=3.0, rsi_max=80, ema=(20, 50) | +74.0 % | +46.1 % | -27.6 % | 104 |
+| mode=tendance_4h, stop_atr=2.0, trailing_atr=3.0, rsi_max=80, ema=(20, 50) | +65.2 % | +41.0 % | -27.2 % | 103 |
 
 </details>
 
