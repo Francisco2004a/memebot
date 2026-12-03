@@ -5,10 +5,11 @@ from datetime import datetime, timezone
 
 STATE_PATH = os.path.join("data", "state.json")
 MARKETS = ("crypto", "actions", "memecoins")
+CLOCK = None  # utilisé par le backtest pour simuler le temps
 
 
 def now_utc():
-    return datetime.now(timezone.utc)
+    return CLOCK or datetime.now(timezone.utc)
 
 
 def iso(dt=None):

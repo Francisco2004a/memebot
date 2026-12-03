@@ -67,14 +67,14 @@ def can_open(st, cfg, market, buys_allowed):
     return len(mk["positions"]) < mcfg["positions_max"]
 
 
-def position_size(st, cfg, market, price, stop, prices, fee_pct, slip_pct):
+def position_size(st, cfg, market, price, stop, prices, fee_pct, slip_pct, risk_mult=1.0):
     """Taille de position = risque fixe / distance au stop, plafonnée.
     Retourne la quantité (0 si trop petit)."""
     mcfg = cfg[market]
     if stop >= price or price <= 0:
         return 0.0
     eq = market_equity(st, market, prices)
-    risk_amount = eq * mcfg["risque_par_trade_pct"] / 100
+    risk_amount = eq * mcfg["risque_par_trade_pct"] / 100 * risk_mult
     fill = price * (1 + slip_pct / 100)
     per_unit_risk = fill - stop
     qty = risk_amount / per_unit_risk

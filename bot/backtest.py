@@ -1,0 +1,270 @@
+"""Backtest : rejoue les VRAIES règles du bot (mêmes fichiers de stratégie, même gestion du risque,
+mêmes frais) sur l'historique, pour savoir si elles gagnent avant d'y croire.
+
+  python -m bot.backtest            -> écrit backtest/RESULTATS.md
+
+Cryptos : ~3 ans de bougies 1h Coinbase regroupées en 4h (les 200 premiers jours servent à
+calculer les moyennes mobiles, le test porte sur le reste).
+Actions : 5 ans de daily Yahoo (la première année sert au calcul du momentum 12 mois).
+Memecoins : pas de backtest possible (aucun historique gratuit fiable des tokens morts).
+
+Limites honnêtes :
+  - le bot réel vérifie ses stops toutes les 15 min, le backtest toutes les 4 h (cryptos)
+    ou une fois par jour (actions) : les sorties y sont un peu plus tardives ;
+  - l'univers d'actions est celui d'aujourd'hui (biais du survivant : les grandes
+    capitalisations actuelles ont forcément bien monté) -> résultats actions optimistes.
+"""
+import argparse
+import bisect
+import copy
+import os
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from . import history, report, risk, state
+from .broker import PaperBroker
+from .notify import make_notifier
+from .strategies import actions, crypto
+
+NY = ZoneInfo("America/New_York")
+H4, D1 = 14400, 86400
+
+
+# ---------------- sources rejouées ----------------
+class CryptoReplay:
+    def __init__(self, cfg, h4, d1_btc):
+        self.pair_to_name = {v: k for k, v in cfg["crypto"]["paires"].items()}
+        self.h4 = h4
+        self.h4_end = {n: [c["t"] + H4 for c in cs] for n, cs in h4.items()}
+        self.d1 = d1_btc
+        self.d1_end = [c["t"] + D1 for c in d1_btc]
+        self.now = 0
+
+    def kraken_ohlc(self, pair, interval):
+        if interval == 1440:
+            k = bisect.bisect_right(self.d1_end, self.now)
+            closed = self.d1[max(0, k - 720):k]
+        else:
+            name = self.pair_to_name.get(pair)
+            if name not in self.h4:
+                raise state_error(f"pas d'historique pour {pair}")
+            k = bisect.bisect_right(self.h4_end[name], self.now)
+            closed = self.h4[name][max(0, k - 720):k]
+        if len(closed) < 2:
+            raise state_error("pas assez de bougies")
+        return closed, closed[-1]["c"]
+
+
+class StockReplay:
+    def __init__(self, daily):
+        self.daily = daily
+        self.dates = {s: [datetime.fromtimestamp(c["t"], NY).date() for c in cs] for s, cs in daily.items()}
+        self.today = None
+
+    def yahoo_daily(self, sym):
+        if sym not in self.daily:
+            raise state_error(f"pas d'historique pour {sym}")
+        k = bisect.bisect_right(self.dates[sym], self.today)
+        cs = self.daily[sym][max(0, k - 520):k]
+        if not cs:
+            raise state_error("vide")
+        return cs, cs[-1]["c"]
+
+
+def state_error(msg):
+    from .http import SourceError
+    return SourceError(msg)
+
+
+# ---------------- moteur ----------------
+def simulate(cfg, market, module, src, steps, set_time):
+    cfg = copy.deepcopy(cfg)
+    for m in state.MARKETS:
+        if m != market:
+            cfg[m]["actif"] = False
+    st = state.new_state(cfg)
+    broker = PaperBroker(st)
+    prices = {}
+    curve, pauses, last_month = [], 0, None
+    for step in steps:
+        set_time(step)
+        month = state.now_utc().strftime("%Y-%m")
+        if st["paused"] and month != last_month:  # on simule une relance manuelle le mois suivant
+            st["paused"], st["pause_reason"] = False, ""
+            st["month"] = {}
+        last_month = month
+        was_paused = st["paused"]
+        buys_allowed, _ = risk.update_periods(st, cfg, prices)
+        if st["paused"] and not was_paused:
+            pauses += 1
+        module.run({"st": st, "cfg": cfg, "broker": broker, "prices": prices, "src": src,
+                    "buys_allowed": buys_allowed, "now_ny": state.now_utc().astimezone(NY)})
+        curve.append((state.now_utc(), risk.market_equity(st, market, prices)))
+    state.CLOCK = None
+    return st, curve, pauses
+
+
+def metrics(curve, start_capital):
+    if len(curve) < 2:
+        return None
+    eqs = [e for _, e in curve]
+    peak, mdd = eqs[0], 0.0
+    for e in eqs:
+        peak = max(peak, e)
+        mdd = min(mdd, e / peak - 1)
+    months = {}
+    for t, e in curve:
+        months[t.strftime("%Y-%m")] = e
+    keys = sorted(months)
+    monthly, prev = [], start_capital
+    for k in keys:
+        monthly.append((k, months[k] / prev - 1))
+        prev = months[k]
+    years = (curve[-1][0] - curve[0][0]).days / 365.25
+    total = eqs[-1] / start_capital - 1
+    half = len(curve) // 2
+    first = curve[half][1] / start_capital - 1
+    second = curve[-1][1] / curve[half][1] - 1
+    return {
+        "debut": curve[0][0].strftime("%Y-%m-%d"), "fin": curve[-1][0].strftime("%Y-%m-%d"),
+        "total": total, "cagr": (1 + total) ** (1 / years) - 1 if years > 0 and total > -1 else 0,
+        "mdd": mdd, "monthly": monthly,
+        "mois_positifs": sum(1 for _, r in monthly if r > 1e-9) / len(monthly),
+        "mois_neutres": sum(1 for _, r in monthly if abs(r) <= 1e-9),
+        "pire_mois": min(r for _, r in monthly), "meilleur_mois": max(r for _, r in monthly),
+        "moitie1": first, "moitie2": second,
+    }
+
+
+def buy_hold(candles, t0, t1):
+    inside = [c for c in candles if t0 <= c["t"] <= t1]
+    return inside[-1]["c"] / inside[0]["c"] - 1 if len(inside) > 1 else None
+
+
+def pct(x):
+    return "–" if x is None else f"{x * 100:+.1f} %"
+
+
+def section(title, st, market, m, pauses, bench_label, bench, cfg):
+    L = [f"## {title}\n"]
+    if not m:
+        L.append("_Pas assez de données pour ce marché._\n")
+        return L
+    s = report.stats([t for t in st["closed_trades"] if t["market"] == market])
+    verdict = "✅ rentable sur la période" if m["total"] > 0 else "❌ perdante sur la période"
+    if s and s["expectancy"] <= 0:
+        verdict = "❌ espérance négative après frais"
+    L.append(f"**Verdict : {verdict}**  ")
+    L.append(f"Période testée : {m['debut']} → {m['fin']}\n")
+    L.append("| Indicateur | Résultat |\n|---|---|")
+    L.append(f"| Rendement total | **{pct(m['total'])}** |")
+    L.append(f"| Rendement annuel moyen | {pct(m['cagr'])} |")
+    L.append(f"| {bench_label} (acheter et garder) | {pct(bench)} |")
+    L.append(f"| Pire baisse (drawdown max) | {pct(m['mdd'])} |")
+    L.append(f"| **Mois en bénéfice** | **{m['mois_positifs'] * 100:.0f} %** des mois "
+             f"({m['mois_neutres']} mois sans aucune position) |")
+    L.append(f"| Meilleur / pire mois | {pct(m['meilleur_mois'])} / {pct(m['pire_mois'])} |")
+    L.append(f"| 1re moitié / 2e moitié de la période | {pct(m['moitie1'])} / {pct(m['moitie2'])} |")
+    L.append(f"| Pauses déclenchées (−{cfg['risque']['drawdown_mois_max_pct']} %/mois) | {pauses} |")
+    if s:
+        pf = "∞" if s["pf"] == float("inf") else f"{s['pf']:.2f}"
+        L.append(f"| Trades | {s['n']} |")
+        L.append(f"| Taux de réussite | {s['win_rate']:.0f} % |")
+        L.append(f"| Gain moyen / perte moyenne | {s['avg_win']:+.2f} $ / {s['avg_loss']:+.2f} $ |")
+        L.append(f"| Profit factor | {pf} |")
+        L.append(f"| Espérance par trade (après frais) | {s['expectancy']:+.2f} $ |")
+        L.append(f"| Frais payés | {s['fees']:.2f} $ |")
+    L.append("\n<details><summary>Résultat mois par mois</summary>\n")
+    L.append("| Mois | Résultat |\n|---|---|")
+    for k, r in m["monthly"]:
+        icon = "⚪" if abs(r) <= 1e-9 else ("🟢" if r > 0 else "🔴")
+        L.append(f"| {k} | {icon} {pct(r)} |")
+    L.append("\n</details>\n")
+    return L
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--jours-crypto", type=int, default=1095)
+    args = ap.parse_args()
+    with open("config.yaml", encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    out = ["# 🧪 Backtest — les règles du bot rejouées sur l'historique\n",
+           f"_Généré le {state.iso()} (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._\n"]
+    summary = []
+
+    # ---- cryptos ----
+    h4, btc_d1 = {}, []
+    for name in cfg["crypto"]["paires"]:
+        try:
+            hourly = history.coinbase_hourly(f"{name}-USD", args.jours_crypto)
+            h4[name] = history.aggregate(hourly, H4)
+            if name == "BTC":
+                btc_d1 = history.aggregate(hourly, D1)
+            print(f"crypto {name}: {len(h4[name])} bougies 4h")
+        except Exception as e:  # noqa: BLE001
+            print(f"crypto {name}: indisponible ({e})")
+    if h4 and btc_d1:
+        rep = CryptoReplay(cfg, h4, btc_d1)
+        t_start = btc_d1[0]["t"] + 205 * D1
+        t_end = max(cs[-1]["t"] + H4 for cs in h4.values())
+        steps = range(t_start - t_start % H4, t_end + 1, H4)
+
+        def set_t(t):
+            rep.now = t
+            state.CLOCK = datetime.fromtimestamp(t, timezone.utc)
+        st, curve, pauses = simulate(cfg, "crypto", crypto, rep, steps, set_t)
+        m = metrics(curve, st["markets"]["crypto"]["start_capital"])
+        bench = buy_hold(btc_d1, t_start, t_end)
+        out += section("₿ Cryptos — suivi de tendance 4h", st, "crypto", m, pauses, "Bitcoin", bench, cfg)
+        if m:
+            summary.append(f"Cryptos {pct(m['total'])} (BTC {pct(bench)}), {m['mois_positifs'] * 100:.0f} % de mois positifs")
+    else:
+        out += ["## ₿ Cryptos\n", "_Historique indisponible._\n"]
+
+    # ---- actions ----
+    c = cfg["actions"]
+    daily = {}
+    for sym in list(c["univers"]) + [c.get("reference_cash", "SHY")]:
+        try:
+            daily[sym] = history.yahoo_history(sym, "5y")
+        except Exception as e:  # noqa: BLE001
+            print(f"action {sym}: indisponible ({e})")
+    ref = "SPY" if "SPY" in daily else (next(iter(daily)) if daily else None)
+    if ref:
+        rep = StockReplay(daily)
+        days = rep.dates[ref][265:]
+
+        def set_d(d):
+            rep.today = d
+            state.CLOCK = datetime(d.year, d.month, d.day, 15, 0, tzinfo=NY).astimezone(timezone.utc)
+        st, curve, pauses = simulate(cfg, "actions", actions, rep, days, set_d)
+        m = metrics(curve, st["markets"]["actions"]["start_capital"])
+        t0 = daily[ref][265]["t"]
+        bench = buy_hold(daily[ref], t0, daily[ref][-1]["t"])
+        out += section("📈 Actions — Dual Momentum", st, "actions", m, pauses, ref, bench, cfg)
+        if m:
+            summary.append(f"Actions {pct(m['total'])} ({ref} {pct(bench)}), {m['mois_positifs'] * 100:.0f} % de mois positifs")
+    else:
+        out += ["## 📈 Actions\n", "_Historique indisponible._\n"]
+
+    out += ["## 🐸 Memecoins\n",
+            "_Pas de backtest possible : aucun historique gratuit des tokens morts (rugs). "
+            "Leur performance se juge uniquement en réel fictif, sur le tableau de bord._\n",
+            "---\n### Comment lire ces résultats",
+            "- Une stratégie qui ne bat pas « acheter et garder » n'apporte que de la protection en cas de krach.",
+            "- Si la 1re et la 2e moitié de la période donnent des résultats très différents, la stratégie est fragile.",
+            "- **Les actions sont avantagées** : l'univers testé est composé des gagnants d'aujourd'hui (biais du survivant).",
+            "- Le passé ne garantit rien. Un backtest sert surtout à éliminer les règles qui perdent.\n"]
+    os.makedirs("backtest", exist_ok=True)
+    with open(os.path.join("backtest", "RESULTATS.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+    msg = "🧪 Backtest terminé : " + (" | ".join(summary) if summary else "pas de données")
+    print(msg)
+    make_notifier(cfg)(msg + "\nDétails : backtest/RESULTATS.md")
+
+
+if __name__ == "__main__":
+    main()

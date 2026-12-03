@@ -19,6 +19,10 @@ Tout se fait en **argent fictif** (1000 $ au départ, réglable). Aucune clé d'
 - Ouvre le dépôt dans l'appli GitHub : la page d'accueil **est** le tableau de bord (capital, résultat du mois, positions, raison de chaque achat et de chaque vente, statistiques).
 - Optionnel : alertes Telegram à chaque trade + un rapport chaque soir (voir plus bas).
 
+## Le backtest (vérifier les règles sur l'historique)
+Le fichier `backtest/RESULTATS.md` rejoue les règles du bot sur ~2,5 ans (cryptos) et ~4 ans (actions), frais inclus : rendement, pire baisse, % de mois en bénéfice, comparaison avec « acheter et garder ».
+Il se relance tout seul chaque dimanche et à chaque modification des règles (`config.yaml`). Pour le lancer à la main : onglet Actions → « Backtest » → Run workflow.
+
 ## Les commandes (onglet Actions → « Bot » → Run workflow)
 | Action | Effet |
 |---|---|

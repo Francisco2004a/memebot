@@ -131,5 +131,6 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     L += st["log"][-20:]
     L.append("```\n")
     L.append("---\n⚠️ Argent fictif uniquement. Les performances passées ne garantissent rien. "
-             "Réglages : `config.yaml`. Mode d'emploi : `GUIDE.md`.")
+             "Réglages : `config.yaml`. Mode d'emploi : `GUIDE.md`. "
+             "Backtest des règles : [backtest/RESULTATS.md](backtest/RESULTATS.md).")
     return "\n".join(L) + "\n", equity_svg(st["equity_history"])
