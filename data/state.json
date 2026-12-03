@@ -22,12 +22,12 @@
      "fees": 0.2,
      "stop": 47.339999999999996,
      "initial_stop": 47.339999999999996,
-     "highest": 63.151559999999996,
+     "highest": 63.25,
      "opened": "2026-12-03T15:12:36Z",
      "reason": "dual momentum : rang 1, moyenne 3/6/12 mois +23.9 %, 12 mois +39 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 63.12
+     "last_price": 63.25
     },
     "XLV": {
      "symbol": "XLV",
@@ -43,7 +43,7 @@
      "reason": "dual momentum : rang 2, moyenne 3/6/12 mois +21.5 %, 12 mois +18 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 182.6
+     "last_price": 182.15
     }
    },
    "enabled": true,
@@ -62,7 +62,7 @@
      "fees": 0.02835678549476825,
      "stop": 0.0010624,
      "initial_stop": 0.0010624,
-     "highest": 0.0013414277957062239,
+     "highest": 0.001373,
      "opened": "2026-12-03T14:57:34Z",
      "reason": "$MARS : liq 84k$, âge 11 h, volume 1h 42k$ (1.2x), achats/ventes 1.4, 1h +17 %, aller-retour Jupiter −1.8 %",
      "tp_done": false,
@@ -72,7 +72,7 @@
      "opened_ms": 1796309854132,
      "pair_url": "https://dexscreener.com/solana/43gs1zqjafqyhnjcunkwrkxenadgqyapm1acvtkbrc5r",
      "pool": "43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R",
-     "last_price": 0.00124,
+     "last_price": 0.001373,
      "missing": 0
     }
    },
@@ -221,6 +221,13 @@
    "crypto": 400.0,
    "actions": 399.4007,
    "memecoins": 194.0511
+  },
+  {
+   "t": "2026-12-03T15:27:34Z",
+   "total": 994.309,
+   "crypto": 400.0,
+   "actions": 399.3208,
+   "memecoins": 194.9883
   }
  ],
  "day": {
@@ -236,7 +243,7 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-03T15:12:36Z",
+   "t": "2026-12-03T15:27:34Z",
    "scannés": 35,
    "filtrés": 0
   },
@@ -305,19 +312,19 @@
   "2026-12-03T15:12:36Z 🔴 VENTE [memecoins] 6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3 25047.1 @ 0.000272892 P&L -2.72$ (-28.5 %) — stop-loss touché (-27 %)"
  ],
  "last_prices": {
-  "crypto:BTC": 52790.2,
-  "crypto:ETH": 1577.25,
-  "crypto:SOL": 66.32,
-  "crypto:XRP": 0.87806,
-  "crypto:ADA": 0.1404,
-  "crypto:AVAX": 6.16,
-  "crypto:LINK": 8.58215,
-  "crypto:DOT": 0.6209,
-  "crypto:LTC": 39.83,
-  "crypto:DOGE": 0.0556106,
+  "crypto:BTC": 53556.2,
+  "crypto:ETH": 1592.12,
+  "crypto:SOL": 66.9,
+  "crypto:XRP": 0.8856,
+  "crypto:ADA": 0.141364,
+  "crypto:AVAX": 6.22,
+  "crypto:LINK": 8.63511,
+  "crypto:DOT": 0.6465,
+  "crypto:LTC": 40.07,
+  "crypto:DOGE": 0.0560691,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
-  "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.00124,
+  "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.001373,
   "actions:SPY": 735.3,
   "actions:QQQ": 667.34,
   "actions:IWM": 275.503,
@@ -328,8 +335,8 @@
   "actions:EWJ": 91.29,
   "actions:XLK": 165.1,
   "actions:XLF": 56.335,
-  "actions:XLE": 63.12,
-  "actions:XLV": 182.6,
+  "actions:XLE": 63.25,
+  "actions:XLV": 182.15,
   "actions:XLI": 171.54,
   "actions:XLY": 120.45,
   "actions:XLP": 91.405,
