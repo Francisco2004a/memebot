@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "created": "2026-12-03T09:27:36Z",
+ "markets": {
+  "crypto": {
+   "cash": 400.0,
+   "start_capital": 400.0,
+   "positions": {},
+   "enabled": true,
+   "disabled_reason": ""
+  },
+  "actions": {
+   "cash": 400.0,
+   "start_capital": 400.0,
+   "positions": {},
+   "enabled": true,
+   "disabled_reason": ""
+  },
+  "memecoins": {
+   "cash": 190.34967742748114,
+   "start_capital": 200.0,
+   "positions": {
+    "HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": {
+     "symbol": "HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump",
+     "qty": 33558.17309305681,
+     "entry_price": 0.00028670983283996985,
+     "signal_price": 0.0002838,
+     "cost": 9.650322572518867,
+     "fees": 0.028864374593775274,
+     "stop": 0.00022704000000000002,
+     "initial_stop": 0.00022704000000000002,
+     "highest": 0.00028670983283996985,
+     "opened": "2026-12-03T09:27:39Z",
+     "reason": "$q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %",
+     "tp_done": false,
+     "realized": 0.0,
+     "name": "$q/acc",
+     "entry_liquidity": 37627.04,
+     "opened_ms": 1796290058319,
+     "pair_url": "https://dexscreener.com/solana/2emkvythzy1ixk3a2wfqzpqqjpvz9cv8ewbpixoyadiw",
+     "last_price": 0.0002838
+    }
+   },
+   "enabled": true,
+   "disabled_reason": ""
+  }
+ },
+ "closed_trades": [],
+ "equity_history": [
+  {
+   "t": "2026-12-03T09:27:39Z",
+   "total": 999.8735,
+   "crypto": 400.0,
+   "actions": 400.0,
+   "memecoins": 199.8735
+  }
+ ],
+ "day": {
+  "date": "2026-12-03",
+  "start_equity": 1000.0
+ },
+ "month": {
+  "month": "2026-12",
+  "start_equity": 1000.0
+ },
+ "paused": false,
+ "pause_reason": "",
+ "last_eval": {
+  "crypto_exit": {},
+  "memecoins_scan": {
+   "t": "2026-12-03T09:27:38Z",
+   "scannés": 36,
+   "filtrés": 1
+  }
+ },
+ "memes_seen": {
+  "HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 1796290058319
+ },
+ "log": [
+  "2026-12-03T09:27:39Z 🟢 ACHAT [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00028671 (≈9.62$, stop 0.00022704) — $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %"
+ ],
+ "last_prices": {
+  "crypto:BTC": 55163.5,
+  "crypto:ETH": 1554.33,
+  "crypto:SOL": 66.17,
+  "crypto:XRP": 0.89029,
+  "crypto:ADA": 0.139043,
+  "crypto:AVAX": 6.108,
+  "crypto:LINK": 8.46573,
+  "crypto:DOT": 0.6364,
+  "crypto:LTC": 40.14,
+  "crypto:DOGE": 0.0552618,
+  "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002838
+ },
+ "last_daily_report": ""
+}
