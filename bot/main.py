@@ -33,6 +33,9 @@ def load_config(path="config.yaml"):
 
 def run_once(cfg, st, src=sources, action="run", ctx_extra=None):
     notify = make_notifier(cfg)
+    if action == "test":
+        notify("✅ MemeBot Pro : Telegram est bien connecté ! Tu recevras une alerte à chaque achat/vente et un rapport chaque soir.")
+        log(st, "Message de test Telegram envoyé")
     if action == "reset":
         st = state.new_state(cfg)
         log(st, "♻️ Remise à zéro du portefeuille fictif")
@@ -82,7 +85,7 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--action", default="run", choices=["run", "resume", "reset"])
+    ap.add_argument("--action", default="run", choices=["run", "resume", "reset", "test"])
     args = ap.parse_args()
     cfg = load_config()
     st = state.load(cfg)

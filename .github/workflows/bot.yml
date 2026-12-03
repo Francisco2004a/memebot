@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "run = passage normal | resume = lever la pause | reset = tout remettre à zéro"
+        description: "run = passage normal | resume = lever la pause | reset = tout remettre à zéro | test = message Telegram de test"
         required: true
         default: run
         type: choice
-        options: [run, resume, reset]
+        options: [run, resume, reset, test]
 
 permissions:
   contents: write
