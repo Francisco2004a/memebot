@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-03T14:27:35Z (UTC)_
+_Mis à jour automatiquement : 2026-12-03T14:42:34Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **997.38 $** |
-| Depuis le départ (1000 $) | -0.26 % |
-| Ce mois-ci (2026-12) | **-0.26 %** (-2.62 $) |
-| Aujourd'hui | -0.26 % |
+| 💰 Total | **997.07 $** |
+| Depuis le départ (1000 $) | -0.29 % |
+| Ce mois-ci (2026-12) | **-0.29 %** (-2.93 $) |
+| Aujourd'hui | -0.29 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,13 +19,13 @@ _Mis à jour automatiquement : 2026-12-03T14:27:35Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 400.00 $ | +0.00 % | 400.00 $ | 0/4 | ✅ active |
 | Actions | 400.00 $ | +0.00 % | 400.00 $ | 0/2 | ✅ active |
-| Memecoins | 197.38 $ | -1.31 % | 187.98 $ | 1/3 | ✅ active |
+| Memecoins | 197.07 $ | -1.46 % | 187.98 $ | 1/3 | ✅ active |
 
 ## Positions ouvertes
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Memecoins | $QI | 0.000379336 | 0.0003755 | 0.0003004 | -0.12 $ | 2026-12-03 14:27 |
+| Memecoins | $QI | 0.000379336 | 0.000363 | 0.0003004 | -0.44 $ | 2026-12-03 14:27 |
 
 ## Statistiques (frais inclus)
 
@@ -48,7 +48,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Premières mesures 24 h après les premiers tokens vérifiés (1 en attente)._
 
-_Dernier scan memecoins : 40 tokens analysés → 1 passent les filtres de marché._
+_Dernier scan memecoins : 39 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
