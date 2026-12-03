@@ -58,6 +58,14 @@ Exemples : `capital_depart`, `allocation`, critères d'achat et de vente, liste 
 
 Le bot lit tes commandes à chaque passage : la réponse arrive en quelques minutes, pas instantanément.
 
+## Cryptos : deux stratégies en concurrence
+- `tendance_4h` : croisements de moyennes mobiles sur bougies 4h, stops ATR.
+- `tsmom` : momentum multi-horizon (7/14/28/56 jours) en daily, taille selon la volatilité.
+L'optimisation mensuelle compare les deux et garde celle qui gagne sur la période de validation (`crypto.mode` dans `config.yaml`).
+
+## Memecoins : suivi fantôme des filtres
+Chaque token vérifié, acheté ou refusé, est re-mesuré 24 h plus tard. Le tableau de bord montre si les tokens refusés s'effondrent plus souvent que ceux achetés : c'est la preuve (ou non) que les filtres protègent vraiment.
+
 ## Optimisation automatique (walk-forward)
 Le 1er de chaque mois, `Optimisation` teste des dizaines de combinaisons de réglages :
 entraînement sur 60 % de l'historique, puis validation sur les 40 % restants, que les réglages n'ont jamais vus.

@@ -146,6 +146,8 @@ def run(ctx):
             broker.sell("memecoins", mint, price, c["frais_pct"], slip, reason,
                         chart={"pool": pos.get("pool")})
 
+    shadow_resolve(st, src, now_ms)
+
     # ---- recherche d'entrées ----
     if not risk.can_open(st, cfg, "memecoins", ctx["buys_allowed"]):
         return
@@ -185,6 +187,7 @@ def run(ctx):
         seen[mint] = now_ms
         if not ok:
             log(st, f"[memecoins] {name} refusé : {why}")
+            shadow_add(st, mint, name, _num(p, "priceUsd"), now_ms, refusal_group(why))
             continue
         price, liq = _num(p, "priceUsd"), _num(p, "liquidity", "usd")
         stop = price * (1 - c["stop_pct"] / 100)
@@ -201,3 +204,62 @@ def run(ctx):
         if pos:
             pos["last_price"] = price
             prices[f"memecoins:{mint}"] = price
+            shadow_add(st, mint, name, price, now_ms, "acheté")
+
+
+# ---------------- suivi fantôme : les filtres évitent-ils vraiment les rugs ? ----------------
+# Chaque token vérifié (acheté ou refusé) est noté avec son prix, puis on regarde son prix
+# 24 h plus tard, quelle que soit notre décision. Si les tokens refusés s'effondrent plus
+# souvent que les tokens achetés, les filtres font leur travail.
+SHADOW_DELAY_MS = 24 * 3_600_000
+
+
+def refusal_group(why):
+    w = why.lower()
+    if "rugcheck" in w or "lp verrouillée" in w:
+        return "refusé (sécurité RugCheck)"
+    if "aller-retour" in w:
+        return "refusé (taxe / honeypot Jupiter)"
+    return "refusé (vérification impossible)"
+
+
+def shadow_add(st, mint, name, price, now_ms, decision):
+    if price <= 0:
+        return
+    sh = st.setdefault("meme_shadow", [])
+    if any(x["mint"] == mint and x["decision"] == decision for x in sh[-50:]):
+        return
+    sh.append({"mint": mint, "name": f"${name}" if not str(name).startswith("$") else name,
+               "t": now_ms, "price": price, "decision": decision})
+    del sh[:-600]
+
+
+def shadow_resolve(st, src, now_ms, max_per_run=60):
+    sh = st.get("meme_shadow") or []
+    due = [x for x in sh if "change_24h" not in x and now_ms - x["t"] >= SHADOW_DELAY_MS][:max_per_run]
+    if not due:
+        return
+    try:
+        pairs = src.dex_best_pairs(list(dict.fromkeys(x["mint"] for x in due)))
+    except Exception as e:  # noqa: BLE001
+        log(st, f"[memecoins] suivi 24 h indisponible ({e})")
+        return
+    for x in due:
+        p = pairs.get(x["mint"])
+        price = _num(p, "priceUsd") if p else 0.0
+        x["change_24h"] = price / x["price"] - 1 if price > 0 else -1.0  # disparu = perte totale
+
+
+def shadow_stats(st):
+    """Par décision : nombre, variation médiane à 24 h, part des tokens effondrés (> −50 % ou disparus)."""
+    groups = {}
+    for x in st.get("meme_shadow") or []:
+        if "change_24h" in x:
+            groups.setdefault(x["decision"], []).append(x["change_24h"])
+    out = []
+    for decision, ch in sorted(groups.items()):
+        ch.sort()
+        out.append({"decision": decision, "n": len(ch), "mediane": ch[len(ch) // 2],
+                    "effondres": sum(1 for c in ch if c <= -0.5) / len(ch)})
+    pending = sum(1 for x in st.get("meme_shadow") or [] if "change_24h" not in x)
+    return out, pending

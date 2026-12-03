@@ -35,24 +35,21 @@ H4, D1 = 14400, 86400
 
 # ---------------- sources rejouées ----------------
 class CryptoReplay:
-    def __init__(self, cfg, h4, d1_btc):
+    def __init__(self, cfg, h4, d1):
         self.pair_to_name = {v: k for k, v in cfg["crypto"]["paires"].items()}
-        self.h4 = h4
+        self.pair_to_name["XBTUSD"] = "BTC"
+        self.h4, self.d1 = h4, d1
         self.h4_end = {n: [c["t"] + H4 for c in cs] for n, cs in h4.items()}
-        self.d1 = d1_btc
-        self.d1_end = [c["t"] + D1 for c in d1_btc]
+        self.d1_end = {n: [c["t"] + D1 for c in cs] for n, cs in d1.items()}
         self.now = 0
 
     def kraken_ohlc(self, pair, interval):
-        if interval == 1440:
-            k = bisect.bisect_right(self.d1_end, self.now)
-            closed = self.d1[max(0, k - 720):k]
-        else:
-            name = self.pair_to_name.get(pair)
-            if name not in self.h4:
-                raise state_error(f"pas d'historique pour {pair}")
-            k = bisect.bisect_right(self.h4_end[name], self.now)
-            closed = self.h4[name][max(0, k - 720):k]
+        name = self.pair_to_name.get(pair)
+        series, ends = (self.d1, self.d1_end) if interval == 1440 else (self.h4, self.h4_end)
+        if name not in series:
+            raise state_error(f"pas d'historique pour {pair}")
+        k = bisect.bisect_right(ends[name], self.now)
+        closed = series[name][max(0, k - 720):k]
         if len(closed) < 2:
             raise state_error("pas assez de bougies")
         return closed, closed[-1]["c"]
@@ -188,29 +185,28 @@ def section(title, st, market, m, pauses, bench_label, bench, cfg):
 
 # ---------------- chargement + exécution (réutilisés par l'optimiseur) ----------------
 def load_crypto(cfg, days=1095):
-    h4, btc_d1 = {}, []
+    h4, d1 = {}, {}
     for name in cfg["crypto"]["paires"]:
         try:
             hourly = history.coinbase_hourly(f"{name}-USD", days)
             h4[name] = history.aggregate(hourly, H4)
-            if name == "BTC":
-                btc_d1 = history.aggregate(hourly, D1)
+            d1[name] = history.aggregate(hourly, D1)
             print(f"crypto {name}: {len(h4[name])} bougies 4h")
         except Exception as e:  # noqa: BLE001
             print(f"crypto {name}: indisponible ({e})")
-    return h4, btc_d1
+    return h4, d1
 
 
-def crypto_window(h4, btc_d1, start_frac=0.0, end_frac=1.0):
+def crypto_window(h4, d1, start_frac=0.0, end_frac=1.0):
     """Pas de 4h de la période testée (après 205 jours de chauffe), découpable en fractions."""
-    t_start = btc_d1[0]["t"] + 205 * D1
+    t_start = d1["BTC"][0]["t"] + 205 * D1
     t_end = max(cs[-1]["t"] + H4 for cs in h4.values())
     steps = list(range(t_start - t_start % H4, t_end + 1, H4))
     return steps[int(len(steps) * start_frac):int(len(steps) * end_frac)]
 
 
-def run_crypto(cfg, h4, btc_d1, steps):
-    rep = CryptoReplay(cfg, h4, btc_d1)
+def run_crypto(cfg, h4, d1, steps):
+    rep = CryptoReplay(cfg, h4, d1)
 
     def set_t(t):
         rep.now = t
@@ -260,13 +256,15 @@ def main():
     os.makedirs("backtest", exist_ok=True)
 
     # ---- cryptos ----
-    h4, btc_d1 = load_crypto(cfg, args.jours_crypto)
+    h4, d1 = load_crypto(cfg, args.jours_crypto)
+    btc_d1 = d1.get("BTC", [])
     if h4 and btc_d1:
-        steps = crypto_window(h4, btc_d1)
-        st, curve, pauses = run_crypto(cfg, h4, btc_d1, steps)
+        steps = crypto_window(h4, d1)
+        st, curve, pauses = run_crypto(cfg, h4, d1, steps)
         m = metrics(curve, st["markets"]["crypto"]["start_capital"])
         bench = buy_hold(btc_d1, steps[0], steps[-1])
-        out += section("₿ Cryptos — suivi de tendance 4h", st, "crypto", m, pauses, "Bitcoin", bench, cfg)
+        mode = {"tsmom": "momentum multi-horizon (TSMOM)"}.get(cfg["crypto"].get("mode"), "suivi de tendance 4h")
+        out += section(f"₿ Cryptos — {mode}", st, "crypto", m, pauses, "Bitcoin", bench, cfg)
         if m:
             summary["crypto"] = {k: v for k, v in m.items() if k != "monthly"} | {"btc": bench}
             tg_lines.append(f"₿ <b>Cryptos</b> : {pct(m['total'])} (Bitcoin {pct(bench)}) · pire baisse "

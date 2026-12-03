@@ -129,6 +129,18 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     else:
         L.append("_Pas encore de trade fermé._")
 
+    from .strategies.memecoins import shadow_stats
+    groups, pending = shadow_stats(st)
+    L.append("\n## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)\n")
+    if groups:
+        L.append("| Décision du bot | Tokens | Variation médiane à 24 h | Effondrés (−50 % ou disparus) |\n|---|---|---|---|")
+        for g in groups:
+            L.append(f"| {g['decision']} | {g['n']} | {g['mediane'] * 100:+.0f} % | {g['effondres'] * 100:.0f} % |")
+        L.append(f"\n_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. "
+                 f"{pending} token(s) en attente de leur mesure à 24 h._")
+    else:
+        L.append(f"_Premières mesures 24 h après les premiers tokens vérifiés ({pending} en attente)._")
+
     scan = st["last_eval"].get("memecoins_scan")
     if scan:
         L.append(f"\n_Dernier scan memecoins : {scan['scannés']} tokens analysés → {scan['filtrés']} passent les filtres de marché._")

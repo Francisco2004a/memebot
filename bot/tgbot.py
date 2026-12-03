@@ -148,6 +148,13 @@ def stats_text(st):
         pf = "∞" if s["pf"] == float("inf") else f"{s['pf']:.2f}"
         lines.append(f"{label} : {s['n']} trades · {s['win_rate']:.0f} % gagnants · PF {pf} · "
                      f"{s['expectancy']:+.2f} $/trade · total {s['pnl']:+.2f} $")
+    from .strategies.memecoins import shadow_stats
+    groups, _ = shadow_stats(st)
+    if groups:
+        lines += ["", "<b>🐸 Filtres memecoins (prix 24 h après la décision)</b>"]
+        for g in groups:
+            lines.append(f"{esc(g['decision'])} : {g['n']} tokens · médiane {g['mediane'] * 100:+.0f} % · "
+                         f"{g['effondres'] * 100:.0f} % effondrés")
     return "\n".join(lines)
 
 

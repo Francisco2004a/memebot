@@ -1,4 +1,7 @@
-"""Stratégie cryptos : suivi de tendance sur bougies 4h (Kraken).
+"""Stratégies cryptos (Kraken). Deux modes, choisis dans config.yaml (crypto.mode),
+l'optimiseur walk-forward garde celui qui gagne sur la période de validation.
+
+=== MODE « tendance_4h » : suivi de tendance sur bougies 4h ===
 
 ACHAT (tout doit être vrai) :
   - BTC au-dessus de son EMA200 daily (filtre de régime : marché haussier)
@@ -13,6 +16,15 @@ VENTE (une seule suffit) :
 TAILLE SELON LA VOLATILITÉ :
   la mise est réduite quand la volatilité réalisée (30 jours) dépasse la cible
   (ex. cible 60 %/an, volatilité 120 %/an -> mise divisée par 2, plancher 25 %).
+
+=== MODE « tsmom » : momentum multi-horizon (time-series momentum), daily ===
+La recherche sur les cryptos trouve un effet momentum « série temporelle » robuste :
+une crypto qui a monté sur plusieurs horizons a tendance à continuer.
+  - SCORE = moyenne des rendements sur 7, 14, 28 et 56 jours (bougies daily closes)
+  - une fois par jour : on vend ce dont le score devient négatif, on achète les meilleurs
+    scores positifs (classés par score / volatilité) jusqu'au maximum de positions
+  - TAILLE = volatilité ciblée : plus une crypto est agitée, plus la mise est petite
+  - stop catastrophe à −25 % depuis l'entrée, vérifié à chaque passage
 """
 import math
 
@@ -22,6 +34,8 @@ from ..state import log
 
 
 def run(ctx):
+    if ctx["cfg"]["crypto"].get("mode") == "tsmom":
+        return run_tsmom(ctx)
     st, cfg, broker, prices, src = ctx["st"], ctx["cfg"], ctx["broker"], ctx["prices"], ctx["src"]
     c = cfg["crypto"]
     mk = st["markets"]["crypto"]
@@ -122,3 +136,68 @@ def vol_multiplier(closes, c):
     if not vol:
         return 1.0
     return max(c.get("mise_min_facteur", 0.25), min(1.0, target / 100 / vol))
+
+
+def run_tsmom(ctx):
+    st, cfg, broker, prices, src = ctx["st"], ctx["cfg"], ctx["broker"], ctx["prices"], ctx["src"]
+    c = cfg["crypto"]
+    mk = st["markets"]["crypto"]
+    periods = c.get("tsmom_periodes_jours", [7, 14, 28, 56])
+    stop_pct = c.get("tsmom_stop_pct", 25)
+    data = {}
+    for name, pair in c["paires"].items():
+        try:
+            daily, price = src.kraken_ohlc(pair, 1440)
+        except Exception as e:  # noqa: BLE001
+            log(st, f"[crypto] {name}: données indisponibles ({e})")
+            continue
+        prices[f"crypto:{name}"] = price
+        closes = [x["c"] for x in daily]
+        if len(closes) <= max(periods) + 1:
+            continue
+        rets = [closes[-1] / closes[-1 - n] - 1 for n in periods]
+        vol = realized_vol(closes, n=30, periods_per_year=365)
+        data[name] = {"price": price, "score": sum(rets) / len(rets), "vol": vol, "candles": daily[-120:]}
+        pos = mk["positions"].get(name)
+        if pos:  # stop catastrophe à chaque passage
+            pos["last_price"] = price
+            pos["highest"] = max(pos["highest"], price)
+            if price <= pos["stop"]:
+                broker.sell("crypto", name, price, c["frais_pct"], c["slippage_pct"],
+                            f"stop catastrophe (−{stop_pct} % depuis l'entrée)",
+                            chart={"candles": daily[-120:], "tf": "daily"})
+
+    day = state_day(st)
+    if st["last_eval"].get("crypto_tsmom_day") == day or not data:
+        return
+    st["last_eval"]["crypto_tsmom_day"] = day
+    for name in list(mk["positions"]):  # sorties : momentum devenu négatif
+        d = data.get(name)
+        if d and d["score"] <= 0:
+            broker.sell("crypto", name, d["price"], c["frais_pct"], c["slippage_pct"],
+                        f"momentum multi-horizon devenu négatif ({d['score'] * 100:+.1f} %)",
+                        chart={"candles": d["candles"], "tf": "daily"})
+    ranked = sorted((n for n, d in data.items() if d["score"] > 0 and d["vol"] and n not in mk["positions"]),
+                    key=lambda n: data[n]["score"] / data[n]["vol"], reverse=True)
+    eq = risk.market_equity(st, "crypto", prices)
+    target = c.get("tsmom_vol_cible_pct", 60) / 100
+    for name in ranked:
+        if not risk.can_open(st, cfg, "crypto", ctx["buys_allowed"]):
+            break
+        d = data[name]
+        weight = min(c["position_max_pct"] / 100, target / d["vol"] / c["positions_max"])
+        fill = d["price"] * (1 + c["slippage_pct"] / 100)
+        value = min(eq * weight, mk["cash"] / (1 + c["frais_pct"] / 100))
+        if value < cfg["risque"]["ordre_min_usd"]:
+            continue
+        reason = (f"momentum multi-horizon {d['score'] * 100:+.1f} % (moyenne {'/'.join(map(str, periods))} j), "
+                  f"volatilité {d['vol'] * 100:.0f} %/an -> mise {weight * 100:.0f} % du capital crypto")
+        p = broker.buy("crypto", name, d["price"], value / fill, c["frais_pct"], c["slippage_pct"],
+                       d["price"] * (1 - stop_pct / 100), reason, chart={"candles": d["candles"], "tf": "daily"})
+        if p:
+            p["last_price"] = d["price"]
+
+
+def state_day(st):
+    from ..state import now_utc
+    return now_utc().strftime("%Y-%m-%d")

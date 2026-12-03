@@ -24,6 +24,7 @@ risque:
 # ---------------- CRYPTOS (Kraken, bougies 4h) ----------------
 crypto:
   actif: true
+  mode: tendance_4h            # tendance_4h ou tsmom (l'optimiseur choisit le meilleur en walk-forward)
   paires:                      # nom affiché: code Kraken
     BTC: XBTUSD
     ETH: ETHUSD
@@ -50,6 +51,10 @@ crypto:
   trailing_atr: 4.0
   volatilite_cible_pct: 60     # au-delà, la mise est réduite proportionnellement
   mise_min_facteur: 0.25       # jamais moins de 25 % de la mise normale
+  # --- mode tsmom (momentum multi-horizon, daily) ---
+  tsmom_periodes_jours: [7, 14, 28, 56]
+  tsmom_vol_cible_pct: 60      # volatilité visée par position (taille inversement proportionnelle)
+  tsmom_stop_pct: 25           # stop catastrophe depuis l'entrée
 
 # ---------------- ACTIONS / ETF (Yahoo Finance) — Dual Momentum mensuel ----------------
 # Univers d'ETF : indices US, secteurs, international, or, obligations.

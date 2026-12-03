@@ -24,12 +24,21 @@ from .telegram import Telegram
 
 TRAIN = 0.6
 
-CRYPTO_GRID = {
+CRYPTO_GRID = {  # mode « tendance_4h »
+    "mode": ["tendance_4h"],
     "stop_atr": [1.5, 2.0, 3.0],
     "trailing_atr": [2.0, 3.0, 4.0],
     "rsi_max": [70, 80],
     "ema": [(20, 50), (10, 30)],
 }
+TSMOM_GRID = {  # mode « tsmom »
+    "mode": ["tsmom"],
+    "tsmom_periodes_jours": [[7, 14, 28, 56], [14, 28, 56], [28, 56, 112], [7, 28, 90]],
+    "tsmom_vol_cible_pct": [40, 60, 90],
+    "positions_max": [3, 5],
+}
+TREND_KEYS = ("stop_atr", "trailing_atr", "rsi_max")
+TSMOM_KEYS = ("tsmom_periodes_jours", "tsmom_vol_cible_pct", "positions_max")
 ACTIONS_GRID = {
     "top_momentum": [1, 2, 3, 4],
     "momentum_periodes_jours": [[63, 126, 252], [21, 63, 126, 252], [126, 252], [252]],
@@ -42,8 +51,14 @@ DATA = {}
 def crypto_cfg(base, p):
     cfg = copy.deepcopy(base)
     c = cfg["crypto"]
-    c["stop_atr"], c["trailing_atr"], c["rsi_max"] = p["stop_atr"], p["trailing_atr"], p["rsi_max"]
-    c["ema_rapide"], c["ema_lente"] = p["ema"]
+    c["mode"] = p["mode"]
+    if p["mode"] == "tsmom":
+        for k in TSMOM_KEYS:
+            c[k] = p[k]
+    else:
+        for k in TREND_KEYS:
+            c[k] = p[k]
+        c["ema_rapide"], c["ema_lente"] = p["ema"]
     return cfg
 
 
@@ -79,23 +94,28 @@ def evaluate(job):
     return params, m, n
 
 
-def grid(g):
-    keys = list(g)
-    return [dict(zip(keys, vals)) for vals in itertools.product(*(g[k] for k in keys))]
+def grid(*grids):
+    out = []
+    for g in grids:
+        keys = list(g)
+        out += [dict(zip(keys, vals)) for vals in itertools.product(*(g[k] for k in keys))]
+    return out
 
 
 def current_params(cfg, market):
     if market == "crypto":
         c = cfg["crypto"]
-        return {"stop_atr": c["stop_atr"], "trailing_atr": c["trailing_atr"], "rsi_max": c["rsi_max"],
+        if c.get("mode") == "tsmom":
+            return {"mode": "tsmom", **{k: c[k] for k in TSMOM_KEYS}}
+        return {"mode": c.get("mode", "tendance_4h"), **{k: c[k] for k in TREND_KEYS},
                 "ema": (c["ema_rapide"], c["ema_lente"])}
     c = cfg["actions"]
     return {k: c[k] for k in ACTIONS_GRID}
 
 
-def optimize_market(pool, market, g, min_trades):
+def optimize_market(pool, market, grids, min_trades):
     train, valid = (0.0, TRAIN), (TRAIN, 1.0)
-    combos = grid(g)
+    combos = grid(*grids)
     print(f"[{market}] {len(combos)} combinaisons sur l'entraînement…")
     results = pool.map(evaluate, [(market, p, train) for p in combos])
     ranked = sorted(results, key=lambda r: score(r[1], r[2], min_trades), reverse=True)
@@ -129,10 +149,17 @@ def apply_params(market, p):
     with open("config.yaml", encoding="utf-8") as f:
         text = f.read()
     if market == "crypto":
-        for k in ("stop_atr", "trailing_atr", "rsi_max"):
-            text = set_value(text, "crypto", k, p[k])
-        text = set_value(text, "crypto", "ema_rapide", p["ema"][0])
-        text = set_value(text, "crypto", "ema_lente", p["ema"][1])
+        text = set_value(text, "crypto", "mode", p["mode"])
+        if p["mode"] == "tsmom":
+            text = set_value(text, "crypto", "tsmom_periodes_jours",
+                             "[" + ", ".join(str(x) for x in p["tsmom_periodes_jours"]) + "]")
+            text = set_value(text, "crypto", "tsmom_vol_cible_pct", p["tsmom_vol_cible_pct"])
+            text = set_value(text, "crypto", "positions_max", p["positions_max"])
+        else:
+            for k in TREND_KEYS:
+                text = set_value(text, "crypto", k, p[k])
+            text = set_value(text, "crypto", "ema_rapide", p["ema"][0])
+            text = set_value(text, "crypto", "ema_lente", p["ema"][1])
     else:
         text = set_value(text, "actions", "top_momentum", p["top_momentum"])
         text = set_value(text, "actions", "positions_max", p["top_momentum"])
@@ -182,10 +209,10 @@ def main():
     DATA["actions"] = backtest.load_stocks(cfg)
     results = []
     with Pool(max(1, os.cpu_count() or 1)) as pool:
-        if DATA["crypto"][0] and DATA["crypto"][1]:
-            results.append(optimize_market(pool, "crypto", CRYPTO_GRID, 20))
+        if DATA["crypto"][0] and DATA["crypto"][1].get("BTC"):
+            results.append(optimize_market(pool, "crypto", [CRYPTO_GRID, TSMOM_GRID], 20))
         if DATA["actions"]:
-            results.append(optimize_market(pool, "actions", ACTIONS_GRID, 10))
+            results.append(optimize_market(pool, "actions", [ACTIONS_GRID], 10))
     out = ["# 🔧 Optimisation walk-forward\n",
            f"_Générée le {state.iso()} (UTC). Entraînement sur 60 % de l'historique, validation sur les 40 % "
            "restants. Un réglage n'est appliqué que s'il gagne aussi sur la validation._\n"]

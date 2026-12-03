@@ -278,3 +278,44 @@ class TestTelegramCommands(unittest.TestCase):
         tgbot.handle_commands(tg, st, CFG, {})
         self.assertFalse(st["manual_pause"])
         self.assertEqual(st["tg_offset"], 4)
+
+
+class TestTsmomAndShadow(unittest.TestCase):
+    def test_tsmom_mode_runs_and_trades(self):
+        import copy
+        cfg = copy.deepcopy(CFG)
+        cfg["crypto"]["mode"] = "tsmom"
+        cfg["actions"]["actif"] = False
+        cfg["memecoins"]["actif"] = False
+        fm = FakeMarket(5)
+        st = state.new_state(cfg)
+        from datetime import timedelta, timezone as tz
+        t0 = datetime(2026, 1, 1, tzinfo=tz.utc)
+        for step in range(800):
+            fm.step = step * 6  # ~1,5 jour de bougies 4h... avance vite dans le temps
+            fm.now_ms = 10_000_000_000 + step * 900_000
+            state.CLOCK = t0 + timedelta(hours=6 * step)
+            st, prices, _, _ = run_once(cfg, st, src=fm, ctx_extra={"now_ms": fm.now_ms})
+            self.assertGreaterEqual(st["markets"]["crypto"]["cash"], -1e-6)
+            self.assertLessEqual(len(st["markets"]["crypto"]["positions"]), cfg["crypto"]["positions_max"])
+        state.CLOCK = None
+        trades = [t for t in st["closed_trades"] if t["market"] == "crypto"]
+        print(f"tsmom: {len(trades)} trades crypto")
+        self.assertTrue(len(trades) > 0)
+
+    def test_shadow_tracking(self):
+        from bot.strategies import memecoins as mc
+        st = fresh()
+        mc.shadow_add(st, "A", "AAA", 1.0, 0, "acheté")
+        mc.shadow_add(st, "B", "BBB", 1.0, 0, "refusé (sécurité RugCheck)")
+        mc.shadow_add(st, "A", "AAA", 1.0, 0, "acheté")  # doublon ignoré
+
+        class Src:
+            def dex_best_pairs(self, mints):
+                return {"A": {"priceUsd": "1.3"}}  # B a disparu
+        mc.shadow_resolve(st, Src(), 25 * 3_600_000)
+        groups, pending = mc.shadow_stats(st)
+        g = {x["decision"]: x for x in groups}
+        self.assertEqual(pending, 0)
+        self.assertAlmostEqual(g["acheté"]["mediane"], 0.3, places=6)
+        self.assertEqual(g["refusé (sécurité RugCheck)"]["effondres"], 1.0)
