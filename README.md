@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-03T15:57:34Z (UTC)_
+_Mis à jour automatiquement : 2026-12-03T16:12:38Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **990.42 $** |
-| Depuis le départ (1000 $) | -0.96 % |
-| Ce mois-ci (2026-12) | **-0.96 %** (-9.58 $) |
-| Aujourd'hui | -0.96 % |
+| 💰 Total | **991.09 $** |
+| Depuis le départ (1000 $) | -0.89 % |
+| Ce mois-ci (2026-12) | **-0.89 %** (-8.91 $) |
+| Aujourd'hui | -0.89 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,16 +18,17 @@ _Mis à jour automatiquement : 2026-12-03T15:57:34Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 400.00 $ | +0.00 % | 400.00 $ | 0/4 | ✅ active |
-| Actions | 397.58 $ | -0.61 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 192.85 $ | -3.58 % | 185.31 $ | 1/3 | ✅ active |
+| Actions | 398.27 $ | -0.43 % | 0.00 $ | 2/2 | ✅ active |
+| Memecoins | 192.82 $ | -3.59 % | 176.00 $ | 2/3 | ✅ active |
 
 ## Positions ouvertes
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 63.01 | 47.34 | -0.65 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 181.25 | 136.95 | -1.77 $ | 2026-12-03 15:12 |
-| Memecoins | $MARS | 0.00134143 | 0.001069 | 0.0010624 | -1.95 $ | 2026-12-03 14:57 |
+| Actions | XLE | 63.1516 | 63.135 | 47.34 | -0.25 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 181.52 | 136.95 | -1.48 $ | 2026-12-03 15:12 |
+| Memecoins | $MARS | 0.00134143 | 0.001083 | 0.0010624 | -1.85 $ | 2026-12-03 14:57 |
+| Memecoins | $LMEOW | 0.000219031 | 0.0002168 | 0.00017344 | -0.12 $ | 2026-12-03 16:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -52,9 +53,9 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
-_Premières mesures 24 h après les premiers tokens vérifiés (2 en attente)._
+_Premières mesures 24 h après les premiers tokens vérifiés (3 en attente)._
 
-_Dernier scan memecoins : 36 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 34 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
@@ -71,6 +72,7 @@ _Dernier scan memecoins : 36 tokens analysés → 0 passent les filtres de march
 2026-12-03T15:12:36Z 🟢 ACHAT [actions] XLE 3.16698 @ 63.1516 (≈200.00$, stop 47.34) — dual momentum : rang 1, moyenne 3/6/12 mois +23.9 %, 12 mois +39 % > T-bills -2.0 %
 2026-12-03T15:12:36Z 🟢 ACHAT [actions] XLV 1.09256 @ 182.691 (≈199.60$, stop 136.95) — dual momentum : rang 2, moyenne 3/6/12 mois +21.5 %, 12 mois +18 % > T-bills -2.0 %
 2026-12-03T15:12:36Z 🔴 VENTE [memecoins] 6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3 25047.1 @ 0.000272892 P&L -2.72$ (-28.5 %) — stop-loss touché (-27 %)
+2026-12-03T16:12:37Z 🟢 ACHAT [memecoins] 7y1ug8Sroy5pjCw1mLcAKDZ1CY38FKFf4Cfp8rjDpump 42379.4 @ 0.000219031 (≈9.28$, stop 0.00017344) — $LMEOW : liq 32k$, âge 1 h, volume 1h 210k$ (5.5x), achats/ventes 4.5, 1h +40 %, aller-retour Jupiter −2.6 %
 ```
 
 ---
