@@ -123,11 +123,21 @@ def optimize_market(pool, market, grids, min_trades):
     cur = current_params(DATA["cfg"], market)
     (_, cur_train, cur_n_train), (_, best_valid, best_n_valid), (_, cur_valid, cur_n_valid) = pool.map(
         evaluate, [(market, None, train), (market, best_params, valid), (market, None, valid)])
+    per_mode = []
+    modes = list(dict.fromkeys(p.get("mode") for p in combos if p.get("mode")))
+    if len(modes) > 1:  # meilleur de chaque stratégie, jugé aussi sur la validation (pour info)
+        bests = []
+        for mode in modes:
+            cand = [r for r in ranked if r[0].get("mode") == mode]
+            if cand:
+                bests.append(cand[0])
+        valids = pool.map(evaluate, [(market, b[0], valid) for b in bests])
+        per_mode = [(b[0]["mode"], b[0], b[1], v[1], b[2]) for b, v in zip(bests, valids)]
     apply = (best_params != cur and best_valid and cur_valid
              and best_valid["total"] > cur_valid["total"] and best_valid["total"] > 0)
     return {"market": market, "combos": len(combos), "ranked": ranked[:8], "best": best_params,
             "best_train": best_train, "best_valid": best_valid, "cur": cur, "cur_train": cur_train,
-            "cur_valid": cur_valid, "apply": apply, "min_trades": min_trades}
+            "cur_valid": cur_valid, "apply": apply, "min_trades": min_trades, "per_mode": per_mode}
 
 
 # ---------------- écriture dans config.yaml (en gardant les commentaires) ----------------
@@ -193,6 +203,12 @@ def market_report(r):
     else:
         L.append("**⏸️ Non appliqué** : la meilleure combinaison à l'entraînement ne fait pas mieux sur la "
                  "validation (sur-optimisation probable). On garde les réglages actuels.\n")
+    if r.get("per_mode"):
+        L.append("**Duel des stratégies** (meilleur réglage de chacune) :\n")
+        L.append("| Stratégie | Réglages | Entraînement | Validation | Trades (entr.) |\n|---|---|---|---|---|")
+        for mode, p, tm, vm, n in r["per_mode"]:
+            L.append(f"| {mode} | {fmt_params({k: v for k, v in p.items() if k != 'mode'})} | {pct(tm)} | {pct(vm)} | {n} |")
+        L.append("")
     L.append("<details><summary>Top 8 à l'entraînement</summary>\n")
     L.append("| Réglages | Rendement | Annuel | Pire baisse | Trades |\n|---|---|---|---|---|")
     for p, m, n in r["ranked"]:
