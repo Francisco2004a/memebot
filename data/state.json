@@ -17,7 +17,7 @@
    "disabled_reason": ""
   },
   "memecoins": {
-   "cash": 187.97946572207204,
+   "cash": 178.49884710498785,
    "start_capital": 200.0,
    "positions": {
     "6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": {
@@ -39,8 +39,29 @@
      "opened_ms": 1796308053360,
      "pair_url": "https://dexscreener.com/solana/guc5pkeen8ydghhpzhpdg6zynjquwwn5yoh2zdmebpsh",
      "pool": "GUC5PKEEn8YDGHhPzhPDg6ZyNjquWWN5Yoh2ZdmEBpsh",
-     "last_price": 0.000363,
+     "last_price": 0.0003406,
      "missing": 0
+    },
+    "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": {
+     "symbol": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
+     "qty": 7046.41864574833,
+     "entry_price": 0.0013414277957062239,
+     "signal_price": 0.001328,
+     "cost": 9.480618617084186,
+     "fees": 0.02835678549476825,
+     "stop": 0.0010624,
+     "initial_stop": 0.0010624,
+     "highest": 0.0013414277957062239,
+     "opened": "2026-12-03T14:57:34Z",
+     "reason": "$MARS : liq 84k$, âge 11 h, volume 1h 42k$ (1.2x), achats/ventes 1.4, 1h +17 %, aller-retour Jupiter −1.8 %",
+     "tp_done": false,
+     "realized": 0.0,
+     "name": "$MARS",
+     "entry_liquidity": 84081.95,
+     "opened_ms": 1796309854132,
+     "pair_url": "https://dexscreener.com/solana/43gs1zqjafqyhnjcunkwrkxenadgqyapm1acvtkbrc5r",
+     "pool": "43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R",
+     "last_price": 0.001328
     }
    },
    "enabled": true,
@@ -157,6 +178,13 @@
    "crypto": 400.0,
    "actions": 400.0,
    "memecoins": 197.0716
+  },
+  {
+   "t": "2026-12-03T14:57:34Z",
+   "total": 996.3875,
+   "crypto": 400.0,
+   "actions": 400.0,
+   "memecoins": 196.3875
   }
  ],
  "day": {
@@ -172,14 +200,15 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-03T14:42:34Z",
-   "scannés": 39,
-   "filtrés": 0
+   "t": "2026-12-03T14:57:34Z",
+   "scannés": 37,
+   "filtrés": 1
   }
  },
  "memes_seen": {
   "HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 1796290058319,
-  "6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 1796308053360
+  "6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 1796308053360,
+  "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 1796309854132
  },
  "log": [
   "2026-12-03T09:27:39Z 🟢 ACHAT [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00028671 (≈9.62$, stop 0.00022704) — $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %",
@@ -190,21 +219,23 @@
   "2026-12-03T11:44:35Z Commande Telegram reçue : /start",
   "2026-12-03T13:06:18Z Commande Telegram reçue : /statut",
   "2026-12-03T13:26:44Z 🔴 VENTE [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00021399 P&L -2.49$ (-25.8 %) — stop-loss touché (-25 %)",
-  "2026-12-03T14:27:34Z 🟢 ACHAT [memecoins] 6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3 25047.1 @ 0.000379336 (≈9.50$, stop 0.0003004) — $QI : liq 43k$, âge 3 h, volume 1h 86k$ (1.3x), achats/ventes 1.2, 1h +18 %, aller-retour Jupiter −7.2 %"
+  "2026-12-03T14:27:34Z 🟢 ACHAT [memecoins] 6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3 25047.1 @ 0.000379336 (≈9.50$, stop 0.0003004) — $QI : liq 43k$, âge 3 h, volume 1h 86k$ (1.3x), achats/ventes 1.2, 1h +18 %, aller-retour Jupiter −7.2 %",
+  "2026-12-03T14:57:34Z 🟢 ACHAT [memecoins] DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump 7046.42 @ 0.00134143 (≈9.45$, stop 0.0010624) — $MARS : liq 84k$, âge 11 h, volume 1h 42k$ (1.2x), achats/ventes 1.4, 1h +17 %, aller-retour Jupiter −1.8 %"
  ],
  "last_prices": {
-  "crypto:BTC": 53032.5,
-  "crypto:ETH": 1571.9,
-  "crypto:SOL": 66.57,
-  "crypto:XRP": 0.8859,
-  "crypto:ADA": 0.141622,
-  "crypto:AVAX": 6.211,
-  "crypto:LINK": 8.60274,
-  "crypto:DOT": 0.6277,
-  "crypto:LTC": 40.11,
-  "crypto:DOGE": 0.056048,
+  "crypto:BTC": 52944.4,
+  "crypto:ETH": 1574.24,
+  "crypto:SOL": 66.48,
+  "crypto:XRP": 0.88257,
+  "crypto:ADA": 0.141797,
+  "crypto:AVAX": 6.202,
+  "crypto:LINK": 8.60228,
+  "crypto:DOT": 0.6261,
+  "crypto:LTC": 40.12,
+  "crypto:DOGE": 0.0561071,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
-  "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.000363
+  "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0003406,
+  "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.001328
  },
  "last_daily_report": "",
  "tg_commands_set": true,
@@ -215,6 +246,13 @@
    "name": "$QI",
    "t": 1796308053360,
    "price": 0.0003755,
+   "decision": "acheté"
+  },
+  {
+   "mint": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
+   "name": "$MARS",
+   "t": 1796309854132,
+   "price": 0.001328,
    "decision": "acheté"
   }
  ]
