@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-03T14:57:35Z (UTC)_
+_Mis à jour automatiquement : 2026-12-03T15:12:40Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **996.39 $** |
-| Depuis le départ (1000 $) | -0.36 % |
-| Ce mois-ci (2026-12) | **-0.36 %** (-3.61 $) |
-| Aujourd'hui | -0.36 % |
+| 💰 Total | **993.45 $** |
+| Depuis le départ (1000 $) | -0.65 % |
+| Ce mois-ci (2026-12) | **-0.65 %** (-6.55 $) |
+| Aujourd'hui | -0.65 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,15 +18,19 @@ _Mis à jour automatiquement : 2026-12-03T14:57:35Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 400.00 $ | +0.00 % | 400.00 $ | 0/4 | ✅ active |
-| Actions | 400.00 $ | +0.00 % | 400.00 $ | 0/2 | ✅ active |
-| Memecoins | 196.39 $ | -1.81 % | 178.50 $ | 2/3 | ✅ active |
+| Actions | 399.40 $ | -0.15 % | 0.00 $ | 2/2 | ✅ active |
+| Memecoins | 194.05 $ | -2.97 % | 185.31 $ | 1/3 | ✅ active |
 
 ## Positions ouvertes
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Memecoins | $QI | 0.000379336 | 0.0003406 | 0.0003004 | -1.00 $ | 2026-12-03 14:27 |
-| Memecoins | $MARS | 0.00134143 | 0.001328 | 0.0010624 | -0.12 $ | 2026-12-03 14:57 |
+| Actions | XLE | 63.1516 | 63.12 | 47.34 | -0.30 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 182.6 | 136.95 | -0.30 $ | 2026-12-03 15:12 |
+| Memecoins | $MARS | 0.00134143 | 0.00124 | 0.0010624 | -0.74 $ | 2026-12-03 14:57 |
+
+**Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
+_Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
 
 ## Statistiques (frais inclus)
 
@@ -34,8 +38,8 @@ _Mis à jour automatiquement : 2026-12-03T14:57:35Z (UTC)_
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 1 | 0 % | +0.00 $ | -2.49 $ | 0.00 | -2.49 $ | -2.49 $ | 0.05 $ |
-| **Total** | 1 | 0 % | +0.00 $ | -2.49 $ | 0.00 | -2.49 $ | -2.49 $ | 0.05 $ |
+| Memecoins | 2 | 0 % | +0.00 $ | -2.60 $ | 0.00 | -2.60 $ | -5.21 $ | 0.10 $ |
+| **Total** | 2 | 0 % | +0.00 $ | -2.60 $ | 0.00 | -2.60 $ | -5.21 $ | 0.10 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -43,13 +47,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-03 15:12 | Memecoins | $QI | -2.72 $ (-28.5 %) | $QI : liq 43k$, âge 3 h, volume 1h 86k$ (1.3x), achats/ventes 1.2, 1h +18 %, aller-retour Jupiter −7.2 % | stop-loss touché (-27 %) |
 | 12-03 13:26 | Memecoins | $q/acc | -2.49 $ (-25.8 %) | $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 % | stop-loss touché (-25 %) |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
 _Premières mesures 24 h après les premiers tokens vérifiés (2 en attente)._
 
-_Dernier scan memecoins : 37 tokens analysés → 1 passent les filtres de marché._
+_Dernier scan memecoins : 35 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
@@ -63,6 +68,9 @@ _Dernier scan memecoins : 37 tokens analysés → 1 passent les filtres de march
 2026-12-03T13:26:44Z 🔴 VENTE [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00021399 P&L -2.49$ (-25.8 %) — stop-loss touché (-25 %)
 2026-12-03T14:27:34Z 🟢 ACHAT [memecoins] 6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3 25047.1 @ 0.000379336 (≈9.50$, stop 0.0003004) — $QI : liq 43k$, âge 3 h, volume 1h 86k$ (1.3x), achats/ventes 1.2, 1h +18 %, aller-retour Jupiter −7.2 %
 2026-12-03T14:57:34Z 🟢 ACHAT [memecoins] DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump 7046.42 @ 0.00134143 (≈9.45$, stop 0.0010624) — $MARS : liq 84k$, âge 11 h, volume 1h 42k$ (1.2x), achats/ventes 1.4, 1h +17 %, aller-retour Jupiter −1.8 %
+2026-12-03T15:12:36Z 🟢 ACHAT [actions] XLE 3.16698 @ 63.1516 (≈200.00$, stop 47.34) — dual momentum : rang 1, moyenne 3/6/12 mois +23.9 %, 12 mois +39 % > T-bills -2.0 %
+2026-12-03T15:12:36Z 🟢 ACHAT [actions] XLV 1.09256 @ 182.691 (≈199.60$, stop 136.95) — dual momentum : rang 2, moyenne 3/6/12 mois +21.5 %, 12 mois +18 % > T-bills -2.0 %
+2026-12-03T15:12:36Z 🔴 VENTE [memecoins] 6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3 25047.1 @ 0.000272892 P&L -2.72$ (-28.5 %) — stop-loss touché (-27 %)
 ```
 
 ---
