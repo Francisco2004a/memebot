@@ -12,6 +12,7 @@ Méthode (la seule honnête) :
 """
 import copy
 import itertools
+import json
 import os
 import re
 from multiprocessing import Pool
@@ -204,6 +205,13 @@ def main():
     tg += ["", "Détails : backtest/OPTIMISATION.md"]
     print("\n".join(tg))
     Telegram(cfg).send("\n".join(tg))
+    meta = {"date": state.iso(), "marches": {
+        r["market"]: {"applique": bool(r["apply"]),
+                      "validation_nouveau": r["best_valid"]["total"] if r["best_valid"] else None,
+                      "validation_ancien": r["cur_valid"]["total"] if r["cur_valid"] else None}
+        for r in results}}
+    with open(os.path.join("backtest", "optimisation.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=1)
     with open(os.path.join("backtest", "applied.txt"), "w", encoding="utf-8") as f:
         f.write("1" if any(r["apply"] for r in results) else "0")
 

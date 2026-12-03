@@ -59,7 +59,7 @@ actions:
   univers: [SPY, QQQ, IWM, DIA, EFA, EEM, VGK, EWJ,
             XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, SMH,
             GLD, TLT, IEF]
-  momentum_periodes_jours: [126, 252]   # moyenne des rendements 3, 6 et 12 mois
+  momentum_periodes_jours: [126, 252]   # jours de bourse : 63 ≈ 3 mois, 126 ≈ 6 mois, 252 ≈ 12 mois
   reference_cash: SHY          # momentum absolu : 12 mois > T-bills, sinon on reste en cash
   top_momentum: 2              # nombre d'ETF détenus (poids égaux)
   positions_max: 2

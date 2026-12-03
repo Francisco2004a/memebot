@@ -234,7 +234,7 @@ class TestOptimizeConfigEdit(unittest.TestCase):
         self.assertEqual(cfg["crypto"]["stop_atr"], 3.0)
         self.assertEqual(cfg["actions"]["momentum_periodes_jours"], [126, 252])
         self.assertEqual(cfg["actions"]["stop_atr"] if "stop_atr" in cfg["actions"] else None, None)
-        self.assertIn("# moyenne des rendements 3, 6 et 12 mois", new)
+        self.assertIn("# jours de bourse", new)
         self.assertEqual(len(new.split("\n")), len(text.split("\n")))
 
 

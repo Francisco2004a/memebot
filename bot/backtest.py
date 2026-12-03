@@ -313,6 +313,22 @@ def main():
     for name, png in pngs.items():
         with open(os.path.join("backtest", name), "wb") as f:
             f.write(png)
+    try:
+        with open(os.path.join("backtest", "optimisation.json"), encoding="utf-8") as f:
+            opt = json.load(f)
+    except (OSError, ValueError):
+        opt = {}
+    warn = []
+    for mkt, label in (("crypto", "₿ Cryptos"), ("actions", "📈 Actions/ETF")):
+        o = (opt.get("marches") or {}).get(mkt) or {}
+        if o.get("applique") and o.get("validation_nouveau") is not None:
+            warn.append(f"{label} : {o['validation_nouveau'] * 100:+.1f} % (anciens réglages "
+                        f"{o['validation_ancien'] * 100:+.1f} %)")
+    if warn:
+        note = ("⚠️ Les réglages ont été optimisés sur les 60 % premiers de la période : les chiffres "
+                "ci-dessus sont donc flatteurs. Le seul vrai test est la VALIDATION (40 % finaux, jamais vus) :")
+        tg_lines += ["", f"<i>{note}</i>"] + warn
+        out.insert(2, "> " + note + "  \n> " + "  \n> ".join(warn) + "\n")
     tg_lines += ["", "Détails : backtest/RESULTATS.md sur GitHub · /backtest pour revoir"]
     summary["telegram"] = "\n".join(tg_lines)
     summary["date"] = state.iso()
