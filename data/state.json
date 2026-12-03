@@ -29,7 +29,7 @@
      "fees": 0.028864374593775274,
      "stop": 0.00022704000000000002,
      "initial_stop": 0.00022704000000000002,
-     "highest": 0.00028670983283996985,
+     "highest": 0.0003469,
      "opened": "2026-12-03T09:27:39Z",
      "reason": "$q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %",
      "tp_done": false,
@@ -38,7 +38,8 @@
      "entry_liquidity": 37627.04,
      "opened_ms": 1796290058319,
      "pair_url": "https://dexscreener.com/solana/2emkvythzy1ixk3a2wfqzpqqjpvz9cv8ewbpixoyadiw",
-     "last_price": 0.0002838
+     "last_price": 0.0003469,
+     "missing": 0
     }
    },
    "enabled": true,
@@ -53,6 +54,13 @@
    "crypto": 400.0,
    "actions": 400.0,
    "memecoins": 199.8735
+  },
+  {
+   "t": "2026-12-03T09:39:04Z",
+   "total": 1001.991,
+   "crypto": 400.0,
+   "actions": 400.0,
+   "memecoins": 201.991
   }
  ],
  "day": {
@@ -68,29 +76,30 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-03T09:27:38Z",
-   "scannés": 36,
-   "filtrés": 1
+   "t": "2026-12-03T09:39:03Z",
+   "scannés": 35,
+   "filtrés": 0
   }
  },
  "memes_seen": {
   "HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 1796290058319
  },
  "log": [
-  "2026-12-03T09:27:39Z 🟢 ACHAT [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00028671 (≈9.62$, stop 0.00022704) — $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %"
+  "2026-12-03T09:27:39Z 🟢 ACHAT [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00028671 (≈9.62$, stop 0.00022704) — $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %",
+  "2026-12-03T09:39:02Z Message de test Telegram envoyé"
  ],
  "last_prices": {
-  "crypto:BTC": 55163.5,
-  "crypto:ETH": 1554.33,
-  "crypto:SOL": 66.17,
-  "crypto:XRP": 0.89029,
-  "crypto:ADA": 0.139043,
-  "crypto:AVAX": 6.108,
-  "crypto:LINK": 8.46573,
-  "crypto:DOT": 0.6364,
-  "crypto:LTC": 40.14,
-  "crypto:DOGE": 0.0552618,
-  "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002838
+  "crypto:BTC": 54778.4,
+  "crypto:ETH": 1548.48,
+  "crypto:SOL": 65.79,
+  "crypto:XRP": 0.88417,
+  "crypto:ADA": 0.137356,
+  "crypto:AVAX": 6.069,
+  "crypto:LINK": 8.37114,
+  "crypto:DOT": 0.6275,
+  "crypto:LTC": 39.89,
+  "crypto:DOGE": 0.0548583,
+  "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0003469
  },
  "last_daily_report": ""
 }

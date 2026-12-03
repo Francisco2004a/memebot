@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-03T09:27:39Z (UTC)_
+_Mis à jour automatiquement : 2026-12-03T09:39:04Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **999.87 $** |
-| Depuis le départ (1000 $) | -0.01 % |
-| Ce mois-ci (2026-12) | **-0.01 %** (-0.13 $) |
-| Aujourd'hui | -0.01 % |
+| 💰 Total | **1001.99 $** |
+| Depuis le départ (1000 $) | +0.20 % |
+| Ce mois-ci (2026-12) | **+0.20 %** (+1.99 $) |
+| Aujourd'hui | +0.20 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,13 +19,13 @@ _Mis à jour automatiquement : 2026-12-03T09:27:39Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 400.00 $ | +0.00 % | 400.00 $ | 0/4 | ✅ active |
 | Actions | 400.00 $ | +0.00 % | 400.00 $ | 0/5 | ✅ active |
-| Memecoins | 199.87 $ | -0.06 % | 190.35 $ | 1/3 | ✅ active |
+| Memecoins | 201.99 $ | +1.00 % | 190.35 $ | 1/3 | ✅ active |
 
 ## Positions ouvertes
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Memecoins | $q/acc | 0.00028671 | 0.0002838 | 0.00022704 | -0.13 $ | 2026-12-03 09:27 |
+| Memecoins | $q/acc | 0.00028671 | 0.0003469 | 0.00022704 | +1.99 $ | 2026-12-03 09:27 |
 
 ## Statistiques (frais inclus)
 
@@ -42,11 +42,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Pas encore de trade fermé._
 
-_Dernier scan memecoins : 36 tokens analysés → 1 passent les filtres de marché._
+_Dernier scan memecoins : 35 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
 2026-12-03T09:27:39Z 🟢 ACHAT [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00028671 (≈9.62$, stop 0.00022704) — $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %
+2026-12-03T09:39:02Z Message de test Telegram envoyé
 ```
 
 ---
