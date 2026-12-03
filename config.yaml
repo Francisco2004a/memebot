@@ -44,10 +44,10 @@ crypto:
   ema_lente: 50
   ema_tendance: 200
   rsi_min: 45
-  rsi_max: 70
+  rsi_max: 80
   croisement_recent_bougies: 3 # le croisement EMA20/EMA50 doit dater de 3 bougies max
-  stop_atr: 2.0
-  trailing_atr: 3.0
+  stop_atr: 1.5
+  trailing_atr: 4.0
   volatilite_cible_pct: 60     # au-delà, la mise est réduite proportionnellement
   mise_min_facteur: 0.25       # jamais moins de 25 % de la mise normale
 
@@ -59,11 +59,11 @@ actions:
   univers: [SPY, QQQ, IWM, DIA, EFA, EEM, VGK, EWJ,
             XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, SMH,
             GLD, TLT, IEF]
-  momentum_periodes_jours: [63, 126, 252]   # moyenne des rendements 3, 6 et 12 mois
+  momentum_periodes_jours: [126, 252]   # moyenne des rendements 3, 6 et 12 mois
   reference_cash: SHY          # momentum absolu : 12 mois > T-bills, sinon on reste en cash
-  top_momentum: 3              # nombre d'ETF détenus (poids égaux)
-  positions_max: 3
-  stop_catastrophe_pct: 15     # seule sortie possible entre deux rebalancings
+  top_momentum: 2              # nombre d'ETF détenus (poids égaux)
+  positions_max: 2
+  stop_catastrophe_pct: 25     # seule sortie possible entre deux rebalancings
   risque_par_trade_pct: 1.0    # (non utilisé : poids égaux)
   position_max_pct: 100
   frais_pct: 0.10
