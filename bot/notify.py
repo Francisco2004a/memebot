@@ -5,8 +5,8 @@ import requests
 
 
 def make_notifier(cfg):
-    token = os.environ.get("TELEGRAM_TOKEN")
-    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    token = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
+    chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if not (cfg.get("telegram", {}).get("actif") and token and chat):
         return lambda msg: None
 
