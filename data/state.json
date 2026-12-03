@@ -50,32 +50,9 @@
    "disabled_reason": ""
   },
   "memecoins": {
-   "cash": 179.18871533611915,
+   "cash": 179.22852925138326,
    "start_capital": 200.0,
-   "positions": {
-    "FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump": {
-     "symbol": "FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump",
-     "qty": 29924.51141321537,
-     "entry_price": 0.0003026672361900446,
-     "signal_price": 0.0002996,
-     "cost": 9.084340671266666,
-     "fees": 0.02717150749132602,
-     "stop": 0.00023968000000000004,
-     "initial_stop": 0.00023968000000000004,
-     "highest": 0.0003281,
-     "opened": "2026-12-03T21:13:01Z",
-     "reason": "$Qlaudia : liq 38k$, âge 2 h, volume 1h 80k$ (1.3x), achats/ventes 4.8, 1h +58 %, aller-retour Jupiter −2.4 %",
-     "tp_done": false,
-     "realized": 0.0,
-     "name": "$Qlaudia",
-     "entry_liquidity": 37705.96,
-     "opened_ms": 1796332380590,
-     "pair_url": "https://dexscreener.com/solana/9d3mssjedf889ahoeyy8autghg3ytynappnbnj5t9a3q",
-     "pool": "9d3msSjedf889AHoeYy8AuTGhG3YTYNaPPNbNJ5t9a3q",
-     "last_price": 0.0003281,
-     "missing": 0
-    }
-   },
+   "positions": {},
    "enabled": true,
    "disabled_reason": ""
   }
@@ -147,6 +124,23 @@
    "closed": "2026-12-03T16:27:34Z",
    "reason_in": "$LMEOW : liq 32k$, âge 1 h, volume 1h 210k$ (5.5x), achats/ventes 4.5, 1h +40 %, aller-retour Jupiter −2.6 %",
    "reason_out": "stop-loss touché (-38 %)",
+   "partial": false
+  },
+  {
+   "market": "memecoins",
+   "symbol": "FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump",
+   "qty": 29924.51141321537,
+   "entry": 0.0003026672361900446,
+   "exit": 1.334481818664195e-06,
+   "cost": 9.084340671266666,
+   "proceeds": 0.03981391526410507,
+   "pnl": -9.044526756002561,
+   "pnl_pct": -99.56173027075003,
+   "fees": 0.027291308640566055,
+   "opened": "2026-12-03T21:13:01Z",
+   "closed": "2026-12-03T21:43:00Z",
+   "reason_in": "$Qlaudia : liq 38k$, âge 2 h, volume 1h 80k$ (1.3x), achats/ventes 4.8, 1h +58 %, aller-retour Jupiter −2.4 %",
+   "reason_out": "stop-loss touché (-100 %)",
    "partial": false
   }
  ],
@@ -430,6 +424,13 @@
    "crypto": 400.0,
    "actions": 398.3102,
    "memecoins": 189.0069
+  },
+  {
+   "t": "2026-12-03T21:43:01Z",
+   "total": 977.5388,
+   "crypto": 400.0,
+   "actions": 398.3102,
+   "memecoins": 179.2285
   }
  ],
  "day": {
@@ -445,7 +446,7 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-03T21:28:02Z",
+   "t": "2026-12-03T21:43:00Z",
    "scannés": 42,
    "filtrés": 0
   },
@@ -517,19 +518,20 @@
   "2026-12-03T16:12:37Z 🟢 ACHAT [memecoins] 7y1ug8Sroy5pjCw1mLcAKDZ1CY38FKFf4Cfp8rjDpump 42379.4 @ 0.000219031 (≈9.28$, stop 0.00017344) — $LMEOW : liq 32k$, âge 1 h, volume 1h 210k$ (5.5x), achats/ventes 4.5, 1h +40 %, aller-retour Jupiter −2.6 %",
   "2026-12-03T16:27:34Z 🔴 VENTE [memecoins] DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump 7046.42 @ 0.000941105 P&L -2.87$ (-30.3 %) — stop-loss touché (-29 %)",
   "2026-12-03T16:27:34Z 🔴 VENTE [memecoins] 7y1ug8Sroy5pjCw1mLcAKDZ1CY38FKFf4Cfp8rjDpump 42379.4 @ 0.000133916 P&L -3.65$ (-39.2 %) — stop-loss touché (-38 %)",
-  "2026-12-03T21:13:01Z 🟢 ACHAT [memecoins] FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump 29924.5 @ 0.000302667 (≈9.06$, stop 0.00023968) — $Qlaudia : liq 38k$, âge 2 h, volume 1h 80k$ (1.3x), achats/ventes 4.8, 1h +58 %, aller-retour Jupiter −2.4 %"
+  "2026-12-03T21:13:01Z 🟢 ACHAT [memecoins] FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump 29924.5 @ 0.000302667 (≈9.06$, stop 0.00023968) — $Qlaudia : liq 38k$, âge 2 h, volume 1h 80k$ (1.3x), achats/ventes 4.8, 1h +58 %, aller-retour Jupiter −2.4 %",
+  "2026-12-03T21:43:00Z 🔴 VENTE [memecoins] FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump 29924.5 @ 1.33448e-06 P&L -9.04$ (-99.6 %) — stop-loss touché (-100 %)"
  ],
  "last_prices": {
-  "crypto:BTC": 53725.2,
-  "crypto:ETH": 1640.04,
-  "crypto:SOL": 68.97,
-  "crypto:XRP": 0.87097,
-  "crypto:ADA": 0.142233,
-  "crypto:AVAX": 6.306,
-  "crypto:LINK": 8.68325,
-  "crypto:DOT": 0.665,
-  "crypto:LTC": 40.7,
-  "crypto:DOGE": 0.0570026,
+  "crypto:BTC": 53781.7,
+  "crypto:ETH": 1638.16,
+  "crypto:SOL": 69.4,
+  "crypto:XRP": 0.86854,
+  "crypto:ADA": 0.14207,
+  "crypto:AVAX": 6.295,
+  "crypto:LINK": 8.65133,
+  "crypto:DOT": 0.6638,
+  "crypto:LTC": 40.6,
+  "crypto:DOGE": 0.056972,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -555,7 +557,7 @@
   "actions:TLT": 80.015,
   "actions:IEF": 90.57,
   "memecoins:7y1ug8Sroy5pjCw1mLcAKDZ1CY38FKFf4Cfp8rjDpump": 0.0001353,
-  "memecoins:FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump": 0.0003281
+  "memecoins:FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump": 1.348e-06
  },
  "last_daily_report": "2026-12-03",
  "tg_commands_set": true,
