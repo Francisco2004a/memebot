@@ -113,6 +113,10 @@ def main():
         f.write(md)
     with open("equity.svg", "w", encoding="utf-8") as f:
         f.write(svg)
+    from . import dashboard
+    os.makedirs("docs", exist_ok=True)
+    with open("docs/index.html", "w", encoding="utf-8") as f:
+        f.write(dashboard.build(st, cfg, prices, buys_allowed, reason))
     print(f"Total : {risk.total_equity(st, prices):.2f} $")
 
 
