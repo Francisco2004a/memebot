@@ -38,7 +38,7 @@ def test_telegram():
     if data.get("ok"):
         return "TEST TELEGRAM : message envoyé avec succès ✅"
     desc = data.get("description", "")
-    if r.status_code == 401:
+    if r.status_code in (401, 404):
         return "TEST TELEGRAM : token invalide (recopie le token de BotFather)"
     if "chat not found" in desc:
         return "TEST TELEGRAM : chat introuvable (envoie /start à ton bot, et vérifie ton Id)"
