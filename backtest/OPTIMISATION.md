@@ -1,6 +1,6 @@
 # 🔧 Optimisation walk-forward
 
-_Générée le 2026-12-03T10:40:57Z (UTC). Entraînement sur 60 % de l'historique, validation sur les 40 % restants. Un réglage n'est appliqué que s'il gagne aussi sur la validation._
+_Générée le 2026-12-03T11:04:33Z (UTC). Entraînement sur 60 % de l'historique, validation sur les 40 % restants. Un réglage n'est appliqué que s'il gagne aussi sur la validation._
 
 ## ₿ Cryptos
 
@@ -8,10 +8,10 @@ _Générée le 2026-12-03T10:40:57Z (UTC). Entraînement sur 60 % de l'historiqu
 
 | | Réglages | Entraînement | Validation (jamais vue) | Pire baisse (valid.) |
 |---|---|---|---|---|
-| Actuels | stop_atr=2.0, trailing_atr=3.0, rsi_max=70, ema=(20, 50) | +56.4 % | -9.4 % | -11.7 % |
+| Actuels | stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | +4.3 % | -12.2 % |
 | Meilleurs à l'entraînement | stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | **+4.3 %** | -12.2 % |
 
-**✅ Appliqué** : les nouveaux réglages battent les actuels sur une période qu'ils n'avaient jamais vue.
+**✅ Les réglages actuels sont déjà les meilleurs.**
 
 <details><summary>Top 8 à l'entraînement</summary>
 
@@ -34,10 +34,10 @@ _Générée le 2026-12-03T10:40:57Z (UTC). Entraînement sur 60 % de l'historiqu
 
 | | Réglages | Entraînement | Validation (jamais vue) | Pire baisse (valid.) |
 |---|---|---|---|---|
-| Actuels | top_momentum=3, momentum_periodes_jours=[63, 126, 252], stop_catastrophe_pct=15 | +49.7 % | +32.9 % | -28.8 % |
+| Actuels | top_momentum=2, momentum_periodes_jours=[126, 252], stop_catastrophe_pct=25 | +62.7 % | +39.8 % | -23.5 % |
 | Meilleurs à l'entraînement | top_momentum=2, momentum_periodes_jours=[126, 252], stop_catastrophe_pct=25 | +62.7 % | **+39.8 %** | -23.5 % |
 
-**✅ Appliqué** : les nouveaux réglages battent les actuels sur une période qu'ils n'avaient jamais vue.
+**✅ Les réglages actuels sont déjà les meilleurs.**
 
 <details><summary>Top 8 à l'entraînement</summary>
 
