@@ -1,6 +1,6 @@
 # 🔧 Optimisation walk-forward
 
-_Générée le 2026-12-03T12:10:23Z (UTC). Entraînement sur 60 % de l'historique, validation sur les 40 % restants. Un réglage n'est appliqué que s'il gagne aussi sur la validation._
+_Générée le 2026-12-03T12:30:39Z (UTC). Entraînement sur 60 % de l'historique, validation sur les 40 % restants. Un réglage n'est appliqué que s'il gagne aussi sur la validation._
 
 ## ₿ Cryptos
 
@@ -12,6 +12,13 @@ _Générée le 2026-12-03T12:10:23Z (UTC). Entraînement sur 60 % de l'historiqu
 | Meilleurs à l'entraînement | mode=tendance_4h, stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | **+4.3 %** | -12.2 % |
 
 **✅ Les réglages actuels sont déjà les meilleurs.**
+
+**Duel des stratégies** (meilleur réglage de chacune) :
+
+| Stratégie | Réglages | Entraînement | Validation | Trades (entr.) |
+|---|---|---|---|---|
+| tendance_4h | stop_atr=1.5, trailing_atr=4.0, rsi_max=80, ema=(20, 50) | +136.6 % | +4.3 % | 103 |
+| tsmom | tsmom_periodes_jours=[7, 28, 90], tsmom_vol_cible_pct=40, positions_max=5 | +24.5 % | -26.2 % | 90 |
 
 <details><summary>Top 8 à l'entraînement</summary>
 
