@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-03T13:06:21Z (UTC)_
+_Mis à jour automatiquement : 2026-12-03T13:26:44Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **998.67 $** |
-| Depuis le départ (1000 $) | -0.13 % |
-| Ce mois-ci (2026-12) | **-0.13 %** (-1.33 $) |
-| Aujourd'hui | -0.13 % |
+| 💰 Total | **997.51 $** |
+| Depuis le départ (1000 $) | -0.25 % |
+| Ce mois-ci (2026-12) | **-0.25 %** (-2.49 $) |
+| Aujourd'hui | -0.25 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,13 +19,11 @@ _Mis à jour automatiquement : 2026-12-03T13:06:21Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 400.00 $ | +0.00 % | 400.00 $ | 0/4 | ✅ active |
 | Actions | 400.00 $ | +0.00 % | 400.00 $ | 0/2 | ✅ active |
-| Memecoins | 198.67 $ | -0.67 % | 190.35 $ | 1/3 | ✅ active |
+| Memecoins | 197.51 $ | -1.25 % | 197.51 $ | 0/3 | ✅ active |
 
 ## Positions ouvertes
 
-| Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
-|---|---|---|---|---|---|---|
-| Memecoins | $q/acc | 0.00028671 | 0.0002479 | 0.00022704 | -1.33 $ | 2026-12-03 09:27 |
+_Aucune position. Le bot attend que tous les critères soient réunis._
 
 ## Statistiques (frais inclus)
 
@@ -33,20 +31,22 @@ _Mis à jour automatiquement : 2026-12-03T13:06:21Z (UTC)_
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 0 | – | – | – | – | – | – | – |
-| **Total** | 0 | – | – | – | – | – | – | – |
+| Memecoins | 1 | 0 % | +0.00 $ | -2.49 $ | 0.00 | -2.49 $ | -2.49 $ | 0.05 $ |
+| **Total** | 1 | 0 % | +0.00 $ | -2.49 $ | 0.00 | -2.49 $ | -2.49 $ | 0.05 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
 ## Derniers trades
 
-_Pas encore de trade fermé._
+| Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
+|---|---|---|---|---|---|
+| 12-03 13:26 | Memecoins | $q/acc | -2.49 $ (-25.8 %) | $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 % | stop-loss touché (-25 %) |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
 _Premières mesures 24 h après les premiers tokens vérifiés (0 en attente)._
 
-_Dernier scan memecoins : 37 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 38 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
@@ -57,6 +57,7 @@ _Dernier scan memecoins : 37 tokens analysés → 0 passent les filtres de march
 2026-12-03T11:44:34Z Commande Telegram reçue : /start
 2026-12-03T11:44:35Z Commande Telegram reçue : /start
 2026-12-03T13:06:18Z Commande Telegram reçue : /statut
+2026-12-03T13:26:44Z 🔴 VENTE [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00021399 P&L -2.49$ (-25.8 %) — stop-loss touché (-25 %)
 ```
 
 ---
