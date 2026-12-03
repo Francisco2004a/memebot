@@ -1,8 +1,7 @@
 name: Bot
 
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"   # toutes les 15 min, en évitant le début d'heure (saturé chez GitHub)
+  # (le cron est remplacé par loop.yml, qui tourne en continu ; ce workflow sert aux lancements manuels)
   workflow_dispatch:
     inputs:
       action:
