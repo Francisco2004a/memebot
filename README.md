@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-04T16:17:20Z (UTC)_
+_Mis à jour automatiquement : 2026-12-04T16:32:10Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **955.04 $** |
-| Depuis le départ (1000 $) | -4.50 % |
-| Ce mois-ci (2026-12) | **-4.50 %** (-44.96 $) |
-| Aujourd'hui | -2.30 % |
+| 💰 Total | **960.08 $** |
+| Depuis le départ (1000 $) | -3.99 % |
+| Ce mois-ci (2026-12) | **-3.99 %** (-39.92 $) |
+| Aujourd'hui | -1.79 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,8 +18,8 @@ _Mis à jour automatiquement : 2026-12-04T16:17:20Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 172.61 $ | -13.69 % | 169.25 $ | 1/3 | ✅ active |
+| Actions | 401.38 $ | +0.34 % | 0.00 $ | 2/2 | ✅ active |
+| Memecoins | 178.02 $ | -10.99 % | 172.72 $ | 1/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 80.69 $ | -19.31 % | 80.69 $ | 0/5 | ✅ active |
 
@@ -27,9 +27,9 @@ _Mis à jour automatiquement : 2026-12-04T16:17:20Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.645 | 47.34 | -1.80 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 186.11 | 136.95 | +3.54 $ | 2026-12-03 15:12 |
-| Memecoins | $SHORTME | 0.000226567 | 0.0002184 | 0.00017944 | -0.14 $ | 2026-12-04 16:16 |
+| Actions | XLE | 63.1516 | 62.605 | 47.34 | -1.93 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 185.9 | 136.95 | +3.31 $ | 2026-12-03 15:12 |
+| Memecoins | $SHORTME | 0.000226567 | 0.0006878 | 0.00055024 | +3.55 $ | 2026-12-04 16:16 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -40,10 +40,10 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 15 | 27 % | +1.17 $ | -2.90 $ | 0.15 | -1.82 $ | -27.25 $ | 0.58 $ |
+| Memecoins | 16 | 31 % | +1.28 $ | -2.90 $ | 0.20 | -1.60 $ | -25.53 $ | 0.59 $ |
 | Or | 0 | – | – | – | – | – | – | – |
 | Lancements pump.fun | 12 | 0 % | +0.00 $ | -1.61 $ | 0.00 | -1.61 $ | -19.31 $ | 0.62 $ |
-| **Total** | 27 | 15 % | +1.17 $ | -2.23 $ | 0.09 | -1.72 $ | -46.56 $ | 1.20 $ |
+| **Total** | 28 | 18 % | +1.28 $ | -2.23 $ | 0.13 | -1.60 $ | -44.84 $ | 1.21 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -51,6 +51,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-04 16:31 | Memecoins | $SHORTME | +1.72 $ (+98.4 %) | $SHORTME : liq 32k$, âge 3 h, volume 1h 110k$ (1.3x), achats/ventes 3.3, 1h +8 %, aller-retour Jupiter −2.6 % | take profit partiel à +102 % |
 | 12-04 16:08 | Lancements pump.fun | $Animal | -1.44 $ (-55.9 %) | $Animal : lancement pump.fun il y a quelques secondes, market cap 34 SOL, achat du créateur 3.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-04 16:08 | Lancements pump.fun | $BPCATE | -1.44 $ (-55.9 %) | $BPCATE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL | plus aucun échange : sortie à moitié prix |
 | 12-04 16:05 | Lancements pump.fun | $グラコロ | -1.54 $ (-55.9 %) | $グラコロ : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
@@ -65,7 +66,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-04 15:52 | Lancements pump.fun | $ZEC | -1.70 $ (-55.9 %) | $ZEC : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-04 13:39 | Memecoins | $Suzy | -0.82 $ (-23.4 %) | $Suzy : COPIE 2 smart wallets — liq 42k$, âge 1 h, volume 1h 722k$ (4.5x), achats/ventes 1.1, 1h +118 %, aller-retour Jupiter −2.3 % | stop-loss touché (-22 %) |
 | 12-04 12:49 | Memecoins | $OPCAT | -1.86 $ (-22.4 %) | $OPCAT : COPIE 2 smart wallets — liq 39k$, âge 12 h, volume 1h 23k$ (0.8x), achats/ventes 1.2, 1h +51 %, aller-retour Jupiter −1.5 % | stop-loss touché (-21 %) |
-| 12-04 12:39 | Memecoins | $Jellykit | +0.55 $ (+13.2 %) | $Jellykit : liq 38k$, âge 49 h, volume 1h 30k$ (3.0x), achats/ventes 1.2, 1h +4 %, aller-retour Jupiter −2.5 % | trailing stop touché |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -75,11 +75,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 13 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 78 tokens analysés → 1 passent les filtres de marché._
+_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-04T15:52:51Z 🔴 VENTE [lancements] JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK 1.59498e+06 @ 8.50883e-07 P&L -1.70$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T15:55:04Z 🟢 ACHAT [lancements] 4dK987zQ44hAcQzEUUMib2TE7W1wbnxZXvTipU3gywf6 1.54992e+06 @ 1.88883e-06 (≈2.93$, stop 1.25922e-06) — $SANTAHAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-04T15:55:34Z 🔴 VENTE [lancements] EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump 1.51144e+06 @ 8.96293e-07 P&L -1.69$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T15:55:52Z 🔴 VENTE [lancements] Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump 1.57145e+06 @ 8.60515e-07 P&L -1.69$ (-55.9 %) — plus aucun échange : sortie à moitié prix
@@ -99,6 +98,7 @@ _Dernier scan memecoins : 78 tokens analysés → 1 passent les filtres de march
 2026-12-04T16:08:48Z 🔴 VENTE [lancements] 4wvEcyRLsADDwGSdQRGszLQuErYuaMSZf7gkKyCWpump 1.3442e+06 @ 8.57698e-07 P&L -1.44$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:08:48Z 🔴 VENTE [lancements] CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump 1.11873e+06 @ 1.0287e-06 P&L -1.44$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:16:38Z 🟢 ACHAT [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 15403.3 @ 0.000226567 (≈3.49$, stop 0.00017944) — $SHORTME : liq 32k$, âge 3 h, volume 1h 110k$ (1.3x), achats/ventes 3.3, 1h +8 %, aller-retour Jupiter −2.6 %
+2026-12-04T16:31:17Z ✅ VENTE [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 7701.66 @ 0.000452164 P&L +1.72$ (+98.4 %) — take profit partiel à +102 %
 ```
 
 ---
