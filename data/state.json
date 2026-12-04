@@ -50,31 +50,9 @@
    "disabled_reason": ""
   },
   "memecoins": {
-   "cash": 162.37890350483949,
+   "cash": 167.1057239838969,
    "start_capital": 200.0,
    "positions": {
-    "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": {
-     "symbol": "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump",
-     "qty": 22287.082364099813,
-     "entry_price": 0.00018678891025349537,
-     "signal_price": 0.0001849,
-     "cost": 4.17546876700266,
-     "fees": 0.012488939482560297,
-     "stop": 0.0002176,
-     "initial_stop": 0.00014792,
-     "highest": 0.000272,
-     "opened": "2026-12-04T08:23:25Z",
-     "reason": "$Jellykit : liq 38k$, âge 49 h, volume 1h 30k$ (3.0x), achats/ventes 1.2, 1h +4 %, aller-retour Jupiter −2.5 %",
-     "tp_done": true,
-     "realized": 0.0,
-     "name": "$Jellykit",
-     "entry_liquidity": 38183.22,
-     "opened_ms": 1796372604476,
-     "pair_url": "https://dexscreener.com/solana/ugjxymsrlayrfmk2pkm4x9q2ocfmyt3ckaqdvtcjwbu",
-     "pool": "uGJxymSRLaYrFMk2PKM4x9Q2oCFmYt3cKaQDvtcjwBU",
-     "last_price": 0.0002311,
-     "missing": 0
-    },
     "9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": {
      "symbol": "9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh",
      "qty": 44821.2672480028,
@@ -94,7 +72,7 @@
      "opened_ms": 1796376652939,
      "pair_url": "https://dexscreener.com/solana/8p3j8nwhiihn1dnm1fj4qezet9wbjxdhdgn6z6qnwvep",
      "pool": "8P3j8nWHiiHN1dNM1fj4qEzET9WbjXDHDgN6z6qnWvEP",
-     "last_price": 0.0001574,
+     "last_price": 0.0001488,
      "missing": 0
     }
    },
@@ -306,6 +284,23 @@
    "reason_in": "$Jellykit : liq 38k$, âge 49 h, volume 1h 30k$ (3.0x), achats/ventes 1.2, 1h +4 %, aller-retour Jupiter −2.5 %",
    "reason_out": "take profit partiel à +46 %",
    "partial": true
+  },
+  {
+   "market": "memecoins",
+   "symbol": "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump",
+   "qty": 22287.082364099813,
+   "entry": 0.00018678891025349537,
+   "exit": 0.00021272607748441626,
+   "cost": 4.17546876700266,
+   "proceeds": 4.726820479057403,
+   "pnl": 0.5513517120547426,
+   "pnl_pct": 13.204546431095157,
+   "fees": 0.02671207031222149,
+   "opened": "2026-12-04T08:23:25Z",
+   "closed": "2026-12-04T12:39:26Z",
+   "reason_in": "$Jellykit : liq 38k$, âge 49 h, volume 1h 30k$ (3.0x), achats/ventes 1.2, 1h +4 %, aller-retour Jupiter −2.5 %",
+   "reason_out": "trailing stop touché",
+   "partial": false
   }
  ],
  "equity_history": [
@@ -1029,6 +1024,13 @@
    "crypto": 400.0,
    "actions": 398.3102,
    "memecoins": 174.5843
+  },
+  {
+   "t": "2026-12-04T12:39:44Z",
+   "total": 972.0854,
+   "crypto": 400.0,
+   "actions": 398.3102,
+   "memecoins": 173.7751
   }
  ],
  "day": {
@@ -1044,8 +1046,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T12:38:55Z",
-   "scannés": 70,
+   "t": "2026-12-04T12:40:49Z",
+   "scannés": 69,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -1144,19 +1146,20 @@
   "2026-12-04T07:32:14Z ✅ VENTE [memecoins] 9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump 21239.7 @ 0.000214799 P&L +0.43$ (+10.4 %) — trailing stop touché",
   "2026-12-04T08:23:25Z 🟢 ACHAT [memecoins] As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump 44574.2 @ 0.000186789 (≈8.33$, stop 0.00014792) — $Jellykit : liq 38k$, âge 49 h, volume 1h 30k$ (3.0x), achats/ventes 1.2, 1h +4 %, aller-retour Jupiter −2.5 %",
   "2026-12-04T09:31:03Z 🟢 ACHAT [memecoins] 9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh 44821.3 @ 0.000185273 (≈8.30$, stop 0.00014672) — $OPCAT : COPIE 2 smart wallets — liq 39k$, âge 12 h, volume 1h 23k$ (0.8x), achats/ventes 1.2, 1h +51 %, aller-retour Jupiter −1.5 %",
-  "2026-12-04T12:13:23Z ✅ VENTE [memecoins] As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump 22287.1 @ 0.000269209 P&L +1.81$ (+43.3 %) — take profit partiel à +46 %"
+  "2026-12-04T12:13:23Z ✅ VENTE [memecoins] As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump 22287.1 @ 0.000269209 P&L +1.81$ (+43.3 %) — take profit partiel à +46 %",
+  "2026-12-04T12:39:26Z ✅ VENTE [memecoins] As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump 22287.1 @ 0.000212726 P&L +0.55$ (+13.2 %) — trailing stop touché"
  ],
  "last_prices": {
-  "crypto:BTC": 52019.4,
-  "crypto:ETH": 1582.69,
-  "crypto:SOL": 66.45,
-  "crypto:XRP": 0.82609,
-  "crypto:ADA": 0.140143,
-  "crypto:AVAX": 6.142,
-  "crypto:LINK": 8.5609,
-  "crypto:DOT": 0.6027,
-  "crypto:LTC": 39.61,
-  "crypto:DOGE": 0.0558098,
+  "crypto:BTC": 52014.7,
+  "crypto:ETH": 1582.63,
+  "crypto:SOL": 66.32,
+  "crypto:XRP": 0.82474,
+  "crypto:ADA": 0.140062,
+  "crypto:AVAX": 6.135,
+  "crypto:LINK": 8.54843,
+  "crypto:DOT": 0.6014,
+  "crypto:LTC": 39.6,
+  "crypto:DOGE": 0.0558183,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -1188,8 +1191,8 @@
   "memecoins:9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump": 0.002333,
   "memecoins:4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump": 0.001304,
   "memecoins:9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump": 0.000217,
-  "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002311,
-  "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001574
+  "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
+  "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001488
  },
  "last_daily_report": "2026-12-03",
  "tg_commands_set": true,
@@ -1462,34 +1465,14 @@
  },
  "funnel": {
   "wallets": 19,
-  "scout": 47587,
-  "filter": 47577,
+  "scout": 47725,
+  "filter": 47715,
   "analyst": 3,
   "sniper": 7,
-  "guard": 5,
-  "copy_signals": 184
+  "guard": 6,
+  "copy_signals": 185
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-04T11:53:58Z",
-   "agent": "scout",
-   "text": "64 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T11:55:03Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent QI"
-  },
-  {
-   "t": "2026-12-04T11:55:14Z",
-   "agent": "scout",
-   "text": "64 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T11:55:33Z",
-   "agent": "scout",
-   "text": "36 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-04T11:56:38Z",
    "agent": "scout",
@@ -1869,6 +1852,26 @@
    "t": "2026-12-04T12:39:05Z",
    "agent": "scout",
    "text": "70 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T12:39:26Z",
+   "agent": "guard",
+   "text": "$Jellykit sorti : trailing stop touché"
+  },
+  {
+   "t": "2026-12-04T12:39:44Z",
+   "agent": "scout",
+   "text": "69 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T12:40:52Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent QI"
+  },
+  {
+   "t": "2026-12-04T12:41:02Z",
+   "agent": "scout",
+   "text": "69 tokens scannés, 0 passent le Filter"
   }
  ],
  "error_streak": {
