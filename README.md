@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-04T16:59:23Z (UTC)_
+_Mis à jour automatiquement : 2026-12-04T17:02:08Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **951.52 $** |
-| Depuis le départ (1000 $) | -4.85 % |
-| Ce mois-ci (2026-12) | **-4.85 %** (-48.48 $) |
-| Aujourd'hui | -2.66 % |
+| 💰 Total | **950.38 $** |
+| Depuis le départ (1000 $) | -4.96 % |
+| Ce mois-ci (2026-12) | **-4.96 %** (-49.62 $) |
+| Aujourd'hui | -2.78 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,20 +18,22 @@ _Mis à jour automatiquement : 2026-12-04T16:59:23Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 401.27 $ | +0.32 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 176.66 $ | -11.67 % | 172.87 $ | 1/3 | ✅ active |
+| Actions | 401.41 $ | +0.35 % | 0.00 $ | 2/2 | ✅ active |
+| Memecoins | 176.95 $ | -11.53 % | 172.87 $ | 1/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
-| Lancements pump.fun | 73.60 $ | -26.40 % | 69.27 $ | 2/5 | ✅ active |
+| Lancements pump.fun | 72.02 $ | -27.98 % | 63.62 $ | 4/5 | ✅ active |
 
 ## Positions ouvertes
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.655 | 47.34 | -1.77 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 185.66 | 136.95 | +3.04 $ | 2026-12-03 15:12 |
-| Memecoins | $Seg | 0.000221518 | 0.0002351 | 0.00017544 | +0.21 $ | 2026-12-04 16:50 |
-| Lancements pump.fun | $damien | 1.97811e-06 | 1.88392e-06 | 1.31874e-06 | -0.14 $ | 2026-12-04 16:56 |
+| Actions | XLE | 63.1516 | 62.65 | 47.34 | -1.79 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 185.8 | 136.95 | +3.20 $ | 2026-12-03 15:12 |
+| Memecoins | $Seg | 0.000221518 | 0.0002533 | 0.00017544 | +0.50 $ | 2026-12-04 16:50 |
 | Lancements pump.fun | $WEEK | 1.89012e-06 | 1.80012e-06 | 1.26008e-06 | -0.13 $ | 2026-12-04 16:59 |
+| Lancements pump.fun | $Dauren | 1.88678e-06 | 1.79694e-06 | 1.25786e-06 | -0.13 $ | 2026-12-04 17:00 |
+| Lancements pump.fun | $PQC | 1.88677e-06 | 1.79692e-06 | 1.25785e-06 | -0.13 $ | 2026-12-04 17:00 |
+| Lancements pump.fun | $Dauren | 1.88678e-06 | 1.79694e-06 | 1.25786e-06 | -0.13 $ | 2026-12-04 17:01 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -44,8 +46,8 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 | Actions | 0 | – | – | – | – | – | – | – |
 | Memecoins | 17 | 35 % | +1.40 $ | -2.90 $ | 0.26 | -1.39 $ | -23.55 $ | 0.61 $ |
 | Or | 0 | – | – | – | – | – | – | – |
-| Lancements pump.fun | 17 | 0 % | +0.00 $ | -1.54 $ | 0.00 | -1.54 $ | -26.13 $ | 0.84 $ |
-| **Total** | 34 | 18 % | +1.40 $ | -2.07 $ | 0.14 | -1.46 $ | -49.68 $ | 1.45 $ |
+| Lancements pump.fun | 18 | 0 % | +0.00 $ | -1.52 $ | 0.00 | -1.52 $ | -27.45 $ | 0.88 $ |
+| **Total** | 35 | 17 % | +1.40 $ | -2.05 $ | 0.14 | -1.46 $ | -51.00 $ | 1.49 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -53,6 +55,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-04 17:01 | Lancements pump.fun | $damien | -1.32 $ (-55.9 %) | $damien : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.7 SOL | plus aucun échange : sortie à moitié prix |
 | 12-04 16:57 | Lancements pump.fun | $TRUCK | -1.36 $ (-55.9 %) | $TRUCK : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-04 16:57 | Lancements pump.fun | $TRUCK | -1.36 $ (-55.9 %) | $TRUCK : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-04 16:57 | Lancements pump.fun | $Buttcoin | -1.36 $ (-55.9 %) | $Buttcoin : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
@@ -67,7 +70,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-04 16:00 | Lancements pump.fun | $SANTAHAT | -1.60 $ (-55.9 %) | $SANTAHAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-04 16:00 | Lancements pump.fun | $SANTAHAT | -1.60 $ (-55.9 %) | $SANTAHAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-04 16:00 | Lancements pump.fun | $SANTAHAT | -1.66 $ (-55.9 %) | $SANTAHAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
-| 12-04 15:56 | Lancements pump.fun | $QSTOAT | -1.69 $ (-55.9 %) | $QSTOAT : lancement pump.fun il y a quelques secondes, market cap 34 SOL, achat du créateur 2.9 SOL | plus aucun échange : sortie à moitié prix |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -77,14 +79,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 14 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-04T16:03:32Z 🟢 ACHAT [lancements] CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump 1.11873e+06 @ 2.27397e-06 (≈2.54$, stop 1.51598e-06) — $Animal : lancement pump.fun il y a quelques secondes, market cap 34 SOL, achat du créateur 3.0 SOL
-2026-12-04T16:05:05Z 🔴 VENTE [lancements] B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN 1.44471e+06 @ 8.53539e-07 P&L -1.54$ (-55.9 %) — plus aucun échange : sortie à moitié prix
-2026-12-04T16:08:48Z 🔴 VENTE [lancements] 4wvEcyRLsADDwGSdQRGszLQuErYuaMSZf7gkKyCWpump 1.3442e+06 @ 8.57698e-07 P&L -1.44$ (-55.9 %) — plus aucun échange : sortie à moitié prix
-2026-12-04T16:08:48Z 🔴 VENTE [lancements] CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump 1.11873e+06 @ 1.0287e-06 P&L -1.44$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:16:38Z 🟢 ACHAT [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 15403.3 @ 0.000226567 (≈3.49$, stop 0.00017944) — $SHORTME : liq 32k$, âge 3 h, volume 1h 110k$ (1.3x), achats/ventes 3.3, 1h +8 %, aller-retour Jupiter −2.6 %
 2026-12-04T16:31:17Z ✅ VENTE [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 7701.66 @ 0.000452164 P&L +1.72$ (+98.4 %) — take profit partiel à +102 %
 2026-12-04T16:33:00Z ✅ VENTE [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 7701.66 @ 0.000485656 P&L +1.98$ (+113.1 %) — trailing stop touché
@@ -101,6 +99,10 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-04T16:57:24Z 🔴 VENTE [lancements] DYSthPcaSQZhr1c9Mkrv85cmzDeHp5nbQEV6Q22fmTo3 1.27471e+06 @ 8.54469e-07 P&L -1.36$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:57:24Z 🔴 VENTE [lancements] 9vZ4ABUs7yz8n6PwEnBVZzqLymtyQS71WWbWvfsaKwbE 1.27241e+06 @ 8.54469e-07 P&L -1.36$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:59:05Z 🟢 ACHAT [lancements] GjEASK1J6p9YyGdVaCdizHpENFupwP9N1e6QSzAUpump 1.17023e+06 @ 1.89012e-06 (≈2.21$, stop 1.26008e-06) — $WEEK : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
+2026-12-04T17:00:06Z 🟢 ACHAT [lancements] 3cubcNVzVkSWHgcd71pTe9WZPsQ65RRN9svmPBsVpump 1.17019e+06 @ 1.88678e-06 (≈2.21$, stop 1.25786e-06) — $Dauren : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
+2026-12-04T17:00:42Z 🟢 ACHAT [lancements] 6zbnUay3cFLQAXn7qVQeowwGTBe7TkwWUQhfSAk3Zakc 1.16808e+06 @ 1.88677e-06 (≈2.20$, stop 1.25785e-06) — $PQC : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
+2026-12-04T17:01:03Z 🟢 ACHAT [lancements] 59L7G4bfgrUeQjA6zTjygM6aTGW1GTD3ZB25RQPkpump 1.16597e+06 @ 1.88678e-06 (≈2.20$, stop 1.25786e-06) — $Dauren : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
+2026-12-04T17:01:50Z 🔴 VENTE [lancements] AtoABdX77tA3SmGxUGmgbBbjR2thjS8cqVsC9BKApump 1.17569e+06 @ 8.94861e-07 P&L -1.32$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 ```
 
 ---
