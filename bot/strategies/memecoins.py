@@ -150,7 +150,11 @@ def run(ctx):
             count(st, "guard")
             feed(st, "guard", f"{pos['name']} sorti : {reason}")
 
-    if ctx.get("scan", True) is False:  # passage rapide : on ne fait que surveiller les positions
+    wallets.listen(st, cfg, src, now_ms)  # flux direct pump.fun des portefeuilles gagnants (3 s)
+    wmin = wallets._cfg(cfg)["wallets_min"]
+    hot = [m for m, w in (st.get("wallet_buys") or {}).items()
+           if len(w) >= wmin and m not in mk["positions"] and m not in (st.get("memes_seen") or {})]
+    if ctx.get("scan", True) is False and not hot:  # passage rapide : on surveille seulement les positions
         return
     shadow_resolve(st, src, now_ms)
 
@@ -162,7 +166,8 @@ def run(ctx):
     for k in [k for k, t in seen.items() if t < cutoff]:
         del seen[k]
     try:
-        mints = [m for m in src.dex_candidates() if m not in mk["positions"] and m not in seen]
+        mints = [m for m in dict.fromkeys(wallets.stream_mints(st) + list(src.dex_candidates()))
+                 if m not in mk["positions"] and m not in seen]
         cand_pairs = src.dex_best_pairs(mints[:120]) if mints else {}
     except Exception as e:  # noqa: BLE001
         log(st, f"[memecoins] scan impossible ({e})")

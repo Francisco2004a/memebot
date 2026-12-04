@@ -87,6 +87,37 @@ def gecko_pool_mints():
     return out
 
 
+def pumpportal_trades(wallets, seconds=3):
+    """Écoute en direct (PumpPortal, gratuit) les échanges des portefeuilles suivis sur pump.fun.
+    Retourne [{wallet, mint, kind(buy/sell), sol}]. Sans résultat si le service est injoignable."""
+    import json
+    import time as _t
+    try:
+        from websockets.sync.client import connect
+    except ImportError:
+        return []
+    out = []
+    try:
+        with connect("wss://pumpportal.fun/api/data", open_timeout=6, close_timeout=2) as ws:
+            ws.send(json.dumps({"method": "subscribeAccountTrade", "keys": list(wallets)[:150]}))
+            end = _t.time() + seconds
+            while _t.time() < end:
+                try:
+                    msg = ws.recv(timeout=max(0.2, end - _t.time()))
+                except TimeoutError:
+                    break
+                try:
+                    d = json.loads(msg)
+                except ValueError:
+                    continue
+                if d.get("txType") in ("buy", "sell") and d.get("mint") and d.get("traderPublicKey"):
+                    out.append({"wallet": d["traderPublicKey"], "mint": d["mint"], "kind": d["txType"],
+                                "sol": float(d.get("solAmount") or 0)})
+    except Exception:  # noqa: BLE001 — flux optionnel : jamais bloquant
+        return out
+    return out
+
+
 def gecko_trades(pool):
     """Derniers échanges d'un pool : [{wallet, kind(buy/sell), usd, ts}] (gratuit, ~300 échanges)."""
     data = get_json(f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/trades", retries=1)

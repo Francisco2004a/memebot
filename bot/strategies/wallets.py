@@ -73,15 +73,50 @@ def learn(st, cfg, src, cand_pairs, now_ms):
         del done[pool]
 
 
+def listen(st, cfg, src, now_ms, seconds=3):
+    """Flux direct pump.fun (PumpPortal) : mémorise les achats des smart wallets (fenêtre glissante)."""
+    k = _cfg(cfg)
+    fetch = getattr(src, "pumpportal_trades", None)
+    smart = smart_set(st, {**k, "victoires_min": k["victoires_min"]})
+    buys = st.setdefault("wallet_buys", {})
+    now_s = now_ms / 1000
+    for mint in list(buys):  # nettoyage de la fenêtre
+        buys[mint] = {w: t for w, t in buys[mint].items() if now_s - t <= k["fenetre_min"] * 60}
+        if not buys[mint]:
+            del buys[mint]
+    if not k["actif"] or not fetch or not smart:
+        return
+    try:
+        trades = fetch(sorted(smart), seconds)
+    except Exception:  # noqa: BLE001
+        return
+    for t in trades:
+        if t["kind"] == "buy" and t["wallet"] in smart:
+            if t["wallet"] not in buys.get(t["mint"], {}):
+                feed(st, "scout", f"smart wallet {t['wallet'][:4]}… achète {t['mint'][:5]}… ({t['sol']:.2f} SOL)")
+            buys.setdefault(t["mint"], {})[t["wallet"]] = now_s
+
+
+def stream_mints(st):
+    return list((st.get("wallet_buys") or {}).keys())
+
+
 def signals(st, cfg, src, cand_pairs, held, now_ms):
     """Tokens que plusieurs smart wallets viennent d'acheter. Retourne {mint: nb_wallets}."""
     k = _cfg(cfg)
     fetch = getattr(src, "gecko_trades", None)
     smart = smart_set(st, k)
-    if not k["actif"] or not fetch or len(smart) < k["wallets_min"]:
+    if not k["actif"] or len(smart) < k["wallets_min"]:
         return {}
     c = cfg["memecoins"]
     out = {}
+    for mint, ws in (st.get("wallet_buys") or {}).items():  # signaux du flux direct
+        if len(ws) >= k["wallets_min"] and mint in cand_pairs and mint not in held:
+            out[mint] = len(ws)
+            count(st, "copy_signals")
+            feed(st, "scout", f"{len(ws)} smart wallets (direct) achètent {(cand_pairs[mint].get('baseToken') or {}).get('symbol', mint[:6])}")
+    if not fetch:
+        return out
     cands = [(m, p) for m, p in cand_pairs.items()
              if m not in held and _pool(p)
              and float((p.get("liquidity") or {}).get("usd") or 0) >= c["liquidite_min_usd"]]
@@ -93,6 +128,9 @@ def signals(st, cfg, src, cand_pairs, held, now_ms):
         except Exception:  # noqa: BLE001
             continue
         buyers = {t["wallet"] for t in trades if t["kind"] == "buy" and t["ts"] >= since and t["wallet"] in smart}
+        buyers |= set((st.get("wallet_buys") or {}).get(mint, {}))
+        if mint in out:
+            continue
         if len(buyers) >= k["wallets_min"]:
             out[mint] = len(buyers)
             count(st, "copy_signals")

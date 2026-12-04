@@ -426,3 +426,27 @@ class TestLiveMode(unittest.TestCase):
         self.live.process(st, cfg, [self.ev("VENTE", "A", fraction=1.0)])
         self.assertEqual(self.calls[-1][1], self.live.SOL)  # la vente passe même en pause
         os.environ.pop("LIVE_CONFIRM"); os.environ.pop("SOLANA_PRIVATE_KEY")
+
+
+class TestPumpStream(unittest.TestCase):
+    def test_stream_signal(self):
+        from bot.strategies import wallets
+        cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+        st = fresh()
+        st["wallets"] = {"W1": {"wins": 2, "profit": 500, "tokens": []}, "W2": {"wins": 3, "profit": 900, "tokens": []}}
+        now_ms = 1_800_000_000_000
+
+        class Src:
+            def pumpportal_trades(self, ws, seconds):
+                return [{"wallet": "W1", "mint": "M1", "kind": "buy", "sol": 1.0},
+                        {"wallet": "W2", "mint": "M1", "kind": "buy", "sol": 2.0},
+                        {"wallet": "W1", "mint": "M2", "kind": "sell", "sol": 1.0},
+                        {"wallet": "XX", "mint": "M3", "kind": "buy", "sol": 1.0}]
+        wallets.listen(st, cfg, Src(), now_ms)
+        self.assertEqual(set(st["wallet_buys"]), {"M1"})  # ni vente, ni inconnu
+        self.assertEqual(len(st["wallet_buys"]["M1"]), 2)
+        cand = {"M1": {"pairAddress": "P", "baseToken": {"symbol": "TOK"}, "liquidity": {"usd": 80000}, "volume": {"h1": 1}}}
+        sig = wallets.signals(st, cfg, Src(), cand, set(), now_ms)
+        self.assertEqual(sig, {"M1": 2})
+        wallets.listen(st, cfg, type("S", (), {})(), now_ms + 3 * 3600 * 1000)  # fenêtre expirée
+        self.assertEqual(st["wallet_buys"], {})
