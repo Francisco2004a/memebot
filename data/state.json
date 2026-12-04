@@ -27,7 +27,7 @@
      "reason": "dual momentum : rang 1, moyenne 3/6/12 mois +23.9 %, 12 mois +39 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 62.825
+     "last_price": 62.865
     },
     "XLV": {
      "symbol": "XLV",
@@ -43,7 +43,7 @@
      "reason": "dual momentum : rang 2, moyenne 3/6/12 mois +21.5 %, 12 mois +18 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 184.889
+     "last_price": 185.055
     }
    },
    "enabled": true,
@@ -1757,9 +1757,18 @@
   },
   {
    "t": "2026-12-04T19:44:13Z",
-   "total": 941.7561,
+   "total": 941.5601,
    "crypto": 150.0,
-   "actions": 400.9673,
+   "actions": 400.7712,
+   "memecoins": 175.6514,
+   "or": 150.0,
+   "lancements": 65.1374
+  },
+  {
+   "t": "2026-12-04T19:58:21Z",
+   "total": 942.0642,
+   "crypto": 150.0,
+   "actions": 401.2753,
    "memecoins": 175.6514,
    "or": 150.0,
    "lancements": 65.1374
@@ -1825,10 +1834,10 @@
     ]
    ]
   },
-  "or_bar": 1796412600,
+  "or_bar": 1796413500,
   "lancements": {
-   "vus": 298,
-   "refusés": 39,
+   "vus": 315,
+   "refusés": 41,
    "achetés": 24
   },
   "lancements_seen": {
@@ -2129,7 +2138,24 @@
    "13kREbSsfH6RUtVg7rK3dfR9S5nHQUrpYJmw77MYgqgL": 1796414013.3334007,
    "8HUj4KsxBrcqefpPf3KS4wi1fgg5qWpH7mSD7QWzpump": 1796414087.0543008,
    "7BXJ2qUcAsb3THNeDyawS3DLF9p9KTTWeLAMT3gHuXPw": 1796414104.4156353,
-   "2Hagrx2f8wgBjgMCWL2ndhrGMcAFxQJBHbaBEfuLZ1Ub": 1796414139.575736
+   "2Hagrx2f8wgBjgMCWL2ndhrGMcAFxQJBHbaBEfuLZ1Ub": 1796414139.575736,
+   "JDvimiSHviyZP9Dh3oQ3bLDdPdJknYM8yHgQBhpBpump": 1796414319.0899646,
+   "3bKENXBz1xVq4Ru9rT1GpyiGW9Srci9CMHcQ2sS9pump": 1796414336.4691372,
+   "8vkmz4cJKh6WJhZhGvPQ1FGDTU9mqpHJZVeMDMeepump": 1796414371.2218242,
+   "6jd2zZRRbUHgU2FnvpnvtjWk6MQe1N45R5ho5LU1pump": 1796414518.1639957,
+   "FLH7RFZvyihMZ7H2fRxJiCV2yy9wzaX4tHNbMsq6pump": 1796414535.5731423,
+   "8tSABdAFcCVLy1DD22JiT9X1dzfqc7spNtGbkAMepump": 1796414592.0053682,
+   "GyGaNjTbPuV3zj176E1xZoXU1mm6RBrYMdbcCK4Upump": 1796414644.098611,
+   "584s2tb4zheqAa7AHbaFMcwXEEDQh47ipgNLeCFUpump": 1796414713.9151673,
+   "CWCYsvE4aafVpkRdLtFETdKnA9T7fL5oMGCkL4FKpump": 1796414790.2071474,
+   "69BybHTt8gdHKxes3xfrX4XByPS1uvbRkTsg3m9Vpump": 1796414808.6047957,
+   "D6XudaNFLx13D2vHhqYiWBnnW55LYf9SESvbu4N6pump": 1796414825.9378462,
+   "6vDwkamMWcrQxw7tqAnyzJZyqckj49KcgJK7zj9gpump": 1796414843.2741249,
+   "4Wz2knCTw5EGC7ZaGVpSXSgXRPRbj6FAgPjU2W3qpump": 1796414878.3795445,
+   "HBn3HYq5U1hVp6ar2hnNitTXF3rWiCvF3GxAqYKYpump": 1796414913.12546,
+   "Ht3DvMKShs9eXrmW4WbV3GhqSiwywRoXBDJ3e3vNAT9o": 1796414987.2624428,
+   "HyUwo322sdjX6ktq7YqsE73LNGFy37Ms1hBfig2Hpump": 1796415026.4409618,
+   "fXGhqbdiUCXAHFdjfK4p6F9gRwkuACzPewv2kmbpump": 1796415079.6030216
   },
   "lancements_buys": []
  },
@@ -2250,16 +2276,16 @@
   "2026-12-04T17:09:40Z 🔴 VENTE [memecoins] 9CrNpJLFyfGqPpSdaHde7drhredCd1x37PXtemvrpump 16092 @ 0.000173133 P&L -0.80$ (-22.3 %) — stop-loss touché (-21 %)"
  ],
  "last_prices": {
-  "crypto:BTC": 48983.7,
-  "crypto:ETH": 1551.18,
-  "crypto:SOL": 62.44,
-  "crypto:XRP": 0.77731,
-  "crypto:ADA": 0.13515,
-  "crypto:AVAX": 5.969,
-  "crypto:LINK": 8.26362,
-  "crypto:DOT": 0.5783,
-  "crypto:LTC": 38.17,
-  "crypto:DOGE": 0.0542136,
+  "crypto:BTC": 48213.1,
+  "crypto:ETH": 1532.74,
+  "crypto:SOL": 61.56,
+  "crypto:XRP": 0.76946,
+  "crypto:ADA": 0.133772,
+  "crypto:AVAX": 5.889,
+  "crypto:LINK": 8.15491,
+  "crypto:DOT": 0.5708,
+  "crypto:LTC": 37.62,
+  "crypto:DOGE": 0.0534737,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -2273,8 +2299,8 @@
   "actions:EWJ": 91.29,
   "actions:XLK": 165.1,
   "actions:XLF": 56.335,
-  "actions:XLE": 62.825,
-  "actions:XLV": 184.889,
+  "actions:XLE": 62.865,
+  "actions:XLV": 185.055,
   "actions:XLI": 171.54,
   "actions:XLY": 120.45,
   "actions:XLP": 91.405,
@@ -2294,7 +2320,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3755.83,
+  "or:XAU": 3757.15,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,
@@ -2322,7 +2348,7 @@
   "lancements:Bbg2FhcDyWadMKMzTKJcASfYXjoMeSdZsEb8rgpvpump": 1.9383138686708357e-06,
   "lancements:DL5ArTF4A4oMgXS2H5BQn8PBJGvUGeVy3gCjxKz5pump": 1.8643804298125286e-06
  },
- "last_daily_report": "2026-12-03",
+ "last_daily_report": "2026-12-04",
  "tg_commands_set": true,
  "tg_offset": 128273125,
  "meme_shadow": [
