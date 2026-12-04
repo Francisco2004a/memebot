@@ -1084,6 +1084,13 @@
    "crypto": 400.0,
    "actions": 398.3102,
    "memecoins": 172.7483
+  },
+  {
+   "t": "2026-12-04T14:18:40Z",
+   "total": 971.0585,
+   "crypto": 400.0,
+   "actions": 398.3102,
+   "memecoins": 172.7483
   }
  ],
  "day": {
@@ -1099,7 +1106,7 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T14:16:20Z",
+   "t": "2026-12-04T14:31:31Z",
    "scannés": 72,
    "filtrés": 0
   },
@@ -1207,16 +1214,16 @@
   "2026-12-04T13:39:27Z 🔴 VENTE [memecoins] HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump 9586.99 @ 0.000281733 P&L -0.82$ (-23.4 %) — stop-loss touché (-22 %)"
  ],
  "last_prices": {
-  "crypto:BTC": 51909.3,
-  "crypto:ETH": 1579.44,
-  "crypto:SOL": 65.47,
-  "crypto:XRP": 0.82439,
-  "crypto:ADA": 0.139592,
-  "crypto:AVAX": 6.11,
-  "crypto:LINK": 8.5222,
-  "crypto:DOT": 0.6004,
-  "crypto:LTC": 39.33,
-  "crypto:DOGE": 0.0561383,
+  "crypto:BTC": 51706.5,
+  "crypto:ETH": 1585.24,
+  "crypto:SOL": 65.6,
+  "crypto:XRP": 0.82241,
+  "crypto:ADA": 0.139167,
+  "crypto:AVAX": 6.104,
+  "crypto:LINK": 8.51341,
+  "crypto:DOT": 0.5966,
+  "crypto:LTC": 39.32,
+  "crypto:DOGE": 0.056163,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -1261,7 +1268,8 @@
    "name": "$QI",
    "t": 1796308053360,
    "price": 0.0003755,
-   "decision": "acheté"
+   "decision": "acheté",
+   "change_24h": -0.8747536617842876
   },
   {
    "mint": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
@@ -1555,223 +1563,20 @@
   "AcJGJWfyVyWMkqhfCvUdsryUq7BmJFo8Nrv8YJgbbqHd": 1796391902616,
   "3NU5kQEGsaoqWGE9my7HSsYgf5D7yQySniXZ1Y9QdhAW": 1796392622896,
   "GSptHrmt2UXZA8UxxwfVWDjBNo7VKkCTueSyU2n2yNaW": 1796393173018,
-  "FRnWrxc6u4qsLADPEuGoGu7kpsG4vGoXLjSCowpX2xzm": 1796393410519
+  "FRnWrxc6u4qsLADPEuGoGu7kpsG4vGoXLjSCowpX2xzm": 1796393410519,
+  "JChwJRhaaew9x8gAZvEQanae8Yh9oBuJxrrNp7gHZJ7a": 1796393884582,
+  "8Woyw6LaZL5xw2KjT7GWY6D5eXcgtexVV6WBHKBJCFRs": 1796394505306
  },
  "funnel": {
   "wallets": 23,
-  "scout": 53872,
-  "filter": 53861,
+  "scout": 54860,
+  "filter": 54849,
   "analyst": 3,
   "sniper": 8,
   "guard": 8,
-  "copy_signals": 281
+  "copy_signals": 307
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-04T13:37:50Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent QI"
-  },
-  {
-   "t": "2026-12-04T13:37:58Z",
-   "agent": "scout",
-   "text": "44 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:39:05Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:39:06Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:39:16Z",
-   "agent": "scout",
-   "text": "74 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:39:27Z",
-   "agent": "guard",
-   "text": "$Suzy sorti : stop-loss touché (-22 %)"
-  },
-  {
-   "t": "2026-12-04T13:40:27Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:40:37Z",
-   "agent": "scout",
-   "text": "74 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:40:51Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:41:02Z",
-   "agent": "scout",
-   "text": "55 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:42:11Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:42:23Z",
-   "agent": "scout",
-   "text": "75 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:43:39Z",
-   "agent": "scout",
-   "text": "71 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:44:00Z",
-   "agent": "scout",
-   "text": "49 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:45:04Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:45:16Z",
-   "agent": "scout",
-   "text": "74 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:46:25Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:46:35Z",
-   "agent": "scout",
-   "text": "77 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:46:51Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:47:01Z",
-   "agent": "scout",
-   "text": "56 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:48:05Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:48:06Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:48:16Z",
-   "agent": "scout",
-   "text": "75 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:49:34Z",
-   "agent": "scout",
-   "text": "72 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:49:49Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:50:01Z",
-   "agent": "scout",
-   "text": "55 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:51:05Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:51:05Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:51:15Z",
-   "agent": "scout",
-   "text": "74 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:52:33Z",
-   "agent": "scout",
-   "text": "75 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:53:02Z",
-   "agent": "scout",
-   "text": "55 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:54:06Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:54:06Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:54:17Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:55:26Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:55:36Z",
-   "agent": "scout",
-   "text": "75 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:55:50Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T13:56:00Z",
-   "agent": "scout",
-   "text": "56 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:57:04Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T13:57:16Z",
-   "agent": "scout",
-   "text": "77 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:58:25Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
   {
    "t": "2026-12-04T13:58:37Z",
    "agent": "scout",
@@ -1964,6 +1769,211 @@
   },
   {
    "t": "2026-12-04T14:16:36Z",
+   "agent": "scout",
+   "text": "72 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:16:50Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:17:02Z",
+   "agent": "scout",
+   "text": "54 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:18:07Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ZEC"
+  },
+  {
+   "t": "2026-12-04T14:18:07Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:18:19Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:19:25Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:19:38Z",
+   "agent": "scout",
+   "text": "72 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:19:49Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ZEC"
+  },
+  {
+   "t": "2026-12-04T14:20:03Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent TRUMP"
+  },
+  {
+   "t": "2026-12-04T14:20:03Z",
+   "agent": "scout",
+   "text": "55 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:21:07Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ZEC"
+  },
+  {
+   "t": "2026-12-04T14:21:08Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:21:08Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:21:18Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:22:26Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:22:36Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:23:08Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ZEC"
+  },
+  {
+   "t": "2026-12-04T14:23:08Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:23:16Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent QI"
+  },
+  {
+   "t": "2026-12-04T14:23:18Z",
+   "agent": "scout",
+   "text": "55 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:24:23Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ZEC"
+  },
+  {
+   "t": "2026-12-04T14:24:23Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:24:36Z",
+   "agent": "scout",
+   "text": "73 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:25:41Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ZEC"
+  },
+  {
+   "t": "2026-12-04T14:25:41Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:25:51Z",
+   "agent": "scout",
+   "text": "73 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:26:01Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent QI"
+  },
+  {
+   "t": "2026-12-04T14:26:05Z",
+   "agent": "scout",
+   "text": "43 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:27:12Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ZEC"
+  },
+  {
+   "t": "2026-12-04T14:27:12Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:27:13Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:27:23Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:28:37Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent USELESS"
+  },
+  {
+   "t": "2026-12-04T14:28:41Z",
+   "agent": "scout",
+   "text": "70 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:29:01Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:29:11Z",
+   "agent": "scout",
+   "text": "53 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:30:18Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:30:18Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:30:29Z",
+   "agent": "scout",
+   "text": "72 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:31:38Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:31:48Z",
    "agent": "scout",
    "text": "72 tokens scannés, 0 passent le Filter"
   }
