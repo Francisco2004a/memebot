@@ -66,12 +66,18 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
     ctx = {"st": st, "cfg": cfg, "broker": broker, "prices": prices, "src": src,
            "buys_allowed": buys_allowed}
     ctx.update(ctx_extra or {})
+    only = ctx.get("only")
     for name, module in STRATEGIES.items():
+        if only and name not in only:
+            continue
         try:
             module.run(ctx)
         except Exception as e:  # noqa: BLE001 — une stratégie qui plante ne bloque pas les autres
             log(st, f"[{name}] ERREUR : {e}")
             traceback.print_exc()
+
+    from . import live
+    live.process(st, cfg, broker.events, tg)  # mode réel (désactivé par défaut)
 
     # coupe-circuits après les mouvements de prix de ce passage
     was_paused = st["paused"]
@@ -109,11 +115,22 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--action", default="run", choices=["run", "resume", "reset", "test"])
+    ap.add_argument("--burst", type=int, default=0,
+                    help="secondes : après un passage complet, surveille les positions memecoins toutes les 10 s "
+                         "(stops réactifs) et scanne de nouveaux tokens toutes les 60 s")
     args = ap.parse_args()
     cfg = load_config()
     st = state.load(cfg)
     st, prices, buys_allowed, reason = run_once(cfg, st, action=args.action)
     state.save(st)
+    if args.burst:
+        import time
+        t_end, k = time.time() + args.burst, 1
+        while time.time() + 12 < t_end:
+            time.sleep(10)
+            st, prices, buys_allowed, reason = run_once(cfg, st, ctx_extra={"only": ["memecoins"], "scan": k % 6 == 0})
+            state.save(st)
+            k += 1
     md, svg = report.build(st, cfg, prices, buys_allowed, reason)
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(md)

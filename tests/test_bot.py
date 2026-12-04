@@ -364,3 +364,65 @@ class TestCopyWallets(unittest.TestCase):
         self.assertIn("Copy funnel", html)
         self.assertIn("40 tokens", html)
         self.assertNotIn("<b>TEST", html)  # échappé
+
+
+class TestLiveMode(unittest.TestCase):
+    def setUp(self):
+        import os
+        from bot import live
+        self.live, self.calls = live, []
+        self.cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+        for k in ("LIVE_CONFIRM", "SOLANA_PRIVATE_KEY"):
+            os.environ.pop(k, None)
+        live.swap = lambda c, i, o, a: self.calls.append((i, o, a)) or "SIG"
+        live.sol_price_usd = lambda: 100.0
+        live.owner_address = lambda: "OWNER"
+        live.token_balance_raw = lambda c, o, m: 1000
+
+    def ev(self, kind, mint="MINT", **kw):
+        return dict({"kind": kind, "market": "memecoins", "symbol": mint, "name": "TOK"}, **kw)
+
+    def test_off_by_default_and_needs_every_switch(self):
+        import os
+        st = fresh()
+        self.live.process(st, self.cfg, [self.ev("ACHAT")])
+        self.assertEqual(self.calls, [])  # live.actif = false
+        cfg = dict(self.cfg, live={"actif": True, "dry_run": False})
+        self.live.process(st, cfg, [self.ev("ACHAT")])
+        self.assertEqual(self.calls, [])  # pas de secrets -> pas armé
+        os.environ["LIVE_CONFIRM"], os.environ["SOLANA_PRIVATE_KEY"] = "OUI", "x"
+        cfg = dict(self.cfg, live={"actif": True, "dry_run": True})
+        self.live.process(st, cfg, [self.ev("ACHAT")])
+        self.assertEqual(self.calls, [])  # dry_run -> aucun ordre
+        os.environ.pop("LIVE_CONFIRM")
+
+    def test_real_orders_cap_and_sell(self):
+        import os
+        os.environ["LIVE_CONFIRM"], os.environ["SOLANA_PRIVATE_KEY"] = "OUI", "x"
+        st = fresh()
+        cfg = dict(self.cfg, live={"actif": True, "dry_run": False, "plafond_total_usd": 12, "mise_usd": 5})
+        for m in ("A", "B", "C", "D"):
+            self.live.process(st, cfg, [self.ev("ACHAT", m)])
+        buys = [c for c in self.calls if c[0] == self.live.SOL]
+        self.assertEqual(len(buys), 3)  # 5 + 5 + 2 = 12 $ ; le 4e dépasse le plafond
+        self.assertLessEqual(self.live.engaged(st), 12.0001)
+        self.live.process(st, cfg, [self.ev("VENTE", "A", partial=True, fraction=0.5)])
+        self.assertEqual(self.calls[-1], ("A", self.live.SOL, 500))  # moitié du solde on-chain
+        self.live.process(st, cfg, [self.ev("VENTE", "A", fraction=1.0)])
+        self.assertNotIn("A", st["live"]["engaged"])
+        os.environ.pop("LIVE_CONFIRM"); os.environ.pop("SOLANA_PRIVATE_KEY")
+
+    def test_no_buy_when_paused_but_sell_allowed(self):
+        import os
+        os.environ["LIVE_CONFIRM"], os.environ["SOLANA_PRIVATE_KEY"] = "OUI", "x"
+        st = fresh()
+        cfg = dict(self.cfg, live={"actif": True, "dry_run": False})
+        st["paused"] = True
+        self.live.process(st, cfg, [self.ev("ACHAT", "A")])
+        self.assertEqual(self.calls, [])
+        st["paused"] = False
+        self.live.process(st, cfg, [self.ev("ACHAT", "A")])
+        st["paused"] = True
+        self.live.process(st, cfg, [self.ev("VENTE", "A", fraction=1.0)])
+        self.assertEqual(self.calls[-1][1], self.live.SOL)  # la vente passe même en pause
+        os.environ.pop("LIVE_CONFIRM"); os.environ.pop("SOLANA_PRIVATE_KEY")

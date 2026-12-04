@@ -77,6 +77,6 @@ class PaperBroker:
                                 "price": fill, "entry": trade["entry"], "stop": pos.get("stop"),
                                 "pnl": pnl, "pnl_pct": trade["pnl_pct"], "reason": reason,
                                 "reason_in": trade["reason_in"], "partial": trade["partial"],
-                                "opened": trade["opened"], "chart": chart,
+                                "opened": trade["opened"], "chart": chart, "fraction": fraction,
                                 "pair_url": pos.get("pair_url", "")})
         return trade

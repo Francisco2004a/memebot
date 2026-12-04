@@ -3,7 +3,7 @@
 #  Tout se règle ici. Aucun chiffre n'est codé en dur ailleurs.
 # ============================================================
 
-mode: paper            # paper = argent fictif. Le mode réel n'existe pas dans cette version.
+mode: paper            # paper = argent fictif (référence). Le mode réel est un module séparé, ÉTEINT : voir « live » en bas.
 capital_depart: 1000   # capital fictif total en USD
 devise: USD
 
@@ -117,3 +117,14 @@ memecoins:
 telegram:
   actif: true                  # ignoré si les secrets ne sont pas définis
   rapport_quotidien_heure_utc: 20
+
+# ---------------- MODE RÉEL (ÉTEINT) ----------------
+# Pour que de l'argent réel bouge il faut TOUT : actif: true + dry_run: false ici,
+# ET les secrets GitHub LIVE_CONFIRM=OUI et SOLANA_PRIVATE_KEY (portefeuille Phantom dédié, jamais le principal).
+live:
+  actif: false
+  dry_run: true                # true = journal seulement, aucun ordre envoyé
+  plafond_total_usd: 50        # jamais plus de 50 $ engagés en même temps
+  mise_usd: 5                  # montant réel par achat
+  slippage_bps: 500
+  priority_fee_lamports: 150000

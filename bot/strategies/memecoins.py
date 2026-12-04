@@ -150,6 +150,8 @@ def run(ctx):
             count(st, "guard")
             feed(st, "guard", f"{pos['name']} sorti : {reason}")
 
+    if ctx.get("scan", True) is False:  # passage rapide : on ne fait que surveiller les positions
+        return
     shadow_resolve(st, src, now_ms)
 
     # ---- recherche d'entrées ----

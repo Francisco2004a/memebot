@@ -33,6 +33,8 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LIVE_CONFIRM: ${{ secrets.LIVE_CONFIRM }}
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
         run: |
           git config user.name "memebot"
           git config user.email "memebot@users.noreply.github.com"
@@ -41,7 +43,7 @@ jobs:
           while [ "$(date +%s)" -lt "$end" ]; do
             start=$(date +%s)
             i=$((i+1))
-            timeout 300 python -m bot.main --action run || echo "passage en erreur, on continue"
+            timeout 400 python -m bot.main --action run --burst 150 || echo "passage en erreur, on continue"
             git add -A data docs README.md equity.svg
             # sauvegarde dans Git toutes les 5 passages (15 min) ou dès qu'un trade a eu lieu
             if [ $((i % 5)) -eq 1 ] || git diff --cached --unified=0 data/state.json | grep -qE '^\+.*(ACHAT|VENTE)'; then
