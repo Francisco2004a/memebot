@@ -27,7 +27,7 @@
      "reason": "dual momentum : rang 1, moyenne 3/6/12 mois +23.9 %, 12 mois +39 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 62.805
+     "last_price": 62.655
     },
     "XLV": {
      "symbol": "XLV",
@@ -38,12 +38,12 @@
      "fees": 0.19960039960039963,
      "stop": 136.95,
      "initial_stop": 136.95,
-     "highest": 182.69129999999998,
+     "highest": 185.72,
      "opened": "2026-12-03T15:12:36Z",
      "reason": "dual momentum : rang 2, moyenne 3/6/12 mois +21.5 %, 12 mois +18 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 182.515
+     "last_price": 185.55
     }
    },
    "enabled": true,
@@ -1087,9 +1087,23 @@
   },
   {
    "t": "2026-12-04T14:18:40Z",
-   "total": 971.0585,
+   "total": 973.914,
    "crypto": 400.0,
-   "actions": 398.3102,
+   "actions": 401.1657,
+   "memecoins": 172.7483
+  },
+  {
+   "t": "2026-12-04T14:32:42Z",
+   "total": 973.8994,
+   "crypto": 400.0,
+   "actions": 401.1511,
+   "memecoins": 172.7483
+  },
+  {
+   "t": "2026-12-04T14:46:45Z",
+   "total": 973.8994,
+   "crypto": 400.0,
+   "actions": 401.1511,
    "memecoins": 172.7483
   }
  ],
@@ -1106,8 +1120,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T14:31:31Z",
-   "scannés": 72,
+   "t": "2026-12-04T14:46:31Z",
+   "scannés": 69,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -1214,16 +1228,16 @@
   "2026-12-04T13:39:27Z 🔴 VENTE [memecoins] HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump 9586.99 @ 0.000281733 P&L -0.82$ (-23.4 %) — stop-loss touché (-22 %)"
  ],
  "last_prices": {
-  "crypto:BTC": 51706.5,
-  "crypto:ETH": 1585.24,
-  "crypto:SOL": 65.6,
-  "crypto:XRP": 0.82241,
-  "crypto:ADA": 0.139167,
-  "crypto:AVAX": 6.104,
-  "crypto:LINK": 8.51341,
-  "crypto:DOT": 0.5966,
-  "crypto:LTC": 39.32,
-  "crypto:DOGE": 0.056163,
+  "crypto:BTC": 51381.4,
+  "crypto:ETH": 1570.53,
+  "crypto:SOL": 65.08,
+  "crypto:XRP": 0.8155,
+  "crypto:ADA": 0.138356,
+  "crypto:AVAX": 6.055,
+  "crypto:LINK": 8.44253,
+  "crypto:DOT": 0.5936,
+  "crypto:LTC": 39.06,
+  "crypto:DOGE": 0.0558547,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -1237,8 +1251,8 @@
   "actions:EWJ": 91.29,
   "actions:XLK": 165.1,
   "actions:XLF": 56.335,
-  "actions:XLE": 62.805,
-  "actions:XLV": 182.515,
+  "actions:XLE": 62.655,
+  "actions:XLV": 185.55,
   "actions:XLI": 171.54,
   "actions:XLY": 120.45,
   "actions:XLP": 91.405,
@@ -1565,168 +1579,19 @@
   "GSptHrmt2UXZA8UxxwfVWDjBNo7VKkCTueSyU2n2yNaW": 1796393173018,
   "FRnWrxc6u4qsLADPEuGoGu7kpsG4vGoXLjSCowpX2xzm": 1796393410519,
   "JChwJRhaaew9x8gAZvEQanae8Yh9oBuJxrrNp7gHZJ7a": 1796393884582,
-  "8Woyw6LaZL5xw2KjT7GWY6D5eXcgtexVV6WBHKBJCFRs": 1796394505306
+  "8Woyw6LaZL5xw2KjT7GWY6D5eXcgtexVV6WBHKBJCFRs": 1796394505306,
+  "9PnyxToAb2aynotcrYaZQbebuXBDPBBG2HPp1vQDaqrm": 1796395515540
  },
  "funnel": {
   "wallets": 23,
-  "scout": 54860,
-  "filter": 54849,
+  "scout": 55833,
+  "filter": 55822,
   "analyst": 3,
   "sniper": 8,
   "guard": 8,
-  "copy_signals": 307
+  "copy_signals": 322
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-04T13:58:37Z",
-   "agent": "scout",
-   "text": "77 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T13:59:02Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent QI"
-  },
-  {
-   "t": "2026-12-04T13:59:02Z",
-   "agent": "scout",
-   "text": "56 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:00:06Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:00:06Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T14:00:16Z",
-   "agent": "scout",
-   "text": "73 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:01:25Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T14:01:35Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:01:49Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:02:02Z",
-   "agent": "scout",
-   "text": "55 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:03:07Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:03:07Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T14:03:18Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:04:25Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:04:37Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:04:50Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:05:02Z",
-   "agent": "scout",
-   "text": "57 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:06:15Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:06:27Z",
-   "agent": "scout",
-   "text": "75 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:07:45Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:07:55Z",
-   "agent": "scout",
-   "text": "71 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:08:59Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:08:59Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T14:09:02Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent USELESS"
-  },
-  {
-   "t": "2026-12-04T14:09:08Z",
-   "agent": "scout",
-   "text": "74 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:10:13Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:10:26Z",
-   "agent": "scout",
-   "text": "74 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:11:00Z",
-   "agent": "scout",
-   "text": "43 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T14:12:05Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent Pois"
-  },
-  {
-   "t": "2026-12-04T14:12:15Z",
-   "agent": "scout",
-   "text": "72 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-04T14:13:33Z",
    "agent": "scout",
@@ -1976,6 +1841,156 @@
    "t": "2026-12-04T14:31:48Z",
    "agent": "scout",
    "text": "72 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:32:01Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:32:11Z",
+   "agent": "scout",
+   "text": "52 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:33:16Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:33:16Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:33:26Z",
+   "agent": "scout",
+   "text": "71 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:34:43Z",
+   "agent": "scout",
+   "text": "71 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:35:01Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:35:12Z",
+   "agent": "scout",
+   "text": "53 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:36:16Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:36:16Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent TRUMP"
+  },
+  {
+   "t": "2026-12-04T14:36:26Z",
+   "agent": "scout",
+   "text": "72 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:37:45Z",
+   "agent": "scout",
+   "text": "72 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:38:01Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:38:11Z",
+   "agent": "scout",
+   "text": "55 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:39:15Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:39:15Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:39:26Z",
+   "agent": "scout",
+   "text": "70 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:40:38Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent QI"
+  },
+  {
+   "t": "2026-12-04T14:40:42Z",
+   "agent": "scout",
+   "text": "70 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:41:01Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:41:11Z",
+   "agent": "scout",
+   "text": "52 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:42:15Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T14:42:26Z",
+   "agent": "scout",
+   "text": "71 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:43:38Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent QI"
+  },
+  {
+   "t": "2026-12-04T14:43:42Z",
+   "agent": "scout",
+   "text": "71 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:44:03Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:44:13Z",
+   "agent": "scout",
+   "text": "52 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:45:29Z",
+   "agent": "scout",
+   "text": "72 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T14:46:37Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T14:46:45Z",
+   "agent": "scout",
+   "text": "69 tokens scannés, 0 passent le Filter"
   }
  ],
  "error_streak": {
@@ -1985,7 +2000,7 @@
  },
  "wallet_buys": {},
  "climate": {
-  "t": "2026-12-04T14:13:44Z",
+  "t": "2026-12-04T14:43:54Z",
   "fng": 6,
   "sol_vs_ema20": -0.06824333925633164,
   "mult": 0.42,
