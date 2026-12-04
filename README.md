@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-04T02:00:24Z (UTC)_
+_Mis à jour automatiquement : 2026-12-04T02:15:24Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -54,9 +54,9 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
-_Premières mesures 24 h après les premiers tokens vérifiés (5 en attente)._
+_Premières mesures 24 h après les premiers tokens vérifiés (6 en attente)._
 
-_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
@@ -79,6 +79,7 @@ _Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de march
 2026-12-03T21:13:01Z 🟢 ACHAT [memecoins] FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump 29924.5 @ 0.000302667 (≈9.06$, stop 0.00023968) — $Qlaudia : liq 38k$, âge 2 h, volume 1h 80k$ (1.3x), achats/ventes 4.8, 1h +58 %, aller-retour Jupiter −2.4 %
 2026-12-03T21:43:00Z 🔴 VENTE [memecoins] FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump 29924.5 @ 1.33448e-06 P&L -9.04$ (-99.6 %) — stop-loss touché (-100 %)
 2026-12-04T01:20:19Z [memecoins] Schrodinger refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-04T02:09:59Z [memecoins] Jordglob refusé : LP verrouillée 63 %
 ```
 
 ---

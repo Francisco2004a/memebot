@@ -550,6 +550,13 @@
    "crypto": 400.0,
    "actions": 398.3102,
    "memecoins": 179.2285
+  },
+  {
+   "t": "2026-12-04T02:03:02Z",
+   "total": 977.5388,
+   "crypto": 400.0,
+   "actions": 398.3102,
+   "memecoins": 179.2285
   }
  ],
  "day": {
@@ -565,8 +572,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T02:00:03Z",
-   "scannés": 73,
+   "t": "2026-12-04T02:15:03Z",
+   "scannés": 77,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -619,7 +626,8 @@
   "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 1796309854132,
   "7y1ug8Sroy5pjCw1mLcAKDZ1CY38FKFf4Cfp8rjDpump": 1796314356823,
   "FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump": 1796332380590,
-  "Cp9o8xDDTDo83vQH27vGHj2vLbv66TGz6EpSUvZtpump": 1796347215959
+  "Cp9o8xDDTDo83vQH27vGHj2vLbv66TGz6EpSUvZtpump": 1796347215959,
+  "AwkjRLtSeoJ3mjdxATSpkG2z9oW4JP9L9dheqTp2pump": 1796350199001
  },
  "log": [
   "2026-12-03T09:27:39Z 🟢 ACHAT [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00028671 (≈9.62$, stop 0.00022704) — $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %",
@@ -640,19 +648,20 @@
   "2026-12-03T16:27:34Z 🔴 VENTE [memecoins] 7y1ug8Sroy5pjCw1mLcAKDZ1CY38FKFf4Cfp8rjDpump 42379.4 @ 0.000133916 P&L -3.65$ (-39.2 %) — stop-loss touché (-38 %)",
   "2026-12-03T21:13:01Z 🟢 ACHAT [memecoins] FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump 29924.5 @ 0.000302667 (≈9.06$, stop 0.00023968) — $Qlaudia : liq 38k$, âge 2 h, volume 1h 80k$ (1.3x), achats/ventes 4.8, 1h +58 %, aller-retour Jupiter −2.4 %",
   "2026-12-03T21:43:00Z 🔴 VENTE [memecoins] FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump 29924.5 @ 1.33448e-06 P&L -9.04$ (-99.6 %) — stop-loss touché (-100 %)",
-  "2026-12-04T01:20:19Z [memecoins] Schrodinger refusé : RugCheck danger : Creator history of rugged tokens"
+  "2026-12-04T01:20:19Z [memecoins] Schrodinger refusé : RugCheck danger : Creator history of rugged tokens",
+  "2026-12-04T02:09:59Z [memecoins] Jordglob refusé : LP verrouillée 63 %"
  ],
  "last_prices": {
-  "crypto:BTC": 52693.9,
-  "crypto:ETH": 1604.27,
-  "crypto:SOL": 68.78,
-  "crypto:XRP": 0.85674,
-  "crypto:ADA": 0.142231,
-  "crypto:AVAX": 6.242,
-  "crypto:LINK": 8.6615,
-  "crypto:DOT": 0.6337,
-  "crypto:LTC": 40.29,
-  "crypto:DOGE": 0.056976,
+  "crypto:BTC": 52290.3,
+  "crypto:ETH": 1597.99,
+  "crypto:SOL": 68.5,
+  "crypto:XRP": 0.85357,
+  "crypto:ADA": 0.141335,
+  "crypto:AVAX": 6.205,
+  "crypto:LINK": 8.62748,
+  "crypto:DOT": 0.6282,
+  "crypto:LTC": 40.06,
+  "crypto:DOGE": 0.0566445,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -718,6 +727,13 @@
    "t": 1796347215959,
    "price": 0.0002387,
    "decision": "refusé (sécurité RugCheck)"
+  },
+  {
+   "mint": "AwkjRLtSeoJ3mjdxATSpkG2z9oW4JP9L9dheqTp2pump",
+   "name": "$Jordglob",
+   "t": 1796350199001,
+   "price": 0.0003003,
+   "decision": "refusé (sécurité RugCheck)"
   }
  ],
  "wallets": {
@@ -744,13 +760,14 @@
   "8P3j8nWHiiHN1dNM1fj4qEzET9WbjXDHDgN6z6qnWvEP": 1796347215959,
   "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8": 1796347215959,
   "AqqQuXtFzNHrJ8vWfemRipANptDvviB42C3gf3nR3z9J": 1796347215959,
-  "EsghL3sRhB8GjgjPV2Jv5hfmYjY5VskBR6s9Kf1pkLmR": 1796347803756
+  "EsghL3sRhB8GjgjPV2Jv5hfmYjY5VskBR6s9Kf1pkLmR": 1796347803756,
+  "5iDjeEDMzvwVXczoQjx8MLE1JT99ZSrkAL4HYYuKpZnr": 1796350261701
  },
  "funnel": {
   "wallets": 3,
-  "scout": 2662,
-  "filter": 2661,
-  "analyst": 1
+  "scout": 3824,
+  "filter": 3822,
+  "analyst": 2
  },
  "funnel_feed": [
   {
@@ -942,6 +959,86 @@
    "t": "2026-12-04T02:00:03Z",
    "agent": "scout",
    "text": "73 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:00:58Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:02:00Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:03:02Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:03:59Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:05:01Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:06:03Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:06:58Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:08:01Z",
+   "agent": "scout",
+   "text": "75 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:09:03Z",
+   "agent": "scout",
+   "text": "79 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:09:59Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 1 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:09:59Z",
+   "agent": "analyst",
+   "text": "Jordglob refusé : LP verrouillée 63 %"
+  },
+  {
+   "t": "2026-12-04T02:11:02Z",
+   "agent": "scout",
+   "text": "79 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:12:04Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:12:58Z",
+   "agent": "scout",
+   "text": "79 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:14:01Z",
+   "agent": "scout",
+   "text": "79 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T02:15:04Z",
+   "agent": "scout",
+   "text": "77 tokens scannés, 0 passent le Filter"
   }
  ]
 }
