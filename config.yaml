@@ -103,6 +103,13 @@ memecoins:
   time_stop_heures: 24         # sortie après 24 h si la position fait moins de +10 %
   time_stop_gain_min_pct: 10
   sortie_chute_liquidite_pct: 30
+  copie:                       # copie de portefeuilles rentables (smart wallets), en argent fictif
+    actif: true
+    wallets_min: 2             # nb de smart wallets qui achètent le même token pour déclencher un signal
+    fenetre_min: 45            # ... dans les 45 dernières minutes
+    apprentissage_pools: 5     # tokens étudiés par passage pour repérer les portefeuilles gagnants
+    profit_min_usd: 200        # bénéfice minimum mesuré pour compter une victoire
+    victoires_min: 2           # victoires sur des tokens différents pour devenir « smart »
   pause_rachat_jours: 7        # on ne rachète pas le même token avant 7 jours
 
 # ---------------- NOTIFICATIONS (optionnel, gratuit) ----------------

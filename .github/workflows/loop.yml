@@ -1,7 +1,7 @@
 name: Bot en continu
 
 # GitHub ne déclenche pas le cron de façon fiable : ce workflow tourne en boucle (un passage
-# toutes les 15 min pendant ~5 h 40), puis se relance lui-même. Dépôt public = minutes gratuites.
+# toutes les 3 min pendant ~5 h 40), puis se relance lui-même. Dépôt public = minutes gratuites.
 on:
   workflow_dispatch:
   schedule:
@@ -29,7 +29,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Boucle de passages (toutes les 15 min)
+      - name: Boucle de passages (toutes les 3 min)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -37,18 +37,28 @@ jobs:
           git config user.name "memebot"
           git config user.email "memebot@users.noreply.github.com"
           end=$(( $(date +%s) + 20400 ))   # 5 h 40
+          i=0
           while [ "$(date +%s)" -lt "$end" ]; do
             start=$(date +%s)
-            git pull --rebase --autostash -X theirs -q || true
+            i=$((i+1))
             timeout 300 python -m bot.main --action run || echo "passage en erreur, on continue"
             git add -A data docs README.md equity.svg
-            if ! git diff --cached --quiet; then
+            # sauvegarde dans Git toutes les 5 passages (15 min) ou dès qu'un trade a eu lieu
+            if [ $((i % 5)) -eq 1 ] || git diff --cached --unified=0 data/state.json | grep -qE '^\+.*(ACHAT|VENTE)'; then
+              save=1; else save=0; fi
+            if [ "$save" -eq 1 ] && ! git diff --cached --quiet; then
               git commit -q -m "bot: passage $(date -u +%Y-%m-%dT%H:%MZ)"
-              for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
+              for n in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
             fi
-            wait=$(( 900 - ( $(date +%s) - start ) ))
+            wait=$(( 180 - ( $(date +%s) - start ) ))
             [ "$wait" -gt 0 ] && sleep "$wait"
           done
+          # sauvegarde finale avant de rendre la main
+          git add -A data docs README.md equity.svg
+          if ! git diff --cached --quiet; then
+            git commit -q -m "bot: passage final $(date -u +%Y-%m-%dT%H:%MZ)"
+            for n in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
+          fi
 
       - name: Relance de la boucle suivante
         if: always()

@@ -66,7 +66,41 @@ def dex_candidates():
                         mints.append(item["tokenAddress"])
         except SourceError:
             continue
+    for m in gecko_pool_mints():  # sources supplémentaires : tendances et nouveaux pools
+        if m not in mints:
+            mints.append(m)
     return mints
+
+
+def gecko_pool_mints():
+    """Tokens des pools Solana « tendance » et « nouveaux » (GeckoTerminal, gratuit, sans clé)."""
+    out = []
+    for kind in ("trending_pools", "new_pools"):
+        try:
+            data = get_json(f"https://api.geckoterminal.com/api/v2/networks/solana/{kind}", retries=1)
+        except SourceError:
+            continue
+        for pool in (data or {}).get("data") or []:
+            tid = (((pool.get("relationships") or {}).get("base_token") or {}).get("data") or {}).get("id", "")
+            if tid.startswith("solana_") and tid[7:] not in out:
+                out.append(tid[7:])
+    return out
+
+
+def gecko_trades(pool):
+    """Derniers échanges d'un pool : [{wallet, kind(buy/sell), usd, ts}] (gratuit, ~300 échanges)."""
+    data = get_json(f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/trades", retries=1)
+    out = []
+    for t in (data or {}).get("data") or []:
+        a = t.get("attributes") or {}
+        try:
+            ts = int(__import__("datetime").datetime.fromisoformat(
+                a["block_timestamp"].replace("Z", "+00:00")).timestamp())
+            out.append({"wallet": a["tx_from_address"], "kind": a["kind"],
+                        "usd": float(a.get("volume_in_usd") or 0), "ts": ts})
+        except (KeyError, ValueError, TypeError):
+            continue
+    return out
 
 
 def dex_best_pairs(mints):

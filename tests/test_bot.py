@@ -319,3 +319,48 @@ class TestTsmomAndShadow(unittest.TestCase):
         self.assertEqual(pending, 0)
         self.assertAlmostEqual(g["acheté"]["mediane"], 0.3, places=6)
         self.assertEqual(g["refusé (sécurité RugCheck)"]["effondres"], 1.0)
+
+
+class TestCopyWallets(unittest.TestCase):
+    def _src(self, trades):
+        class Src:
+            def gecko_trades(self, pool):
+                return trades[pool]
+        return Src()
+
+    def test_learn_and_signal(self):
+        from bot.strategies import wallets
+        from bot import funnel
+        cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+        st = fresh()
+        now_ms = 1_800_000_000_000
+        def pair(mint, pool):
+            return {"pairAddress": pool, "baseToken": {"address": mint, "symbol": mint},
+                    "priceChange": {"h24": 80}, "liquidity": {"usd": 90000}, "volume": {"h24": 500000, "h1": 50000}}
+        # deux tokens gagnants : W1 et W2 y gagnent de l'argent, BOT trade trop souvent
+        win = lambda w: [{"wallet": w, "kind": "buy", "usd": 300, "ts": 1}, {"wallet": w, "kind": "sell", "usd": 900, "ts": 2}]
+        bot_tr = [{"wallet": "BOT", "kind": "buy", "usd": 500, "ts": i} for i in range(50)] + [{"wallet": "BOT", "kind": "sell", "usd": 2000, "ts": 99}]
+        trades = {"P1": win("W1") + win("W2") + bot_tr, "P2": win("W1") + win("W2")}
+        src = self._src(trades)
+        cand = {"T1": pair("T1", "P1"), "T2": pair("T2", "P2")}
+        wallets.learn(st, cfg, src, cand, now_ms)
+        self.assertEqual(set(wallets.smart_set(st, wallets._cfg(cfg))), {"W1", "W2"})  # BOT écarté
+        # signal : W1 et W2 viennent d'acheter T3
+        recent = [{"wallet": w, "kind": "buy", "usd": 400, "ts": now_ms / 1000 - 300} for w in ("W1", "W2")]
+        src2 = self._src({"P3": recent})
+        sig = wallets.signals(st, cfg, src2, {"T3": pair("T3", "P3")}, set(), now_ms)
+        self.assertEqual(sig, {"T3": 2})
+        self.assertEqual(funnel.snapshot(st)["copy_signals"], 1)
+        # un seul smart wallet : pas de signal
+        one = [{"wallet": "W1", "kind": "buy", "usd": 400, "ts": now_ms / 1000 - 300}]
+        self.assertEqual(wallets.signals(st, cfg, self._src({"P3": one}), {"T3": pair("T3", "P3")}, set(), now_ms), {})
+
+    def test_dashboard_renders_with_funnel(self):
+        from bot import dashboard, funnel
+        st = fresh()
+        funnel.count(st, "scout", 40)
+        funnel.feed(st, "analyst", "TEST refusé <b>")
+        html = dashboard.build(st, CFG, {}, True, "")
+        self.assertIn("Copy funnel", html)
+        self.assertIn("40 tokens", html)
+        self.assertNotIn("<b>TEST", html)  # échappé

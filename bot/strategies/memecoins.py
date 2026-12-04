@@ -22,7 +22,9 @@ VENTE :
 import time
 
 from .. import risk
+from ..funnel import count, feed
 from ..state import iso, log, now_utc
+from . import wallets
 
 BAD_RISK_WORDS = ("mint authority", "freeze authority", "top 10 holders", "single holder",
                   "high holder", "lp unlocked", "large amount of lp", "low liquidity",
@@ -145,6 +147,8 @@ def run(ctx):
         if reason:
             broker.sell("memecoins", mint, price, c["frais_pct"], slip, reason,
                         chart={"pool": pos.get("pool")})
+            count(st, "guard")
+            feed(st, "guard", f"{pos['name']} sorti : {reason}")
 
     shadow_resolve(st, src, now_ms)
 
@@ -157,18 +161,34 @@ def run(ctx):
         del seen[k]
     try:
         mints = [m for m in src.dex_candidates() if m not in mk["positions"] and m not in seen]
-        cand_pairs = src.dex_best_pairs(mints[:90]) if mints else {}
+        cand_pairs = src.dex_best_pairs(mints[:120]) if mints else {}
     except Exception as e:  # noqa: BLE001
         log(st, f"[memecoins] scan impossible ({e})")
         return
 
+    # Scout : apprentissage des portefeuilles gagnants + signaux de copie
+    wallets.learn(st, cfg, src, cand_pairs, now_ms)
+    copy = wallets.signals(st, cfg, src, cand_pairs, set(mk["positions"]), now_ms)
+    c_copy = dict(c, acceleration_volume_min=0, hausse_h1_max_pct=150, achats_h1_min=20,
+                  ratio_achats_ventes_min=1.0, volume_h1_min_usd=10000)
+
     passed = []
     for mint, p in cand_pairs.items():
         ok, info = check_pair(c, p, now_ms)
+        via_copy = False
+        if not ok and mint in copy:
+            ok, info = check_pair(c_copy, p, now_ms)
+            via_copy = ok
+            if ok:
+                info = f"COPIE {copy[mint]} smart wallets — {info}"
         if ok:
             accel = _num(p, "volume", "h1") / max(_num(p, "volume", "h6") / 6, 1)
-            passed.append((accel, mint, p, info))
+            passed.append((accel + (1000 if mint in copy else 0), mint, p, info))
     st["last_eval"]["memecoins_scan"] = {"t": iso(now), "scannés": len(cand_pairs), "filtrés": len(passed)}
+    count(st, "scout", len(cand_pairs))
+    count(st, "filter", len(cand_pairs) - len(passed))
+    if cand_pairs:
+        feed(st, "scout", f"{len(cand_pairs)} tokens scannés, {len(passed)} passent le Filter")
 
     checks_done = 0
     for _, mint, p, info in sorted(passed, reverse=True, key=lambda x: x[0]):
@@ -186,6 +206,8 @@ def run(ctx):
             ok, why = False, f"vérification impossible ({e})"
         seen[mint] = now_ms
         if not ok:
+            count(st, "analyst")
+            feed(st, "analyst", f"{name} refusé : {why}")
             log(st, f"[memecoins] {name} refusé : {why}")
             shadow_add(st, mint, name, _num(p, "priceUsd"), now_ms, refusal_group(why))
             continue
@@ -204,7 +226,10 @@ def run(ctx):
         if pos:
             pos["last_price"] = price
             prices[f"memecoins:{mint}"] = price
-            shadow_add(st, mint, name, price, now_ms, "acheté")
+            copied = info.startswith("COPIE")
+            shadow_add(st, mint, name, price, now_ms, "acheté (copie)" if copied else "acheté")
+            count(st, "sniper")
+            feed(st, "sniper", f"{'copie' if copied else 'achat'} ${name} ≈{qty * price:.2f}$")
 
 
 # ---------------- suivi fantôme : les filtres évitent-ils vraiment les rugs ? ----------------
