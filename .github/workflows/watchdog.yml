@@ -1,0 +1,38 @@
+name: Gardien
+
+# Vérifie toutes les 20 min que le bot tourne. S'il est arrêté ou bloqué, il le relance et te prévient sur Telegram.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "3,23,43 * * * *"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TG_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Le bot tourne-t-il ?
+        run: |
+          last=$(gh api "repos/$REPO/commits?per_page=1" --jq '.[0].commit.committer.date')
+          age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          running=$(gh run list --repo "$REPO" --workflow loop.yml --status in_progress --json databaseId --jq length)
+          echo "dernier commit il y a ${age}s, boucles en cours : $running"
+          if [ "$running" -eq 0 ] || [ "$age" -gt 2700 ]; then
+            for id in $(gh run list --repo "$REPO" --workflow loop.yml --status in_progress --json databaseId --jq '.[].databaseId'); do
+              gh run cancel "$id" --repo "$REPO" || true
+            done
+            gh workflow run loop.yml --repo "$REPO" --ref main
+            if [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ]; then
+              curl -s "https://api.telegram.org/bot$TG_TOKEN/sendMessage" \
+                --data-urlencode "chat_id=$TG_CHAT" \
+                --data-urlencode "text=🛠 Gardien : le bot était arrêté ou bloqué (dernier passage il y a $((age/60)) min). Je l'ai relancé." >/dev/null
+            fi
+          fi

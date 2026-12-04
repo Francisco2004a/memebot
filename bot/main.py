@@ -67,14 +67,19 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
            "buys_allowed": buys_allowed}
     ctx.update(ctx_extra or {})
     only = ctx.get("only")
+    errors = st.setdefault("error_streak", {})
     for name, module in STRATEGIES.items():
         if only and name not in only:
             continue
         try:
             module.run(ctx)
+            errors[name] = 0
         except Exception as e:  # noqa: BLE001 — une stratégie qui plante ne bloque pas les autres
             log(st, f"[{name}] ERREUR : {e}")
             traceback.print_exc()
+            errors[name] = errors.get(name, 0) + 1
+            if errors[name] == 8:  # alerte une seule fois par série d'erreurs
+                tg.send(f"⚠️ <b>Stratégie {esc(name)} en erreur</b> (8 passages de suite)\n{esc(str(e)[:300])}")
 
     from . import live
     live.process(st, cfg, broker.events, tg)  # mode réel (désactivé par défaut)
@@ -97,6 +102,11 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
 
     # Telegram
     tgbot.send_events(tg, broker.events)
+    items, ready = report.readiness(st, cfg)
+    if ready and not st.get("live_ready_notified"):
+        st["live_ready_notified"] = True
+        tg.send("✅ <b>Critères réunis pour envisager un petit test réel</b>\n" + "\n".join(f"• {esc(l)} ({esc(d)})" for l, _, d in items)
+                + "\nLe bot ne passe JAMAIS en réel tout seul : c'est à toi de décider.")
     if st["paused"] and not was_paused:
         tg.send(f"⛔ <b>PAUSE TOTALE</b>\n{esc(st['pause_reason'])}\n"
                 "Les positions restent protégées par leurs stops. /reprendre pour relancer.")

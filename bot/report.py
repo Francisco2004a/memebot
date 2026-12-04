@@ -152,3 +152,28 @@ def build(st, cfg, prices, buys_allowed, block_reason):
              "Réglages : `config.yaml`. Mode d'emploi : `GUIDE.md`. "
              "Backtest des règles : [backtest/RESULTATS.md](backtest/RESULTATS.md).")
     return "\n".join(L) + "\n", equity_svg(st["equity_history"])
+
+
+def readiness(st, cfg):
+    """Critères pour envisager le mode réel (le bot ne l'active JAMAIS tout seul : il prévient seulement)."""
+    from datetime import datetime, timezone
+    trades = [t for t in st["closed_trades"] if t["market"] == "memecoins"]
+    pnl = sum(t["pnl"] for t in trades)
+    hist = st["equity_history"]
+    total = hist[-1]["total"] if hist else float(cfg["capital_depart"])
+    days = 0
+    if hist:
+        t0 = datetime.strptime(hist[0]["t"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        days = (datetime.now(timezone.utc) - t0).days
+    peak, dd = 0.0, 0.0
+    for p in hist:
+        peak = max(peak, p["total"])
+        dd = max(dd, 1 - p["total"] / peak) if peak else dd
+    items = [
+        ("≥ 40 trades memecoins fermés", len(trades) >= 40, f"{len(trades)}/40"),
+        ("Memecoins gagnants net de frais", pnl > 0, f"{pnl:+.2f} $"),
+        ("Portefeuille ≥ capital de départ", total >= float(cfg["capital_depart"]), f"{total:.2f} $"),
+        ("≥ 14 jours de suivi", days >= 14, f"{days} j"),
+        ("Baisse maximale < 10 %", dd < 0.10, f"{dd * 100:.1f} %"),
+    ]
+    return items, all(ok for _, ok, _ in items)

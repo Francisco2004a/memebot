@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from html import escape as e
 
 from . import funnel, risk
-from .report import LABELS, stats
+from .report import LABELS, readiness, stats
 from .state import MARKETS, iso
 
 COLORS = {"crypto": "#f59e0b", "actions": "#38bdf8", "memecoins": "#a78bfa"}
@@ -248,6 +248,11 @@ def build(st, cfg, prices, buys_allowed, block_reason):
               else f'<p class="muted">Premières mesures à 24 h ({pending} tokens en attente).</p>')
     sel = st["last_eval"].get("actions_selection")
     etf = f'<p class="muted">Sélection ETF {e(sel["mois"])} : <b>{e(", ".join(sel["cible"]) or "cash")}</b></p>' if sel else ""
+    items, ready = readiness(st, cfg)
+    ready_html = "".join(f'<div class="ck" style="color:{"#34d399" if ok else "#fb7185"}">{"✓" if ok else "✗"} {e(lbl)} <span class="muted">· {e(d)}</span></div>' for lbl, ok, d in items)
+    ready_html = (f'{ready_html}<p class="muted" style="font-size:12px;margin:8px 0 0">'
+                  + ("✅ Critères réunis : tu peux envisager un tout petit test réel (le bot ne l'active jamais seul)."
+                     if ready else "Le mode réel reste éteint tant que tous les critères ne sont pas verts.") + "</p>")
     log = e("\n".join(st["log"][-14:]))
 
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
@@ -327,6 +332,7 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
  <h2>Positions ouvertes</h2>{positions}{etf}
  <h2>Statistiques</h2><table><tr><th>Marché</th><th>Trades</th><th>Réussite</th><th>P&amp;L</th></tr>{st_rows}</table>
  <h2>Les filtres marchent-ils ? (suivi 24 h)</h2><div class="box">{shadow}</div>
+ <h2>Prêt pour le réel ?</h2><div class="box">{ready_html}</div>
  <h2>Journal</h2><div class="box"><pre>{log}</pre></div>
  <p class="muted" style="margin-top:20px">⚠️ Argent fictif uniquement. Les performances passées ne garantissent rien.</p>
 </div>
