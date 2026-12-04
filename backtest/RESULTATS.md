@@ -1,6 +1,6 @@
 # 🧪 Backtest — les règles du bot rejouées sur l'historique
 
-_Généré le 2026-12-03T11:56:11Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
+_Généré le 2026-12-04T01:26:14Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
 
 ![actions.png](actions.png)
 
@@ -9,17 +9,17 @@ _Généré le 2026-12-03T11:56:11Z (UTC). Mêmes stratégies, même gestion du r
 ## ₿ Cryptos — suivi de tendance 4h
 
 **Verdict : ✅ rentable sur la période**  
-Période testée : 2024-06-26 → 2026-12-03
+Période testée : 2024-06-27 → 2026-12-04
 
 | Indicateur | Résultat |
 |---|---|
 | Rendement total | **+146.8 %** |
 | Rendement annuel moyen | +44.9 % |
-| Bitcoin (acheter et garder) | -13.4 % |
+| Bitcoin (acheter et garder) | -14.2 % |
 | Pire baisse (drawdown max) | -26.8 % |
 | **Mois en bénéfice** | **35 %** des mois (9 mois sans aucune position) |
 | Meilleur / pire mois | +126.5 % / -8.6 % |
-| 1re moitié / 2e moitié de la période | +160.3 % / -5.2 % |
+| 1re moitié / 2e moitié de la période | +154.1 % / -2.8 % |
 | Pauses déclenchées (−10 %/mois) | 0 |
 | Trades | 123 |
 | Taux de réussite | 30 % |
@@ -69,30 +69,30 @@ Période testée : 2024-06-26 → 2026-12-03
 ## 📈 Actions/ETF — Dual Momentum mensuel
 
 **Verdict : ✅ rentable sur la période**  
-Période testée : 2022-12-22 → 2026-12-02
+Période testée : 2022-12-23 → 2026-12-02
 
 | Indicateur | Résultat |
 |---|---|
-| Rendement total | **+118.8 %** |
-| Rendement annuel moyen | +22.0 % |
-| SPY (acheter et garder) | +94.1 % |
+| Rendement total | **+114.7 %** |
+| Rendement annuel moyen | +21.4 % |
+| SPY (acheter et garder) | +93.0 % |
 | Pire baisse (drawdown max) | -23.1 % |
-| **Mois en bénéfice** | **65 %** des mois (0 mois sans aucune position) |
+| **Mois en bénéfice** | **63 %** des mois (0 mois sans aucune position) |
 | Meilleur / pire mois | +14.3 % / -13.8 % |
-| 1re moitié / 2e moitié de la période | +57.0 % / +39.4 % |
+| 1re moitié / 2e moitié de la période | +53.1 % / +40.2 % |
 | Pauses déclenchées (−10 %/mois) | 1 |
 | Trades | 26 |
-| Taux de réussite | 38 % |
-| Gain moyen / perte moyenne | +68.88 $ / -11.64 $ |
-| Profit factor | 3.70 |
-| Espérance par trade (après frais) | +19.33 $ |
-| Frais payés | 14.53 $ |
+| Taux de réussite | 35 % |
+| Gain moyen / perte moyenne | +75.02 $ / -11.15 $ |
+| Profit factor | 3.56 |
+| Espérance par trade (après frais) | +18.68 $ |
+| Frais payés | 14.28 $ |
 
 <details><summary>Résultat mois par mois</summary>
 
 | Mois | Résultat |
 |---|---|
-| 2022-12 | 🟢 +1.9 % |
+| 2022-12 | 🔴 -0.0 % |
 | 2023-01 | 🟢 +0.6 % |
 | 2023-02 | 🔴 -6.7 % |
 | 2023-03 | 🔴 -0.5 % |
