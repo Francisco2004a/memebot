@@ -4,7 +4,7 @@ import os
 from datetime import datetime, timezone
 
 STATE_PATH = os.path.join("data", "state.json")
-MARKETS = ("crypto", "actions", "memecoins")
+MARKETS = ("crypto", "actions", "memecoins", "or")
 CLOCK = None  # utilisé par le backtest pour simuler le temps
 
 
@@ -42,8 +42,33 @@ def new_state(cfg):
 def load(cfg, path=STATE_PATH):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
-            return json.load(f)
+            st = json.load(f)
+        ensure_markets(st, cfg)
+        return st
     return new_state(cfg)
+
+
+def ensure_markets(st, cfg):
+    """Ajoute un marché apparu dans MARKETS à un portefeuille existant.
+    Son capital est pris sur le cash du marché qui dépasse le plus sa nouvelle allocation :
+    le total ne change pas, aucun argent fictif n'est inventé."""
+    capital = float(cfg["capital_depart"])
+    for m in MARKETS:
+        if m in st["markets"]:
+            continue
+        target = capital * float(cfg["allocation"].get(m, 0))
+        others = [x for x in st["markets"]]
+        donor = max(others, key=lambda x: st["markets"][x]["start_capital"]
+                    - capital * float(cfg["allocation"].get(x, 0)), default=None)
+        amount = min(target, st["markets"][donor]["cash"]) if donor else 0.0
+        if donor and amount > 0:
+            d = st["markets"][donor]
+            d["cash"] -= amount
+            d["start_capital"] = max(0.0, d["start_capital"] - amount)
+        st["markets"][m] = {"cash": amount, "start_capital": amount,
+                            "positions": {}, "enabled": True, "disabled_reason": ""}
+        st.setdefault("log", [])
+        log(st, f"➕ Nouveau marché « {m} » : {amount:.2f} $ pris sur le cash {donor or '-'}")
 
 
 def save(st, path=STATE_PATH):

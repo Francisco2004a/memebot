@@ -22,7 +22,8 @@ def fresh():
 
 class TestRisk(unittest.TestCase):
     def test_position_size_risk_and_caps(self):
-        st = fresh()  # crypto = 400 $
+        st = fresh()
+        st["markets"]["crypto"]["cash"] = 400  # crypto = 400 $
         # risque 1 % = 4 $, stop à 10 % -> ~40 $ de position
         qty = risk.position_size(st, CFG, "crypto", 100, 90, {}, 0.26, 0.1)
         fill = 100 * 1.001
@@ -68,6 +69,7 @@ class TestRisk(unittest.TestCase):
 class TestBroker(unittest.TestCase):
     def test_round_trip_accounting(self):
         st = fresh()
+        st["markets"]["crypto"]["cash"] = 400
         b = PaperBroker(st)
         b.buy("crypto", "BTC", 100, 1, 0.26, 0.1, 90, "test")
         cost = 100.1 * 1.0026
@@ -473,3 +475,105 @@ class TestClimate(unittest.TestCase):
                 return [{"c": 100 + i} for i in range(60)]
         self.assertEqual(regime.climate(fresh(), Good(), force=True)["mult"], 1.0)
         self.assertEqual(regime.climate(fresh(), object(), force=True)["mult"], 1.0)  # sources HS : jamais bloquant
+
+
+class GoldSrc:
+    """Or synthétique : tendance haussière, pullback sur l'EMA21 puis bougie de reprise."""
+
+    def __init__(self):
+        self.price = None
+        import math as _m
+        self.m15 = []
+        p = 3000.0
+        for i in range(700):
+            p += 0.8 + 3 * _m.sin(i / 4)
+            self.m15.append(dict(t=i * 900, o=p - 1, h=p + 2, l=p - 3, c=p, v=100))
+        for k in range(4):  # pullback qui touche l'EMA21
+            p -= 1.5
+            self.m15.append(dict(t=(700 + k) * 900, o=p + 1.5, h=p + 2, l=p - 10, c=p, v=100))
+        last = self.m15[-1]
+        self.m15.append(dict(t=704 * 900, o=last["c"], h=last["c"] + 6.5, l=last["c"] - 1, c=last["c"] + 6, v=100))
+
+    @staticmethod
+    def _trend(n, step_s, slope):
+        out, p = [], 2500.0
+        for i in range(n):
+            p += slope + (3 if i % 2 else -2)
+            out.append(dict(t=i * step_s, o=p - 1, h=p + 4, l=p - 4, c=p, v=100))
+        return out
+
+    def kraken_ohlc(self, pair, interval):
+        if interval == 15:
+            return self.m15, self.price or self.m15[-1]["c"]
+        if interval == 60:
+            return self._trend(720, 3600, 1.5), self.m15[-1]["c"]
+        if interval == 240:
+            return self._trend(720, 14400, 3.0), self.m15[-1]["c"]
+        return self._trend(60, 86400, 5.0), self.m15[-1]["c"]
+
+
+class TestGold(unittest.TestCase):
+    def setUp(self):
+        import copy
+        from datetime import timezone
+        self.cfg = copy.deepcopy(CFG)
+        state.CLOCK = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)  # mardi 10h GMT
+
+    def tearDown(self):
+        state.CLOCK = None
+
+    def test_pullback_buy_partial_and_break_even(self):
+        from bot.strategies import gold
+        self.cfg["or"]["score_min"] = 0  # on teste la mécanique, pas le score
+        src, st = GoldSrc(), state.new_state(self.cfg)
+        broker = PaperBroker(st)
+        ctx = {"st": st, "cfg": self.cfg, "broker": broker, "prices": {}, "src": src, "buys_allowed": True}
+        gold.run(ctx)
+        pos = st["markets"]["or"]["positions"].get("XAU")
+        self.assertIsNotNone(pos, "le pullback aurait dû déclencher un achat")
+        self.assertLess(pos["stop"], pos["entry_price"])
+        r = pos["r"]
+        self.assertGreater(r, 0)
+        self.assertAlmostEqual(pos["target"], pos["entry_price"] + 3 * r)
+        # +1R : moitié vendue, stop à l'entrée
+        src.price = pos["entry_price"] + 1.05 * r
+        gold.run(ctx)
+        pos = st["markets"]["or"]["positions"]["XAU"]
+        self.assertTrue(pos["tp_done"])
+        self.assertGreater(pos["stop"], pos["entry_price"])
+        self.assertTrue(st["closed_trades"][-1]["partial"])
+        # retour au point d'entrée : sortie sans perte sur le reste
+        src.price = pos["entry_price"]
+        gold.run(ctx)
+        self.assertNotIn("XAU", st["markets"]["or"]["positions"])
+        self.assertGreater(sum(t["pnl"] for t in st["closed_trades"]), 0)
+        self.assertGreaterEqual(st["markets"]["or"]["cash"], 0)
+
+    def test_no_buy_outside_session(self):
+        from datetime import timezone
+        from bot.strategies import gold
+        self.cfg["or"]["score_min"] = 0
+        state.CLOCK = datetime(2026, 12, 5, 10, 0, tzinfo=timezone.utc)  # samedi
+        st = state.new_state(self.cfg)
+        gold.run({"st": st, "cfg": self.cfg, "broker": PaperBroker(st), "prices": {}, "src": GoldSrc(),
+                  "buys_allowed": True})
+        self.assertEqual(st["markets"]["or"]["positions"], {})
+
+    def test_existing_portfolio_gets_gold_without_creating_money(self):
+        st = state.new_state(self.cfg)
+        del st["markets"]["or"]
+        st["markets"]["crypto"].update(cash=400.0, start_capital=400.0)
+        before = sum(m["cash"] for m in st["markets"].values())
+        state.ensure_markets(st, self.cfg)
+        self.assertIn("or", st["markets"])
+        self.assertAlmostEqual(st["markets"]["or"]["cash"], 150.0)
+        self.assertAlmostEqual(st["markets"]["crypto"]["cash"], 250.0)
+        self.assertAlmostEqual(sum(m["cash"] for m in st["markets"].values()), before)
+
+    def test_indicators_adx_macd(self):
+        from bot.indicators import adx, macd_hist
+        up = [100 + i for i in range(80)]
+        a, dp, dm = adx([x + 1 for x in up], [x - 1 for x in up], up, 14)
+        self.assertGreater(a[-1], 50)
+        self.assertGreater(dp[-1], dm[-1])
+        self.assertIsNotNone(macd_hist(up)[-1])

@@ -63,6 +63,19 @@ Le bot lit tes commandes à chaque passage : la réponse arrive en quelques minu
 - `tsmom` : momentum multi-horizon (7/14/28/56 jours) en daily, taille selon la volatilité.
 L'optimisation mensuelle compare les deux et garde celle qui gagne sur la période de validation (`crypto.mode` dans `config.yaml`).
 
+## 🥇 Or : la méthode du GoldBot, en fictif
+Le marché « Or » applique la même méthode que le GoldBot MT5 du VPS (15 % du capital) :
+- prix de l'or via PAXG/USD sur Kraken (gratuit), frais simulés comme un CFD or ;
+- analyse : tendance H4 et H1, ADX, structure M15, RSI, MACD, pivot du jour, volatilité → **score sur 10** ;
+- achat sur un **pullback** vers l'EMA21 en M15 suivi d'une bougie de reprise, si le score atteint 7/10, entre 07h et 19h GMT en semaine ;
+- stop sous le creux du pullback (1 à 3 ATR), **moitié vendue à +1R** puis stop à l'entrée, stop suiveur 2 ATR, objectif +3R ;
+- sortie après 12 h sans progrès, tout fermé le vendredi 20h GMT.
+
+Différences avec le GoldBot du VPS : acheteur uniquement (pas de vente à découvert en fictif), pas d'effet de levier
+(la position ne dépasse jamais le capital or), pas de stratégie de cassure asiatique ni de filtre news.
+Comparer les deux te dira si la méthode tient la route avant de passer le VPS en réel.
+Réglages : section `or:` de `config.yaml`.
+
 ## Memecoins : suivi fantôme des filtres
 Chaque token vérifié, acheté ou refusé, est re-mesuré 24 h plus tard. Le tableau de bord montre si les tokens refusés s'effondrent plus souvent que ceux achetés : c'est la preuve (ou non) que les filtres protègent vraiment.
 

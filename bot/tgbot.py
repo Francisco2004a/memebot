@@ -8,7 +8,7 @@ from .report import LABELS, stats
 from .state import MARKETS, log, now_utc
 from .telegram import COMMANDS, esc
 
-ICON = {"crypto": "₿", "actions": "📈", "memecoins": "🐸"}
+ICON = {"crypto": "₿", "actions": "📈", "memecoins": "🐸", "or": "🥇"}
 MAX_ALERTS = 10
 
 

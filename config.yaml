@@ -9,9 +9,10 @@ devise: USD
 
 # Répartition du capital entre les marchés (doit faire 1.0)
 allocation:
-  crypto: 0.40
+  crypto: 0.25
   actions: 0.40
   memecoins: 0.20
+  or: 0.15
 
 # ---------------- RISQUE GLOBAL (prioritaire sur tout) ----------------
 risque:
@@ -111,6 +112,39 @@ memecoins:
     profit_min_usd: 200        # bénéfice minimum mesuré pour compter une victoire
     victoires_min: 2           # victoires sur des tokens différents pour devenir « smart »
   pause_rachat_jours: 7        # on ne rachète pas le même token avant 7 jours
+
+# ---------------- OR (méthode GoldBot, bougies M15 / H1 / H4) ----------------
+# Même méthode que le GoldBot MT5 du VPS, en argent fictif.
+# Prix : PAXG/USD sur Kraken (jeton adossé à 1 once d'or, gratuit, sans clé).
+# Frais simulés comme un CFD or (courtier type RaiseFX), pas comme l'achat de PAXG.
+# Acheteur uniquement : le courtier fictif ne gère pas la vente à découvert.
+or:
+  actif: true
+  paire: PAXGUSD
+  risque_par_trade_pct: 1.0
+  position_max_pct: 100        # sans effet de levier : jamais plus que le capital or
+  positions_max: 1
+  frais_pct: 0.01              # ≈ commission CFD
+  slippage_pct: 0.01           # ≈ spread de 0,3 $ sur une once
+  score_min: 7                 # score de confluence minimum (sur 10)
+  ema_rapide: 21               # M15
+  ema_lente: 50                # M15
+  ema_tendance_rapide: 50      # H1 / H4
+  ema_tendance_lente: 200      # H1 / H4
+  adx_min: 22
+  pullback_bougies: 8
+  stop_min_atr: 1.0
+  stop_max_atr: 3.0            # stop plus large -> pas de trade
+  tp_partiel_r: 1.0            # à +1R on vend la moitié...
+  tp_partiel_part: 0.5
+  break_even_r: 0.1            # ... et le stop passe à l'entrée +0,1R
+  trailing_atr: 2.0
+  objectif_r: 3.0
+  sortie_temps_bougies: 48     # 12 h sans atteindre +1R -> sortie
+  volatilite_min: 0.5          # ATR / moyenne ATR
+  volatilite_max: 2.5
+  session_debut_gmt: 7
+  session_fin_gmt: 19
 
 # ---------------- NOTIFICATIONS (optionnel, gratuit) ----------------
 # Mettre TELEGRAM_TOKEN et TELEGRAM_CHAT_ID dans les "Secrets" du dépôt GitHub.

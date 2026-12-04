@@ -2,7 +2,7 @@
 from . import risk
 from .state import MARKETS, iso
 
-LABELS = {"crypto": "Cryptos", "actions": "Actions", "memecoins": "Memecoins"}
+LABELS = {"crypto": "Cryptos", "actions": "Actions", "memecoins": "Memecoins", "or": "Or"}
 
 
 def stats(trades):

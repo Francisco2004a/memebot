@@ -16,9 +16,9 @@ from . import report, risk, sources, state, tgbot
 from .broker import PaperBroker
 from .state import iso, log, now_utc
 from .telegram import Telegram, esc
-from .strategies import actions, crypto, memecoins
+from .strategies import actions, crypto, gold, memecoins
 
-STRATEGIES = {"crypto": crypto, "actions": actions, "memecoins": memecoins}
+STRATEGIES = {"crypto": crypto, "actions": actions, "memecoins": memecoins, "or": gold}
 
 
 def load_config(path="config.yaml"):

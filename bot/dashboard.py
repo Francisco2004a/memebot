@@ -11,7 +11,7 @@ from . import funnel, risk
 from .report import LABELS, readiness, stats
 from .state import MARKETS, iso
 
-COLORS = {"crypto": "#f59e0b", "actions": "#38bdf8", "memecoins": "#a78bfa"}
+COLORS = {"crypto": "#f59e0b", "actions": "#38bdf8", "memecoins": "#a78bfa", "or": "#facc15"}
 RANGES = [("1H", 3600), ("4H", 4 * 3600), ("1J", 86400), ("1S", 7 * 86400), ("TOUT", None)]
 
 
