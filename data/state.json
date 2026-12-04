@@ -38,12 +38,12 @@
      "fees": 0.19960039960039963,
      "stop": 136.95,
      "initial_stop": 136.95,
-     "highest": 186.0,
+     "highest": 186.09,
      "opened": "2026-12-03T15:12:36Z",
      "reason": "dual momentum : rang 2, moyenne 3/6/12 mois +21.5 %, 12 mois +18 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 185.88
+     "last_price": 186.09
     }
    },
    "enabled": true,
@@ -64,27 +64,46 @@
    "disabled_reason": ""
   },
   "lancements": {
-   "cash": 82.35606164828616,
+   "cash": 78.41757477487918,
    "start_capital": 100.0,
    "positions": {
-    "B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN": {
-     "symbol": "B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN",
-     "qty": 1444705.1441586248,
-     "entry_price": 1.8867707362534947e-06,
-     "signal_price": 1.796924510717614e-06,
-     "cost": 2.759900230869797,
-     "fees": 0.03407284235641725,
-     "stop": 1.2578471575023298e-06,
-     "initial_stop": 1.2578471575023298e-06,
-     "highest": 1.8867707362534947e-06,
-     "opened": "2026-12-04T15:59:59Z",
-     "reason": "$グラコロ : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL",
+    "4wvEcyRLsADDwGSdQRGszLQuErYuaMSZf7gkKyCWpump": {
+     "symbol": "4wvEcyRLsADDwGSdQRGszLQuErYuaMSZf7gkKyCWpump",
+     "qty": 1344204.2636198483,
+     "entry_price": 1.8959638062108485e-06,
+     "signal_price": 1.8056798154389031e-06,
+     "cost": 2.5804196648772577,
+     "fees": 0.03185703289971923,
+     "stop": 1.2639758708072322e-06,
+     "initial_stop": 1.2639758708072322e-06,
+     "highest": 1.8959638062108485e-06,
+     "opened": "2026-12-04T16:03:32Z",
+     "reason": "$BPCATE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL",
      "tp_done": false,
      "realized": 0.0,
-     "name": "$グラコロ",
-     "opened_s": 1796399999.9039297,
-     "last_trade_s": 1796399999.9039297,
-     "last_price": 1.796924510717614e-06
+     "name": "$BPCATE",
+     "opened_s": 1796400212.3397708,
+     "last_trade_s": 1796400212.3397708,
+     "last_price": 1.8056798154389031e-06
+    },
+    "CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump": {
+     "symbol": "CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump",
+     "qty": 1118732.2560095892,
+     "entry_price": 2.273972260623523e-06,
+     "signal_price": 2.1656878672604978e-06,
+     "cost": 2.5757656936959616,
+     "fees": 0.031799576465382236,
+     "stop": 1.5159815070823485e-06,
+     "initial_stop": 1.5159815070823485e-06,
+     "highest": 2.273972260623523e-06,
+     "opened": "2026-12-04T16:03:32Z",
+     "reason": "$Animal : lancement pump.fun il y a quelques secondes, market cap 34 SOL, achat du créateur 3.0 SOL",
+     "tp_done": false,
+     "realized": 0.0,
+     "name": "$Animal",
+     "opened_s": 1796400212.3397708,
+     "last_trade_s": 1796400212.3397708,
+     "last_price": 2.1656878672604978e-06
     }
    },
    "enabled": true,
@@ -497,6 +516,23 @@
    "opened": "2026-12-04T15:56:38Z",
    "closed": "2026-12-04T16:01:41Z",
    "reason_in": "$Open AI : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL",
+   "reason_out": "plus aucun échange : sortie à moitié prix",
+   "partial": false
+  },
+  {
+   "market": "lancements",
+   "symbol": "B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN",
+   "qty": 1444705.1441586248,
+   "entry": 1.8867707362534947e-06,
+   "exit": 8.535391425908666e-07,
+   "cost": 2.759900230869797,
+   "proceeds": 1.217698485166245,
+   "pnl": -1.5422017457035522,
+   "pnl_pct": -55.87889476778366,
+   "fees": 0.04948674723193934,
+   "opened": "2026-12-04T15:59:59Z",
+   "closed": "2026-12-04T16:05:05Z",
+   "reason_in": "$グラコロ : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL",
    "reason_out": "plus aucun échange : sortie à moitié prix",
    "partial": false
   }
@@ -1327,12 +1363,12 @@
   },
   {
    "t": "2026-12-04T15:57:14Z",
-   "total": 959.2437,
+   "total": 957.7886,
    "crypto": 150.0,
-   "actions": 401.5433,
+   "actions": 401.7727,
    "memecoins": 172.7483,
    "or": 150.0,
-   "lancements": 84.9521
+   "lancements": 83.2676
   }
  ],
  "day": {
@@ -1348,8 +1384,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T16:01:22Z",
-   "scannés": 79,
+   "t": "2026-12-04T16:04:23Z",
+   "scannés": 82,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -1395,11 +1431,11 @@
     ]
    ]
   },
-  "or_bar": 1796398200,
+  "or_bar": 1796399100,
   "lancements": {
-   "vus": 16,
-   "refusés": 4,
-   "achetés": 10
+   "vus": 20,
+   "refusés": 5,
+   "achetés": 12
   },
   "lancements_seen": {
    "JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1796399270.036489,
@@ -1417,7 +1453,11 @@
    "5DWneVX4nvMG1fLEfaXrdkbBZi4iRW8zi4onTpM9pump": 1796399798.3106773,
    "8zrrtFLPehMd1vCjRsnmgAn9nvWJJxfe1YLPVrYDpump": 1796399979.1704783,
    "B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN": 1796399999.9039297,
-   "EBKpg2ybX6dHiJYQ4Ntzce2tTKrZzN681CJ2baZqpump": 1796400119.3394248
+   "EBKpg2ybX6dHiJYQ4Ntzce2tTKrZzN681CJ2baZqpump": 1796400119.3394248,
+   "4wvEcyRLsADDwGSdQRGszLQuErYuaMSZf7gkKyCWpump": 1796400212.3397708,
+   "CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump": 1796400212.3397708,
+   "DHCReyniTuhviJ2kjWhjEqmDzwutv7Ji5A7UjxbWpump": 1796400253.2131186,
+   "DZFGm9t2fMoWiemKqHfrx7r2r5PGqZXcRADNnDBypump": 1796400305.1971145
   },
   "lancements_buys": [
    1796399270.036489,
@@ -1429,7 +1469,9 @@
    1796399752.4788082,
    1796399752.4788082,
    1796399798.3106773,
-   1796399999.9039297
+   1796399999.9039297,
+   1796400212.3397708,
+   1796400212.3397708
   ]
  },
  "memes_seen": {
@@ -1510,19 +1552,22 @@
   "2026-12-04T16:00:17Z 🔴 VENTE [lancements] 4dK987zQ44hAcQzEUUMib2TE7W1wbnxZXvTipU3gywf6 1.54992e+06 @ 8.54469e-07 P&L -1.66$ (-55.9 %) — plus aucun échange : sortie à moitié prix",
   "2026-12-04T16:00:53Z 🔴 VENTE [lancements] Bshm9cTxK1xkwbcW7tXQpYyLuFwAAEb2f9fqu8evpump 1.49906e+06 @ 8.54474e-07 P&L -1.60$ (-55.9 %) — plus aucun échange : sortie à moitié prix",
   "2026-12-04T16:00:53Z 🔴 VENTE [lancements] 6MSDg6fdHbAmd57kZdgX11GxcSjxvt9iPtT3cgLEpump 1.49636e+06 @ 8.54474e-07 P&L -1.60$ (-55.9 %) — plus aucun échange : sortie à moitié prix",
-  "2026-12-04T16:01:41Z 🔴 VENTE [lancements] xikBQM8oxiDb6xZhXRjRCM8KtW2ocxkCW8JwdQQpump 1.46629e+06 @ 8.56461e-07 P&L -1.57$ (-55.9 %) — plus aucun échange : sortie à moitié prix"
+  "2026-12-04T16:01:41Z 🔴 VENTE [lancements] xikBQM8oxiDb6xZhXRjRCM8KtW2ocxkCW8JwdQQpump 1.46629e+06 @ 8.56461e-07 P&L -1.57$ (-55.9 %) — plus aucun échange : sortie à moitié prix",
+  "2026-12-04T16:03:32Z 🟢 ACHAT [lancements] 4wvEcyRLsADDwGSdQRGszLQuErYuaMSZf7gkKyCWpump 1.3442e+06 @ 1.89596e-06 (≈2.55$, stop 1.26398e-06) — $BPCATE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL",
+  "2026-12-04T16:03:32Z 🟢 ACHAT [lancements] CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump 1.11873e+06 @ 2.27397e-06 (≈2.54$, stop 1.51598e-06) — $Animal : lancement pump.fun il y a quelques secondes, market cap 34 SOL, achat du créateur 3.0 SOL",
+  "2026-12-04T16:05:05Z 🔴 VENTE [lancements] B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN 1.44471e+06 @ 8.53539e-07 P&L -1.54$ (-55.9 %) — plus aucun échange : sortie à moitié prix"
  ],
  "last_prices": {
-  "crypto:BTC": 51124.5,
-  "crypto:ETH": 1556.36,
-  "crypto:SOL": 64.27,
-  "crypto:XRP": 0.8015,
-  "crypto:ADA": 0.136582,
-  "crypto:AVAX": 5.993,
-  "crypto:LINK": 8.31818,
-  "crypto:DOT": 0.5866,
-  "crypto:LTC": 38.75,
-  "crypto:DOGE": 0.0547236,
+  "crypto:BTC": 51138.2,
+  "crypto:ETH": 1555.81,
+  "crypto:SOL": 64.16,
+  "crypto:XRP": 0.80129,
+  "crypto:ADA": 0.136476,
+  "crypto:AVAX": 5.982,
+  "crypto:LINK": 8.31167,
+  "crypto:DOT": 0.5863,
+  "crypto:LTC": 38.67,
+  "crypto:DOGE": 0.0546733,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -1537,7 +1582,7 @@
   "actions:XLK": 165.1,
   "actions:XLF": 56.335,
   "actions:XLE": 62.665,
-  "actions:XLV": 185.88,
+  "actions:XLV": 186.09,
   "actions:XLI": 171.54,
   "actions:XLY": 120.45,
   "actions:XLP": 91.405,
@@ -1557,7 +1602,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3710.6,
+  "or:XAU": 3717.41,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,
@@ -1567,7 +1612,9 @@
   "lancements:Bshm9cTxK1xkwbcW7tXQpYyLuFwAAEb2f9fqu8evpump": 1.7988934844769392e-06,
   "lancements:6MSDg6fdHbAmd57kZdgX11GxcSjxvt9iPtT3cgLEpump": 1.7988934844769392e-06,
   "lancements:xikBQM8oxiDb6xZhXRjRCM8KtW2ocxkCW8JwdQQpump": 1.8030754892823856e-06,
-  "lancements:B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN": 1.796924510717614e-06
+  "lancements:B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN": 1.796924510717614e-06,
+  "lancements:4wvEcyRLsADDwGSdQRGszLQuErYuaMSZf7gkKyCWpump": 1.8056798154389031e-06,
+  "lancements:CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump": 2.1656878672604978e-06
  },
  "last_daily_report": "2026-12-03",
  "tg_commands_set": true,
@@ -1898,34 +1945,14 @@
  },
  "funnel": {
   "wallets": 24,
-  "scout": 60437,
-  "filter": 60426,
+  "scout": 60597,
+  "filter": 60586,
   "analyst": 3,
   "sniper": 8,
   "guard": 8,
-  "copy_signals": 375
+  "copy_signals": 377
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-04T15:05:13Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent QI"
-  },
-  {
-   "t": "2026-12-04T15:05:13Z",
-   "agent": "scout",
-   "text": "56 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T15:06:30Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T15:07:46Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-04T15:08:13Z",
    "agent": "scout",
@@ -2305,6 +2332,26 @@
    "t": "2026-12-04T16:01:37Z",
    "agent": "scout",
    "text": "79 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T16:02:26Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-04T16:02:34Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T16:04:29Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Pois"
+  },
+  {
+   "t": "2026-12-04T16:04:39Z",
+   "agent": "scout",
+   "text": "82 tokens scannés, 0 passent le Filter"
   }
  ],
  "error_streak": {
