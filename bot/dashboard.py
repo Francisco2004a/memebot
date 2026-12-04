@@ -1,31 +1,21 @@
-"""Tableau de bord web pour téléphone : une page HTML autonome (docs/index.html), publiée par GitHub Pages."""
+"""Application web pour téléphone (docs/index.html) : onglets Accueil / Bots / Activité / Compte.
+
+Une seule page HTML autonome, installable sur l'écran d'accueil de l'iPhone. Toutes les données
+affichées viennent de l'état réel du bot (portefeuille fictif) : rien n'est inventé.
+"""
+from datetime import datetime, timezone
 from html import escape as e
 
 from . import funnel, risk
 from .report import LABELS, stats
 from .state import MARKETS, iso
 
-COLORS = {"total": "#e5e7eb", "crypto": "#f59e0b", "actions": "#38bdf8", "memecoins": "#a78bfa"}
+COLORS = {"crypto": "#f59e0b", "actions": "#38bdf8", "memecoins": "#a78bfa"}
+RANGES = [("1H", 3600), ("4H", 4 * 3600), ("1J", 86400), ("1S", 7 * 86400), ("TOUT", None)]
 
 
-def chart(history, w=640, h=240):
-    pts = history[-1500:]
-    if len(pts) < 2:
-        return '<p class="muted">Courbe disponible après quelques passages du bot.</p>'
-    keys = ["total", "crypto", "actions", "memecoins"]
-    vals = [p[k] for p in pts for k in ("total",)]
-    lo, hi = min(vals), max(vals)
-    span = (hi - lo) or 1
-    pad = 14
-
-    def xy(i, v):
-        return f"{pad + i * (w - 2 * pad) / (len(pts) - 1):.1f},{h - pad - (v - lo) / span * (h - 2 * pad):.1f}"
-    line = " ".join(xy(i, p["total"]) for i, p in enumerate(pts))
-    color = "#22c55e" if pts[-1]["total"] >= pts[0]["total"] else "#ef4444"
-    return (f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Courbe du capital">'
-            f'<polyline fill="none" stroke="{color}" stroke-width="2.5" points="{line}"/>'
-            f'<text x="{pad}" y="14" fill="#9ca3af" font-size="12">max {hi:.2f} $</text>'
-            f'<text x="{pad}" y="{h - 3}" fill="#9ca3af" font-size="12">min {lo:.2f} $</text></svg>')
+def _ts(t):
+    return datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
 
 
 def pct(x):
@@ -34,6 +24,58 @@ def pct(x):
 
 def cls(x):
     return "pos" if x > 0 else "neg" if x < 0 else ""
+
+
+def avatar(name):
+    n = str(name).replace("$", "").strip() or "?"
+    hue = sum(map(ord, n)) * 47 % 360
+    return f'<span class="av" style="background:hsl({hue} 60% 38%)">{e(n[:2].upper())}</span>'
+
+
+def markers(st):
+    """Événements du graphique : achats (bleu), ventes gagnantes (vert), stops (rouge)."""
+    out = []
+    for m in MARKETS:
+        for sym, p in st["markets"][m]["positions"].items():
+            out.append((_ts(p["opened"]), "buy", str(p.get("name", sym))))
+    for t in st["closed_trades"][-60:]:
+        name = t["reason_in"].split(" :")[0] if t["market"] == "memecoins" else t["symbol"]
+        out.append((_ts(t["closed"]), "win" if t["pnl"] > 0 else "loss", f"{name} {t['pnl']:+.2f}$"))
+    return out
+
+
+def chart(history, evs, seconds, w=640, h=230):
+    pts = [(_ts(p["t"]), p["total"]) for p in history]
+    if seconds and pts:
+        pts = [p for p in pts if p[0] >= pts[-1][0] - seconds] or pts[-2:]
+    if len(pts) < 2:
+        return f'<svg viewBox="0 0 {w} {h}" width="100%"><text x="14" y="{h // 2}" fill="#9ca3af" font-size="13">Courbe disponible après quelques passages du bot</text></svg>'
+    t0, t1 = pts[0][0], pts[-1][0]
+    lo, hi = min(v for _, v in pts), max(v for _, v in pts)
+    span = (hi - lo) or 1
+    pad = 16
+
+    def X(t):
+        return pad + (t - t0) / ((t1 - t0) or 1) * (w - 2 * pad)
+
+    def Y(v):
+        return h - pad - (v - lo) / span * (h - 2 * pad - 14)
+    line = " ".join(f"{X(t):.1f},{Y(v):.1f}" for t, v in pts)
+    up = pts[-1][1] >= pts[0][1]
+    col = "#22c55e" if up else "#ef4444"
+    area = f"{X(t0):.1f},{h - pad} {line} {X(t1):.1f},{h - pad}"
+    dots = ""
+    palette = {"buy": "#3b82f6", "win": "#22c55e", "loss": "#ef4444"}
+    for t, kind, label in evs:
+        if t0 <= t <= t1:
+            nearest = min(pts, key=lambda p: abs(p[0] - t))
+            dots += f'<circle cx="{X(t):.1f}" cy="{Y(nearest[1]):.1f}" r="4.5" fill="{palette[kind]}" stroke="#0b1020" stroke-width="1.5"/>'
+    lx, ly = X(t1), Y(pts[-1][1])
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" role="img"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="{col}" stop-opacity=".35"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs>'
+            f'<polygon points="{area}" fill="url(#g)"/><polyline fill="none" stroke="{col}" stroke-width="2.5" points="{line}"/>{dots}'
+            f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="6" fill="{col}"><animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/></circle>'
+            f'<text x="{pad}" y="12" fill="#6b7280" font-size="11">{hi:.2f} $</text><text x="{pad}" y="{h - 3}" fill="#6b7280" font-size="11">{lo:.2f} $</text></svg>')
 
 
 def build(st, cfg, prices, buys_allowed, block_reason):
@@ -46,38 +88,77 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     elif not buys_allowed:
         status = f"🟠 Achats bloqués — {e(block_reason)}"
     else:
-        status = "🟢 En marche (argent fictif)"
+        status = "● LIVE"
+    paused = st["paused"] or not buys_allowed
 
-    def card(label, val, sub=""):
-        return f'<div class="card"><div class="k">{label}</div><div class="v {cls(val[1]) if isinstance(val, tuple) else ""}">{e(val[0] if isinstance(val, tuple) else val)}</div><div class="s">{sub}</div></div>'
-
-    cards = "".join([
-        card("Capital total", f"{total:.2f} $", pct((total / start - 1) * 100) + " depuis le départ"),
-        card("Ce mois-ci", (pct((total / m0 - 1) * 100), total - m0), f"{total - m0:+.2f} $"),
-        card("Aujourd'hui", (pct((total / d0 - 1) * 100), total - d0), ""),
-    ])
+    # ---------- Accueil : héros + graphique à plages ----------
+    evs = markers(st)
+    charts = "".join(f'<div class="rg" id="rg{i}" style="display:{"block" if i == 4 else "none"}">{chart(st["equity_history"], evs, sec)}</div>'
+                     for i, (_, sec) in enumerate(RANGES))
+    tabs_r = "".join(f'<button class="rb{" on" if i == 4 else ""}" onclick="rg({i})">{n}</button>' for i, (n, _) in enumerate(RANGES))
+    profit = total - start
+    roi = total / start
 
     allt = st["closed_trades"]
     best = max(allt, key=lambda t: t["pnl"], default=None)
     worst = min(allt, key=lambda t: t["pnl"], default=None)
     wr = (sum(1 for t in allt if t["pnl"] > 0) / len(allt) * 100) if allt else 0
     copied = sum(1 for t in allt if t["market"] == "memecoins" and "COPIE" in t.get("reason_in", ""))
-    roi = total / start
+    openp = sum(len(st["markets"][m]["positions"]) for m in MARKETS)
     kpi = "".join(f'<div class="card"><div class="k">{k}</div><div class="v {c}">{v}</div></div>' for k, v, c in [
-        ("ROI", f"{roi:.2f}×", cls(roi - 1)),
         ("Meilleur trade", f"{best['pnl']:+.2f} $" if best else "–", cls(best["pnl"]) if best else ""),
         ("Pire trade", f"{worst['pnl']:+.2f} $" if worst else "–", cls(worst["pnl"]) if worst else ""),
-        ("Réussite", f"{wr:.0f} % ({len(allt)})", ""),
-        ("Copiés", str(copied), ""),
-        ("Trades ouverts", str(sum(len(st['markets'][m]['positions']) for m in MARKETS)), "")])
-    act = ""
-    for t in allt[-8:][::-1]:
+        ("Réussite", f"{wr:.0f} %", ""), ("Trades", str(len(allt)), ""),
+        ("Copiés", str(copied), ""), ("Ouverts", str(openp), "")])
+
+    # ---------- Bots ----------
+    f = funnel.snapshot(st)
+    feedl = st.get("funnel_feed") or []
+
+    def last(agent, default):
+        for x in reversed(feedl):
+            if x["agent"] == agent:
+                return f'{x["t"][11:16]} · {x["text"]}'
+        return default
+    mem = st["markets"]["memecoins"]
+    nw = len([1 for v in (st.get("wallets") or {}).values() if v["wins"] >= 2])
+    BOTS = [("🔍", "Scanner", last("scout", "scanne les tokens Solana et suit les portefeuilles gagnants"), f"{f['scout']} tokens", "#38bdf8"),
+            ("🧹", "Filter", "règles dures : liquidité, âge, volume, flux acheteur", f"{f['filter']} éliminés", "#f59e0b"),
+            ("🛡️", "Analyst", last("analyst", "RugCheck + test anti-arnaque Jupiter"), f"{f['analyst']} refusés", "#a78bfa"),
+            ("🧠", "Brain", f"mise selon le risque · {mem['cash']:.2f} $ libres", f"{cfg['memecoins']['risque_par_trade_pct']:.1f} %/trade", "#eab308"),
+            ("🎯", "Executor", last("sniper", "achète ou copie les smart wallets"), f"{f['sniper']} achats", "#22c55e"),
+            ("🚨", "Guard", last("guard", "stops, trailing, sorties de sécurité"), f"{f['guard']} sorties", "#f472b6")]
+    bot_rows = "".join(
+        f'<div class="ag"><span class="ic" style="background:{col}33">{ic}</span><div class="gr"><b>{nm}</b> <span class="live">●</span>'
+        f'<div class="muted">{e(ds)}</div></div><span class="pill" style="background:{col}33;color:{col}">{val}</span></div>'
+        for ic, nm, ds, val, col in BOTS)
+    bot_cards = "".join(
+        f'<div class="bc"><div style="font-size:20px">{ic}</div><b>{nm}</b><div class="muted s2">{e(ds[:46])}</div>'
+        f'<span class="pill" style="background:{col}33;color:{col}">{val}</span></div>' for ic, nm, ds, val, col in BOTS)
+    funnel_html = (f'<div class="fn"><div style="flex:{max(f["scout"], 1)}">{f["scout"]}<span>Scout</span></div>'
+                   f'<div style="flex:{max(f["scout"] - f["filter"], 1)}">{f["scout"] - f["filter"]}<span>Filter OK</span></div>'
+                   f'<div style="flex:{max(f["sniper"] + 1, 1)}">{f["sniper"]}<span>Achetés</span></div></div>')
+
+    # ---------- Activité ----------
+    rows = []
+    for t in allt[-25:]:
         sym = t["reason_in"].split(" :")[0] if t["market"] == "memecoins" else t["symbol"]
-        act += (f'<div class="fe"><span class="muted">{t["closed"][5:16].replace("T", " ")}</span> '
-                f'{"Vendu" if t["pnl"] > 0 else "Stoppé"} <b>{e(sym)}</b> '
-                f'<span class="{cls(t["pnl"])}">{t["pnl"]:+.2f} $ ({t["pnl_pct"]:+.1f} %)</span> '
-                f'<span class="muted">· {e(t["reason_out"])}</span></div>')
-    act = act or '<p class="muted">Aucune activité encore.</p>'
+        rows.append((t["closed"], f'<div class="act">{avatar(sym)}<div class="gr"><b>{"Vendu" if t["pnl"] > 0 else "Stoppé"} {e(sym)}</b>'
+                     f'<div class="muted">{e(t["reason_out"])} · {t["closed"][5:16].replace("T", " ")}</div></div>'
+                     f'<div class="r"><b class="{cls(t["pnl"])}">{t["pnl"]:+.2f} $</b><div class="muted">{t["pnl_pct"]:+.1f} %</div></div></div>'))
+    for m in MARKETS:
+        for sym, p in mem_items(st, m):
+            rows.append((p["opened"], f'<div class="act">{avatar(p.get("name", sym))}<div class="gr"><b>Acheté {e(str(p.get("name", sym)))}</b>'
+                         f'<div class="muted">{LABELS[m]} · {p["opened"][5:16].replace("T", " ")}</div></div>'
+                         f'<div class="r"><b>{p["cost"]:.2f} $</b><div class="muted">en cours</div></div></div>'))
+    rows.sort(key=lambda r: r[0], reverse=True)
+    act_html = "".join(r[1] for r in rows) or '<p class="muted">Aucune activité encore.</p>'
+    act_top = "".join(r[1] for r in rows[:4]) or '<p class="muted">Aucune activité encore.</p>'
+    feed_html = "".join(
+        f'<div class="fe"><span class="muted">{x["t"][11:16]}</span> <b>{e(x["agent"].capitalize())}</b> {e(x["text"])}</div>'
+        for x in reversed(feedl[-20:])) or '<p class="muted">En attente des premiers signaux.</p>'
+
+    # ---------- Compte ----------
     mk_rows = ""
     for m in MARKETS:
         mk = st["markets"][m]
@@ -86,91 +167,98 @@ def build(st, cfg, prices, buys_allowed, block_reason):
         on = "✅" if mk["enabled"] and cfg[m].get("actif", True) else "🚫"
         mk_rows += (f'<tr><td><span class="dot" style="background:{COLORS[m]}"></span>{LABELS[m]} {on}</td>'
                     f'<td>{eq:.2f} $</td><td class="{cls(r)}">{pct(r)}</td><td>{len(mk["positions"])}/{cfg[m]["positions_max"]}</td></tr>')
-
     pos_rows = ""
     for m in MARKETS:
         for sym, p in st["markets"][m]["positions"].items():
-            last = prices.get(f"{m}:{sym}", p.get("last_price", p["entry_price"]))
-            pnl = last * p["qty"] - p["cost"]
-            pos_rows += (f'<tr><td>{LABELS[m]}</td><td>{e(str(p.get("name", sym)))}</td>'
-                         f'<td>{p["entry_price"]:.5g}</td><td>{last:.5g}</td><td class="{cls(pnl)}">{pnl:+.2f} $</td></tr>')
-    positions = (f'<table><tr><th>Marché</th><th>Actif</th><th>Entrée</th><th>Actuel</th><th>P&amp;L</th></tr>{pos_rows}</table>'
+            last_p = prices.get(f"{m}:{sym}", p.get("last_price", p["entry_price"]))
+            pnl = last_p * p["qty"] - p["cost"]
+            pos_rows += (f'<tr><td>{avatar(p.get("name", sym))}</td><td>{e(str(p.get("name", sym)))}<div class="muted">{LABELS[m]}</div></td>'
+                         f'<td>{p["entry_price"]:.5g}</td><td>{last_p:.5g}</td><td class="{cls(pnl)}">{pnl:+.2f} $</td></tr>')
+    positions = (f'<table><tr><th></th><th>Actif</th><th>Entrée</th><th>Actuel</th><th>P&amp;L</th></tr>{pos_rows}</table>'
                  if pos_rows else '<p class="muted">Aucune position. Le bot attend que tous les critères soient réunis.</p>')
-
     st_rows = ""
     for m in list(MARKETS) + ["total"]:
-        trades = st["closed_trades"] if m == "total" else [t for t in st["closed_trades"] if t["market"] == m]
+        trades = allt if m == "total" else [t for t in allt if t["market"] == m]
         s = stats(trades)
         label = "Total" if m == "total" else LABELS[m]
-        if not s:
-            st_rows += f"<tr><td>{label}</td><td>0</td><td>–</td><td>–</td></tr>"
-        else:
-            pf = "∞" if s["pf"] == float("inf") else f"{s['pf']:.2f}"
-            st_rows += (f'<tr><td>{label}</td><td>{s["n"]}</td><td>{s["win_rate"]:.0f} %</td>'
-                        f'<td class="{cls(s["pnl"])}">{s["pnl"]:+.2f} $</td></tr>')
-
-    last = st["closed_trades"][-10:][::-1]
-    tr = ""
-    for t in last:
-        sym = t["reason_in"].split(" :")[0] if t["market"] == "memecoins" else t["symbol"]
-        tr += (f'<tr><td>{t["closed"][5:16].replace("T", " ")}</td><td>{e(sym)}</td>'
-               f'<td class="{cls(t["pnl"])}">{t["pnl"]:+.2f} $</td><td>{e(t["reason_out"])}</td></tr>')
-    trades_html = (f'<table><tr><th>Fermé</th><th>Actif</th><th>P&amp;L</th><th>Raison de sortie</th></tr>{tr}</table>'
-                   if tr else '<p class="muted">Pas encore de trade fermé.</p>')
-
+        st_rows += (f"<tr><td>{label}</td><td>0</td><td>–</td><td>–</td></tr>" if not s else
+                    f'<tr><td>{label}</td><td>{s["n"]}</td><td>{s["win_rate"]:.0f} %</td><td class="{cls(s["pnl"])}">{s["pnl"]:+.2f} $</td></tr>')
+    from .strategies.memecoins import shadow_stats
+    groups, pending = shadow_stats(st)
+    sh_rows = "".join(f'<tr><td>{e(g["decision"])}</td><td>{g["n"]}</td><td>{g["mediane"] * 100:+.0f} %</td><td>{g["effondres"] * 100:.0f} %</td></tr>' for g in groups)
+    shadow = (f'<table><tr><th>Décision</th><th>Nb</th><th>Médiane 24h</th><th>Effondrés</th></tr>{sh_rows}</table>' if groups
+              else f'<p class="muted">Premières mesures à 24 h ({pending} tokens en attente).</p>')
     sel = st["last_eval"].get("actions_selection")
-    etf = ""
-    if sel:
-        etf = f'<p class="muted">Sélection ETF {e(sel["mois"])} : <b>{e(", ".join(sel["cible"]) or "cash")}</b></p>'
+    etf = f'<p class="muted">Sélection ETF {e(sel["mois"])} : <b>{e(", ".join(sel["cible"]) or "cash")}</b></p>' if sel else ""
+    log = e("\n".join(st["log"][-14:]))
 
-    f = funnel.snapshot(st)
-    AG = [("🔍", "Scout", "repère les tokens et suit les portefeuilles gagnants", f"{f['scout']} tokens · {f['copy_signals']} signaux copie", "#38bdf8"),
-          ("🧹", "Filter", "règles dures de marché", f"{f['filter']} éliminés", "#f59e0b"),
-          ("🛡️", "Analyst", "RugCheck + test anti-arnaque Jupiter", f"{f['analyst']} éliminés", "#a78bfa"),
-          ("🎯", "Sniper", "achète (ou copie)", f"{f['sniper']} achetés", "#22c55e"),
-          ("🚨", "Guard", "stops, trailing, sorties de sécurité", f"{f['guard']} sorties", "#f472b6")]
-    feedl = st.get("funnel_feed") or []
-    def last(agent, default):
-        for x in reversed(feedl):
-            if x["agent"] == agent:
-                return f'{x["t"][11:16]} · {x["text"]}'
-        return default
-    funnel_html = "".join(
-        f'<div class="ag"><span class="ic" style="background:{col}33">{ic}</span><div><b>{nm}</b> <span class="live">●</span><div class="muted">{e(last(nm.lower(), ds))}</div></div>'
-        f'<span class="pill" style="background:{col}33;color:{col}">{val}</span></div>' for ic, nm, ds, val, col in AG)
-    feed_html = "".join(
-        f'<div class="fe"><span class="muted">{x["t"][11:16]}</span> <b>{e(x["agent"].capitalize())}</b> {e(x["text"])}</div>'
-        for x in reversed((st.get("funnel_feed") or [])[-14:])) or '<p class="muted">En attente des premiers signaux.</p>'
-    nw = len([1 for v in (st.get("wallets") or {}).values() if v["wins"] >= 2])
-    log = e("\n".join(st["log"][-12:]))
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="300">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="refresh" content="180"><title>MemeBot Pro</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MemeBot">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1020"><title>MemeBot Pro</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1020">
 <style>
-body{{margin:0;background:#0b1020;color:#e5e7eb;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:14px;max-width:760px;margin:auto}}
-h1{{font-size:20px;margin:6px 0}} h2{{font-size:15px;margin:22px 0 8px;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em}}
+*{{box-sizing:border-box}} body{{margin:0;background:#0b1020;color:#e5e7eb;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 10px) 14px 96px;max-width:760px;margin:auto}}
+h2{{font-size:13px;margin:22px 0 8px;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}}
+.hero{{padding:6px 0}} .big{{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.05}}
+.row{{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}}
+.badge{{padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px;background:#1f2847}}
+.badge.pos{{background:#14532d;color:#4ade80}} .badge.neg{{background:#7f1d1d;color:#f87171}}
+.livep{{background:#14532d;color:#4ade80;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}}
+.livep.off{{background:#7c2d12;color:#fdba74}}
 .cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
-.card{{background:#141b34;border-radius:12px;padding:10px}} .k{{font-size:11px;color:#9ca3af}} .v{{font-size:18px;font-weight:700}} .s{{font-size:11px;color:#9ca3af}}
-.pos{{color:#22c55e}} .neg{{color:#ef4444}} .muted{{color:#9ca3af}}
-table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:left;padding:6px 4px;border-bottom:1px solid #1f2847}} th{{color:#9ca3af;font-weight:500}}
+.card{{background:#141b34;border-radius:14px;padding:10px}} .k{{font-size:11px;color:#9ca3af}} .v{{font-size:17px;font-weight:700}}
+.pos{{color:#22c55e}} .neg{{color:#ef4444}} .muted{{color:#9ca3af}} .s2{{font-size:11px;margin:2px 0 6px}}
+.rbar{{display:flex;justify-content:space-between;margin-top:4px}} .rb{{background:none;border:0;color:#6b7280;font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px}} .rb.on{{background:#1f2847;color:#fff}}
+table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:left;padding:7px 4px;border-bottom:1px solid #1f2847}} th{{color:#9ca3af;font-weight:500}}
 .dot{{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}}
-.ag{{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #1f2847}} .ag>div{{flex:1;font-size:13px}} .ic{{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center}} .live{{color:#22c55e;font-size:9px}} .pill{{font-size:11px;padding:4px 9px;border-radius:99px;white-space:nowrap}} .fe{{font-size:12px;padding:3px 0}}
-.box{{background:#141b34;border-radius:12px;padding:10px}} pre{{white-space:pre-wrap;font-size:11px;color:#9ca3af;margin:0}}
+.box{{background:#141b34;border-radius:16px;padding:10px 12px}} pre{{white-space:pre-wrap;font-size:11px;color:#9ca3af;margin:0}}
+.ag,.act{{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #1f2847}} .ag:last-child,.act:last-child{{border:0}}
+.gr{{flex:1;min-width:0;font-size:14px}} .gr .muted{{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .r{{text-align:right}}
+.ic{{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px}}
+.av{{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff}} td .av{{width:26px;height:26px;font-size:9px}}
+.live{{color:#22c55e;font-size:9px;animation:b 1.6s infinite}} @keyframes b{{50%{{opacity:.25}}}}
+.pill{{font-size:11px;padding:4px 9px;border-radius:99px;white-space:nowrap;font-weight:600}}
+.scroll{{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}} .bc{{min-width:150px;background:#141b34;border-radius:16px;padding:12px}}
+.fe{{font-size:12px;padding:3px 0}} .fn{{display:flex;gap:6px;margin-bottom:8px}} .fn div{{background:#1f2847;border-radius:10px;padding:8px 6px;text-align:center;font-weight:800;font-size:17px;min-width:70px}} .fn span{{display:block;font-size:10px;color:#9ca3af;font-weight:500}}
+nav{{position:fixed;left:0;right:0;bottom:0;background:#0f1630ee;backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid #1f2847}}
+nav button{{background:none;border:0;color:#6b7280;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px}} nav button i{{font-style:normal;font-size:21px}} nav button.on{{color:#22c55e}}
+.tab{{display:none}} .tab.on{{display:block}}
 </style></head><body>
-<h1>🤖 MemeBot Pro</h1><div>{status}</div><div class="muted">Mis à jour {iso()} UTC · se rafraîchit seul</div>
-<h2>Performance</h2><div class="cards" style="grid-template-columns:repeat(3,1fr)">{kpi}</div>
-<h2>Activité</h2><div class="box">{act}</div>
-<h2>Copy funnel <span class="muted" style="text-transform:none">· {nw} smart wallets suivis</span></h2><div class="box">{funnel_html}</div>
-<h2>Fil en direct</h2><div class="box">{feed_html}</div>
-<h2>Capital</h2><div class="cards">{cards}</div>
-<div class="box" style="margin-top:8px">{chart(st["equity_history"])}</div>
-<h2>Par marché</h2><table><tr><th>Marché</th><th>Capital</th><th>Résultat</th><th>Pos.</th></tr>{mk_rows}</table>
-<h2>Positions ouvertes</h2>{positions}{etf}
-<h2>Statistiques</h2><table><tr><th>Marché</th><th>Trades</th><th>Réussite</th><th>P&amp;L</th></tr>{st_rows}</table>
-<h2>Derniers trades</h2>{trades_html}
-<h2>Journal</h2><div class="box"><pre>{log}</pre></div>
-<p class="muted" style="margin-top:20px">⚠️ Argent fictif uniquement. Les performances passées ne garantissent rien.</p>
-</body></html>"""
+<div class="tab on" id="t0">
+ <div class="hero"><div class="row"><span class="livep{" off" if paused else ""}">{status}</span><span class="muted" style="font-size:12px">argent fictif · {iso()[5:16].replace("T", " ")} UTC</span></div>
+ <div class="big {cls(profit)}" style="color:#fff">{total:,.2f} $</div>
+ <div class="row"><span class="badge {cls(profit)}">{profit:+.2f} $ ({pct(profit / start * 100)})</span><span class="badge">{roi:.2f}×</span>
+ <span class="muted" style="font-size:12px">mois {pct((total / m0 - 1) * 100)} · jour {pct((total / d0 - 1) * 100)}</span></div></div>
+ <div class="box" style="margin-top:10px;padding:6px 6px 2px">{charts}<div class="rbar">{tabs_r}</div></div>
+ <h2>Bots <span class="muted">{len(BOTS)} en marche</span></h2><div class="scroll">{bot_cards}</div>
+ <h2>Performance</h2><div class="cards">{kpi}</div>
+ <h2>Activité <a href="#" onclick="tab(2);return false" style="color:#22c55e;text-transform:none">Tout voir</a></h2><div class="box">{act_top}</div>
+</div>
+<div class="tab" id="t1">
+ <h2>Copy funnel <span class="muted" style="text-transform:none">{nw} smart wallets suivis · {f['copy_signals']} signaux</span></h2>
+ <div class="box">{funnel_html}</div>
+ <h2>Bots <span class="muted">{len(BOTS)} en marche</span></h2><div class="box">{bot_rows}</div>
+ <h2>Fil en direct</h2><div class="box">{feed_html}</div>
+</div>
+<div class="tab" id="t2"><h2>Activité</h2><div class="box">{act_html}</div></div>
+<div class="tab" id="t3">
+ <h2>Par marché</h2><table><tr><th>Marché</th><th>Capital</th><th>Résultat</th><th>Pos.</th></tr>{mk_rows}</table>
+ <h2>Positions ouvertes</h2>{positions}{etf}
+ <h2>Statistiques</h2><table><tr><th>Marché</th><th>Trades</th><th>Réussite</th><th>P&amp;L</th></tr>{st_rows}</table>
+ <h2>Les filtres marchent-ils ? (suivi 24 h)</h2><div class="box">{shadow}</div>
+ <h2>Journal</h2><div class="box"><pre>{log}</pre></div>
+ <p class="muted" style="margin-top:20px">⚠️ Argent fictif uniquement. Les performances passées ne garantissent rien.</p>
+</div>
+<nav><button class="on" onclick="tab(0)"><i>🏠</i>Accueil</button><button onclick="tab(1)"><i>🤖</i>Bots</button>
+<button onclick="tab(2)"><i>⚡</i>Activité</button><button onclick="tab(3)"><i>👤</i>Compte</button></nav>
+<script>
+function tab(i){{document.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('on',k==i));document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('on',k==i));try{{localStorage.setItem('tab',i)}}catch(e){{}};window.scrollTo(0,0)}}
+function rg(i){{document.querySelectorAll('.rg').forEach((r,k)=>r.style.display=k==i?'block':'none');document.querySelectorAll('.rb').forEach((b,k)=>b.classList.toggle('on',k==i))}}
+try{{var s=localStorage.getItem('tab');if(s)tab(+s)}}catch(e){{}}
+</script></body></html>"""
+
+
+def mem_items(st, m):
+    return list(st["markets"][m]["positions"].items())

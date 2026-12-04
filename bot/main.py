@@ -7,6 +7,7 @@ Usage :
 """
 import argparse
 import os
+from datetime import datetime, timezone
 import traceback
 
 import yaml
@@ -79,8 +80,13 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
     risk.judge_strategies(st, cfg)
 
     total = risk.total_equity(st, prices)
-    st["equity_history"].append({"t": iso(), "total": round(total, 4),
-                                 **{m: round(risk.market_equity(st, m, prices), 4) for m in state.MARKETS}})
+    point = {"t": iso(), "total": round(total, 4),
+             **{m: round(risk.market_equity(st, m, prices), 4) for m in state.MARKETS}}
+    hist = st["equity_history"]
+    if hist and (state.now_utc() - datetime.strptime(hist[-1]["t"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() < 14 * 60:
+        hist[-1].update({k: v for k, v in point.items() if k != "t"})  # un point toutes les ~15 min (le bot passe toutes les 3 min)
+    else:
+        hist.append(point)
     st["last_prices"] = prices
 
     # Telegram
