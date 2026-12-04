@@ -522,6 +522,13 @@
    "crypto": 400.0,
    "actions": 398.3102,
    "memecoins": 179.2285
+  },
+  {
+   "t": "2026-12-04T01:06:35Z",
+   "total": 977.5388,
+   "crypto": 400.0,
+   "actions": 398.3102,
+   "memecoins": 179.2285
   }
  ],
  "day": {
@@ -537,8 +544,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T00:59:52Z",
-   "scannés": 41,
+   "t": "2026-12-04T01:06:30Z",
+   "scannés": 78,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -613,16 +620,16 @@
   "2026-12-03T21:43:00Z 🔴 VENTE [memecoins] FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump 29924.5 @ 1.33448e-06 P&L -9.04$ (-99.6 %) — stop-loss touché (-100 %)"
  ],
  "last_prices": {
-  "crypto:BTC": 52800.1,
-  "crypto:ETH": 1608.95,
-  "crypto:SOL": 69.11,
-  "crypto:XRP": 0.86194,
-  "crypto:ADA": 0.141329,
-  "crypto:AVAX": 6.263,
-  "crypto:LINK": 8.65098,
-  "crypto:DOT": 0.6384,
-  "crypto:LTC": 40.16,
-  "crypto:DOGE": 0.0570162,
+  "crypto:BTC": 53121.7,
+  "crypto:ETH": 1612.9,
+  "crypto:SOL": 69.23,
+  "crypto:XRP": 0.86645,
+  "crypto:ADA": 0.141327,
+  "crypto:AVAX": 6.276,
+  "crypto:LINK": 8.65123,
+  "crypto:DOT": 0.6355,
+  "crypto:LTC": 40.22,
+  "crypto:DOGE": 0.0570284,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -681,6 +688,33 @@
    "t": 1796332380590,
    "price": 0.0002996,
    "decision": "acheté"
+  }
+ ],
+ "wallets": {
+  "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51": {
+   "wins": 2,
+   "profit": 3973.5464513837255,
+   "tokens": [
+    "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+    "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh"
+   ]
+  }
+ },
+ "wallets_done": {
+  "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn": 1796346390225,
+  "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg": 1796346390225,
+  "6qUUCwD9fyRafora8XVmdApQBxCkbUiZTMkcYD47rWsS": 1796346390225
+ },
+ "funnel": {
+  "wallets": 2,
+  "scout": 78,
+  "filter": 78
+ },
+ "funnel_feed": [
+  {
+   "t": "2026-12-04T01:06:35Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
   }
  ]
 }
