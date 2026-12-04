@@ -62,7 +62,7 @@
      "fees": 0.024642206431326658,
      "stop": 0.00015312,
      "initial_stop": 0.00015312,
-     "highest": 0.000198,
+     "highest": 0.0002106,
      "opened": "2026-12-04T06:55:02Z",
      "reason": "$SQI : liq 30k$, âge 13 h, volume 1h 27k$ (1.5x), achats/ventes 2.6, 1h +16 %, aller-retour Jupiter −2.6 %",
      "tp_done": false,
@@ -72,7 +72,7 @@
      "opened_ms": 1796367301618,
      "pair_url": "https://dexscreener.com/solana/4tkznpcoy1mjdvefgeemwjds3bffyfbps8qanxprs8bo",
      "pool": "4TKzNPcoy1mJDvEfGEemWJDS3bffyFBps8qANxprs8bo",
-     "last_price": 0.0001954,
+     "last_price": 0.0001971,
      "missing": 0
     }
    },
@@ -791,10 +791,10 @@
   },
   {
    "t": "2026-12-04T07:00:07Z",
-   "total": 969.1139,
+   "total": 969.1861,
    "crypto": 400.0,
    "actions": 398.3102,
-   "memecoins": 170.8037
+   "memecoins": 170.8759
   }
  ],
  "day": {
@@ -810,8 +810,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T07:09:10Z",
-   "scannés": 74,
+   "t": "2026-12-04T07:12:27Z",
+   "scannés": 76,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -904,16 +904,16 @@
   "2026-12-04T06:55:02Z 🟢 ACHAT [memecoins] 9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump 42479.4 @ 0.000193366 (≈8.21$, stop 0.00015312) — $SQI : liq 30k$, âge 13 h, volume 1h 27k$ (1.5x), achats/ventes 2.6, 1h +16 %, aller-retour Jupiter −2.6 %"
  ],
  "last_prices": {
-  "crypto:BTC": 51151.2,
-  "crypto:ETH": 1546.89,
-  "crypto:SOL": 67.46,
-  "crypto:XRP": 0.83796,
-  "crypto:ADA": 0.139747,
-  "crypto:AVAX": 6.1,
-  "crypto:LINK": 8.49286,
-  "crypto:DOT": 0.6136,
-  "crypto:LTC": 39.57,
-  "crypto:DOGE": 0.0557507,
+  "crypto:BTC": 51192.8,
+  "crypto:ETH": 1549.84,
+  "crypto:SOL": 67.58,
+  "crypto:XRP": 0.83866,
+  "crypto:ADA": 0.139964,
+  "crypto:AVAX": 6.119,
+  "crypto:LINK": 8.50724,
+  "crypto:DOT": 0.6151,
+  "crypto:LTC": 39.54,
+  "crypto:DOGE": 0.0557463,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -944,7 +944,7 @@
   "memecoins:93tuDyJDQEtd8Hxr7BkxeHHA8JBoht7M6mgGVj5dpump": 0.0001413,
   "memecoins:9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump": 0.002333,
   "memecoins:4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump": 0.001304,
-  "memecoins:9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump": 0.0001954
+  "memecoins:9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump": 0.0001971
  },
  "last_daily_report": "2026-12-03",
  "tg_commands_set": true,
@@ -1117,28 +1117,13 @@
  },
  "funnel": {
   "wallets": 10,
-  "scout": 26600,
-  "filter": 26593,
+  "scout": 26828,
+  "filter": 26821,
   "analyst": 2,
   "sniper": 5,
   "guard": 4
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-04T05:53:04Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:54:06Z",
-   "agent": "scout",
-   "text": "79 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:55:01Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-04T05:56:03Z",
    "agent": "scout",
@@ -1523,6 +1508,21 @@
    "t": "2026-12-04T07:09:10Z",
    "agent": "scout",
    "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T07:10:23Z",
+   "agent": "scout",
+   "text": "76 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T07:11:26Z",
+   "agent": "scout",
+   "text": "76 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T07:12:28Z",
+   "agent": "scout",
+   "text": "76 tokens scannés, 0 passent le Filter"
   }
  ]
 }

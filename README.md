@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-04T07:09:21Z (UTC)_
+_Mis à jour automatiquement : 2026-12-04T07:12:49Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **969.11 $** |
-| Depuis le départ (1000 $) | -3.09 % |
-| Ce mois-ci (2026-12) | **-3.09 %** (-30.89 $) |
-| Aujourd'hui | -0.86 % |
+| 💰 Total | **969.19 $** |
+| Depuis le départ (1000 $) | -3.08 % |
+| Ce mois-ci (2026-12) | **-3.08 %** (-30.81 $) |
+| Aujourd'hui | -0.85 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-04T07:09:21Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 400.00 $ | +0.00 % | 400.00 $ | 0/4 | ✅ active |
 | Actions | 398.31 $ | -0.42 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 170.80 $ | -14.60 % | 162.50 $ | 1/3 | ✅ active |
+| Memecoins | 170.88 $ | -14.56 % | 162.50 $ | 1/3 | ✅ active |
 
 ## Positions ouvertes
 
@@ -27,7 +27,7 @@ _Mis à jour automatiquement : 2026-12-04T07:09:21Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.805 | 47.34 | -1.30 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 182.515 | 136.95 | -0.39 $ | 2026-12-03 15:12 |
-| Memecoins | $SQI | 0.000193366 | 0.0001954 | 0.00015312 | +0.06 $ | 2026-12-04 06:55 |
+| Memecoins | $SQI | 0.000193366 | 0.0001971 | 0.00015312 | +0.13 $ | 2026-12-04 06:55 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -61,7 +61,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Premières mesures 24 h après les premiers tokens vérifiés (11 en attente)._
 
-_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
