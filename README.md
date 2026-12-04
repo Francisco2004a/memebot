@@ -1,14 +1,14 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-04T08:24:49Z (UTC)_
+_Mis à jour automatiquement : 2026-12-04T08:27:48Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **971.46 $** |
+| 💰 Total | **971.48 $** |
 | Depuis le départ (1000 $) | -2.85 % |
-| Ce mois-ci (2026-12) | **-2.85 %** (-28.54 $) |
+| Ce mois-ci (2026-12) | **-2.85 %** (-28.52 $) |
 | Aujourd'hui | -0.62 % |
 
 ![Courbe du capital](equity.svg)
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-04T08:24:49Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 400.00 $ | +0.00 % | 400.00 $ | 0/4 | ✅ active |
 | Actions | 398.31 $ | -0.42 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 173.15 $ | -13.43 % | 164.73 $ | 1/3 | ✅ active |
+| Memecoins | 173.17 $ | -13.42 % | 164.73 $ | 1/3 | ✅ active |
 
 ## Positions ouvertes
 
@@ -27,7 +27,7 @@ _Mis à jour automatiquement : 2026-12-04T08:24:49Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.805 | 47.34 | -1.30 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 182.515 | 136.95 | -0.39 $ | 2026-12-03 15:12 |
-| Memecoins | $Jellykit | 0.000186789 | 0.0001889 | 0.00014792 | +0.07 $ | 2026-12-04 08:23 |
+| Memecoins | $Jellykit | 0.000186789 | 0.0001894 | 0.00014792 | +0.09 $ | 2026-12-04 08:23 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -63,7 +63,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Premières mesures 24 h après les premiers tokens vérifiés (13 en attente)._
 
-_Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
