@@ -62,7 +62,7 @@
      "fees": 0.02586218957685783,
      "stop": 0.001704,
      "initial_stop": 0.001704,
-     "highest": 0.00225,
+     "highest": 0.002286,
      "opened": "2026-12-04T03:39:59Z",
      "reason": "$QI : liq 105k$, âge 1 h, volume 1h 948k$ (3.6x), achats/ventes 1.8, 1h +48 %, aller-retour Jupiter −1.6 %",
      "tp_done": false,
@@ -72,7 +72,7 @@
      "opened_ms": 1796355598905,
      "pair_url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup",
      "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp",
-     "last_price": 0.002227,
+     "last_price": 0.002282,
      "missing": 0
     }
    },
@@ -677,10 +677,10 @@
   },
   {
    "t": "2026-12-04T04:52:42Z",
-   "total": 975.4128,
+   "total": 975.6331,
    "crypto": 400.0,
    "actions": 398.3102,
-   "memecoins": 177.1025
+   "memecoins": 177.3229
   }
  ],
  "day": {
@@ -696,8 +696,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T04:57:04Z",
-   "scannés": 82,
+   "t": "2026-12-04T05:00:04Z",
+   "scannés": 80,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -781,16 +781,16 @@
   "2026-12-04T04:57:04Z 🔴 VENTE [memecoins] 93tuDyJDQEtd8Hxr7BkxeHHA8JBoht7M6mgGVj5dpump 44746.1 @ 0.000139854 P&L -2.40$ (-27.8 %) — stop-loss touché (-27 %)"
  ],
  "last_prices": {
-  "crypto:BTC": 51661.7,
-  "crypto:ETH": 1574.62,
-  "crypto:SOL": 67.5,
-  "crypto:XRP": 0.84248,
-  "crypto:ADA": 0.139186,
-  "crypto:AVAX": 6.123,
-  "crypto:LINK": 8.50532,
-  "crypto:DOT": 0.6162,
-  "crypto:LTC": 39.56,
-  "crypto:DOGE": 0.0555992,
+  "crypto:BTC": 51644.4,
+  "crypto:ETH": 1573.7,
+  "crypto:SOL": 67.39,
+  "crypto:XRP": 0.84172,
+  "crypto:ADA": 0.139029,
+  "crypto:AVAX": 6.131,
+  "crypto:LINK": 8.50528,
+  "crypto:DOT": 0.6161,
+  "crypto:LTC": 39.54,
+  "crypto:DOGE": 0.0556019,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -817,7 +817,7 @@
   "actions:IEF": 90.57,
   "memecoins:7y1ug8Sroy5pjCw1mLcAKDZ1CY38FKFf4Cfp8rjDpump": 0.0001353,
   "memecoins:FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump": 1.348e-06,
-  "memecoins:9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": 0.002227,
+  "memecoins:9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": 0.002282,
   "memecoins:93tuDyJDQEtd8Hxr7BkxeHHA8JBoht7M6mgGVj5dpump": 0.0001413
  },
  "last_daily_report": "2026-12-03",
@@ -922,28 +922,13 @@
  },
  "funnel": {
   "wallets": 4,
-  "scout": 16939,
-  "filter": 16935,
+  "scout": 17182,
+  "filter": 17178,
   "analyst": 2,
   "sniper": 2,
   "guard": 1
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-04T03:39:59Z",
-   "agent": "sniper",
-   "text": "achat $QI ≈8.53$"
-  },
-  {
-   "t": "2026-12-04T03:41:03Z",
-   "agent": "scout",
-   "text": "83 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T03:42:05Z",
-   "agent": "scout",
-   "text": "83 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-04T03:42:59Z",
    "agent": "scout",
@@ -1328,6 +1313,21 @@
    "t": "2026-12-04T04:57:05Z",
    "agent": "scout",
    "text": "82 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T04:58:00Z",
+   "agent": "scout",
+   "text": "82 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T04:59:02Z",
+   "agent": "scout",
+   "text": "81 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T05:00:05Z",
+   "agent": "scout",
+   "text": "80 tokens scannés, 0 passent le Filter"
   }
  ]
 }
