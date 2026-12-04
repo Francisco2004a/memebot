@@ -1,6 +1,6 @@
 # 🧪 Backtest — les règles du bot rejouées sur l'historique
 
-_Généré le 2026-12-04T01:26:14Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
+_Généré le 2026-12-04T12:36:06Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
 
 ![actions.png](actions.png)
 
@@ -15,11 +15,11 @@ Période testée : 2024-06-27 → 2026-12-04
 |---|---|
 | Rendement total | **+146.8 %** |
 | Rendement annuel moyen | +44.9 % |
-| Bitcoin (acheter et garder) | -14.2 % |
+| Bitcoin (acheter et garder) | -15.6 % |
 | Pire baisse (drawdown max) | -26.8 % |
 | **Mois en bénéfice** | **35 %** des mois (9 mois sans aucune position) |
 | Meilleur / pire mois | +126.5 % / -8.6 % |
-| 1re moitié / 2e moitié de la période | +154.1 % / -2.8 % |
+| 1re moitié / 2e moitié de la période | +147.2 % / -0.2 % |
 | Pauses déclenchées (−10 %/mois) | 0 |
 | Trades | 123 |
 | Taux de réussite | 30 % |
@@ -69,17 +69,17 @@ Période testée : 2024-06-27 → 2026-12-04
 ## 📈 Actions/ETF — Dual Momentum mensuel
 
 **Verdict : ✅ rentable sur la période**  
-Période testée : 2022-12-23 → 2026-12-02
+Période testée : 2022-12-23 → 2026-12-03
 
 | Indicateur | Résultat |
 |---|---|
-| Rendement total | **+114.7 %** |
-| Rendement annuel moyen | +21.4 % |
+| Rendement total | **+112.6 %** |
+| Rendement annuel moyen | +21.1 % |
 | SPY (acheter et garder) | +93.0 % |
 | Pire baisse (drawdown max) | -23.1 % |
 | **Mois en bénéfice** | **63 %** des mois (0 mois sans aucune position) |
 | Meilleur / pire mois | +14.3 % / -13.8 % |
-| 1re moitié / 2e moitié de la période | +53.1 % / +40.2 % |
+| 1re moitié / 2e moitié de la période | +53.1 % / +38.8 % |
 | Pauses déclenchées (−10 %/mois) | 1 |
 | Trades | 26 |
 | Taux de réussite | 35 % |
@@ -140,7 +140,7 @@ Période testée : 2022-12-23 → 2026-12-02
 | 2026-09 | 🟢 +8.6 % |
 | 2026-10 | 🔴 -11.6 % |
 | 2026-11 | 🔴 -7.1 % |
-| 2026-12 | 🟢 +1.3 % |
+| 2026-12 | 🟢 +0.3 % |
 
 </details>
 
