@@ -72,7 +72,7 @@
      "opened_ms": 1796372604476,
      "pair_url": "https://dexscreener.com/solana/ugjxymsrlayrfmk2pkm4x9q2ocfmyt3ckaqdvtcjwbu",
      "pool": "uGJxymSRLaYrFMk2PKM4x9Q2oCFmYt3cKaQDvtcjwBU",
-     "last_price": 0.0001725,
+     "last_price": 0.0001864,
      "missing": 0
     },
     "9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": {
@@ -94,7 +94,7 @@
      "opened_ms": 1796376652939,
      "pair_url": "https://dexscreener.com/solana/8p3j8nwhiihn1dnm1fj4qezet9wbjxdhdgn6z6qnwvep",
      "pool": "8P3j8nWHiiHN1dNM1fj4qEzET9WbjXDHDgN6z6qnWvEP",
-     "last_price": 0.0001525,
+     "last_price": 0.0001651,
      "missing": 0
     }
    },
@@ -945,10 +945,17 @@
   },
   {
    "t": "2026-12-04T10:18:03Z",
-   "total": 969.2315,
+   "total": 970.4797,
    "crypto": 400.0,
    "actions": 398.3102,
-   "memecoins": 170.9213
+   "memecoins": 172.1694
+  },
+  {
+   "t": "2026-12-04T10:32:10Z",
+   "total": 970.4159,
+   "crypto": 400.0,
+   "actions": 398.3102,
+   "memecoins": 172.1056
   }
  ],
  "day": {
@@ -964,8 +971,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T10:27:53Z",
-   "scannés": 69,
+   "t": "2026-12-04T10:42:53Z",
+   "scannés": 70,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -1066,16 +1073,16 @@
   "2026-12-04T09:31:03Z 🟢 ACHAT [memecoins] 9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh 44821.3 @ 0.000185273 (≈8.30$, stop 0.00014672) — $OPCAT : COPIE 2 smart wallets — liq 39k$, âge 12 h, volume 1h 23k$ (0.8x), achats/ventes 1.2, 1h +51 %, aller-retour Jupiter −1.5 %"
  ],
  "last_prices": {
-  "crypto:BTC": 51335.6,
-  "crypto:ETH": 1571.29,
-  "crypto:SOL": 67.78,
-  "crypto:XRP": 0.82302,
-  "crypto:ADA": 0.138996,
-  "crypto:AVAX": 6.103,
-  "crypto:LINK": 8.53322,
-  "crypto:DOT": 0.5954,
-  "crypto:LTC": 39.48,
-  "crypto:DOGE": 0.0555236,
+  "crypto:BTC": 51404.1,
+  "crypto:ETH": 1572.1,
+  "crypto:SOL": 67.36,
+  "crypto:XRP": 0.8188,
+  "crypto:ADA": 0.138678,
+  "crypto:AVAX": 6.085,
+  "crypto:LINK": 8.49526,
+  "crypto:DOT": 0.5997,
+  "crypto:LTC": 39.37,
+  "crypto:DOGE": 0.0554452,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -1107,8 +1114,8 @@
   "memecoins:9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump": 0.002333,
   "memecoins:4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump": 0.001304,
   "memecoins:9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump": 0.000217,
-  "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0001725,
-  "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001525
+  "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0001864,
+  "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001651
  },
  "last_daily_report": "2026-12-03",
  "tg_commands_set": true,
@@ -1356,159 +1363,14 @@
  },
  "funnel": {
   "wallets": 17,
-  "scout": 39924,
-  "filter": 39914,
+  "scout": 40860,
+  "filter": 40850,
   "analyst": 3,
   "sniper": 7,
   "guard": 5,
-  "copy_signals": 83
+  "copy_signals": 97
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-04T09:46:05Z",
-   "agent": "scout",
-   "text": "67 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:46:27Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T09:46:37Z",
-   "agent": "scout",
-   "text": "47 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:47:51Z",
-   "agent": "scout",
-   "text": "66 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:48:55Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T09:49:04Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent CLAUDIA"
-  },
-  {
-   "t": "2026-12-04T09:49:06Z",
-   "agent": "scout",
-   "text": "67 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:49:39Z",
-   "agent": "scout",
-   "text": "47 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:50:42Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T09:50:52Z",
-   "agent": "scout",
-   "text": "66 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:51:55Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T09:52:01Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent CLAUDIA"
-  },
-  {
-   "t": "2026-12-04T09:52:03Z",
-   "agent": "scout",
-   "text": "66 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:52:37Z",
-   "agent": "scout",
-   "text": "47 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:53:50Z",
-   "agent": "scout",
-   "text": "66 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:54:52Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-04T09:55:02Z",
-   "agent": "scout",
-   "text": "66 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:55:39Z",
-   "agent": "scout",
-   "text": "48 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:56:48Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent CLAUDIA"
-  },
-  {
-   "t": "2026-12-04T09:56:52Z",
-   "agent": "scout",
-   "text": "67 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:58:03Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent CLAUDIA"
-  },
-  {
-   "t": "2026-12-04T09:58:03Z",
-   "agent": "scout",
-   "text": "69 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:58:38Z",
-   "agent": "scout",
-   "text": "49 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T09:59:47Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent CLAUDIA"
-  },
-  {
-   "t": "2026-12-04T09:59:51Z",
-   "agent": "scout",
-   "text": "67 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T10:01:02Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent CLAUDIA"
-  },
-  {
-   "t": "2026-12-04T10:01:04Z",
-   "agent": "scout",
-   "text": "68 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T10:01:37Z",
-   "agent": "scout",
-   "text": "49 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T10:02:50Z",
-   "agent": "scout",
-   "text": "69 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-04T10:03:52Z",
    "agent": "scout",
@@ -1763,6 +1625,151 @@
    "t": "2026-12-04T10:28:02Z",
    "agent": "scout",
    "text": "69 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:28:37Z",
+   "agent": "scout",
+   "text": "49 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:29:40Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:29:51Z",
+   "agent": "scout",
+   "text": "68 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:30:54Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:31:04Z",
+   "agent": "scout",
+   "text": "67 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:31:39Z",
+   "agent": "scout",
+   "text": "49 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:32:42Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:32:46Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent QI"
+  },
+  {
+   "t": "2026-12-04T10:32:52Z",
+   "agent": "scout",
+   "text": "69 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:33:55Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:34:03Z",
+   "agent": "scout",
+   "text": "69 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:34:27Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:34:37Z",
+   "agent": "scout",
+   "text": "49 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:35:40Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:35:50Z",
+   "agent": "scout",
+   "text": "68 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:36:53Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:37:02Z",
+   "agent": "scout",
+   "text": "69 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:37:39Z",
+   "agent": "scout",
+   "text": "49 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:38:42Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:38:46Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent QI"
+  },
+  {
+   "t": "2026-12-04T10:38:52Z",
+   "agent": "scout",
+   "text": "70 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:39:55Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:40:04Z",
+   "agent": "scout",
+   "text": "70 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:40:26Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:40:38Z",
+   "agent": "scout",
+   "text": "50 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:41:41Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:41:51Z",
+   "agent": "scout",
+   "text": "70 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T10:42:54Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ANSEM"
+  },
+  {
+   "t": "2026-12-04T10:43:02Z",
+   "agent": "scout",
+   "text": "70 tokens scannés, 0 passent le Filter"
   }
  ]
 }
