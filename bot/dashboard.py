@@ -165,6 +165,11 @@ def build(st, cfg, prices, buys_allowed, block_reason):
         ("RÉUSSITE", f"{wr:.0f} %", "", f'<div class="bar"><i style="width:{wr:.0f}%"></i></div>'),
         ("COPIÉS", str(copied), "", "")])
 
+    cl = st.get("climate") or {}
+    climate_html = (f'<div class="box" style="margin-top:10px;font-size:13px">🌡️ Climat de marché : <b>{e(cl.get("label", "…"))}</b> '
+                    f'<span class="muted">· mise ×{cl.get("mult", 1.0):.2f}'
+                    + (f' · peur/avidité {cl["fng"]}' if cl.get("fng") is not None else "")
+                    + (" · " + e(", ".join(cl["notes"])) if cl.get("notes") else "") + '</span></div>')
     gauge_svg = gauge(roi)
     term_html = terminal(st, cfg)
     ticker = "".join(f'<span>{e(x["text"])}</span>' for x in (st.get("funnel_feed") or [])[-12:]) or "<span>MemeBot Pro · en attente de signaux</span>"
@@ -315,7 +320,7 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
  </div>{gauge_svg}</div></div>
  <div class="tiles">{kpi}</div>
  <div class="synth">{charts}<div class="rbar">{tabs_r}</div></div>
- {term_html}
+ {term_html}{climate_html}
  <h2>Bots <span class="muted">{len(BOTS)} en marche</span></h2><div class="scroll">{bot_cards}</div>
  <h2>Activité <a href="#" onclick="tab(2);return false" style="color:#22d3ee;text-transform:none">Tout voir</a></h2><div class="box">{act_top}</div>
  <p class="muted" style="font-size:11px;margin-top:14px">Argent fictif · mis à jour {iso()[5:16].replace("T", " ")} UTC</p>

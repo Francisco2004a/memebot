@@ -66,10 +66,41 @@ def dex_candidates():
                         mints.append(item["tokenAddress"])
         except SourceError:
             continue
-    for m in gecko_pool_mints():  # sources supplémentaires : tendances et nouveaux pools
+    for m in gecko_pool_mints() + rugcheck_lists() + dex_takeovers():  # sources supplémentaires
         if m not in mints:
             mints.append(m)
     return mints
+
+
+def rugcheck_lists():
+    """Tokens « tendance » et « nouveaux » vus par RugCheck (gratuit, sans clé)."""
+    out = []
+    for path in ("stats/trending", "stats/new_tokens", "stats/recent"):
+        try:
+            data = get_json(f"https://api.rugcheck.xyz/v1/{path}", retries=1)
+        except SourceError:
+            continue
+        for item in (data if isinstance(data, list) else []):
+            m = item.get("mint") if isinstance(item, dict) else None
+            if m and m not in out:
+                out.append(m)
+    return out[:60]
+
+
+def dex_takeovers():
+    """Tokens repris par leur communauté (DexScreener) : signal social."""
+    try:
+        data = get_json("https://api.dexscreener.com/community-takeovers/latest/v1", retries=1)
+    except SourceError:
+        return []
+    return [i["tokenAddress"] for i in (data if isinstance(data, list) else [])
+            if i.get("chainId") == "solana" and i.get("tokenAddress")][:30]
+
+
+def fear_greed():
+    """Indice peur/avidité crypto 0-100 (alternative.me, gratuit)."""
+    data = get_json("https://api.alternative.me/fng/?limit=1", retries=1)
+    return int(data["data"][0]["value"])
 
 
 def gecko_pool_mints():

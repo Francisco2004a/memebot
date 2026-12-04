@@ -450,3 +450,26 @@ class TestPumpStream(unittest.TestCase):
         self.assertEqual(sig, {"M1": 2})
         wallets.listen(st, cfg, type("S", (), {})(), now_ms + 3 * 3600 * 1000)  # fenêtre expirée
         self.assertEqual(st["wallet_buys"], {})
+
+
+class TestClimate(unittest.TestCase):
+    def test_climate_reduces_size_in_bad_conditions(self):
+        from bot import regime
+
+        class Src:
+            def fear_greed(self):
+                return 12
+            def kraken_ohlc(self, pair, interval):
+                return [{"c": 100 - i * 0.5} for i in range(60)]  # SOL en baisse
+        st = fresh()
+        c = regime.climate(st, Src(), force=True)
+        self.assertAlmostEqual(c["mult"], 0.42, places=2)  # 0.6 x 0.7
+        self.assertEqual(c["label"], "défensif")
+
+        class Good:
+            def fear_greed(self):
+                return 55
+            def kraken_ohlc(self, pair, interval):
+                return [{"c": 100 + i} for i in range(60)]
+        self.assertEqual(regime.climate(fresh(), Good(), force=True)["mult"], 1.0)
+        self.assertEqual(regime.climate(fresh(), object(), force=True)["mult"], 1.0)  # sources HS : jamais bloquant

@@ -109,7 +109,8 @@ def run(ctx):
     for _, name, price, stop, reason, mult, hist in sorted(candidates, key=lambda x: x[0]):
         if not risk.can_open(st, cfg, "crypto", ctx["buys_allowed"]):
             break
-        qty = risk.position_size(st, cfg, "crypto", price, stop, prices, c["frais_pct"], c["slippage_pct"], mult)
+        qty = risk.position_size(st, cfg, "crypto", price, stop, prices, c["frais_pct"], c["slippage_pct"],
+                                 mult * (st.get("climate") or {}).get("mult", 1.0))
         if qty > 0:
             p = broker.buy("crypto", name, price, qty, c["frais_pct"], c["slippage_pct"], stop, reason,
                            chart={"candles": hist, "tf": "bougies 4h"})

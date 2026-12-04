@@ -25,6 +25,7 @@ from .. import risk
 from ..funnel import count, feed
 from ..state import iso, log, now_utc
 from . import wallets
+from .. import regime
 
 BAD_RISK_WORDS = ("mint authority", "freeze authority", "top 10 holders", "single holder",
                   "high holder", "lp unlocked", "large amount of lp", "low liquidity",
@@ -150,6 +151,7 @@ def run(ctx):
             count(st, "guard")
             feed(st, "guard", f"{pos['name']} sorti : {reason}")
 
+    regime.climate(st, src)  # climat de marché (mis en cache 30 min)
     wallets.listen(st, cfg, src, now_ms)  # flux direct pump.fun des portefeuilles gagnants (3 s)
     wmin = wallets._cfg(cfg)["wallets_min"]
     hot = [m for m, w in (st.get("wallet_buys") or {}).items()
@@ -220,7 +222,8 @@ def run(ctx):
             continue
         price, liq = _num(p, "priceUsd"), _num(p, "liquidity", "usd")
         stop = price * (1 - c["stop_pct"] / 100)
-        qty = risk.position_size(st, cfg, "memecoins", price, stop, prices, c["frais_pct"], c["slippage_base_pct"])
+        qty = risk.position_size(st, cfg, "memecoins", price, stop, prices, c["frais_pct"], c["slippage_base_pct"],
+                                 regime.climate(st, src)["mult"])
         if qty <= 0:
             log(st, f"[memecoins] {name} validé mais position trop petite (capital insuffisant)")
             continue
