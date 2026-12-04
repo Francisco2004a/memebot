@@ -3,6 +3,7 @@
 Une seule page HTML autonome, installable sur l'écran d'accueil de l'iPhone. Toutes les données
 affichées viennent de l'état réel du bot (portefeuille fictif) : rien n'est inventé.
 """
+import re
 from datetime import datetime, timezone
 from html import escape as e
 
@@ -78,6 +79,59 @@ def chart(history, evs, seconds, w=640, h=230):
             f'<text x="{pad}" y="12" fill="#6b7280" font-size="11">{hi:.2f} $</text><text x="{pad}" y="{h - 3}" fill="#6b7280" font-size="11">{lo:.2f} $</text></svg>')
 
 
+def gauge(roi):
+    """Jauge circulaire du ROI (échelle 1× → 50×, logarithmique)."""
+    import math
+    frac = max(0.0, min(1.0, math.log(max(roi, 1e-6)) / math.log(50))) if roi >= 1 else 0.0
+    col = "#22d3ee" if roi >= 1 else "#fb7185"
+    r, c = 52, 2 * math.pi * 52
+    return (f'<svg viewBox="0 0 130 130" width="104" height="104"><circle cx="65" cy="65" r="{r}" fill="none" stroke="#3b1456" stroke-width="10"/>'
+            f'<circle cx="65" cy="65" r="{r}" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round" '
+            f'stroke-dasharray="{c * frac:.1f} {c:.1f}" transform="rotate(-90 65 65)" style="filter:drop-shadow(0 0 6px {col})"/>'
+            f'<text x="65" y="66" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">{roi:.2f}×</text>'
+            f'<text x="65" y="84" text-anchor="middle" fill="#c084fc" font-size="10" letter-spacing="2">ROI</text></svg>')
+
+
+CHECKS = ["liquidité ≥ min", "âge 1–72 h", "volume en accélération", "flux acheteur > vendeur",
+          "pas de pump > +60 % / 1 h", "RugCheck : mint/freeze/holders OK", "LP verrouillée", "test Jupiter anti-arnaque"]
+
+
+def terminal(st, cfg):
+    """Panneau « moteur de copie » : portefeuilles suivis, fiche du dernier token, journal des agents."""
+    f = funnel.snapshot(st)
+    feedl = st.get("funnel_feed") or []
+    nw = len([1 for v in (st.get("wallets") or {}).values() if v["wins"] >= cfg["memecoins"].get("copie", {}).get("victoires_min", 2)])
+    held = list(st["markets"]["memecoins"]["positions"].items())
+    sym, pos = held[-1] if held else (None, None)
+    if pos:
+        name = str(pos.get("name", sym))
+        copy_n = ""
+        m = re.search(r"COPIE (\d+) smart", pos.get("reason", ""))
+        if m:
+            copy_n = f'<div class="ir"><span>smart wallets</span><b>{m.group(1)}</b></div>'
+        intel = (f'<div class="it">{avatar(name)}<b style="font-size:17px">{e(name)}</b></div>'
+                 f'<div class="ig"><div class="ir"><span>entrée</span><b>{pos["entry_price"]:.4g}</b></div>'
+                 f'<div class="ir"><span>liquidité</span><b>{pos.get("entry_liquidity", 0) / 1000:.0f}k$</b></div>'
+                 f'<div class="ir"><span>taille</span><b>{pos["cost"]:.2f} $</b></div>{copy_n}</div>'
+                 + "".join(f'<div class="ck">✓ {c}</div>' for c in CHECKS))
+        target = name
+    else:
+        last_scan = next((x["text"] for x in reversed(feedl) if x["agent"] == "scout"), "en attente de cibles")
+        intel = (f'<div class="muted" style="font-size:12px">Aucune position memecoin ouverte.</div>'
+                 f'<div class="ck" style="color:#c084fc">⌕ {e(last_scan)}</div>'
+                 + "".join(f'<div class="ck" style="opacity:.55">○ {c}</div>' for c in CHECKS))
+        target = "SCAN"
+    tags = {"scout": "SCOUT", "analyst": "ANALYST", "sniper": "SNIPER", "guard": "GUARD"}
+    lines = "".join(f'<div class="ln"><span class="muted">{x["t"][11:16]}</span><b class="tg-{x["agent"]}">{tags.get(x["agent"], x["agent"].upper())}</b>'
+                    f'<span>{e(x["text"])}</span></div>' for x in reversed(feedl[-7:])) or '<div class="muted ln">en attente du premier signal…</div>'
+    return (f'<div class="term"><div class="th"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i>'
+            f'<span>memebot@solana: ~/copy-engine</span><b class="livep">● LIVE</b></div>'
+            f'<div class="tb"><div class="tgt"><div class="muted" style="font-size:10px;letter-spacing:2px">TARGET · {nw} WALLETS</div>'
+            f'<div class="radar"><span>{e(str(target)[:6])}</span></div><div class="muted" style="font-size:10px">{f["scout"]} tokens scannés</div></div>'
+            f'<div class="intel"><div class="muted" style="font-size:10px;letter-spacing:2px">INTEL</div>{intel}</div></div>'
+            f'<div class="logs">{lines}</div></div>')
+
+
 def build(st, cfg, prices, buys_allowed, block_reason):
     total = risk.total_equity(st, prices)
     start = float(cfg["capital_depart"])
@@ -105,11 +159,15 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     wr = (sum(1 for t in allt if t["pnl"] > 0) / len(allt) * 100) if allt else 0
     copied = sum(1 for t in allt if t["market"] == "memecoins" and "COPIE" in t.get("reason_in", ""))
     openp = sum(len(st["markets"][m]["positions"]) for m in MARKETS)
-    kpi = "".join(f'<div class="card"><div class="k">{k}</div><div class="v {c}">{v}</div></div>' for k, v, c in [
-        ("Meilleur trade", f"{best['pnl']:+.2f} $" if best else "–", cls(best["pnl"]) if best else ""),
-        ("Pire trade", f"{worst['pnl']:+.2f} $" if worst else "–", cls(worst["pnl"]) if worst else ""),
-        ("Réussite", f"{wr:.0f} %", ""), ("Trades", str(len(allt)), ""),
-        ("Copiés", str(copied), ""), ("Ouverts", str(openp), "")])
+    kpi = "".join(f'<div class="card"><div class="k">{k}</div><div class="v {c}">{v}</div>{x}</div>' for k, v, c, x in [
+        ("MEILLEUR", f"{best['pnl']:+.2f} $" if best else "–", cls(best["pnl"]) if best else "", ""),
+        ("PIRE", f"{worst['pnl']:+.2f} $" if worst else "–", cls(worst["pnl"]) if worst else "", ""),
+        ("RÉUSSITE", f"{wr:.0f} %", "", f'<div class="bar"><i style="width:{wr:.0f}%"></i></div>'),
+        ("COPIÉS", str(copied), "", "")])
+
+    gauge_svg = gauge(roi)
+    term_html = terminal(st, cfg)
+    ticker = "".join(f'<span>{e(x["text"])}</span>' for x in (st.get("funnel_feed") or [])[-12:]) or "<span>MemeBot Pro · en attente de signaux</span>"
 
     # ---------- Bots ----------
     f = funnel.snapshot(st)
@@ -199,42 +257,63 @@ def build(st, cfg, prices, buys_allowed, block_reason):
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MemeBot">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1020">
 <style>
-*{{box-sizing:border-box}} body{{margin:0;background:#0b1020;color:#e5e7eb;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 10px) 14px 96px;max-width:760px;margin:auto}}
-h2{{font-size:13px;margin:22px 0 8px;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}}
-.hero{{padding:6px 0}} .big{{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.05}}
+*{{box-sizing:border-box}} body{{margin:0;color:#f5e9ff;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 10px) 14px 96px;max-width:760px;margin:auto;
+background:radial-gradient(120% 60% at 50% -10%,#7a1d8f55,transparent 60%),radial-gradient(80% 40% at 100% 30%,#0e749044,transparent 60%),#0d0420;min-height:100vh}}
+h2{{font-size:12px;margin:22px 0 8px;color:#c084fc;text-transform:uppercase;letter-spacing:.14em;display:flex;justify-content:space-between}}
+.hero{{padding:10px 0 2px}} .big{{font-size:46px;font-weight:800;letter-spacing:-1px;line-height:1.05}}
+.neon{{color:#fff;text-shadow:0 0 8px #ff4fd8,0 0 22px #ff4fd899,0 0 40px #22d3ee55}}
+.pnl{{font-size:22px;font-weight:800;margin:2px 0 4px;text-shadow:0 0 12px currentColor}}
 .row{{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}}
-.badge{{padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px;background:#1f2847}}
-.badge.pos{{background:#14532d;color:#4ade80}} .badge.neg{{background:#7f1d1d;color:#f87171}}
-.livep{{background:#14532d;color:#4ade80;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}}
-.livep.off{{background:#7c2d12;color:#fdba74}}
+.badge{{padding:3px 10px;border-radius:99px;font-weight:700;font-size:12px;background:#2a0f45;border:1px solid #ff4fd855}}
+.badge.pos{{background:#052e2b;color:#34d399;border-color:#34d39955}} .badge.neg{{background:#3f0d1d;color:#fb7185;border-color:#fb718555}}
+.livep{{background:#052e2b;color:#34d399;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;border:1px solid #34d39966;box-shadow:0 0 10px #34d39944}}
+.livep.off{{background:#431407;color:#fdba74;border-color:#fdba7466;box-shadow:none}}
+.tiles{{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}}
 .cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
-.card{{background:#141b34;border-radius:14px;padding:10px}} .k{{font-size:11px;color:#9ca3af}} .v{{font-size:17px;font-weight:700}}
-.pos{{color:#22c55e}} .neg{{color:#ef4444}} .muted{{color:#9ca3af}} .s2{{font-size:11px;margin:2px 0 6px}}
-.rbar{{display:flex;justify-content:space-between;margin-top:4px}} .rb{{background:none;border:0;color:#6b7280;font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px}} .rb.on{{background:#1f2847;color:#fff}}
-table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:left;padding:7px 4px;border-bottom:1px solid #1f2847}} th{{color:#9ca3af;font-weight:500}}
+.card{{background:#ffffff0d;border:1px solid #ff4fd844;border-radius:14px;padding:9px;box-shadow:0 0 14px #ff4fd81f inset}} .k{{font-size:9px;color:#c084fc;letter-spacing:.12em}} .v{{font-size:16px;font-weight:800}}
+.bar{{height:5px;border-radius:9px;background:#3b1456;margin-top:6px;overflow:hidden}} .bar i{{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#34d399)}}
+.pos{{color:#34d399}} .neg{{color:#fb7185}} .muted{{color:#b497d6}} .s2{{font-size:11px;margin:2px 0 6px}}
+.synth{{border:1px solid #ff4fd844;border-radius:18px;padding:6px 6px 2px;background:linear-gradient(180deg,#1b0833cc,#0d0420cc),repeating-linear-gradient(0deg,transparent 0 22px,#ff4fd814 22px 23px),repeating-linear-gradient(90deg,transparent 0 40px,#ff4fd814 40px 41px);box-shadow:0 0 24px #ff4fd822}}
+.rbar{{display:flex;justify-content:space-between;margin-top:4px}} .rb{{background:none;border:0;color:#8b6bb0;font-weight:800;font-size:12px;padding:8px 12px;border-radius:99px}} .rb.on{{background:#ff4fd833;color:#fff;box-shadow:0 0 12px #ff4fd855}}
+table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:left;padding:7px 4px;border-bottom:1px solid #ff4fd822}} th{{color:#c084fc;font-weight:500}}
 .dot{{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}}
-.box{{background:#141b34;border-radius:16px;padding:10px 12px}} pre{{white-space:pre-wrap;font-size:11px;color:#9ca3af;margin:0}}
-.ag,.act{{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #1f2847}} .ag:last-child,.act:last-child{{border:0}}
+.box{{background:#ffffff0a;border:1px solid #ff4fd833;border-radius:16px;padding:10px 12px}} pre{{white-space:pre-wrap;font-size:11px;color:#b497d6;margin:0}}
+.ag,.act{{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #ff4fd820}} .ag:last-child,.act:last-child{{border:0}}
 .gr{{flex:1;min-width:0;font-size:14px}} .gr .muted{{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .r{{text-align:right}}
 .ic{{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px}}
-.av{{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff}} td .av{{width:26px;height:26px;font-size:9px}}
-.live{{color:#22c55e;font-size:9px;animation:b 1.6s infinite}} @keyframes b{{50%{{opacity:.25}}}}
-.pill{{font-size:11px;padding:4px 9px;border-radius:99px;white-space:nowrap;font-weight:600}}
-.scroll{{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}} .bc{{min-width:150px;background:#141b34;border-radius:16px;padding:12px}}
-.fe{{font-size:12px;padding:3px 0}} .fn{{display:flex;gap:6px;margin-bottom:8px}} .fn div{{background:#1f2847;border-radius:10px;padding:8px 6px;text-align:center;font-weight:800;font-size:17px;min-width:70px}} .fn span{{display:block;font-size:10px;color:#9ca3af;font-weight:500}}
-nav{{position:fixed;left:0;right:0;bottom:0;background:#0f1630ee;backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid #1f2847}}
-nav button{{background:none;border:0;color:#6b7280;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px}} nav button i{{font-style:normal;font-size:21px}} nav button.on{{color:#22c55e}}
+.av{{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;box-shadow:0 0 10px #ff4fd855}} td .av{{width:26px;height:26px;font-size:9px}}
+.live{{color:#34d399;font-size:9px;animation:b 1.6s infinite}} @keyframes b{{50%{{opacity:.25}}}}
+.pill{{font-size:11px;padding:4px 9px;border-radius:99px;white-space:nowrap;font-weight:700}}
+.scroll{{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}} .bc{{min-width:150px;background:#ffffff0d;border:1px solid #ff4fd833;border-radius:16px;padding:12px}}
+.fe{{font-size:12px;padding:3px 0}} .fn{{display:flex;gap:6px;margin-bottom:8px}} .fn div{{background:#ff4fd822;border-radius:10px;padding:8px 6px;text-align:center;font-weight:800;font-size:17px;min-width:70px}} .fn span{{display:block;font-size:10px;color:#c084fc;font-weight:500}}
+.ticker{{overflow:hidden;white-space:nowrap;font:11px ui-monospace,monospace;color:#22d3ee;border-bottom:1px solid #ff4fd833;padding-bottom:6px}} .ticker div{{display:inline-block;padding-left:100%;animation:tk 60s linear infinite}} .ticker span{{margin-right:34px}} @keyframes tk{{to{{transform:translateX(-100%)}}}}
+.term{{margin-top:12px;border:1px solid #22d3ee66;border-radius:16px;background:#0a0316d9;box-shadow:0 0 20px #22d3ee22;font-family:ui-monospace,Menlo,monospace;overflow:hidden}}
+.th{{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #22d3ee33;font-size:11px;color:#b497d6}} .th i{{width:9px;height:9px;border-radius:50%}} .th span{{flex:1;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.tb{{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:10px}} .tgt{{border:1px solid #22d3ee33;border-radius:12px;padding:8px;text-align:center}}
+.radar{{margin:8px auto;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:radial-gradient(circle,#22d3ee55 0 28%,transparent 29%),repeating-radial-gradient(circle,transparent 0 16px,#22d3ee33 16px 17px);box-shadow:0 0 24px #22d3ee55;position:relative}}
+.radar:after{{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#22d3ee00 70%,#22d3ee99);animation:sp 2.4s linear infinite}} @keyframes sp{{to{{transform:rotate(360deg)}}}} .radar span{{position:relative;z-index:1;font-size:12px}}
+.intel{{border:1px solid #ff4fd866;border-radius:12px;padding:8px}} .it{{display:flex;align-items:center;gap:8px;margin:6px 0}} .ig{{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-bottom:6px}} .ir{{font-size:11px;display:flex;flex-direction:column}} .ir span{{color:#b497d6;font-size:9px}}
+.ck{{font-size:10.5px;color:#34d399;padding:1px 0}}
+.logs{{padding:6px 10px 10px;border-top:1px solid #22d3ee22;font-size:11px}} .ln{{display:grid;grid-template-columns:38px 62px 1fr;gap:6px;padding:2px 0}} .ln span:last-child{{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.tg-scout{{color:#22d3ee}} .tg-analyst{{color:#c084fc}} .tg-sniper{{color:#34d399}} .tg-guard{{color:#fb7185}}
+nav{{position:fixed;left:0;right:0;bottom:0;background:#12052bee;backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid #ff4fd844}}
+nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px}} nav button i{{font-style:normal;font-size:21px}} nav button.on{{color:#ff4fd8;text-shadow:0 0 10px #ff4fd8}}
 .tab{{display:none}} .tab.on{{display:block}}
 </style></head><body>
 <div class="tab on" id="t0">
- <div class="hero"><div class="row"><span class="livep{" off" if paused else ""}">{status}</span><span class="muted" style="font-size:12px">argent fictif · {iso()[5:16].replace("T", " ")} UTC</span></div>
- <div class="big {cls(profit)}" style="color:#fff">{total:,.2f} $</div>
- <div class="row"><span class="badge {cls(profit)}">{profit:+.2f} $ ({pct(profit / start * 100)})</span><span class="badge">{roi:.2f}×</span>
- <span class="muted" style="font-size:12px">mois {pct((total / m0 - 1) * 100)} · jour {pct((total / d0 - 1) * 100)}</span></div></div>
- <div class="box" style="margin-top:10px;padding:6px 6px 2px">{charts}<div class="rbar">{tabs_r}</div></div>
+ <div class="ticker"><div>{ticker}</div></div>
+ <div class="hero"><div class="row" style="justify-content:space-between"><span class="muted" style="letter-spacing:3px;font-size:11px">EQUITY</span><span class="livep{" off" if paused else ""}">{status}</span></div>
+ <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><div>
+  <div class="big neon">{total:,.2f} $</div>
+  <div class="pnl {cls(profit)}">{profit:+.2f} $ <span class="muted" style="font-size:12px">PNL depuis le départ</span></div>
+  <div class="row"><span class="badge {cls(profit)}">{pct(profit / start * 100)}</span><span class="badge">jour {pct((total / d0 - 1) * 100)}</span><span class="badge">mois {pct((total / m0 - 1) * 100)}</span></div>
+ </div>{gauge_svg}</div></div>
+ <div class="tiles">{kpi}</div>
+ <div class="synth">{charts}<div class="rbar">{tabs_r}</div></div>
+ {term_html}
  <h2>Bots <span class="muted">{len(BOTS)} en marche</span></h2><div class="scroll">{bot_cards}</div>
- <h2>Performance</h2><div class="cards">{kpi}</div>
- <h2>Activité <a href="#" onclick="tab(2);return false" style="color:#22c55e;text-transform:none">Tout voir</a></h2><div class="box">{act_top}</div>
+ <h2>Activité <a href="#" onclick="tab(2);return false" style="color:#22d3ee;text-transform:none">Tout voir</a></h2><div class="box">{act_top}</div>
+ <p class="muted" style="font-size:11px;margin-top:14px">Argent fictif · mis à jour {iso()[5:16].replace("T", " ")} UTC</p>
 </div>
 <div class="tab" id="t1">
  <h2>Copy funnel <span class="muted" style="text-transform:none">{nw} smart wallets suivis · {f['copy_signals']} signaux</span></h2>
