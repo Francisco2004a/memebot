@@ -50,9 +50,32 @@
    "disabled_reason": ""
   },
   "memecoins": {
-   "cash": 170.74189824426412,
+   "cash": 162.50318722739058,
    "start_capital": 200.0,
-   "positions": {},
+   "positions": {
+    "9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump": {
+     "symbol": "9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump",
+     "qty": 42479.44923228944,
+     "entry_price": 0.00019336570880487192,
+     "signal_price": 0.0001914,
+     "cost": 8.238711016873546,
+     "fees": 0.024642206431326658,
+     "stop": 0.00015312,
+     "initial_stop": 0.00015312,
+     "highest": 0.000198,
+     "opened": "2026-12-04T06:55:02Z",
+     "reason": "$SQI : liq 30k$, âge 13 h, volume 1h 27k$ (1.5x), achats/ventes 2.6, 1h +16 %, aller-retour Jupiter −2.6 %",
+     "tp_done": false,
+     "realized": 0.0,
+     "name": "$SQI",
+     "entry_liquidity": 30095.27,
+     "opened_ms": 1796367301618,
+     "pair_url": "https://dexscreener.com/solana/4tkznpcoy1mjdvefgeemwjds3bffyfbps8qanxprs8bo",
+     "pool": "4TKzNPcoy1mJDvEfGEemWJDS3bffyFBps8qANxprs8bo",
+     "last_price": 0.0001884,
+     "missing": 0
+    }
+   },
    "enabled": true,
    "disabled_reason": ""
   }
@@ -758,6 +781,13 @@
    "crypto": 400.0,
    "actions": 398.3102,
    "memecoins": 170.7419
+  },
+  {
+   "t": "2026-12-04T06:46:01Z",
+   "total": 968.8165,
+   "crypto": 400.0,
+   "actions": 398.3102,
+   "memecoins": 170.5063
   }
  ],
  "day": {
@@ -773,8 +803,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-04T06:45:05Z",
-   "scannés": 75,
+   "t": "2026-12-04T06:57:08Z",
+   "scannés": 78,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -832,7 +862,8 @@
   "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": 1796355598905,
   "93tuDyJDQEtd8Hxr7BkxeHHA8JBoht7M6mgGVj5dpump": 1796359919574,
   "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump": 1796360764596,
-  "4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump": 1796361782560
+  "4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump": 1796361782560,
+  "9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump": 1796367301618
  },
  "log": [
   "2026-12-03T09:27:39Z 🟢 ACHAT [memecoins] HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump 33558.2 @ 0.00028671 (≈9.62$, stop 0.00022704) — $q/acc : liq 38k$, âge 2 h, volume 1h 367k$ (2.9x), achats/ventes 1.4, 1h +57 %, aller-retour Jupiter −2.4 %",
@@ -862,19 +893,20 @@
   "2026-12-04T05:23:03Z 🟢 ACHAT [memecoins] 4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump 4927.99 @ 0.00170907 (≈8.42$, stop 0.0013536) — $Emmy : liq 93k$, âge 2 h, volume 1h 476k$ (2.0x), achats/ventes 1.5, 1h +51 %, aller-retour Jupiter −1.8 %",
   "2026-12-04T05:32:02Z 🔴 VENTE [memecoins] 9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump 2861.13 @ 0.00230953 P&L -1.96$ (-22.9 %) — stop-loss touché (-22 %)",
   "2026-12-04T05:59:03Z 🔴 VENTE [memecoins] 4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump 4927.99 @ 0.00129086 P&L -2.11$ (-24.9 %) — stop-loss touché (-24 %)",
-  "2026-12-04T06:25:43Z 🔴 VENTE [memecoins] 9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump 4006.9 @ 0.00165912 P&L -2.02$ (-23.3 %) — stop-loss touché (-22 %)"
+  "2026-12-04T06:25:43Z 🔴 VENTE [memecoins] 9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump 4006.9 @ 0.00165912 P&L -2.02$ (-23.3 %) — stop-loss touché (-22 %)",
+  "2026-12-04T06:55:02Z 🟢 ACHAT [memecoins] 9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump 42479.4 @ 0.000193366 (≈8.21$, stop 0.00015312) — $SQI : liq 30k$, âge 13 h, volume 1h 27k$ (1.5x), achats/ventes 2.6, 1h +16 %, aller-retour Jupiter −2.6 %"
  ],
  "last_prices": {
-  "crypto:BTC": 52337.4,
-  "crypto:ETH": 1566.79,
-  "crypto:SOL": 67.88,
-  "crypto:XRP": 0.84896,
-  "crypto:ADA": 0.141121,
-  "crypto:AVAX": 6.163,
-  "crypto:LINK": 8.56967,
-  "crypto:DOT": 0.6212,
-  "crypto:LTC": 39.87,
-  "crypto:DOGE": 0.0562751,
+  "crypto:BTC": 51361.6,
+  "crypto:ETH": 1549.1,
+  "crypto:SOL": 67.29,
+  "crypto:XRP": 0.84083,
+  "crypto:ADA": 0.139799,
+  "crypto:AVAX": 6.115,
+  "crypto:LINK": 8.49852,
+  "crypto:DOT": 0.6155,
+  "crypto:LTC": 39.54,
+  "crypto:DOGE": 0.055922,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -904,7 +936,8 @@
   "memecoins:9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": 0.001676,
   "memecoins:93tuDyJDQEtd8Hxr7BkxeHHA8JBoht7M6mgGVj5dpump": 0.0001413,
   "memecoins:9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump": 0.002333,
-  "memecoins:4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump": 0.001304
+  "memecoins:4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump": 0.001304,
+  "memecoins:9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump": 0.0001884
  },
  "last_daily_report": "2026-12-03",
  "tg_commands_set": true,
@@ -978,6 +1011,13 @@
    "name": "$Emmy",
    "t": 1796361782560,
    "price": 0.001692,
+   "decision": "acheté"
+  },
+  {
+   "mint": "9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump",
+   "name": "$SQI",
+   "t": 1796367301618,
+   "price": 0.0001914,
    "decision": "acheté"
   }
  ],
@@ -1070,78 +1110,13 @@
  },
  "funnel": {
   "wallets": 10,
-  "scout": 24751,
-  "filter": 24745,
+  "scout": 25683,
+  "filter": 25676,
   "analyst": 2,
-  "sniper": 4,
+  "sniper": 5,
   "guard": 4
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-04T05:22:00Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:23:03Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 1 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:23:03Z",
-   "agent": "sniper",
-   "text": "achat $Emmy ≈8.34$"
-  },
-  {
-   "t": "2026-12-04T05:32:02Z",
-   "agent": "guard",
-   "text": "$QEPE sorti : stop-loss touché (-22 %)"
-  },
-  {
-   "t": "2026-12-04T05:32:03Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:33:07Z",
-   "agent": "scout",
-   "text": "77 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:34:00Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:35:03Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:36:05Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:37:00Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:38:03Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:39:06Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-04T05:40:00Z",
-   "agent": "scout",
-   "text": "74 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-04T05:41:03Z",
    "agent": "scout",
@@ -1476,6 +1451,71 @@
    "t": "2026-12-04T06:45:06Z",
    "agent": "scout",
    "text": "75 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:46:01Z",
+   "agent": "scout",
+   "text": "75 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:47:04Z",
+   "agent": "scout",
+   "text": "77 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:48:06Z",
+   "agent": "scout",
+   "text": "80 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:49:01Z",
+   "agent": "scout",
+   "text": "71 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:50:04Z",
+   "agent": "scout",
+   "text": "80 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:51:06Z",
+   "agent": "scout",
+   "text": "80 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:52:01Z",
+   "agent": "scout",
+   "text": "79 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:53:03Z",
+   "agent": "scout",
+   "text": "77 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:54:06Z",
+   "agent": "scout",
+   "text": "79 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:55:02Z",
+   "agent": "scout",
+   "text": "79 tokens scannés, 1 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:55:02Z",
+   "agent": "sniper",
+   "text": "achat $SQI ≈8.13$"
+  },
+  {
+   "t": "2026-12-04T06:56:06Z",
+   "agent": "scout",
+   "text": "77 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-04T06:57:08Z",
+   "agent": "scout",
+   "text": "78 tokens scannés, 0 passent le Filter"
   }
  ]
 }
