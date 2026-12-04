@@ -145,7 +145,10 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     log = e("\n".join(st["log"][-12:]))
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="300"><title>MemeBot Pro</title>
+<meta http-equiv="refresh" content="300">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MemeBot">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1020"><title>MemeBot Pro</title>
 <style>
 body{{margin:0;background:#0b1020;color:#e5e7eb;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:14px;max-width:760px;margin:auto}}
 h1{{font-size:20px;margin:6px 0}} h2{{font-size:15px;margin:22px 0 8px;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em}}
