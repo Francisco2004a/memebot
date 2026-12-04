@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-04T16:11:09Z (UTC)_
+_Mis à jour automatiquement : 2026-12-04T16:17:20Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **954.70 $** |
-| Depuis le départ (1000 $) | -4.53 % |
-| Ce mois-ci (2026-12) | **-4.53 %** (-45.30 $) |
-| Aujourd'hui | -2.34 % |
+| 💰 Total | **955.04 $** |
+| Depuis le départ (1000 $) | -4.50 % |
+| Ce mois-ci (2026-12) | **-4.50 %** (-44.96 $) |
+| Aujourd'hui | -2.30 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,8 +18,8 @@ _Mis à jour automatiquement : 2026-12-04T16:11:09Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 401.26 $ | +0.31 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 172.75 $ | -13.63 % | 172.75 $ | 0/3 | ✅ active |
+| Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
+| Memecoins | 172.61 $ | -13.69 % | 169.25 $ | 1/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 80.69 $ | -19.31 % | 80.69 $ | 0/5 | ✅ active |
 
@@ -27,8 +27,9 @@ _Mis à jour automatiquement : 2026-12-04T16:11:09Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.61 | 47.34 | -1.92 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 185.78 | 136.95 | +3.17 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 62.645 | 47.34 | -1.80 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 186.11 | 136.95 | +3.54 $ | 2026-12-03 15:12 |
+| Memecoins | $SHORTME | 0.000226567 | 0.0002184 | 0.00017944 | -0.14 $ | 2026-12-04 16:16 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -70,15 +71,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Décision du bot | Tokens | Variation médiane à 24 h | Effondrés (−50 % ou disparus) |
 |---|---|---|---|
-| acheté | 2 | -87 % | 100 % |
+| acheté | 3 | -99 % | 100 % |
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 13 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 78 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-04T15:51:47Z 🟢 ACHAT [lancements] 9oCnXEuCXvdNSwAXSJfsajybWz833B5uKFP1UQXW1rkV 1.31269e+06 @ 2.26893e-06 (≈2.98$, stop 1.51262e-06) — $QSTOAT : lancement pump.fun il y a quelques secondes, market cap 34 SOL, achat du créateur 2.9 SOL
 2026-12-04T15:52:51Z 🔴 VENTE [lancements] JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK 1.59498e+06 @ 8.50883e-07 P&L -1.70$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T15:55:04Z 🟢 ACHAT [lancements] 4dK987zQ44hAcQzEUUMib2TE7W1wbnxZXvTipU3gywf6 1.54992e+06 @ 1.88883e-06 (≈2.93$, stop 1.25922e-06) — $SANTAHAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-04T15:55:34Z 🔴 VENTE [lancements] EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump 1.51144e+06 @ 8.96293e-07 P&L -1.69$ (-55.9 %) — plus aucun échange : sortie à moitié prix
@@ -98,6 +98,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-04T16:05:05Z 🔴 VENTE [lancements] B34WjiV72NTZxowhMxk1ysdotrUEgfbFHS8SRgSZGFkN 1.44471e+06 @ 8.53539e-07 P&L -1.54$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:08:48Z 🔴 VENTE [lancements] 4wvEcyRLsADDwGSdQRGszLQuErYuaMSZf7gkKyCWpump 1.3442e+06 @ 8.57698e-07 P&L -1.44$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:08:48Z 🔴 VENTE [lancements] CPVVtouHrbJjrS4yjQTRMzRA1oGbEnzsxH6PGFZ8pump 1.11873e+06 @ 1.0287e-06 P&L -1.44$ (-55.9 %) — plus aucun échange : sortie à moitié prix
+2026-12-04T16:16:38Z 🟢 ACHAT [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 15403.3 @ 0.000226567 (≈3.49$, stop 0.00017944) — $SHORTME : liq 32k$, âge 3 h, volume 1h 110k$ (1.3x), achats/ventes 3.3, 1h +8 %, aller-retour Jupiter −2.6 %
 ```
 
 ---
