@@ -1,6 +1,6 @@
 # 🧪 Backtest — les règles du bot rejouées sur l'historique
 
-_Généré le 2026-12-04T15:16:09Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
+_Généré le 2026-12-04T15:36:02Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
 
 ![actions.png](actions.png)
 
@@ -15,7 +15,7 @@ Période testée : 2024-06-27 → 2026-12-04
 |---|---|
 | Rendement total | **+146.8 %** |
 | Rendement annuel moyen | +44.9 % |
-| Bitcoin (acheter et garder) | -17.3 % |
+| Bitcoin (acheter et garder) | -17.7 % |
 | Pire baisse (drawdown max) | -26.8 % |
 | **Mois en bénéfice** | **35 %** des mois (9 mois sans aucune position) |
 | Meilleur / pire mois | +126.5 % / -8.6 % |
@@ -23,10 +23,10 @@ Période testée : 2024-06-27 → 2026-12-04
 | Pauses déclenchées (−10 %/mois) | 0 |
 | Trades | 123 |
 | Taux de réussite | 30 % |
-| Gain moyen / perte moyenne | +19.68 $ / -4.20 $ |
+| Gain moyen / perte moyenne | +11.81 $ / -2.52 $ |
 | Profit factor | 2.02 |
-| Espérance par trade (après frais) | +2.98 $ |
-| Frais payés | 71.27 $ |
+| Espérance par trade (après frais) | +1.79 $ |
+| Frais payés | 42.76 $ |
 
 <details><summary>Résultat mois par mois</summary>
 
