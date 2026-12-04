@@ -577,3 +577,50 @@ class TestGold(unittest.TestCase):
         self.assertGreater(a[-1], 50)
         self.assertGreater(dp[-1], dm[-1])
         self.assertIsNotNone(macd_hist(up)[-1])
+
+
+class LaunchSrc:
+    def __init__(self):
+        self.new, self.trades = [], {}
+
+    def kraken_ohlc(self, pair, interval):
+        return [], 200.0  # SOL à 200 $
+
+    def pumpportal_launches(self, watch, seconds):
+        out = {"new": self.new, "trades": self.trades}
+        self.new, self.trades = [], {}
+        return out
+
+
+class TestLaunches(unittest.TestCase):
+    def ctx(self, st, src, now):
+        return {"st": st, "cfg": CFG, "broker": PaperBroker(st), "prices": {}, "src": src,
+                "buys_allowed": True, "now_s": now}
+
+    def test_buy_take_profit_and_trailing(self):
+        from bot.strategies import launches
+        st, src = fresh(), LaunchSrc()
+        src.new = [{"mint": "A", "name": "a", "symbol": "AAA", "price_sol": 1e-7, "mcap_sol": 30, "dev_sol": 1},
+                   {"mint": "B", "name": "b", "symbol": "BBB", "price_sol": 1e-7, "mcap_sol": 300, "dev_sol": 1}]
+        src.trades = {"A": {"price_sol": 1e-7, "n": 3}}
+        launches.run(self.ctx(st, src, 1000))
+        mk = st["markets"]["lancements"]
+        self.assertEqual(list(mk["positions"]), ["A"])  # B refusé : market cap trop haut
+        self.assertAlmostEqual(mk["positions"]["A"]["cost"], 3 * 1.0125, places=6)  # mise 3 % + frais
+        src.trades = {"A": {"price_sol": 1.6e-7, "n": 5}}  # +60 % -> moitié vendue
+        launches.run(self.ctx(st, src, 1030))
+        self.assertTrue(mk["positions"]["A"]["tp_done"])
+        src.trades = {"A": {"price_sol": 1.1e-7, "n": 5}}  # -31 % depuis le plus haut -> trailing
+        launches.run(self.ctx(st, src, 1060))
+        self.assertNotIn("A", mk["positions"])
+        self.assertGreaterEqual(mk["cash"], 0)
+
+    def test_dead_token_sold_at_half_price(self):
+        from bot.strategies import launches
+        st, src = fresh(), LaunchSrc()
+        src.new = [{"mint": "A", "name": "a", "symbol": "AAA", "price_sol": 1e-7, "mcap_sol": 30, "dev_sol": 1}]
+        launches.run(self.ctx(st, src, 1000))
+        launches.run(self.ctx(st, src, 1000 + 6 * 60))  # aucun échange depuis 6 min
+        t = st["closed_trades"][-1]
+        self.assertIn("moitié prix", t["reason_out"])
+        self.assertLess(t["pnl"], 0)

@@ -16,9 +16,9 @@ from . import report, risk, sources, state, tgbot
 from .broker import PaperBroker
 from .state import iso, log, now_utc
 from .telegram import Telegram, esc
-from .strategies import actions, crypto, gold, memecoins
+from .strategies import actions, crypto, gold, launches, memecoins
 
-STRATEGIES = {"crypto": crypto, "actions": actions, "memecoins": memecoins, "or": gold}
+STRATEGIES = {"crypto": crypto, "actions": actions, "memecoins": memecoins, "or": gold, "lancements": launches}
 
 
 def load_config(path="config.yaml"):
@@ -138,7 +138,7 @@ def main():
         t_end, k = time.time() + args.burst, 1
         while time.time() + 12 < t_end:
             time.sleep(10)
-            st, prices, buys_allowed, reason = run_once(cfg, st, ctx_extra={"only": ["memecoins"], "scan": k % 6 == 0})
+            st, prices, buys_allowed, reason = run_once(cfg, st, ctx_extra={"only": ["memecoins", "lancements"], "scan": k % 6 == 0})
             state.save(st)
             k += 1
     md, svg = report.build(st, cfg, prices, buys_allowed, reason)

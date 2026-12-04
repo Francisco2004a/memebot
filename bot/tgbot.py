@@ -8,7 +8,7 @@ from .report import LABELS, stats
 from .state import MARKETS, log, now_utc
 from .telegram import COMMANDS, esc
 
-ICON = {"crypto": "₿", "actions": "📈", "memecoins": "🐸", "or": "🥇"}
+ICON = {"crypto": "₿", "actions": "📈", "memecoins": "🐸", "or": "🥇", "lancements": "🚀"}
 MAX_ALERTS = 10
 
 
@@ -198,7 +198,7 @@ def send_month_review(tg, st, cfg, month, ret, start_eq, end_eq):
 
 
 def _tname(t):
-    return t["reason_in"].split(" :")[0] if t["market"] == "memecoins" else t["symbol"]
+    return t["reason_in"].split(" :")[0] if t["market"] in ("memecoins", "lancements") else t["symbol"]
 
 
 def send_backtest(tg):

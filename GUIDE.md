@@ -76,6 +76,13 @@ Différences avec le GoldBot du VPS : acheteur uniquement (pas de vente à déco
 Comparer les deux te dira si la méthode tient la route avant de passer le VPS en réel.
 Réglages : section `or:` de `config.yaml`.
 
+## 🚀 Lancements pump.fun (test)
+10 % du capital testent l'achat de tokens pump.fun **quelques secondes après leur création** :
+écoute du flux PumpPortal toutes les ~10 s, mise fixe de 3 %, stop −30 %, moitié vendue à +40 %
+puis trailing 25 %, jamais plus de 20 min en position. Le retard sur les robots est simulé (+5 % au prix
+d'entrée, frais 1,25 %) et un token qui n'échange plus est vendu à moitié prix. C'est un test : s'il perd
+sur 30 trades, le bot le coupe tout seul (/reprendre pour le relancer). Réglages : section `lancements:`.
+
 ## Memecoins : suivi fantôme des filtres
 Chaque token vérifié, acheté ou refusé, est re-mesuré 24 h plus tard. Le tableau de bord montre si les tokens refusés s'effondrent plus souvent que ceux achetés : c'est la preuve (ou non) que les filtres protègent vraiment.
 

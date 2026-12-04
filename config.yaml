@@ -9,10 +9,11 @@ devise: USD
 
 # Répartition du capital entre les marchés (doit faire 1.0)
 allocation:
-  crypto: 0.25
+  crypto: 0.15
   actions: 0.40
   memecoins: 0.20
   or: 0.15
+  lancements: 0.10
 
 # ---------------- RISQUE GLOBAL (prioritaire sur tout) ----------------
 risque:
@@ -145,6 +146,27 @@ or:
   volatilite_max: 2.5
   session_debut_gmt: 7
   session_fin_gmt: 19
+
+# ---------------- LANCEMENTS PUMP.FUN (test en argent fictif) ----------------
+# Achète des tokens pump.fun quelques secondes après leur création et revend vite.
+# Les robots « snipers » achètent dans la même seconde : on simule donc un retard
+# (slippage élevé) et des frais réalistes. Beaucoup de tokens vont à zéro : petites mises.
+lancements:
+  actif: true
+  mise_pct: 3.0                # % du capital lancements par token
+  positions_max: 5
+  achats_max_heure: 12
+  frais_pct: 1.25              # frais pump.fun 1 % + priority fee
+  slippage_pct: 5.0            # on arrive après les robots
+  ecoute_secondes: 4           # écoute du flux PumpPortal à chaque passage rapide (~10 s)
+  mcap_max_sol: 60             # on n'achète que tout au début de la courbe
+  achat_dev_max_sol: 3         # créateur qui s'achète une grosse part -> refus
+  stop_pct: 30
+  tp_partiel_pct: 40           # à +40 % on vend la moitié, stop au prix d'entrée
+  tp_partiel_part: 0.5
+  trailing_pct: 25
+  duree_max_minutes: 20        # on ne garde jamais plus de 20 min
+  sans_echange_minutes: 5      # plus aucun échange -> sortie à moitié prix (honnête)
 
 # ---------------- NOTIFICATIONS (optionnel, gratuit) ----------------
 # Mettre TELEGRAM_TOKEN et TELEGRAM_CHAT_ID dans les "Secrets" du dépôt GitHub.

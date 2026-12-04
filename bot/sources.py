@@ -149,6 +149,55 @@ def pumpportal_trades(wallets, seconds=3):
     return out
 
 
+def pumpportal_launches(watch_mints, seconds=4, follow_max=20):
+    """Écoute PumpPortal (gratuit) : nouveaux tokens pump.fun + échanges des tokens suivis.
+    Chaque nouveau token est suivi aussitôt, pour connaître son prix quelques secondes après.
+    Retourne {"new": [{mint, name, symbol, price_sol, mcap_sol, dev_sol}],
+              "trades": {mint: {"price_sol", "n", "mcap_sol"}}}. Vide si le service est injoignable."""
+    import json
+    import time as _t
+    out = {"new": [], "trades": {}}
+    try:
+        from websockets.sync.client import connect
+    except ImportError:
+        return out
+    try:
+        with connect("wss://pumpportal.fun/api/data", open_timeout=6, close_timeout=2) as ws:
+            ws.send(json.dumps({"method": "subscribeNewToken"}))
+            if watch_mints:
+                ws.send(json.dumps({"method": "subscribeTokenTrade", "keys": list(watch_mints)[:50]}))
+            followed = 0
+            end = _t.time() + seconds
+            while _t.time() < end:
+                try:
+                    msg = ws.recv(timeout=max(0.2, end - _t.time()))
+                except TimeoutError:
+                    break
+                try:
+                    d = json.loads(msg)
+                    mint = d.get("mint")
+                    price = float(d["vSolInBondingCurve"]) / float(d["vTokensInBondingCurve"])
+                except (ValueError, KeyError, TypeError, ZeroDivisionError, AttributeError):
+                    continue
+                if not mint or price <= 0:
+                    continue
+                t = out["trades"].setdefault(mint, {"n": 0})
+                t["price_sol"], t["mcap_sol"] = price, float(d.get("marketCapSol") or 0)
+                if d.get("txType") == "create":
+                    out["new"].append({"mint": mint, "name": str(d.get("name") or "")[:30],
+                                       "symbol": str(d.get("symbol") or "")[:12], "price_sol": price,
+                                       "mcap_sol": float(d.get("marketCapSol") or 0),
+                                       "dev_sol": float(d.get("solAmount") or 0)})
+                    if followed < follow_max:
+                        ws.send(json.dumps({"method": "subscribeTokenTrade", "keys": [mint]}))
+                        followed += 1
+                elif d.get("txType") in ("buy", "sell"):
+                    t["n"] += 1
+    except Exception:  # noqa: BLE001 — flux optionnel : jamais bloquant
+        return out
+    return out
+
+
 def gecko_trades(pool):
     """Derniers échanges d'un pool : [{wallet, kind(buy/sell), usd, ts}] (gratuit, ~300 échanges)."""
     data = get_json(f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/trades", retries=1)

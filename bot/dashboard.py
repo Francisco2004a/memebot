@@ -11,7 +11,7 @@ from . import funnel, risk
 from .report import LABELS, readiness, stats
 from .state import MARKETS, iso
 
-COLORS = {"crypto": "#f59e0b", "actions": "#38bdf8", "memecoins": "#a78bfa", "or": "#facc15"}
+COLORS = {"crypto": "#f59e0b", "actions": "#38bdf8", "memecoins": "#a78bfa", "or": "#facc15", "lancements": "#fb7185"}
 RANGES = [("1H", 3600), ("4H", 4 * 3600), ("1J", 86400), ("1S", 7 * 86400), ("TOUT", None)]
 
 
@@ -40,7 +40,7 @@ def markers(st):
         for sym, p in st["markets"][m]["positions"].items():
             out.append((_ts(p["opened"]), "buy", str(p.get("name", sym))))
     for t in st["closed_trades"][-60:]:
-        name = t["reason_in"].split(" :")[0] if t["market"] == "memecoins" else t["symbol"]
+        name = t["reason_in"].split(" :")[0] if t["market"] in ("memecoins", "lancements") else t["symbol"]
         out.append((_ts(t["closed"]), "win" if t["pnl"] > 0 else "loss", f"{name} {t['pnl']:+.2f}$"))
     return out
 
@@ -205,7 +205,7 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     # ---------- Activité ----------
     rows = []
     for t in allt[-25:]:
-        sym = t["reason_in"].split(" :")[0] if t["market"] == "memecoins" else t["symbol"]
+        sym = t["reason_in"].split(" :")[0] if t["market"] in ("memecoins", "lancements") else t["symbol"]
         rows.append((t["closed"], f'<div class="act">{avatar(sym)}<div class="gr"><b>{"Vendu" if t["pnl"] > 0 else "Stoppé"} {e(sym)}</b>'
                      f'<div class="muted">{e(t["reason_out"])} · {t["closed"][5:16].replace("T", " ")}</div></div>'
                      f'<div class="r"><b class="{cls(t["pnl"])}">{t["pnl"]:+.2f} $</b><div class="muted">{t["pnl_pct"]:+.1f} %</div></div></div>'))

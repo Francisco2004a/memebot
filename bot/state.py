@@ -4,7 +4,7 @@ import os
 from datetime import datetime, timezone
 
 STATE_PATH = os.path.join("data", "state.json")
-MARKETS = ("crypto", "actions", "memecoins", "or")
+MARKETS = ("crypto", "actions", "memecoins", "or", "lancements")
 CLOCK = None  # utilisé par le backtest pour simuler le temps
 
 

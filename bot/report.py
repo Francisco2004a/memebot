@@ -2,7 +2,7 @@
 from . import risk
 from .state import MARKETS, iso
 
-LABELS = {"crypto": "Cryptos", "actions": "Actions", "memecoins": "Memecoins", "or": "Or"}
+LABELS = {"crypto": "Cryptos", "actions": "Actions", "memecoins": "Memecoins", "or": "Or", "lancements": "Lancements pump.fun"}
 
 
 def stats(trades):
@@ -122,7 +122,7 @@ def build(st, cfg, prices, buys_allowed, block_reason):
         L.append("| Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |\n|---|---|---|---|---|---|")
         for t in last:
             sym = t["symbol"]
-            if t["market"] == "memecoins":
+            if t["market"] in ("memecoins", "lancements"):
                 sym = t["reason_in"].split(" :")[0]
             L.append(f"| {t['closed'][5:16].replace('T', ' ')} | {LABELS[t['market']]} | {sym} | "
                      f"{t['pnl']:+.2f} $ ({t['pnl_pct']:+.1f} %) | {t['reason_in']} | {t['reason_out']} |")
