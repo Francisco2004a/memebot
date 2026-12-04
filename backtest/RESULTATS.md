@@ -1,6 +1,6 @@
 # 🧪 Backtest — les règles du bot rejouées sur l'historique
 
-_Généré le 2026-12-04T12:43:17Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
+_Généré le 2026-12-04T15:16:09Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
 
 ![actions.png](actions.png)
 
@@ -15,7 +15,7 @@ Période testée : 2024-06-27 → 2026-12-04
 |---|---|
 | Rendement total | **+146.8 %** |
 | Rendement annuel moyen | +44.9 % |
-| Bitcoin (acheter et garder) | -15.1 % |
+| Bitcoin (acheter et garder) | -17.3 % |
 | Pire baisse (drawdown max) | -26.8 % |
 | **Mois en bénéfice** | **35 %** des mois (9 mois sans aucune position) |
 | Meilleur / pire mois | +126.5 % / -8.6 % |
@@ -23,10 +23,10 @@ Période testée : 2024-06-27 → 2026-12-04
 | Pauses déclenchées (−10 %/mois) | 0 |
 | Trades | 123 |
 | Taux de réussite | 30 % |
-| Gain moyen / perte moyenne | +31.49 $ / -6.72 $ |
+| Gain moyen / perte moyenne | +19.68 $ / -4.20 $ |
 | Profit factor | 2.02 |
-| Espérance par trade (après frais) | +4.77 $ |
-| Frais payés | 114.04 $ |
+| Espérance par trade (après frais) | +2.98 $ |
+| Frais payés | 71.27 $ |
 
 <details><summary>Résultat mois par mois</summary>
 
@@ -69,17 +69,17 @@ Période testée : 2024-06-27 → 2026-12-04
 ## 📈 Actions/ETF — Dual Momentum mensuel
 
 **Verdict : ✅ rentable sur la période**  
-Période testée : 2022-12-23 → 2026-12-03
+Période testée : 2022-12-23 → 2026-12-04
 
 | Indicateur | Résultat |
 |---|---|
-| Rendement total | **+112.6 %** |
-| Rendement annuel moyen | +21.1 % |
-| SPY (acheter et garder) | +93.0 % |
+| Rendement total | **+113.9 %** |
+| Rendement annuel moyen | +21.2 % |
+| SPY (acheter et garder) | +90.8 % |
 | Pire baisse (drawdown max) | -23.1 % |
 | **Mois en bénéfice** | **63 %** des mois (0 mois sans aucune position) |
 | Meilleur / pire mois | +14.3 % / -13.8 % |
-| 1re moitié / 2e moitié de la période | +53.1 % / +38.8 % |
+| 1re moitié / 2e moitié de la période | +53.4 % / +39.5 % |
 | Pauses déclenchées (−10 %/mois) | 1 |
 | Trades | 26 |
 | Taux de réussite | 35 % |
@@ -140,7 +140,7 @@ Période testée : 2022-12-23 → 2026-12-03
 | 2026-09 | 🟢 +8.6 % |
 | 2026-10 | 🔴 -11.6 % |
 | 2026-11 | 🔴 -7.1 % |
-| 2026-12 | 🟢 +0.3 % |
+| 2026-12 | 🟢 +0.9 % |
 
 </details>
 
