@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-04T16:47:12Z (UTC)_
+_Mis à jour automatiquement : 2026-12-04T16:50:23Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **958.56 $** |
-| Depuis le départ (1000 $) | -4.14 % |
-| Ce mois-ci (2026-12) | **-4.14 %** (-41.44 $) |
-| Aujourd'hui | -1.94 % |
+| 💰 Total | **958.41 $** |
+| Depuis le départ (1000 $) | -4.16 % |
+| Ce mois-ci (2026-12) | **-4.16 %** (-41.59 $) |
+| Aujourd'hui | -1.96 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,17 +18,19 @@ _Mis à jour automatiquement : 2026-12-04T16:47:12Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 401.41 $ | +0.35 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 401.56 $ | +0.39 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 176.45 $ | -11.78 % | 176.45 $ | 0/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
-| Lancements pump.fun | 80.69 $ | -19.31 % | 80.69 $ | 0/5 | ✅ active |
+| Lancements pump.fun | 80.40 $ | -19.60 % | 75.79 $ | 2/5 | ✅ active |
 
 ## Positions ouvertes
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.71 | 47.34 | -1.60 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 185.632 | 136.95 | +3.01 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 62.74 | 47.34 | -1.50 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 185.68 | 136.95 | +3.07 $ | 2026-12-03 15:12 |
+| Lancements pump.fun | $BITDOWN | 1.95729e-06 | 1.86409e-06 | 1.30486e-06 | -0.15 $ | 2026-12-04 16:50 |
+| Lancements pump.fun | $BTCX | 1.88501e-06 | 1.79525e-06 | 1.25667e-06 | -0.15 $ | 2026-12-04 16:50 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -78,8 +80,6 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-04T15:55:34Z 🔴 VENTE [lancements] EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump 1.51144e+06 @ 8.96293e-07 P&L -1.69$ (-55.9 %) — plus aucun échange : sortie à moitié prix
-2026-12-04T15:55:52Z 🔴 VENTE [lancements] Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump 1.57145e+06 @ 8.60515e-07 P&L -1.69$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T15:55:52Z 🟢 ACHAT [lancements] Bshm9cTxK1xkwbcW7tXQpYyLuFwAAEb2f9fqu8evpump 1.49906e+06 @ 1.88884e-06 (≈2.83$, stop 1.25923e-06) — $SANTAHAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-04T15:55:52Z 🟢 ACHAT [lancements] 6MSDg6fdHbAmd57kZdgX11GxcSjxvt9iPtT3cgLEpump 1.49636e+06 @ 1.88884e-06 (≈2.83$, stop 1.25923e-06) — $SANTAHAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-04T15:56:10Z 🔴 VENTE [lancements] H1bdNqsxnMZR2CZmkdkbpPzJuYSwXzDmeyH5ov8ujnJG 1.31215e+06 @ 1.0287e-06 P&L -1.69$ (-55.9 %) — plus aucun échange : sortie à moitié prix
@@ -98,6 +98,8 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 2026-12-04T16:16:38Z 🟢 ACHAT [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 15403.3 @ 0.000226567 (≈3.49$, stop 0.00017944) — $SHORTME : liq 32k$, âge 3 h, volume 1h 110k$ (1.3x), achats/ventes 3.3, 1h +8 %, aller-retour Jupiter −2.6 %
 2026-12-04T16:31:17Z ✅ VENTE [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 7701.66 @ 0.000452164 P&L +1.72$ (+98.4 %) — take profit partiel à +102 %
 2026-12-04T16:33:00Z ✅ VENTE [memecoins] JCHeY54hMRjrzfYnwLorUhpeV9MwhNarzu7H79h8pump 7701.66 @ 0.000485656 P&L +1.98$ (+113.1 %) — trailing stop touché
+2026-12-04T16:50:05Z 🟢 ACHAT [lancements] 63Zo2sSYcDh8RT4pWKtdjq1WJDC5W5ZVW4rf8ju4pump 1.2368e+06 @ 1.95729e-06 (≈2.42$, stop 1.30486e-06) — $BITDOWN : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.6 SOL
+2026-12-04T16:50:05Z 🟢 ACHAT [lancements] HjBSKZBAL7R4cREbTJVW1wJL5S8r2kVzexVKDFA8dv5a 1.28191e+06 @ 1.88501e-06 (≈2.42$, stop 1.25667e-06) — $BTCX : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 ```
 
 ---
