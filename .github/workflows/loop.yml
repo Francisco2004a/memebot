@@ -42,6 +42,10 @@ jobs:
           i=0
           while [ "$(date +%s)" -lt "$end" ]; do
             start=$(date +%s)
+            git pull --rebase --autostash -X theirs -q || true
+            if python -m bot.vps_check; then
+              echo "Le bot tourne sur le VPS : la boucle GitHub s'arrête."; touch /tmp/vps_actif; break
+            fi
             i=$((i+1))
             timeout 400 python -m bot.main --action run --burst 150 || echo "passage en erreur, on continue"
             git add -A data docs README.md equity.svg
@@ -59,6 +63,7 @@ jobs:
       - name: Sauvegarde finale
         if: always()
         run: |
+          [ -f /tmp/vps_actif ] && exit 0
           git config user.name "memebot"
           git config user.email "memebot@users.noreply.github.com"
           git add -A data docs README.md equity.svg
@@ -71,4 +76,6 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run loop.yml --ref main
+        run: |
+          [ -f /tmp/vps_actif ] && exit 0
+          gh workflow run loop.yml --ref main

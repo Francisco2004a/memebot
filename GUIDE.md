@@ -19,6 +19,18 @@ Tout se fait en **argent fictif** (1000 $ au départ, réglable). Aucune clé d'
 - Ouvre le dépôt dans l'appli GitHub : la page d'accueil **est** le tableau de bord (capital, résultat du mois, positions, raison de chaque achat et de chaque vente, statistiques).
 - Optionnel : alertes Telegram à chaque trade + un rapport chaque soir (voir plus bas).
 
+## 🖥 Faire tourner le bot sur le VPS (24 h/24, plus rapide)
+Sur le VPS Windows, ouvre PowerShell et tape :
+```
+[Net.ServicePointManager]::SecurityProtocol=3072
+iex(irm github.com/francisco2004a/memebot/raw/main/vps/install.ps1)
+```
+Le script demande un **token GitHub** (pour que le bot sauvegarde ses résultats) et, si tu veux, tes codes
+Telegram. Il installe Python et Git, met le bot dans `C:\memebot` et crée une tâche Windows qui le lance
+au démarrage du VPS. Sur le VPS, le bot fait un passage complet toutes les 3 min et, entre deux, surveille
+ses memecoins et écoute pump.fun presque en continu (toutes les ~5 s). La boucle GitHub s'arrête d'elle-même
+tant que le VPS donne signe de vie ; si le VPS tombe, le gardien la relance. Journal : `C:\memebot\vps.log`.
+
 ## Le backtest (vérifier les règles sur l'historique)
 Le fichier `backtest/RESULTATS.md` rejoue les règles du bot sur ~2,5 ans (cryptos) et ~4 ans (actions), frais inclus : rendement, pire baisse, % de mois en bénéfice, comparaison avec « acheter et garder ».
 Il se relance tout seul chaque dimanche et à chaque modification des règles (`config.yaml`). Pour le lancer à la main : onglet Actions → « Backtest » → Run workflow.

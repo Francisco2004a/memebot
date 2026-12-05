@@ -141,6 +141,12 @@ def main():
             st, prices, buys_allowed, reason = run_once(cfg, st, ctx_extra={"only": ["memecoins", "lancements"], "scan": k % 6 == 0})
             state.save(st)
             k += 1
+    write_outputs(st, cfg, prices, buys_allowed, reason)
+    print(f"Total : {risk.total_equity(st, prices):.2f} $")
+
+
+def write_outputs(st, cfg, prices, buys_allowed, reason):
+    """README, courbe et tableau de bord iPhone."""
     md, svg = report.build(st, cfg, prices, buys_allowed, reason)
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(md)
@@ -150,7 +156,6 @@ def main():
     os.makedirs("docs", exist_ok=True)
     with open("docs/index.html", "w", encoding="utf-8") as f:
         f.write(dashboard.build(st, cfg, prices, buys_allowed, reason))
-    print(f"Total : {risk.total_equity(st, prices):.2f} $")
 
 
 if __name__ == "__main__":

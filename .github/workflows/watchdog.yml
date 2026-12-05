@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Le bot tourne-t-il ?
         run: |
+          hb=$(gh api "repos/$REPO/contents/data/vps.json?ref=main" --jq .content 2>/dev/null | base64 -d 2>/dev/null || true)
+          if [ -n "$hb" ] && python3 -c "import json,sys,time; sys.exit(0 if time.time()-json.loads(sys.argv[1])['ts']<1200 else 1)" "$hb"; then
+            echo "Le bot tourne sur le VPS : rien à faire."; exit 0
+          fi
           last=$(gh api "repos/$REPO/commits?per_page=1" --jq '.[0].commit.committer.date')
           age=$(( $(date +%s) - $(date -d "$last" +%s) ))
           running=$(gh run list --repo "$REPO" --workflow loop.yml --status in_progress --json databaseId --jq length)
