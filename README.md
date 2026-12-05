@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-05T19:02:53Z (UTC)_
+_Mis à jour automatiquement : 2026-12-05T19:05:54Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **946.18 $** |
-| Depuis le départ (1000 $) | -5.38 % |
-| Ce mois-ci (2026-12) | **-5.38 %** (-53.82 $) |
-| Aujourd'hui | +0.39 % |
+| 💰 Total | **946.13 $** |
+| Depuis le départ (1000 $) | -5.39 % |
+| Ce mois-ci (2026-12) | **-5.39 %** (-53.87 $) |
+| Aujourd'hui | +0.38 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-05T19:02:53Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 179.31 $ | -10.34 % | 175.19 $ | 1/3 | ✅ active |
+| Memecoins | 179.26 $ | -10.37 % | 171.56 $ | 2/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 65.14 $ | -34.86 % | 65.14 $ | 0/5 | ✅ active |
 
@@ -29,7 +29,8 @@ _Mis à jour automatiquement : 2026-12-05T19:02:53Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.895 | 47.34 | -1.01 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.385 | 136.95 | +2.74 $ | 2026-12-03 15:12 |
-| Memecoins | $P=U55Y | 0.000393834 | 0.0004517 | 0.00031192 | +0.52 $ | 2026-12-05 17:50 |
+| Memecoins | $P=U55Y | 0.000393834 | 0.000425 | 0.00031192 | +0.27 $ | 2026-12-05 17:50 |
+| Memecoins | $Blep | 0.000286565 | 0.0003028 | 0.00022696 | +0.19 $ | 2026-12-05 19:05 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -75,13 +76,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 2 | -47 % | 50 % |
 | refusé (sécurité RugCheck) | 3 | -96 % | 67 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 78 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-04T17:03:59Z 🟢 ACHAT [lancements] Bbg2FhcDyWadMKMzTKJcASfYXjoMeSdZsEb8rgpvpump 1.06164e+06 @ 2.03523e-06 (≈2.16$, stop 1.35682e-06) — $MM : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.2 SOL
 2026-12-04T17:04:16Z 🔴 VENTE [lancements] GjEASK1J6p9YyGdVaCdizHpENFupwP9N1e6QSzAUpump 1.17023e+06 @ 8.55056e-07 P&L -1.25$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T17:04:16Z 🟢 ACHAT [lancements] DL5ArTF4A4oMgXS2H5BQn8PBJGvUGeVy3gCjxKz5pump 1.08461e+06 @ 1.9576e-06 (≈2.12$, stop 1.30507e-06) — $ZAP : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.6 SOL
 2026-12-04T17:05:07Z 🔴 VENTE [lancements] 3cubcNVzVkSWHgcd71pTe9WZPsQ65RRN9svmPBsVpump 1.17019e+06 @ 8.53545e-07 P&L -1.25$ (-55.9 %) — plus aucun échange : sortie à moitié prix
@@ -101,6 +101,7 @@ _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de march
 2026-12-05T16:17:34Z ✅ VENTE [memecoins] DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump 1737.4 @ 0.00145917 P&L +0.75$ (+42.0 %) — take profit partiel à +44 %
 2026-12-05T17:50:06Z 🟢 ACHAT [memecoins] 4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump 9134.77 @ 0.000393834 (≈3.60$, stop 0.00031192) — $P=U55Y : liq 40k$, âge 1 h, volume 1h 71k$ (1.5x), achats/ventes 4.6, 1h +41 %, aller-retour Jupiter −2.2 %
 2026-12-05T18:47:32Z ✅ VENTE [memecoins] DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump 1737.4 @ 0.00241055 P&L +2.40$ (+134.6 %) — trailing stop touché
+2026-12-05T19:05:12Z 🟢 ACHAT [memecoins] 5xpFkGq6bQ7YdBu55UNcqv75XUH3KMA5FqqtMgSupump 12624.3 @ 0.000286565 (≈3.62$, stop 0.00022696) — $Blep : COPIE 2 smart wallets — liq 36k$, âge 2 h, volume 1h 440k$ (2.7x), achats/ventes 1.3, 1h +107 %, aller-retour Jupiter −3.6 %
 ```
 
 ---
