@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-05T01:55:11Z (UTC)_
+_Mis à jour automatiquement : 2026-12-05T02:04:11Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -73,13 +73,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté | 4 | -99 % | 100 % |
 | refusé (sécurité RugCheck) | 1 | -99 % | 100 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 12 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 13 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 92 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 91 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-04T16:55:18Z 🔴 VENTE [lancements] 63Zo2sSYcDh8RT4pWKtdjq1WJDC5W5ZVW4rf8ju4pump 1.2368e+06 @ 8.85443e-07 P&L -1.37$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:55:18Z 🔴 VENTE [lancements] HjBSKZBAL7R4cREbTJVW1wJL5S8r2kVzexVKDFA8dv5a 1.28191e+06 @ 8.52742e-07 P&L -1.37$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:56:49Z 🟢 ACHAT [lancements] AtoABdX77tA3SmGxUGmgbBbjR2thjS8cqVsC9BKApump 1.17569e+06 @ 1.97811e-06 (≈2.33$, stop 1.31874e-06) — $damien : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.7 SOL
 2026-12-04T16:57:07Z 🔴 VENTE [lancements] 4PYseDzqAr65TWueQmRyi4oDyxFeSZYRkaaHWZraCZBd 1.27701e+06 @ 8.54469e-07 P&L -1.36$ (-55.9 %) — plus aucun échange : sortie à moitié prix
@@ -99,6 +98,7 @@ _Dernier scan memecoins : 92 tokens analysés → 0 passent les filtres de march
 2026-12-04T17:09:12Z 🔴 VENTE [lancements] Bbg2FhcDyWadMKMzTKJcASfYXjoMeSdZsEb8rgpvpump 1.06164e+06 @ 9.20699e-07 P&L -1.22$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T17:09:30Z 🔴 VENTE [lancements] DL5ArTF4A4oMgXS2H5BQn8PBJGvUGeVy3gCjxKz5pump 1.08461e+06 @ 8.85581e-07 P&L -1.20$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T17:09:40Z 🔴 VENTE [memecoins] 9CrNpJLFyfGqPpSdaHde7drhredCd1x37PXtemvrpump 16092 @ 0.000173133 P&L -0.80$ (-22.3 %) — stop-loss touché (-21 %)
+2026-12-05T02:03:32Z [memecoins] P=NIS refusé : LP verrouillée 53 %
 ```
 
 ---
