@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-05T04:25:11Z (UTC)_
+_Mis à jour automatiquement : 2026-12-05T04:40:11Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -73,13 +73,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté | 5 | -99 % | 80 % |
 | refusé (sécurité RugCheck) | 2 | -96 % | 100 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 12 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 13 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 85 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-04T16:57:24Z 🔴 VENTE [lancements] DYSthPcaSQZhr1c9Mkrv85cmzDeHp5nbQEV6Q22fmTo3 1.27471e+06 @ 8.54469e-07 P&L -1.36$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:57:24Z 🔴 VENTE [lancements] 9vZ4ABUs7yz8n6PwEnBVZzqLymtyQS71WWbWvfsaKwbE 1.27241e+06 @ 8.54469e-07 P&L -1.36$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-04T16:59:05Z 🟢 ACHAT [lancements] GjEASK1J6p9YyGdVaCdizHpENFupwP9N1e6QSzAUpump 1.17023e+06 @ 1.89012e-06 (≈2.21$, stop 1.26008e-06) — $WEEK : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-04T17:00:06Z 🟢 ACHAT [lancements] 3cubcNVzVkSWHgcd71pTe9WZPsQ65RRN9svmPBsVpump 1.17019e+06 @ 1.88678e-06 (≈2.21$, stop 1.25786e-06) — $Dauren : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
@@ -99,6 +98,7 @@ _Dernier scan memecoins : 85 tokens analysés → 0 passent les filtres de march
 2026-12-05T04:06:31Z 🟢 ACHAT [memecoins] AX9XjCfx5kTGRnketPWYCGjZ1BPFNowv7vXTpLNL9Dgz 14498.7 @ 0.000244743 (≈3.55$, stop 0.00019384) — $bro : COPIE 2 smart wallets — liq 44k$, âge 2 h, volume 1h 556k$ (1.0x), achats/ventes 1.4, 1h +32 %, aller-retour Jupiter −1.4 %
 2026-12-05T04:13:49Z ✅ VENTE [memecoins] AX9XjCfx5kTGRnketPWYCGjZ1BPFNowv7vXTpLNL9Dgz 7249.33 @ 0.000344091 P&L +0.71$ (+39.8 %) — take profit partiel à +42 %
 2026-12-05T04:25:04Z ✅ VENTE [memecoins] AX9XjCfx5kTGRnketPWYCGjZ1BPFNowv7vXTpLNL9Dgz 7249.33 @ 0.000257884 P&L +0.08$ (+4.7 %) — trailing stop touché
+2026-12-05T04:37:36Z [memecoins] QBTC refusé : RugCheck : High holder correlation
 ```
 
 ---
