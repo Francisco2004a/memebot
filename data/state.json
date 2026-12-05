@@ -1997,6 +1997,15 @@
    "memecoins": 175.6514,
    "or": 150.0,
    "lancements": 65.1374
+  },
+  {
+   "t": "2026-12-05T02:06:04Z",
+   "total": 942.5197,
+   "crypto": 150.0,
+   "actions": 401.7309,
+   "memecoins": 175.6514,
+   "or": 150.0,
+   "lancements": 65.1374
   }
  ],
  "day": {
@@ -2012,9 +2021,9 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-05T02:03:15Z",
-   "scannés": 91,
-   "filtrés": 1
+   "t": "2026-12-05T02:09:15Z",
+   "scannés": 89,
+   "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
   "actions_selection": {
@@ -2061,8 +2070,8 @@
   },
   "or_bar": 1796435100,
   "lancements": {
-   "vus": 681,
-   "refusés": 77,
+   "vus": 685,
+   "refusés": 79,
    "achetés": 24
   },
   "lancements_seen": {
@@ -2746,7 +2755,11 @@
    "87KbARn7yVzvBCendaCuV5iZGhf7vdVjofVZqjo6pump": 1796435934.9441388,
    "GtQ9Mvg4Sgx36CcywNt4wZpMh2vdS5LbKokkd8xmHubc": 1796435952.2837968,
    "8UbcziGhBRXZWUKWy1tRLREmttxpCS7f4LjqZ2biK5a8": 1796436098.7574112,
-   "6TEBW8M8Gj1YZvFdBxsdpRkek9gVofpwhoZj6TwMpump": 1796436116.0881665
+   "6TEBW8M8Gj1YZvFdBxsdpRkek9gVofpwhoZj6TwMpump": 1796436116.0881665,
+   "H5iYG6rLvf2cEG8VRYouqVBEnhSW7v8QGkf15HeXpump": 1796436277.8586628,
+   "9wPaHe9PEP9MFfnKsf56BcNgJ9jY9mcWf9z1cejApump": 1796436428.4465468,
+   "xB7HQJCdctACBXSAbp9RzuZwWwFyN9f4biz4fU3MveP": 1796436428.4465468,
+   "GZQc8roXVK3MvaVtYwVubzZFQQdjSn5cd9FLgY5Jpump": 1796436609.2833395
   },
   "lancements_buys": []
  },
@@ -2869,16 +2882,16 @@
   "2026-12-05T02:03:32Z [memecoins] P=NIS refusé : LP verrouillée 53 %"
  ],
  "last_prices": {
-  "crypto:BTC": 43449.4,
-  "crypto:ETH": 1365.13,
-  "crypto:SOL": 55.25,
-  "crypto:XRP": 0.71029,
-  "crypto:ADA": 0.115507,
-  "crypto:AVAX": 5.242,
-  "crypto:LINK": 7.26697,
-  "crypto:DOT": 0.4895,
-  "crypto:LTC": 33.29,
-  "crypto:DOGE": 0.0445585,
+  "crypto:BTC": 43851.0,
+  "crypto:ETH": 1378.73,
+  "crypto:SOL": 55.69,
+  "crypto:XRP": 0.71616,
+  "crypto:ADA": 0.116316,
+  "crypto:AVAX": 5.285,
+  "crypto:LINK": 7.2963,
+  "crypto:DOT": 0.4939,
+  "crypto:LTC": 33.53,
+  "crypto:DOGE": 0.0449731,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -2913,7 +2926,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3755.41,
+  "or:XAU": 3751.1,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,
@@ -3337,34 +3350,14 @@
  },
  "funnel": {
   "wallets": 27,
-  "scout": 70622,
-  "filter": 70608,
+  "scout": 70979,
+  "filter": 70965,
   "analyst": 4,
   "sniper": 10,
   "guard": 10,
   "copy_signals": 458
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-05T00:31:02Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-05T00:31:14Z",
-   "agent": "scout",
-   "text": "89 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-05T00:33:48Z",
-   "agent": "scout",
-   "text": "71 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-05T00:34:07Z",
-   "agent": "scout",
-   "text": "58 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-05T00:36:03Z",
    "agent": "scout",
@@ -3744,6 +3737,26 @@
    "t": "2026-12-05T02:03:32Z",
    "agent": "analyst",
    "text": "P=NIS refusé : LP verrouillée 53 %"
+  },
+  {
+   "t": "2026-12-05T02:04:33Z",
+   "agent": "scout",
+   "text": "90 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-05T02:06:29Z",
+   "agent": "scout",
+   "text": "89 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-05T02:07:33Z",
+   "agent": "scout",
+   "text": "89 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-05T02:09:30Z",
+   "agent": "scout",
+   "text": "89 tokens scannés, 0 passent le Filter"
   }
  ],
  "error_streak": {
