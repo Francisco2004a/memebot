@@ -5,17 +5,11 @@ jobs:
   d:
     runs-on: ubuntu-latest
     steps:
-      - name: curl models
-        env: {T: "${{ github.token }}"}
+      - env: {T: "${{ github.token }}"}
         run: |
-          for u in "https://models.github.ai/inference/chat/completions" \
-                   "https://models.inference.ai.azure.com/chat/completions"; do
-            echo "=== $u"
-            curl -sS -i -X POST "$u" \
-              -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer $T" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              -H "Content-Type: application/json" \
-              -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"dis OK"}]}' \
-              | head -c 700; echo; echo
-          done
+          echo "--- racine"; curl -sS -i https://models.github.ai/ | head -8
+          echo "--- catalogue"; curl -sS -i -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $T" https://models.github.ai/catalog/models | head -12 | cut -c1-160
+          echo "--- dns"; getent hosts models.github.ai
+          echo "--- verbose POST"; curl -sS -v -o /tmp/o.txt -X POST https://models.github.ai/inference/chat/completions -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}]}' 2>&1 | grep -v "^{" | head -30
+          echo "--- corps"; head -c 300 /tmp/o.txt
+          echo; echo "--- api.github.com témoin"; curl -sS -o /dev/null -w "%{http_code} %{content_type}\n" -H "Authorization: Bearer $T" https://api.github.com/rate_limit
