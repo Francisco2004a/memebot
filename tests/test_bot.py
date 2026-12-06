@@ -479,9 +479,25 @@ class TestSommeilEtReveil(unittest.TestCase):
 
     def test_prudence_levee_quand_ca_remarche(self):
         st = self.st_with(0.5)
-        st["markets"]["memecoins"].update({"enabled": False, "prudence": 0.5})
+        st["markets"]["memecoins"].update({"enabled": True, "prudence": 0.5})
         risk.judge_strategies(st, CFG)
         self.assertEqual(st["markets"]["memecoins"]["prudence"], 1.0)
+
+    def test_pas_rendormie_sur_ses_anciens_trades(self):
+        """Le bug qui tuait le bot : réveillée puis rendormie aussitôt par les vieux trades."""
+        st = self.st_with(-0.5)
+        risk.judge_strategies(st, CFG)
+        st["markets"]["memecoins"]["sleep_until"] = "2020-01-01T00:00:00Z"
+        self.assertEqual(risk.wake_strategies(st, CFG), ["memecoins"])
+        risk.judge_strategies(st, CFG)                     # dans le même passage
+        self.assertTrue(st["markets"]["memecoins"]["enabled"], "elle doit rester réveillée")
+        # et elle se rendort si ses NOUVEAUX trades sont mauvais
+        for _ in range(CFG["risque"]["trades_min_avant_jugement"]):
+            st["closed_trades"].append({"market": "memecoins", "pnl": -0.5, "cost": 10,
+                                        "pnl_pct": -5, "symbol": "Y", "closed": "2099-01-01T00:00:00Z",
+                                        "opened": "2099-01-01T00:00:00Z", "reason_out": "stop"})
+        risk.judge_strategies(st, CFG)
+        self.assertFalse(st["markets"]["memecoins"]["enabled"])
 
 
 class TestTableauDeBord(unittest.TestCase):

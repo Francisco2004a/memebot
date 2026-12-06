@@ -48,30 +48,34 @@ def update_periods(st, cfg, prices):
 
 
 def judge_strategies(st, cfg):
-    """Coupe une stratégie dont l'espérance après frais est négative."""
+    """Endort une stratégie dont l'espérance après frais est négative.
+
+    Après un réveil, elle n'est jugée que sur ses NOUVEAUX trades : sans ça, les vieux trades
+    perdants la rendormiraient dans la seconde et elle ne pourrait plus jamais acheter.
+    """
     n_min = cfg["risque"]["trades_min_avant_jugement"]
     for m in MARKETS:
         mk = st["markets"][m]
-        trades = [t for t in st["closed_trades"] if t["market"] == m]
-        if len(trades) >= n_min and mk["enabled"]:
-            recent = trades[-n_min:]
-            expectancy = sum(t["pnl"] for t in recent) / len(recent)
-            if expectancy < 0:
-                # mise en sommeil, PAS un arrêt définitif : elle se réveillera toute seule, à
-                # taille réduite, et entre-temps le cerveau et l'évolution changent ses réglages.
-                heures = float(cfg["risque"].get("sommeil_heures", 12))
-                mk["enabled"] = False
-                mk["sommeils"] = int(mk.get("sommeils", 0)) + 1
-                mk["sleep_until"] = (now_utc() + timedelta(hours=heures)).strftime("%Y-%m-%dT%H:%M:%SZ")
-                mk["disabled_reason"] = (f"espérance négative ({expectancy:+.2f} $/trade sur les "
-                                         f"{n_min} derniers trades) — en sommeil {heures:.0f} h")
-                log(st, f"😴 Stratégie {m} en sommeil : {mk['disabled_reason']}")
-        elif not mk["enabled"] and len(trades) >= n_min:
-            # elle dort : si elle a de nouveau une espérance positive, la prudence se lève
-            recent = trades[-n_min:]
-            if sum(t["pnl"] for t in recent) / len(recent) > 0 and mk.get("prudence", 1.0) < 1.0:
-                mk["prudence"] = 1.0
-                log(st, f"✅ {m} a retrouvé une espérance positive : taille normale.")
+        depuis = mk.get("juge_depuis") or ""
+        trades = [t for t in st["closed_trades"] if t["market"] == m
+                  and (not depuis or str(t.get("closed", "")) > depuis)]
+        if len(trades) < n_min:
+            continue
+        recent = trades[-n_min:]
+        expectancy = sum(t["pnl"] for t in recent) / len(recent)
+        if mk["enabled"] and expectancy < 0:
+            # mise en sommeil, PAS un arrêt définitif : elle se réveillera toute seule, à
+            # taille réduite, et entre-temps le cerveau et l'évolution changent ses réglages.
+            heures = float(cfg["risque"].get("sommeil_heures", 12))
+            mk["enabled"] = False
+            mk["sommeils"] = int(mk.get("sommeils", 0)) + 1
+            mk["sleep_until"] = (now_utc() + timedelta(hours=heures)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            mk["disabled_reason"] = (f"espérance négative ({expectancy:+.2f} $/trade sur ses "
+                                     f"{n_min} derniers trades) — en sommeil {heures:.0f} h")
+            log(st, f"😴 Stratégie {m} en sommeil : {mk['disabled_reason']}")
+        elif expectancy > 0 and mk.get("prudence", 1.0) < 1.0:
+            mk["prudence"] = 1.0
+            log(st, f"✅ {m} a retrouvé une espérance positive : retour à la taille normale.")
 
 
 def wake_strategies(st, cfg):
@@ -97,6 +101,8 @@ def wake_strategies(st, cfg):
         mk["sleep_until"] = None
         mk["disabled_reason"] = None
         mk["prudence"] = part
+        # on repart d'une page blanche : seuls ses nouveaux trades la jugeront
+        mk["juge_depuis"] = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
         log(st, f"⏰ {m} se réveille après son sommeil, à {part * 100:.0f} % de la taille normale.")
         reveils.append(m)
     return reveils
