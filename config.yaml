@@ -23,6 +23,16 @@ risque:
   trades_min_avant_jugement: 30  # nb de trades avant de juger une stratégie
   # Si l'espérance par trade (après frais) est négative après ce nombre de trades -> stratégie coupée
 
+# ---------------- RÉALLOCATION AUTOMATIQUE (chaque semaine) ----------------
+# Une part du cash des stratégies qui perdent (sur 30 jours) va à celles qui gagnent.
+reallocation:
+  actif: true
+  jours: 7
+  fenetre_jours: 30
+  trades_min: 5                # une stratégie doit avoir au moins 5 trades sur la période
+  part_max_pct: 20             # on retire au plus 20 % du cash d'une stratégie perdante
+  plancher_usd: 20             # chaque stratégie garde au moins 20 $
+
 # ---------------- CRYPTOS (Kraken, bougies 4h) ----------------
 crypto:
   actif: true
@@ -105,6 +115,8 @@ memecoins:
   time_stop_heures: 24         # sortie après 24 h si la position fait moins de +10 %
   time_stop_gain_min_pct: 10
   sortie_chute_liquidite_pct: 30
+  ventes_massives_min: 15      # >= 15 ventes en 5 min ...
+  ventes_massives_ratio: 3     # ... et 3x plus de ventes que d'achats -> sortie si en perte
   copie:                       # copie de portefeuilles rentables (smart wallets), en argent fictif
     actif: true
     wallets_min: 2             # nb de smart wallets qui achètent le même token pour déclencher un signal

@@ -86,3 +86,49 @@ def position_size(st, cfg, market, price, stop, prices, fee_pct, slip_pct, risk_
     if value < cfg["risque"]["ordre_min_usd"]:
         return 0.0
     return value / fill
+
+
+def rebalance(st, cfg):
+    """Une fois par semaine : une part du cash des stratégies qui perdent (sur 30 jours)
+    est donnée à celles qui gagnent, au prorata de leurs gains. Le total ne change pas.
+    Retourne la liste des mouvements [(marché, montant)]."""
+    from datetime import datetime, timedelta, timezone
+    rc = cfg.get("reallocation") or {}
+    if not rc.get("actif"):
+        return []
+    now = now_utc()
+    fmt = "%Y-%m-%dT%H:%M:%SZ"
+    last = st.get("last_rebalance")
+    if last and now - datetime.strptime(last, fmt).replace(tzinfo=timezone.utc) < timedelta(days=rc["jours"]):
+        return []
+    st["last_rebalance"] = now.strftime(fmt)
+    since = now - timedelta(days=rc["fenetre_jours"])
+    perf = {}
+    for m in MARKETS:
+        trades = [t for t in st["closed_trades"] if t["market"] == m and t.get("closed")
+                  and datetime.strptime(t["closed"], fmt).replace(tzinfo=timezone.utc) >= since]
+        if len(trades) >= rc["trades_min"]:
+            perf[m] = sum(t["pnl"] for t in trades)
+    losers = [m for m, p in perf.items() if p < 0]
+    winners = {m: p for m, p in perf.items() if p > 0 and st["markets"][m]["enabled"]}
+    if not losers or not winners:
+        log(st, "⚖️ Réallocation : rien à déplacer cette semaine")
+        return []
+    moves, pool = [], 0.0
+    for m in losers:
+        mk = st["markets"][m]
+        amt = max(0.0, min(mk["cash"] * rc["part_max_pct"] / 100, mk["cash"] - rc["plancher_usd"]))
+        if amt > 0:
+            mk["cash"] -= amt
+            mk["start_capital"] = max(0.0, mk["start_capital"] - amt)
+            pool += amt
+            moves.append((m, -amt))
+    total = sum(winners.values())
+    for m, p in winners.items():
+        amt = pool * p / total
+        st["markets"][m]["cash"] += amt
+        st["markets"][m]["start_capital"] += amt
+        moves.append((m, amt))
+    if pool > 0:
+        log(st, "⚖️ Réallocation : " + ", ".join(f"{m} {a:+.2f} $" for m, a in moves))
+    return moves if pool > 0 else []

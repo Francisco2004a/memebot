@@ -652,3 +652,27 @@ class TestLaunchesDexPrice(unittest.TestCase):
         launches.fix_v2(st, mk)
         self.assertAlmostEqual(mk["cash"], 100.0)
         self.assertEqual(len(st["trades_annules"]), 1)
+
+
+class TestNewFeatures(unittest.TestCase):
+    def test_weekly_rebalance_moves_cash_to_winners(self):
+        st = fresh()
+        st["markets"]["memecoins"]["cash"] = 200.0
+        st["markets"]["or"]["cash"] = 150.0
+        now = state.now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
+        st["closed_trades"] += [{"market": "memecoins", "pnl": -2.0, "closed": now} for _ in range(6)]
+        st["closed_trades"] += [{"market": "or", "pnl": 1.0, "closed": now} for _ in range(5)]
+        before = sum(m["cash"] for m in st["markets"].values())
+        moves = risk.rebalance(st, CFG)
+        self.assertAlmostEqual(dict(moves)["memecoins"], -40.0)
+        self.assertAlmostEqual(dict(moves)["or"], 40.0)
+        self.assertAlmostEqual(sum(m["cash"] for m in st["markets"].values()), before)
+        self.assertEqual(risk.rebalance(st, CFG), [])  # pas deux fois la même semaine
+
+    def test_dumping_and_rug_words(self):
+        c = CFG["memecoins"]
+        self.assertTrue(memecoins.dumping(c, {"txns": {"m5": {"sells": 40, "buys": 5}}}))
+        self.assertFalse(memecoins.dumping(c, {"txns": {"m5": {"sells": 20, "buys": 15}}}))
+        ok, why = memecoins.check_rug(c, {"risks": [{"name": "Creator history of rugged tokens", "level": "warn"}],
+                                          "lpLockedPct": 100})
+        self.assertFalse(ok)

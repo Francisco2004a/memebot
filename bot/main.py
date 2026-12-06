@@ -89,6 +89,11 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
     enabled_before = {m: st["markets"][m]["enabled"] for m in state.MARKETS}
     buys_allowed, block_reason = risk.update_periods(st, cfg, prices)
     risk.judge_strategies(st, cfg)
+    moves = risk.rebalance(st, cfg)
+    if moves:
+        tg.send("⚖️ <b>Réallocation de la semaine</b>\n" + "\n".join(
+            f"• {esc(m)} : {a:+.2f} $" for m, a in moves)
+            + "\nLe capital fictif va vers les stratégies qui gagnent sur 30 jours.")
 
     total = risk.total_equity(st, prices)
     point = {"t": iso(), "total": round(total, 4),

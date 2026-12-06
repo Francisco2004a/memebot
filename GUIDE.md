@@ -95,6 +95,16 @@ puis trailing 25 %, jamais plus de 20 min en position. Le retard sur les robots 
 d'entrée, frais 1,25 %) et un token qui n'échange plus est vendu à moitié prix. C'est un test : s'il perd
 sur 30 trades, le bot le coupe tout seul (/reprendre pour le relancer). Réglages : section `lancements:`.
 
+## ⚖️ Réallocation automatique
+Chaque semaine, le bot regarde les 30 derniers jours : une stratégie qui perd (au moins 5 trades) cède
+jusqu'à 20 % de son cash aux stratégies qui gagnent, au prorata de leurs gains (chacune garde au moins 20 $).
+Tu reçois le détail sur Telegram. Réglages : section `reallocation:`.
+
+## 🛡 Anti-arnaque memecoins
+En plus des contrôles RugCheck et du test d'aller-retour Jupiter, le bot refuse les jetons dont RugCheck
+signale un créateur qui a déjà « rug », des portefeuilles d'initiés ou des achats groupés, et il revend une
+position en perte dès qu'une vague de ventes arrive (au moins 15 ventes en 5 min, 3 fois plus que d'achats).
+
 ## Memecoins : suivi fantôme des filtres
 Chaque token vérifié, acheté ou refusé, est re-mesuré 24 h plus tard. Le tableau de bord montre si les tokens refusés s'effondrent plus souvent que ceux achetés : c'est la preuve (ou non) que les filtres protègent vraiment.
 

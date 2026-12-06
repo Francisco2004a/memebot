@@ -29,7 +29,8 @@ from .. import regime
 
 BAD_RISK_WORDS = ("mint authority", "freeze authority", "top 10 holders", "single holder",
                   "high holder", "lp unlocked", "large amount of lp", "low liquidity",
-                  "copycat", "honeypot", "transfer fee")
+                  "copycat", "honeypot", "transfer fee",
+                  "rugged", "insider", "bundle")   # créateur déjà « rug », initiés, achats groupés
 
 
 def _num(d, *keys, default=0.0):
@@ -74,6 +75,13 @@ def check_pair(c, p, now_ms):
             return False, label
     return True, (f"liq {liq / 1000:.0f}k$, âge {age_h:.0f} h, volume 1h {v1 / 1000:.0f}k$ "
                   f"({accel:.1f}x), achats/ventes {ratio:.1f}, 1h {ch1:+.0f} %")
+
+
+def dumping(c, p):
+    """Vague de ventes sur 5 min (créateur ou gros portefeuilles qui sortent)."""
+    m5 = (p.get("txns") or {}).get("m5") or {}
+    sells, buys = m5.get("sells") or 0, m5.get("buys") or 0
+    return sells >= c.get("ventes_massives_min", 15) and sells >= c.get("ventes_massives_ratio", 3) * max(buys, 1)
 
 
 def check_rug(c, report):
@@ -143,6 +151,9 @@ def run(ctx):
             reason = "trailing stop touché" if pos["tp_done"] else f"stop-loss touché ({gain:+.0f} %)"
         elif liq < pos["entry_liquidity"] * (1 - c["sortie_chute_liquidite_pct"] / 100):
             reason = f"liquidité en chute ({liq / 1000:.0f}k$)"
+        elif dumping(c, p) and gain < 0:
+            m5 = (p.get("txns") or {}).get("m5") or {}
+            reason = f"ventes massives ({m5.get('sells', 0)} ventes / {m5.get('buys', 0)} achats en 5 min)"
         elif age_h >= c["time_stop_heures"] and gain < c["time_stop_gain_min_pct"]:
             reason = f"time stop {c['time_stop_heures']} h ({gain:+.0f} %)"
         if reason:
