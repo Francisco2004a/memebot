@@ -1,14 +1,14 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-06T02:39:48Z (UTC)_
+_Mis à jour automatiquement : 2026-12-06T02:48:54Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **949.27 $** |
-| Depuis le départ (1000 $) | -5.07 % |
-| Ce mois-ci (2026-12) | **-5.07 %** (-50.73 $) |
+| 💰 Total | **949.22 $** |
+| Depuis le départ (1000 $) | -5.08 % |
+| Ce mois-ci (2026-12) | **-5.08 %** (-50.78 $) |
 | Aujourd'hui | +0.72 % |
 
 ![Courbe du capital](equity.svg)
@@ -19,9 +19,9 @@ _Mis à jour automatiquement : 2026-12-06T02:39:48Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 176.67 $ | -11.67 % | 176.67 $ | 0/3 | ✅ active |
+| Memecoins | 176.65 $ | -11.67 % | 173.09 $ | 1/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
-| Lancements pump.fun | 70.87 $ | -29.13 % | 68.92 $ | 1/5 | ✅ active |
+| Lancements pump.fun | 70.84 $ | -29.16 % | 68.92 $ | 1/5 | ✅ active |
 
 ## Positions ouvertes
 
@@ -29,7 +29,8 @@ _Mis à jour automatiquement : 2026-12-06T02:39:48Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.895 | 47.34 | -1.01 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.385 | 136.95 | +2.74 $ | 2026-12-03 15:12 |
-| Lancements pump.fun | $RIZZMAS | 1.977e-06 | 1.681e-06 | 1.318e-06 | -0.37 $ | 2026-12-06 02:31 |
+| Memecoins | $QUANTONK | 0.000630989 | 0.0006303 | 0.00049976 | -0.01 $ | 2026-12-06 02:47 |
+| Lancements pump.fun | $RIZZMAS | 1.977e-06 | 1.653e-06 | 1.318e-06 | -0.40 $ | 2026-12-06 02:31 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -75,13 +76,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 2 | -47 % | 50 % |
 | refusé (sécurité RugCheck) | 4 | -64 % | 75 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 85 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T02:18:42Z 🟢 ACHAT [lancements] DbZ8n3ZXqBzQJuksap9UcAbVzD3chYopo1vxN2BXpump 1.42927e+06 @ 1.76195e-06 (≈2.52$, stop 1.17463e-06) — $NVIDIA : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.3 SOL
 2026-12-06T02:18:51Z 🔴 VENTE [lancements] 41JpQZ9UW8JbHDsffn3LSB7F7te9azWkLx3Cwfp3pump 1.41336e+06 @ 1.65205e-07 P&L -2.32$ (-91.0 %) — stop-loss touché (-90 %)
 2026-12-06T02:21:54Z 🟢 ACHAT [lancements] 2mkZTtehyY4xvNEdX9CDTvB1LssSfZZBJjC4MEbtpump 1.40442e+06 @ 1.73449e-06 (≈2.44$, stop 1.15633e-06) — $TITSCOIN : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL
 2026-12-06T02:22:03Z 🔴 VENTE [lancements] DsaK1qkcjCBXT2nJxXWq8JV5aCgnuKbonqsQQLskpump 1.43265e+06 @ 7.942e-07 P&L -1.42$ (-55.8 %) — plus aucun échange : sortie à moitié prix
@@ -101,6 +101,7 @@ _Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de march
 2026-12-06T02:32:32Z 🟢 ACHAT [lancements] 8mmRiCgqSJjZ2dw9nMrUC5znThvi3TDizXj4XG1Xpump 1.22237e+06 @ 1.79804e-06 (≈2.20$, stop 1.1987e-06) — $qDesk : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.5 SOL
 2026-12-06T02:34:14Z 🔴 VENTE [lancements] 8mmRiCgqSJjZ2dw9nMrUC5znThvi3TDizXj4XG1Xpump 1.22237e+06 @ 1.09535e-06 P&L -0.90$ (-40.6 %) — stop-loss touché (-36 %)
 2026-12-06T02:38:48Z 🔴 VENTE [lancements] BExRmUczK3ve3EigQDeidV2KxjbZt7ururPLWyFopump 1.43839e+06 @ 8.17e-07 P&L -1.36$ (-54.0 %) — plus aucun échange : sortie à moitié prix
+2026-12-06T02:47:45Z 🟢 ACHAT [memecoins] 2z2dXiCVk4e6Y7zE7bNZhTBQK66AsUF2SqXqVko9pump 5656 @ 0.000630989 (≈3.57$, stop 0.00049976) — $QUANTONK : liq 52k$, âge 11 h, volume 1h 26k$ (1.3x), achats/ventes 2.2, 1h +59 %, aller-retour Jupiter −2.1 %
 ```
 
 ---
