@@ -96,10 +96,15 @@ d'entrée, frais 1,25 %) et un token qui n'échange plus est vendu à moitié pr
 sur 30 trades, le bot le coupe tout seul (/reprendre pour le relancer). Réglages : section `lancements:`.
 
 ## 🧠 Le cerveau (IA)
-Toutes les 30 min, une IA (GitHub Models, gratuit, sans clé) lit les résultats des 30 derniers jours et son
-journal. C'est la boucle principale du bot qui le réveille (GitHub saute souvent les tâches programmées), et
-il essaie plusieurs modèles l'un après l'autre : si aucun ne répond, il juge quand même ses expériences et
-fait tourner l'évolution, donc il ne s'arrête jamais. En **mode autonome** (`cerveau.autonomie: true`, argent fictif) elle :
+Toutes les 30 min, le cerveau relit les résultats des 30 derniers jours, sa mémoire des regrets et son
+journal. C'est la boucle principale du bot qui le réveille, parce que GitHub saute très souvent les tâches
+programmées.
+
+Il **raisonne tout seul, sans IA extérieure** : il compare le coût de chaque filtre, élargit celui qui lui
+fait rater de l'argent, resserre celui qui laisse passer des perdants, reprend les trouvailles de
+l'évolution, écrit ses pensées et choisit son humeur et ses couleurs selon ses résultats. Il essaie aussi
+l'IA gratuite de GitHub Models en bonus — elle est indisponible sur ce compte (le service répond « OK » à
+la place d'une réponse), et ça ne l'empêche pas de tourner. En **mode autonome** (`cerveau.autonomie: true`, argent fictif) elle :
 - juge ses expériences passées : après 10 trades, une idée qui n'améliore pas le gain moyen par trade est
   **annulée automatiquement**, sinon elle est **gardée** ;
 - lance au plus 2 nouvelles expériences sur une liste fermée de réglages, dans des bornes fixées ;

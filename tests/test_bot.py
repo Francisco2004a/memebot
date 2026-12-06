@@ -390,6 +390,52 @@ class TestEvolution(unittest.TestCase):
         self.assertEqual(evolution.load(tmp)["generation"], 2)
 
 
+class TestCerveauSansIA(unittest.TestCase):
+    """Le cerveau doit continuer à apprendre quand l'IA de GitHub ne répond pas."""
+
+    def summary(self, regret_usd=12.0, n=40):
+        return {"global": {"esperance_par_trade": -0.21},
+                "memoire_des_regrets": {"en_attente": 300, "filtres": [
+                    {"filtre": "liquidité", "n": n, "regret_usd": regret_usd, "mediane_pct": -5,
+                     "moyenne_pct": 3, "part_gagnants": 0.3},
+                    {"filtre": "âge", "n": n, "regret_usd": -6.0, "mediane_pct": -20,
+                     "moyenne_pct": -12, "part_gagnants": 0.1}]}}
+
+    def test_desserre_le_filtre_qui_coute(self):
+        ch = brain.regret_changes(self.summary(), CFG, set())
+        self.assertEqual(ch[0]["parametre"], "liquidite_min_usd")
+        self.assertLess(ch[0]["valeur"], CFG["memecoins"]["liquidite_min_usd"])   # filtre élargi
+        self.assertEqual(ch[0]["source"], "regrets")
+        self.assertTrue(brain.validate(ch, CFG))
+
+    def test_resserre_le_filtre_qui_protege(self):
+        s = self.summary(regret_usd=-15.0)
+        ch = brain.regret_changes(s, CFG, set())
+        self.assertEqual(ch[0]["parametre"], "liquidite_min_usd")
+        self.assertGreater(ch[0]["valeur"], CFG["memecoins"]["liquidite_min_usd"])  # filtre resserré
+
+    def test_rien_sans_assez_de_donnees(self):
+        self.assertEqual(brain.regret_changes(self.summary(n=3), CFG, set()), [])
+        self.assertEqual([c["parametre"] for c in brain.regret_changes(self.summary(regret_usd=0.2), CFG, set())],
+                         ["age_max_heures"])   # seul le filtre « âge » dépasse le seuil
+        # un paramètre déjà en test n'est pas retouché
+        self.assertNotIn("liquidite_min_usd",
+                         [c["parametre"] for c in
+                          brain.regret_changes(self.summary(), CFG, {("memecoins", "liquidite_min_usd")})])
+
+    def test_cerveau_local_complet(self):
+        evo = {"generation": 4, "champion": {"id": "G3-1", "score": 12.5, "trades": 40}}
+        a = brain.local_brain(self.summary(), CFG, evo, {"journal": [], "experiences": []})
+        self.assertIn("liquidité", a["analyse"])
+        self.assertEqual(len(a["pensees"]), 3)
+        self.assertTrue(a["theme"]["accent"].startswith("#"))
+        self.assertTrue(brain.clean_theme(a["theme"], {}))
+        # une espérance positive donne une humeur différente d'une négative
+        s2 = {"global": {"esperance_par_trade": 0.4}, "memoire_des_regrets": {}}
+        self.assertNotEqual(brain.local_brain(s2, CFG, {}, {})["theme"]["humeur"],
+                            a["theme"]["humeur"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

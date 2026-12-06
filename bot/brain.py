@@ -113,6 +113,79 @@ def clean_theme(t, old):
     return out
 
 
+# filtre memecoins -> (paramètre, sens pour « laisser passer plus de tokens »)
+FILTRE_PARAM = {
+    "liquidité": ("liquidite_min_usd", -1),
+    "âge": ("age_max_heures", +1),
+    "hausse 1h": ("hausse_h1_max_pct", +1),
+    "accélération volume": ("acceleration_volume_min", -1),
+    "achats/ventes": ("ratio_achats_ventes_min", -1),
+}
+HUMEURS = [(-9e9, "😵", "Je prends cher", ("#fb7185", "#f59e0b")),
+           (-0.05, "🤔", "Je cherche", ("#a78bfa", "#22d3ee")),
+           (0.0, "🙂", "Ça tient", ("#22d3ee", "#34d399")),
+           (0.15, "🔥", "Je carbure", ("#34d399", "#22d3ee"))]
+
+
+def regret_changes(summary, cfg, busy, mini=12, seuil=1.0):
+    """Lit la mémoire des regrets et desserre le filtre qui coûte le plus cher
+    (ou resserre celui qui laisse passer des perdants). Aucune IA là-dedans : juste les chiffres."""
+    out = []
+    for f in (summary.get("memoire_des_regrets") or {}).get("filtres", []):
+        if f["filtre"] not in FILTRE_PARAM or f["n"] < mini or abs(f["regret_usd"]) < seuil:
+            continue
+        param, sens_large = FILTRE_PARAM[f["filtre"]]
+        key = ("memecoins", param)
+        if key in busy or key not in TUNABLE:
+            continue
+        cur = (cfg.get("memecoins") or {}).get(param)
+        if not isinstance(cur, (int, float)):
+            continue
+        # regret positif = ce refus nous a coûté de l'argent -> on élargit le filtre
+        sens = sens_large if f["regret_usd"] > 0 else -sens_large
+        val = cur * (1 + sens * 0.12) if abs(cur) > 1 else cur + sens * 0.1
+        mot = "trop sévère, je l'élargis" if f["regret_usd"] > 0 else "il laisse passer des perdants, je le resserre"
+        out.append((abs(f["regret_usd"]),
+                    {"section": "memecoins", "parametre": param, "valeur": round(val, 4),
+                     "raison": f"regrets : {f['n']} tokens refusés sur « {f['filtre']} », "
+                               f"{f['regret_usd']:+.0f} $ — {mot}", "source": "regrets"}))
+    out.sort(key=lambda t: -t[0])
+    return [c for _, c in out]
+
+
+def local_brain(summary, cfg, evo, brain):
+    """Le cerveau sans IA : il raisonne sur ses propres chiffres. Toujours disponible."""
+    esp = float(((summary.get("global") or {}).get("esperance_par_trade") or 0))
+    reg = summary.get("memoire_des_regrets") or {}
+    fil = (reg.get("filtres") or [])
+    champ = evo.get("champion") or {}
+    humeur = HUMEURS[0]
+    for seuil, emo, titre, cols in HUMEURS:
+        if esp >= seuil:
+            humeur = (seuil, emo, titre, cols)
+    phrases = [f"Espérance actuelle : {esp:+.3f} $ par trade."]
+    if fil:
+        pire = fil[0]
+        phrases.append(f"Le filtre « {pire['filtre']} » a écarté {pire['n']} tokens pour "
+                       f"{pire['regret_usd']:+.0f} $ : "
+                       + ("il me coûte de l'argent." if pire["regret_usd"] > 0 else "il me protège."))
+    if reg.get("en_attente"):
+        phrases.append(f"{reg['en_attente']} tokens sont encore sous observation.")
+    if champ:
+        phrases.append(f"Mon meilleur génome ({champ.get('id')}) fait {champ.get('score', 0):+.1f} % "
+                       f"par trade sur {champ.get('trades', 0)} trades rejoués.")
+    pensees = [f"Je compte, je compare, je recommence. {esp:+.3f} $ par trade pour l'instant.",
+               (f"« {fil[0]['filtre']} » : {fil[0]['n']} refus, {fil[0]['regret_usd']:+.0f} $. J'en tire une leçon."
+                if fil else "Pas encore assez de refus résolus pour juger mes filtres."),
+               (f"Génération {evo.get('generation', 0)} : la sélection continue sans moi."
+                if evo.get("generation") else "Ma première génération de génomes arrive bientôt.")]
+    return {"analyse": " ".join(phrases),
+            "pensees": pensees,
+            "theme": {"accent": humeur[3][0], "accent2": humeur[3][1], "humeur": humeur[1],
+                      "titre": humeur[2]},
+            "changements": []}
+
+
 def summarize(st, cfg, days=30):
     since = datetime.now(timezone.utc) - timedelta(days=days)
     out = {"periode_jours": days, "marches": {}}
@@ -325,23 +398,22 @@ def main():
     try:
         answer = ask_model(summary, brain["journal"], os.environ.get("GITHUB_TOKEN", ""))
     except Exception as e:  # noqa: BLE001
-        print(f"Cerveau indisponible : {e}")
-        answer = {"analyse": "", "pensees": [], "changements": []}
+        # L'IA n'est qu'un bonus : sans elle le cerveau raisonne sur ses propres chiffres.
+        print(f"IA injoignable ({str(e)[:160]}) — je raisonne tout seul.")
+        answer = local_brain(summary, cfg, evo, brain)
         model_ko = True
     else:
         model_ko = False
     busy = {(x["section"], x["parametre"]) for x in brain["experiences"] if x["statut"] == "en test"}
     changes = validate(answer.get("changements"), cfg, busy)
     if auto and len(changes) < MAX_CHANGES:
-        # l'évolution complète : même sans l'IA, le bot continue d'apprendre tout seul
-        extra = evolution.proposals(evo, cfg, busy, maxi=1)
-        changes += validate(extra, cfg, busy | {(c["section"], c["parametre"]) for c in changes})
-    if model_ko:
-        answer["analyse"] = ("Je n'ai pas pu joindre l'IA cette fois, alors j'ai travaillé seul : "
-                             "mes expériences sont jugées et l'évolution continue de chercher.")
-        answer["pensees"] = ["L'IA ne répond pas, mais j'apprends quand même.",
-                             f"Génération {evo.get('generation', 0)} de mes réglages.",
-                             "Je note tout, je comparerai plus tard."]
+        pris = {(c["section"], c["parametre"]) for c in changes}
+        # 1) ce que la mémoire des regrets dit des filtres, 2) ce que l'évolution a trouvé
+        for source in (regret_changes(summary, cfg, busy | pris)[:1],
+                       evolution.proposals(evo, cfg, busy | pris, maxi=1)):
+            add = validate(source, cfg, busy | pris)
+            changes += add
+            pris |= {(c["section"], c["parametre"]) for c in add}
     if auto:
         # une seule expérience à la fois par marché (sinon impossible de savoir laquelle a joué)
         # et au plus 3 en test en même temps, même s'il réfléchit toutes les 30 min
