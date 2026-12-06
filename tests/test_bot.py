@@ -483,6 +483,13 @@ class TestSommeilEtReveil(unittest.TestCase):
         risk.judge_strategies(st, CFG)
         self.assertEqual(st["markets"]["memecoins"]["prudence"], 1.0)
 
+    def test_sieste_raccourcie_si_la_config_change(self):
+        st = self.st_with(-0.5)
+        risk.judge_strategies(st, CFG)
+        st["markets"]["memecoins"]["sleep_until"] = "2099-01-01T00:00:00Z"   # sieste trop longue
+        risk.wake_strategies(st, CFG)
+        self.assertLess(st["markets"]["memecoins"]["sleep_until"], "2098-01-01T00:00:00Z")
+
     def test_pas_rendormie_sur_ses_anciens_trades(self):
         """Le bug qui tuait le bot : réveillée puis rendormie aussitôt par les vieux trades."""
         st = self.st_with(-0.5)

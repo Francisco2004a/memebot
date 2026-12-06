@@ -94,6 +94,11 @@ def wake_strategies(st, cfg):
             fin = datetime.strptime(mk["sleep_until"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         except (ValueError, TypeError):
             fin = now_utc()
+        # si la durée de sommeil a été raccourcie dans la config, la sieste en cours l'est aussi
+        maxi = now_utc() + timedelta(hours=float(cfg["risque"].get("sommeil_heures", 12)))
+        if fin > maxi:
+            fin = maxi
+            mk["sleep_until"] = fin.strftime("%Y-%m-%dT%H:%M:%SZ")
         if now_utc() < fin:
             continue
         part = float(cfg["risque"].get("reprise_taille", 0.5))
