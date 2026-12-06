@@ -95,6 +95,13 @@ puis trailing 25 %, jamais plus de 20 min en position. Le retard sur les robots 
 d'entrée, frais 1,25 %) et un token qui n'échange plus est vendu à moitié prix. C'est un test : s'il perd
 sur 30 trades, le bot le coupe tout seul (/reprendre pour le relancer). Réglages : section `lancements:`.
 
+## 🧠 Le cerveau (IA)
+Chaque dimanche soir, une IA (GitHub Models, gratuit, sans clé) lit les résultats des 30 derniers jours
+et son propre journal, écrit une analyse en français et **propose** au plus 3 réglages. Elle ne peut toucher
+qu'une liste fermée de réglages, dans des bornes fixées (jamais le code, le risque global ou le mode réel).
+La proposition arrive en pull request sur GitHub et sur Telegram : rien ne change tant que tu ne touches
+pas **Merge**. Son analyse s'affiche dans l'onglet Compte. Lancement à la main : Actions → Cerveau (IA) → Run workflow.
+
 ## ⚖️ Réallocation automatique
 Chaque semaine, le bot regarde les 30 derniers jours : une stratégie qui perd (au moins 5 trades) cède
 jusqu'à 20 % de son cash aux stratégies qui gagnent, au prorata de leurs gains (chacune garde au moins 20 $).

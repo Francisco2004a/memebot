@@ -676,3 +676,33 @@ class TestNewFeatures(unittest.TestCase):
         ok, why = memecoins.check_rug(c, {"risks": [{"name": "Creator history of rugged tokens", "level": "warn"}],
                                           "lpLockedPct": 100})
         self.assertFalse(ok)
+
+
+class TestBrain(unittest.TestCase):
+    def test_validate_bounds_and_whitelist(self):
+        from bot import brain
+        ch = brain.validate([
+            {"section": "memecoins", "parametre": "stop_pct", "valeur": 99, "raison": "x"},      # borné à 35
+            {"section": "risque", "parametre": "perte_jour_max_pct", "valeur": 50},             # interdit
+            {"section": "live", "parametre": "actif", "valeur": 1},                             # interdit
+            {"section": "lancements", "parametre": "duree_max_minutes", "valeur": 12.4},
+            {"section": "or", "parametre": "score_min", "valeur": 6},
+            {"section": "or", "parametre": "objectif_r", "valeur": 4}], CFG)
+        self.assertEqual(len(ch), 3)
+        self.assertEqual(ch[0]["valeur"], 35)
+        self.assertEqual(ch[1]["valeur"], 12)
+        self.assertNotIn("risque", [c["section"] for c in ch])
+
+    def test_apply_keeps_comments_and_sections(self):
+        from bot import brain
+        raw = open("config.yaml", encoding="utf-8").read()
+        out = brain.apply_to_yaml(raw, [{"section": "lancements", "parametre": "stop_pct", "valeur": 25}])
+        new = yaml.safe_load(out)
+        self.assertEqual(new["lancements"]["stop_pct"], 25)
+        self.assertEqual(new["memecoins"]["stop_pct"], CFG["memecoins"]["stop_pct"])  # autre section intacte
+        self.assertEqual(out.count("#"), raw.count("#"))
+
+    def test_summary_runs(self):
+        from bot import brain
+        s = brain.summarize(fresh(), CFG)
+        self.assertIn("memecoins", s["marches"])

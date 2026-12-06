@@ -1,0 +1,72 @@
+name: Cerveau (IA)
+
+# Chaque dimanche soir, une IA (GitHub Models, gratuit) analyse les résultats de la semaine et
+# PROPOSE au plus 3 réglages, dans des bornes fixées. Rien ne s'applique sans ton accord :
+# la proposition arrive en pull request (ou via un lien sur Telegram) et tu touches « Merge ».
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 18 * * 0"
+
+permissions:
+  contents: write
+  pull-requests: write
+  models: read
+
+concurrency:
+  group: cerveau
+  cancel-in-progress: false
+
+jobs:
+  brain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Analyse de la semaine
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m bot.brain
+
+      - name: Journal et proposition de réglages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -f brain_changes.json ] || { echo "Pas d'analyse cette fois."; exit 0; }
+          git config user.name "memebot"
+          git config user.email "memebot@users.noreply.github.com"
+          changed=0
+          git diff --quiet config.yaml || changed=1
+          [ "$changed" -eq 1 ] && cp config.yaml /tmp/config_propose.yaml && git checkout -- config.yaml
+          # 1) le journal du cerveau va directement sur main (aucun réglage ne change)
+          git add data/brain.json
+          git commit -q -m "cerveau: analyse $(date -u +%F)" || true
+          for n in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
+          url="https://francisco2004a.github.io/memebot/"
+          # 2) les réglages proposés vont sur une branche à valider
+          if [ "$changed" -eq 1 ]; then
+            br="cerveau/$(date -u +%Y-%m-%d)"
+            git checkout -q -b "$br"
+            python - <<'PY'
+          import json
+          from bot.brain import apply_to_yaml
+          entry = json.load(open("brain_changes.json"))
+          raw = open("config.yaml", encoding="utf-8").read()
+          open("config.yaml", "w", encoding="utf-8").write(apply_to_yaml(raw, entry["changements"]))
+          PY
+            git add config.yaml
+            git commit -q -m "cerveau: réglages proposés $(date -u +%F)"
+            git push -q -f origin "$br"
+            python -m bot.brain body > /tmp/body.md
+            url="https://github.com/${GITHUB_REPOSITORY}/compare/main...${br}?expand=1"
+            pr=$(gh pr create --base main --head "$br" --title "🧠 Cerveau : réglages proposés ($(date -u +%d/%m))" --body-file /tmp/body.md 2>/dev/null) && url="$pr"
+          fi
+          python -m bot.brain notify "$url"

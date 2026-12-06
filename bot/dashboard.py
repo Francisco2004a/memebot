@@ -289,6 +289,19 @@ def build(st, cfg, prices, buys_allowed, block_reason):
                      if ready else "Le mode réel reste éteint tant que tous les critères ne sont pas verts.") + "</p>")
     log = e("\n".join(st["log"][-14:]))
     fx = fx_events(st)
+    brain_html = '<p class="muted">Première analyse dimanche soir.</p>'
+    try:
+        with open("data/brain.json", encoding="utf-8") as fh:
+            bj = json.load(fh)
+        if bj:
+            b = bj[-1]
+            chs = "".join(f'<div class="ck">⚙️ {e(c["section"])}.{e(c["parametre"])} : {e(str(c["avant"]))} → <b>{e(str(c["valeur"]))}</b> '
+                          f'<span class="muted">· {e(c["raison"])}</span></div>' for c in b.get("changements", []))
+            brain_html = (f'<p class="muted" style="font-size:11px;margin:0 0 6px">Analyse du {e(b["date"][:10])}</p>'
+                          f'<p style="margin:0 0 8px;font-size:13px">{e(b.get("analyse", ""))}</p>'
+                          + (chs or '<p class="muted" style="font-size:12px;margin:0">Aucun réglage proposé.</p>'))
+    except (OSError, ValueError, KeyError):
+        pass
 
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -380,6 +393,7 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
  <h2>Positions ouvertes</h2>{positions}{etf}
  <h2>Statistiques</h2><table><tr><th>Marché</th><th>Trades</th><th>Réussite</th><th>P&amp;L</th></tr>{st_rows}</table>
  <h2>Les filtres marchent-ils ? (suivi 24 h)</h2><div class="box">{shadow}</div>
+ <h2>🧠 Cerveau (IA)</h2><div class="box">{brain_html}</div>
  <h2>Prêt pour le réel ?</h2><div class="box">{ready_html}</div>
  <h2>Journal</h2><div class="box"><pre>{log}</pre></div>
  <p class="muted" style="margin-top:20px">⚠️ Argent fictif uniquement. Les performances passées ne garantissent rien.</p>
