@@ -135,12 +135,14 @@ def main():
     state.save(st)
     if args.burst:
         import time
-        t_end, k = time.time() + args.burst, 1
-        while time.time() + 12 < t_end:
-            time.sleep(10)
-            st, prices, buys_allowed, reason = run_once(cfg, st, ctx_extra={"only": ["memecoins", "lancements"], "scan": k % 6 == 0})
+        t_end, last_scan = time.time() + args.burst, time.time()
+        while time.time() + 8 < t_end:
+            time.sleep(1)  # passages rapides à la chaîne (~toutes les 5 s avec l'écoute pump.fun)
+            scan = time.time() - last_scan >= 60
+            if scan:
+                last_scan = time.time()
+            st, prices, buys_allowed, reason = run_once(cfg, st, ctx_extra={"only": ["memecoins", "lancements"], "scan": scan})
             state.save(st)
-            k += 1
     write_outputs(st, cfg, prices, buys_allowed, reason)
     print(f"Total : {risk.total_equity(st, prices):.2f} $")
 

@@ -47,7 +47,7 @@ jobs:
               echo "Le bot tourne sur le VPS : la boucle GitHub s'arrête."; touch /tmp/vps_actif; break
             fi
             i=$((i+1))
-            timeout 400 python -m bot.main --action run --burst 150 || echo "passage en erreur, on continue"
+            timeout 400 python -m bot.main --action run --burst 165 || echo "passage en erreur, on continue"
             git add -A data docs README.md equity.svg
             # sauvegarde dans Git toutes les 5 passages (15 min) ou dès qu'un trade a eu lieu
             if [ $((i % 5)) -eq 1 ] || git diff --cached --unified=0 data/state.json | grep -qE '^\+.*(ACHAT|VENTE)'; then
