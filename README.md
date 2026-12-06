@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-06T05:14:04Z (UTC)_
+_Mis à jour automatiquement : 2026-12-06T05:17:20Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 3 | -86 % | 67 % |
 | refusé (sécurité RugCheck) | 5 | -96 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
 _Dernier scan memecoins : 84 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T02:25:33Z 🟢 ACHAT [lancements] BExRmUczK3ve3EigQDeidV2KxjbZt7ururPLWyFopump 1.43839e+06 @ 1.73382e-06 (≈2.49$, stop 1.15588e-06) — $TARDIGRADE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-06T02:26:21Z 🔴 VENTE [lancements] 9u9Fqb3rDHZmdCXPwcbbiVUqjJ53LgPtneyjCViLpump 1.44099e+06 @ 2.9051e-07 P&L -2.12$ (-83.7 %) — stop-loss touché (-82 %)
 2026-12-06T02:27:56Z 🔴 VENTE [lancements] Doa5RSn2AiAyes3yzGBSPG3qccqCHifkM39U48fbpump 1.44756e+06 @ 9.12e-07 P&L -1.24$ (-48.8 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T02:28:14Z 🟢 ACHAT [lancements] CcLhXi1zLcKGtx4EhV8FBjoPGZnzrMGwvPAue3aspump 1.37708e+06 @ 1.735e-06 (≈2.39$, stop 1.15666e-06) — $Satoshi : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 84 tokens analysés → 0 passent les filtres de march
 2026-12-06T03:16:10Z 🔴 VENTE [lancements] DjkDEg5scriCAQfFDhDk3Dgw4BpsAGUrjWrT1rocpump 604669 @ 1.026e-06 P&L -0.46$ (-42.9 %) — stop-loss touché (-38 %)
 2026-12-06T03:16:10Z 🚫 Stratégie lancements coupée : espérance négative (-1.01$/trade sur les 30 derniers trades)
 2026-12-06T03:58:27Z 🔴 VENTE [memecoins] 2z2dXiCVk4e6Y7zE7bNZhTBQK66AsUF2SqXqVko9pump 5656 @ 0.000488238 P&L -0.83$ (-23.1 %) — stop-loss touché (-22 %)
+2026-12-06T05:15:56Z [memecoins] PMC refusé : RugCheck : High holder correlation
 ```
 
 ---
