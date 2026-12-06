@@ -28,6 +28,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yaml
 
+from . import evolution, regrets
 from .report import LABELS
 from .state import MARKETS, iso
 
@@ -141,6 +142,18 @@ def summarize(st, cfg, days=30):
         out["filtres_memecoins_suivi_24h"] = groups
     except Exception:  # noqa: BLE001
         pass
+    try:
+        reg = regrets.load()
+        out["memoire_des_regrets"] = regrets.resume(reg, st)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        evo = evolution.load()
+        if evo.get("champion"):
+            out["evolution"] = {"generation": evo["generation"], "champion": evo["champion"],
+                                "historique": evo.get("histoire", [])[-5:]}
+    except Exception:  # noqa: BLE001
+        pass
     return out
 
 
@@ -151,6 +164,12 @@ def ask_model(summary, journal, token):
         "Tu analyses ses vrais résultats et tu proposes de petits ajustements de réglages pour améliorer l'espérance "
         "de gain après frais, sans augmenter le risque. Sois honnête : avec peu de trades (< 15), propose peu ou rien. "
         "Ne change jamais un réglage modifié la semaine dernière sans avoir mesuré son effet. "
+        "« memoire_des_regrets » te dit ce que sont devenus les tokens que le bot a REFUSÉS : pour chaque filtre, "
+        "regret_usd > 0 veut dire que ce refus nous a coûté de l'argent (filtre trop sévère, desserre-le), "
+        "regret_usd < 0 veut dire qu'il nous en a économisé (filtre utile, garde-le ou resserre-le). "
+        "Compare toujours avec reference_tokens_achetes, qui est le résultat des tokens vraiment achetés. "
+        "« evolution » est le meilleur jeu de réglages trouvé par sélection naturelle sur ces observations : "
+        "tu peux t'en inspirer, mais un gène ne vaut rien s'il repose sur moins de 15 trades rejoués. "
         f"Tu ne peux modifier QUE ces réglages, dans ces bornes : {json.dumps(bounds)}. "
         f"Au plus {MAX_CHANGES} changements, jamais sur un réglage déjà en test. "
         "Tu choisis aussi le thème visuel de l'application selon ton humeur et les résultats "
@@ -192,7 +211,8 @@ def validate(changes, cfg, busy=()):
         if cur is None or float(cur) == float(val):
             continue
         ok.append({"section": key[0], "parametre": key[1], "avant": cur, "valeur": val,
-                   "raison": str(ch.get("raison", ""))[:200]})
+                   "raison": str(ch.get("raison", ""))[:200],
+                   "source": str(ch.get("source", "cerveau"))[:20]})
         if len(ok) >= MAX_CHANGES:
             break
     return ok
@@ -242,6 +262,14 @@ def main():
     raw, verdicts = evaluate(brain, st, raw) if auto else (raw, [])
     cfg = yaml.safe_load(raw)
 
+    # 1bis) évolution : une nouvelle génération de génomes si le jeu de données a grossi
+    import time as _time
+    reg = regrets.load()
+    evo, evolved = evolution.maybe_run(reg, cfg, int(_time.time() * 1000))
+    if evolved:
+        print(f"Évolution : génération {evo['generation']}, champion {evo['champion']['id']} "
+              f"({evo['champion']['score']}% par trade sur {evo['champion']['trades']} trades rejoués)")
+
     # 2) nouvelle analyse
     summary = summarize(st, cfg)
     summary["experiences_en_cours"] = [x for x in brain["experiences"] if x["statut"] == "en test"]
@@ -251,10 +279,17 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"Cerveau indisponible : {e}")
         answer = {"analyse": "", "pensees": [], "changements": []}
-        if not verdicts:
-            return 0
+        model_ko = True
+    else:
+        model_ko = False
     busy = {(x["section"], x["parametre"]) for x in brain["experiences"] if x["statut"] == "en test"}
     changes = validate(answer.get("changements"), cfg, busy)
+    if auto and len(changes) < MAX_CHANGES:
+        # l'évolution complète : même sans l'IA, le bot continue d'apprendre tout seul
+        extra = evolution.proposals(evo, cfg, busy, maxi=1)
+        changes += validate(extra, cfg, busy | {(c["section"], c["parametre"]) for c in changes})
+    if model_ko and not verdicts and not changes and not evolved:
+        return 0
     if auto:
         # une seule expérience à la fois par marché (sinon impossible de savoir laquelle a joué)
         # et au plus 3 en test en même temps, même s'il réfléchit toutes les 30 min
@@ -270,12 +305,17 @@ def main():
             before = [t for t in st["closed_trades"] if t["market"] == c["section"]][-15:]
             brain["experiences"].append({"date": iso(), "section": c["section"], "parametre": c["parametre"],
                                          "avant": c["avant"], "valeur": c["valeur"], "raison": c["raison"],
-                                         "esp_avant": round(expectancy(before), 3), "statut": "en test"})
+                                         "esp_avant": round(expectancy(before), 3), "statut": "en test",
+                                         "source": c.get("source", "cerveau")})
         brain["experiences"] = brain["experiences"][-60:]
     brain["theme"] = clean_theme(answer.get("theme"), brain["theme"])
     entry = {"date": iso(), "analyse": str(answer.get("analyse", ""))[:1500],
              "pensees": [str(p)[:160] for p in (answer.get("pensees") or [])][:3],
              "changements": changes, "verdicts": verdicts, "autonome": auto,
+             "evolution": {"generation": evo.get("generation", 0),
+                           "champion": (evo.get("champion") or {}).get("id"),
+                           "score": (evo.get("champion") or {}).get("score")} if evo.get("champion") else None,
+             "regrets": (summary.get("memoire_des_regrets") or {}).get("filtres", [])[:3],
              "resultats": {m: {k: v for k, v in d.items() if k in ("trades", "gagnants", "pnl_total")}
                            for m, d in summary["marches"].items()}}
     brain["journal"].append(entry)

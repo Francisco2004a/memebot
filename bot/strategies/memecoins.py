@@ -21,7 +21,7 @@ VENTE :
 """
 import time
 
-from .. import risk
+from .. import regrets, risk
 from ..funnel import count, feed
 from ..state import iso, log, now_utc
 from . import wallets
@@ -49,17 +49,26 @@ def _slip(c, value, liquidity):
     return c["slippage_base_pct"] + impact
 
 
-def check_pair(c, p, now_ms):
-    """Filtres de marché. Retourne (ok, raison_ou_resume)."""
+def pair_metrics(p, now_ms):
+    """Les mesures d'un token au moment de la décision (servent aux filtres ET à la mémoire des regrets)."""
     liq = _num(p, "liquidity", "usd")
     created = p.get("pairCreatedAt") or 0
-    age_h = (now_ms - created) / 3_600_000 if created else -1
     v1, v6 = _num(p, "volume", "h1"), _num(p, "volume", "h6")
     buys, sells = _num(p, "txns", "h1", "buys"), _num(p, "txns", "h1", "sells")
-    ch1, ch5 = _num(p, "priceChange", "h1"), _num(p, "priceChange", "m5")
     fdv = _num(p, "fdv") or _num(p, "marketCap")
-    accel = v1 / (v6 / 6) if v6 > 0 else 0
-    ratio = buys / sells if sells > 0 else (buys if buys > 0 else 0)
+    return {"liq": liq, "age_h": (now_ms - created) / 3_600_000 if created else -1,
+            "v1": v1, "v6": v6, "buys": buys, "sells": sells,
+            "ch1": _num(p, "priceChange", "h1"), "ch5": _num(p, "priceChange", "m5"),
+            "accel": v1 / (v6 / 6) if v6 > 0 else 0,
+            "ratio": buys / sells if sells > 0 else (buys if buys > 0 else 0),
+            "fdv_liq": fdv / liq if liq > 0 and fdv > 0 else 0}
+
+
+def check_pair(c, p, now_ms, met=None):
+    """Filtres de marché. Retourne (ok, raison_ou_resume)."""
+    m = met or pair_metrics(p, now_ms)
+    liq, age_h, v1 = m["liq"], m["age_h"], m["v1"]
+    accel, ratio, ch1, ch5, buys = m["accel"], m["ratio"], m["ch1"], m["ch5"], m["buys"]
     checks = [
         (liq >= c["liquidite_min_usd"], f"liquidité {liq:.0f}$"),
         (c["age_min_heures"] <= age_h <= c["age_max_heures"], f"âge {age_h:.1f} h"),
@@ -68,7 +77,7 @@ def check_pair(c, p, now_ms):
         (ratio >= c["ratio_achats_ventes_min"] and buys >= c["achats_h1_min"], f"achats/ventes {ratio:.2f}"),
         (c["hausse_h1_min_pct"] <= ch1 <= c["hausse_h1_max_pct"], f"hausse 1h {ch1:+.0f} %"),
         (ch5 > -5, f"5 min {ch5:+.1f} %"),
-        (fdv > 0 and fdv / liq <= c["fdv_sur_liquidite_max"] if liq else False, "FDV/liquidité"),
+        (0 < m["fdv_liq"] <= c["fdv_sur_liquidite_max"], "FDV/liquidité"),
     ]
     for ok, label in checks:
         if not ok:
@@ -170,6 +179,8 @@ def run(ctx):
     if ctx.get("scan", True) is False and not hot:  # passage rapide : on surveille seulement les positions
         return
     shadow_resolve(st, src, now_ms)
+    if ctx.get("reg") is not None:
+        regrets.resolve(ctx["reg"], src, now_ms, c, log=lambda m: log(st, m))
 
     # ---- recherche d'entrées ----
     if not risk.can_open(st, cfg, "memecoins", ctx["buys_allowed"]):
@@ -193,14 +204,20 @@ def run(ctx):
                   ratio_achats_ventes_min=1.0, volume_h1_min_usd=10000)
 
     passed = []
+    reg, notes = ctx.get("reg"), 0
     for mint, p in cand_pairs.items():
-        ok, info = check_pair(c, p, now_ms)
+        met = pair_metrics(p, now_ms)
+        ok, info = check_pair(c, p, now_ms, met)
         via_copy = False
         if not ok and mint in copy:
-            ok, info = check_pair(c_copy, p, now_ms)
-            via_copy = ok
-            if ok:
-                info = f"COPIE {copy[mint]} smart wallets — {info}"
+            ok2, info2 = check_pair(c_copy, p, now_ms, met)
+            via_copy = ok2
+            if ok2:
+                ok, info = True, f"COPIE {copy[mint]} smart wallets — {info2}"
+        if not ok and reg is not None and notes < regrets.MAX_NEW_PER_PASS:
+            # mémoire des regrets : on garde le token refusé pour voir ce qu'il devient
+            notes += regrets.observe(reg, mint, (p.get("baseToken") or {}).get("symbol", mint[:6]),
+                                     _num(p, "priceUsd"), now_ms, info, met)
         if ok:
             accel = _num(p, "volume", "h1") / max(_num(p, "volume", "h6") / 6, 1)
             passed.append((accel + (1000 if mint in copy else 0), mint, p, info))
@@ -230,6 +247,9 @@ def run(ctx):
             feed(st, "analyst", f"{name} refusé : {why}")
             log(st, f"[memecoins] {name} refusé : {why}")
             shadow_add(st, mint, name, _num(p, "priceUsd"), now_ms, refusal_group(why))
+            if ctx.get("reg") is not None:
+                regrets.observe(ctx["reg"], mint, name, _num(p, "priceUsd"), now_ms, why,
+                                pair_metrics(p, now_ms))
             continue
         price, liq = _num(p, "priceUsd"), _num(p, "liquidity", "usd")
         stop = price * (1 - c["stop_pct"] / 100)
@@ -249,6 +269,9 @@ def run(ctx):
             prices[f"memecoins:{mint}"] = price
             copied = info.startswith("COPIE")
             shadow_add(st, mint, name, price, now_ms, "acheté (copie)" if copied else "acheté")
+            if ctx.get("reg") is not None:  # référence : ce que rendent les tokens qu'on prend vraiment
+                regrets.observe(ctx["reg"], mint, name, price, now_ms, "acheté",
+                                pair_metrics(p, now_ms), achete=True)
             count(st, "sniper")
             feed(st, "sniper", f"{'copie' if copied else 'achat'} ${name} ≈{qty * price:.2f}$")
 

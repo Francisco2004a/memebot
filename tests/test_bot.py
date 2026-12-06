@@ -1,5 +1,7 @@
 """Tests : gestion du risque, comptabilité, stratégies et simulation complète hors ligne."""
 import math
+import os
+import tempfile
 import random
 import unittest
 from datetime import datetime
@@ -7,13 +9,17 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from bot import risk, state
+from bot import brain, evolution, regrets, risk, state
 from bot.broker import PaperBroker
 from bot.indicators import crossed_up_recently, ema, rsi
 from bot.main import run_once
 from bot.strategies import memecoins
 
 CFG = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+
+# les tests n'écrivent jamais dans la vraie mémoire du bot
+regrets.PATH = os.path.join(tempfile.gettempdir(), "memebot_test_regrets.json")
+evolution.PATH = os.path.join(tempfile.gettempdir(), "memebot_test_evolution.json")
 
 
 def fresh():
@@ -220,6 +226,168 @@ class TestSimulation(unittest.TestCase):
             markets_traded = {t["market"] for t in st["closed_trades"]}
             print(f"seed {seed}: {len(st['closed_trades'])} trades {sorted(markets_traded)}, total {total:.2f}$, paused={st['paused']}")
             self.assertTrue(len(st["closed_trades"]) > 0)
+
+
+MC = CFG["memecoins"]
+
+
+class TestRegrets(unittest.TestCase):
+    """🧪 Mémoire des regrets : apprendre des tokens que le bot n'a pas achetés."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.path = os.path.join(self.tmp, "regrets.json")
+
+    def test_filter_key_normalise(self):
+        self.assertEqual(regrets.filter_key("liquidité 12000$"), "liquidité")
+        self.assertEqual(regrets.filter_key("âge 0.4 h"), "âge")
+        self.assertEqual(regrets.filter_key("accélération volume 0.80x"), "accélération volume")
+        self.assertEqual(regrets.filter_key("RugCheck danger : Mint Authority"), "sécurité RugCheck")
+        self.assertEqual(regrets.filter_key("aller-retour Jupiter −14.0 %"), "taxe / honeypot")
+        self.assertEqual(regrets.filter_key("vérification impossible (timeout)"), "vérification impossible")
+
+    def test_simulate_exit_rules(self):
+        c = dict(MC, stop_pct=20, tp_partiel_pct=40, tp_partiel_part=0.5, trailing_pct=20)
+        self.assertLess(regrets.simulate(1.0, [0.7, 0.5, 0.4], c), -19)       # stop touché
+        self.assertLess(regrets.simulate(1.0, [0.9, 0.0, None], c), -95)      # token disparu
+        self.assertGreater(regrets.simulate(1.0, [2.0, 1.5, 1.2], c), 40)     # TP + trailing
+        self.assertGreater(regrets.simulate(1.0, [1.5, 4.0, 10.0], c), 400)   # on laisse courir
+        self.assertIsNone(regrets.simulate(1.0, [None, None, None], c))       # rien observé
+        self.assertIsNone(regrets.simulate(0, [1.0], c))
+        # un stop plus serré perd moins sur un token qui s'effondre
+        serre = regrets.simulate(1.0, [0.5], dict(c, stop_pct=12))
+        self.assertGreater(serre, regrets.simulate(1.0, [0.5], dict(c, stop_pct=30)))
+
+    def test_observe_resolve_and_stats(self):
+        reg = regrets.empty()
+        met = {"liq": 50000, "age_h": 5, "accel": 2.0, "ratio": 1.5, "ch1": 10}
+        self.assertTrue(regrets.observe(reg, "A", "AAA", 1.0, 0, "liquidité 12000$", met))
+        self.assertFalse(regrets.observe(reg, "A", "AAA", 1.0, 0, "âge 0.2 h", met))  # un seul par token
+        self.assertFalse(regrets.observe(reg, "B", "BBB", 0, 0, "liquidité 1$", met))  # prix inconnu
+        regrets.observe(reg, "C", "CCC", 1.0, 0, "acheté", met, achete=True)
+        self.assertEqual(len(reg["pending"]), 2)
+        self.assertEqual(reg["pending"]["C"]["f"], "acheté")
+
+        class Src:
+            def __init__(self, px):
+                self.px = px
+
+            def dex_best_pairs(self, mints):
+                return {m: {"priceUsd": str(self.px[m])} for m in mints if m in self.px}
+
+        self.assertEqual(regrets.due(reg, 0), [])                      # rien dû avant 1 h
+        regrets.resolve(reg, Src({"A": 1.5, "C": 1.5}), 3_600_000, MC)
+        self.assertEqual(reg["pending"]["A"]["path"][0], 1.5)
+        regrets.resolve(reg, Src({"A": 2.0, "C": 2.0}), 6 * 3_600_000, MC)
+        self.assertEqual(len(reg["pending"]), 2)                       # pas encore clos
+        regrets.resolve(reg, Src({"A": 3.0}), 24 * 3_600_000, MC)      # C a disparu -> prix 0
+        self.assertEqual(reg["pending"], {})
+        self.assertEqual(len(reg["replay"]), 2)
+        s = {d["filtre"]: d for d in regrets.stats(reg, mise_usd=100)}
+        self.assertGreater(s["liquidité"]["regret_usd"], 0)             # refus qui a coûté de l'argent
+        self.assertEqual(s["liquidité"]["n"], 1)
+        self.assertIn("acheté", s)
+
+    def test_file_roundtrip_and_resume(self):
+        reg = regrets.empty()
+        regrets.observe(reg, "A", "AAA", 1.0, 0, "liquidité 1$", {"liq": 1})
+        regrets.save(reg, self.path)
+        again = regrets.load(self.path)
+        self.assertEqual(list(again["pending"]), ["A"])
+        self.assertEqual(regrets.load(os.path.join(self.tmp, "absent.json"))["pending"], {})
+        r = regrets.resume(again, fresh())
+        self.assertEqual(r["en_attente"], 1)
+        self.assertEqual(r["observations"], 0)
+
+    def test_pending_is_capped(self):
+        reg = regrets.empty()
+        for i in range(regrets.MAX_PENDING + 50):
+            regrets.observe(reg, f"m{i}", "X", 1.0, 0, "liquidité 1$", {"liq": 1})
+        self.assertEqual(len(reg["pending"]), regrets.MAX_PENDING)
+
+
+class TestEvolution(unittest.TestCase):
+    """🧬 Sélection naturelle des réglages sur les observations réelles."""
+
+    def dataset(self, seed=0, n=240):
+        """Piège caché que le réglage de départ ne voit pas : seuls les tokens très liquides montent."""
+        rng = random.Random(seed)
+        out = []
+        for _ in range(n):
+            liq = rng.choice([35000, 50000, 120000])
+            up = liq >= 100000 and rng.random() < 0.8
+            out.append({"px": 1.0, "path": [1.4, 2.0, 2.6] if up else [0.8, 0.4, 0.2],
+                        "met": {"liq": liq, "age_h": 10, "accel": 2.0, "ratio": 1.5, "ch1": 10}})
+        return out
+
+    def test_genes_stay_in_bounds(self):
+        rng = random.Random(0)
+        g = {k: evolution.GENES[k][0] for k in evolution.GENES}
+        for _ in range(200):
+            g = evolution.mutate(g, rng, 2)
+        for k, v in g.items():
+            lo, hi, ent = evolution.GENES[k]
+            self.assertGreaterEqual(v, lo)
+            self.assertLessEqual(v, hi)
+            if ent:
+                self.assertIsInstance(v, int)
+
+    def test_lazy_genome_is_not_rewarded(self):
+        """Un génome qui n'achète presque rien n'est pas noté (sinon « ne rien faire » gagnerait)."""
+        genes = dict(evolution.genome_depart(MC), liquidite_min_usd=150000)
+        score, n = evolution.noter(genes, self.dataset(), MC)
+        self.assertIsNone(score)
+        self.assertLess(n, evolution.TRADES_MIN)
+
+    def test_selection_finds_the_hidden_rule(self):
+        data = self.dataset()
+        evo = evolution.empty()
+        for g in range(14):
+            evolution.generation(evo, data, MC, seed=g)
+        self.assertEqual(evo["generation"], 14)
+        self.assertEqual(len(evo["pop"]), evolution.TAILLE)
+        champ = evo["champion"]
+        self.assertGreaterEqual(champ["trades"], evolution.TRADES_MIN)
+        # il a appris à exiger plus de liquidité que le réglage de départ
+        self.assertGreater(champ["genes"]["liquidite_min_usd"], MC["liquidite_min_usd"] * 1.3)
+        # et il fait mieux que le génome de départ
+        base, _ = evolution.noter(evolution.genome_depart(MC), data, MC)
+        self.assertGreater(champ["score"], base)
+        self.assertTrue(all(h["gen"] for h in evo["histoire"]))
+
+    def test_proposals_format_and_bounds(self):
+        evo = evolution.empty()
+        evolution.generation(evo, self.dataset(), MC, seed=1)
+        props = evolution.proposals(evo, CFG, maxi=2)
+        self.assertTrue(props)
+        for p in props:
+            self.assertEqual(p["section"], "memecoins")
+            self.assertIn((p["section"], p["parametre"]), brain.TUNABLE)
+            self.assertEqual(p["source"], "évolution")
+            self.assertNotEqual(p["avant"], p["valeur"])
+        # un paramètre déjà en test n'est pas reproposé
+        busy = {("memecoins", props[0]["parametre"])}
+        self.assertTrue(all(p["parametre"] != props[0]["parametre"]
+                            for p in evolution.proposals(evo, CFG, busy, maxi=3)))
+        # le cerveau accepte ces propositions telles quelles
+        self.assertTrue(brain.validate(props, CFG))
+
+    def test_maybe_run_waits_for_data(self):
+        tmp = os.path.join(tempfile.mkdtemp(), "evo.json")
+        reg = {"replay": []}
+        evo, ran = evolution.maybe_run(reg, CFG, 10**12, path=tmp)
+        self.assertFalse(ran)
+        reg = {"replay": self.dataset(n=evolution.OBS_MIN + 10)}
+        evo, ran = evolution.maybe_run(reg, CFG, 10**12, path=tmp, seed=3)
+        self.assertTrue(ran)
+        self.assertEqual(evo["generation"], 1)
+        again, ran2 = evolution.maybe_run(reg, CFG, 10**12 + 60_000, path=tmp)
+        self.assertFalse(ran2)                                  # trop tôt pour une génération de plus
+        self.assertEqual(again["generation"], 1)
+        plus_tard = 10**12 + (evolution.INTERVALLE_H + 1) * 3_600_000
+        _, ran3 = evolution.maybe_run(reg, CFG, plus_tard, path=tmp, seed=4)
+        self.assertTrue(ran3)
+        self.assertEqual(evolution.load(tmp)["generation"], 2)
 
 
 if __name__ == "__main__":

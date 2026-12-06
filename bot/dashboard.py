@@ -161,7 +161,85 @@ def fx_events(st):
     return json.dumps(evs[-20:], ensure_ascii=False).replace("</", "<\\/")
 
 
-def brain_view():
+def regrets_view(st):
+    """Ce que sont devenus les tokens refusés : quels filtres nous coûtent de l'argent."""
+    try:
+        from . import regrets
+        reg = regrets.load()
+        mise = regrets.mise_moyenne(st)
+        rows = regrets.stats(reg, mise)
+    except Exception:  # noqa: BLE001
+        return ""
+    pend = len(reg.get("pending", {}))
+    if not rows:
+        return ('<h2>🧪 Mes regrets</h2><div class="box"><p class="muted">Le bot note chaque token qu&rsquo;il refuse, '
+                f'puis revient voir son prix 1 h, 6 h et 24 h plus tard. {pend} tokens sous observation, '
+                'les premiers verdicts arrivent au bout de 24 h.</p></div>')
+    ref = next((r for r in rows if r["filtre"] == "acheté"), None)
+    filt = [r for r in rows if r["filtre"] != "acheté"][:6]
+    head = (f'<div class="ex"><span class="chip c-ok">référence</span><div><b>Les tokens que j&rsquo;achète vraiment</b>'
+            f'<div class="muted" style="font-size:12px">{ref["n"]} tokens · médiane {ref["mediane_pct"]:+.0f} % · '
+            f'{ref["part_gagnants"] * 100:.0f} % de gagnants</div></div></div>') if ref else ""
+    body = "".join(
+        f'<div class="ex"><span class="chip {"c-ko" if r["regret_usd"] > 0 else "c-ok"}">'
+        f'{"−" if r["regret_usd"] > 0 else "+"}{abs(r["regret_usd"]):.0f} $</span>'
+        f'<div><b>{e(r["filtre"])}</b> <span class="muted">{r["n"]} tokens refusés</span>'
+        f'<div class="muted" style="font-size:12px">médiane {r["mediane_pct"]:+.0f} %, '
+        f'{r["part_gagnants"] * 100:.0f} % auraient gagné — '
+        f'{"ce refus m&rsquo;a coûté de l&rsquo;argent" if r["regret_usd"] > 0 else "ce refus m&rsquo;a protégé"}'
+        '</div></div></div>' for r in filt)
+    return (f'<h2>🧪 Mes regrets</h2><div class="box">{head}{body}</div>'
+            f'<p class="muted" style="font-size:11px">Estimation sur une mise de {mise:.0f} $ avec nos règles de sortie, '
+            f'{pend} tokens encore sous observation. On ne voit que 3 prix par token : c&rsquo;est un ordre de grandeur '
+            'pour comparer les filtres entre eux, pas un gain réel.</p>')
+
+
+def evolution_view():
+    """L'arbre des génomes : sélection naturelle des réglages."""
+    try:
+        from . import evolution as ev
+        evo = ev.load()
+    except Exception:  # noqa: BLE001
+        return ""
+    champ, hist = evo.get("champion"), evo.get("histoire") or []
+    if not champ:
+        return ('<h2>🧬 Évolution</h2><div class="box"><p class="muted">Dès que la mémoire des regrets aura assez '
+                'd&rsquo;observations, 8 jeux de réglages vont s&rsquo;affronter sur ces données et les meilleurs '
+                'se reproduiront.</p></div>')
+    scores = [h["score"] for h in hist if h.get("score") is not None]
+    spark = ""
+    if len(scores) >= 2:
+        lo, hi = min(scores), max(scores)
+        rng = (hi - lo) or 1
+        pts = " ".join(f'{i / (len(scores) - 1) * 300:.0f},{40 - (s - lo) / rng * 34:.0f}' for i, s in enumerate(scores))
+        spark = (f'<svg viewBox="0 0 300 44" style="width:100%;height:44px;margin-top:6px">'
+                 f'<polyline points="{pts}" fill="none" stroke="#34d399" stroke-width="2"/></svg>')
+    noms = {"liquidite_min_usd": "liquidité minimum ($)", "age_max_heures": "âge maximum (h)",
+            "hausse_h1_max_pct": "hausse 1 h maximum (%)", "ratio_achats_ventes_min": "ratio achats/ventes mini",
+            "acceleration_volume_min": "accélération du volume mini", "stop_pct": "stop-loss (%)",
+            "tp_partiel_pct": "prise de bénéfice (%)", "trailing_pct": "trailing stop (%)"}
+    genes = "".join(f'<div class="ex"><span class="chip c-test">{v}</span><div>{e(noms.get(g, g.replace("_", " ")))}</div></div>'
+                    for g, v in (champ.get("genes") or {}).items())
+    tree = "".join(
+        f'<div class="ex"><span class="chip {"c-ok" if i["id"] == champ["id"] else "c-test"}">'
+        f'{"👑" if i["id"] == champ["id"] else "🧬"} {e(i["id"])}</span><div>'
+        + (f'{i["score"]:+.1f} % par trade · {i["trades"]} trades rejoués' if i.get("score") is not None
+           else '<span class="muted">🥚 nouveau-né, noté à la prochaine génération</span>'
+           if i.get("ne") == evo.get("generation") else '<span class="muted">pas assez de trades pour être noté</span>')
+        + (f'<div class="muted" style="font-size:12px">né de {e(" × ".join(i["parents"]))}</div>'
+           if i.get("parents") else "")
+        + '</div></div>'
+        for i in sorted(evo.get("pop") or [], key=lambda x: (x.get("score") is None, -(x.get("score") or 0))))
+    return (f'<h2>🧬 Évolution · génération {evo.get("generation", 0)}</h2><div class="box">'
+            f'<div style="font-size:13px"><b>👑 Champion {e(champ["id"])}</b> — '
+            f'{champ.get("score") or 0:+.1f} % par trade sur {champ.get("trades", 0)} trades rejoués</div>'
+            f'{spark}{genes}</div><h2>Population</h2><div class="box">{tree}</div>'
+            '<p class="muted" style="font-size:11px">8 jeux de réglages s&rsquo;affrontent sur les tokens réellement '
+            'observés. Les 3 meilleurs se croisent et mutent, les autres meurent. Le champion est proposé au cerveau, '
+            'qui le teste en vrai et l&rsquo;annule si ça ne marche pas.</p>')
+
+
+def brain_view(st):
     """Onglet 🧠 : le cerveau en direct (niveau, réseau, pensées, expériences, journal) + thème choisi par l'IA."""
     try:
         with open("data/brain.json", encoding="utf-8") as fh:
@@ -194,7 +272,7 @@ def brain_view():
     ex_html = "".join(
         f'<div class="ex"><span class="chip {chip.get(x["statut"], ("?", ""))[1]}">{chip.get(x["statut"], (x["statut"], ""))[0]}</span>'
         f'<div><b>{e(x["section"])}.{e(x["parametre"])}</b> {e(str(x["avant"]))} → {e(str(x["valeur"]))}'
-        f'<div class="muted" style="font-size:12px">{e(x.get("raison", ""))} · avant {x.get("esp_avant", 0):+.2f} $/trade'
+        f'<div class="muted" style="font-size:12px">{"🧬 " if x.get("source") == "évolution" else ""}{e(x.get("raison", ""))} · avant {x.get("esp_avant", 0):+.2f} $/trade'
         + (f' · après {x["esp_apres"]:+.2f} $/trade' if "esp_apres" in x else "") + '</div></div></div>'
         for x in reversed(exps[-12:])) or '<p class="muted">Aucune expérience pour l\'instant.</p>'
     jr = "".join(f'<div class="ex"><span class="chip c-test">{e(j["date"][5:16].replace("T", " "))}</span><div>{e(j.get("analyse", ""))}'
@@ -207,7 +285,9 @@ def brain_view():
             f'<div class="bar" style="width:180px"><i style="width:{(xp % 5) * 20}%"></i></div>'
             f'<div class="muted" style="font-size:11px">{len(journal)} analyses · {kept} idées gardées · {killed} annulées</div></div></div>'
             f'<div class="synth">{net}</div><h2>Pensées</h2><div class="box">{thoughts}</div>'
-            f'<h2>Expériences</h2><div class="box">{ex_html}</div><h2>Journal</h2><div class="box">{jr}</div>'
+            f'<h2>Expériences</h2><div class="box">{ex_html}</div>'
+            + regrets_view(st) + evolution_view()
+            + f'<h2>Journal</h2><div class="box">{jr}</div>'
             '<p class="muted" style="font-size:11px;margin-top:12px">Le cerveau ajuste seul des réglages bornés (argent fictif), '
             'annule ce qui ne marche pas et choisit le style de l\'appli. Il ne touche ni au code ni au mode réel.</p>')
     return html, theme
@@ -341,7 +421,7 @@ def build(st, cfg, prices, buys_allowed, block_reason):
                      if ready else "Le mode réel reste éteint tant que tous les critères ne sont pas verts.") + "</p>")
     log = e("\n".join(st["log"][-14:]))
     fx = fx_events(st)
-    brain_tab, theme = brain_view()
+    brain_tab, theme = brain_view(st)
 
     page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

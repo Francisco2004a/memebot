@@ -12,7 +12,7 @@ import traceback
 
 import yaml
 
-from . import report, risk, sources, state, tgbot
+from . import regrets, report, risk, sources, state, tgbot
 from .broker import PaperBroker
 from .state import iso, log, now_utc
 from .telegram import Telegram, esc
@@ -63,8 +63,10 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
         tgbot.send_month_review(tg, st, cfg, prev_month, ret, prev_start, prev_total)
 
     broker = PaperBroker(st, record=True)
+    reg = ctx_extra.pop("reg", None) if ctx_extra else None
+    reg = regrets.load() if reg is None else reg
     ctx = {"st": st, "cfg": cfg, "broker": broker, "prices": prices, "src": src,
-           "buys_allowed": buys_allowed}
+           "buys_allowed": buys_allowed, "reg": reg}
     ctx.update(ctx_extra or {})
     only = ctx.get("only")
     errors = st.setdefault("error_streak", {})
@@ -104,6 +106,7 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
     else:
         hist.append(point)
     st["last_prices"] = prices
+    regrets.save(reg)   # mémoire des regrets : tokens refusés et ce qu'ils sont devenus
 
     # Telegram
     tgbot.send_events(tg, broker.events)
@@ -138,6 +141,7 @@ def main():
     st = state.load(cfg)
     st, prices, buys_allowed, reason = run_once(cfg, st, action=args.action)
     state.save(st)
+    reg = regrets.load()
     if args.burst:
         import time
         t_end, last_scan = time.time() + args.burst, time.time()
@@ -146,7 +150,8 @@ def main():
             scan = time.time() - last_scan >= 60
             if scan:
                 last_scan = time.time()
-            st, prices, buys_allowed, reason = run_once(cfg, st, ctx_extra={"only": ["memecoins", "lancements"], "scan": scan})
+            st, prices, buys_allowed, reason = run_once(
+                cfg, st, ctx_extra={"only": ["memecoins", "lancements"], "scan": scan, "reg": reg})
             state.save(st)
     write_outputs(st, cfg, prices, buys_allowed, reason)
     print(f"Total : {risk.total_equity(st, prices):.2f} $")

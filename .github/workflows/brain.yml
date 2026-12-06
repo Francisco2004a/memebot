@@ -46,7 +46,7 @@ jobs:
           git config user.email "memebot@users.noreply.github.com"
           auto=$(python -c "import yaml;print(int(bool((yaml.safe_load(open('config.yaml')).get('cerveau') or {}).get('autonomie', True))))")
           if [ "$auto" = "1" ]; then
-            git add data/brain.json config.yaml
+            git add data/brain.json data/evolution.json config.yaml
             git commit -q -m "cerveau: apprentissage $(date -u +%F\ %H:%M)" || true
             for n in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
             python -m bot.brain notify "https://francisco2004a.github.io/memebot/"
@@ -56,7 +56,7 @@ jobs:
           git diff --quiet config.yaml || changed=1
           [ "$changed" -eq 1 ] && cp config.yaml /tmp/config_propose.yaml && git checkout -- config.yaml
           # 1) le journal du cerveau va directement sur main (aucun réglage ne change)
-          git add data/brain.json
+          git add data/brain.json data/evolution.json
           git commit -q -m "cerveau: analyse $(date -u +%F)" || true
           for n in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
           url="https://francisco2004a.github.io/memebot/"

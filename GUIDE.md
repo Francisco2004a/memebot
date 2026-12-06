@@ -106,6 +106,41 @@ Tout se voit en direct dans l'onglet **🧠 Cerveau** de l'appli (niveau, résea
 Elle ne touche jamais au code, aux limites de perte globales ni au mode réel. Avec `autonomie: false`, elle
 propose seulement, via une pull request à valider.
 
+## 🧪 La mémoire des regrets (apprendre des trades NON pris)
+Le bot ne prend que quelques dizaines de positions, mais il voit passer des milliers de tokens. Chaque refus
+est désormais enregistré avec **le filtre exact qui a dit non** et les mesures du moment, puis le bot revient
+voir le prix du token à **+1 h, +6 h et +24 h** et simule ce que le trade aurait rendu avec ses vraies règles
+de sortie (stop, prise de bénéfice partielle, trailing).
+
+Résultat, visible dans l'onglet 🧠 : pour chaque filtre, un **regret en dollars**.
+- `−6 $` en rouge : ce filtre est trop sévère, il nous a coûté de l'argent.
+- `+21 $` en vert : ce filtre nous a protégés, il mérite de rester (ou d'être resserré).
+La ligne « référence » montre ce qu'ont rendu les tokens vraiment achetés, pour comparer.
+
+Le cerveau reçoit ce tableau à chaque analyse et peut desserrer un filtre qui coûte cher ou resserrer celui
+qui laisse passer des perdants — toujours sous forme d'expérience qu'il annule si elle ne marche pas.
+
+Honnêteté : on n'observe que 3 prix par token, donc les mèches entre deux relevés sont invisibles, et le total
+en dollars suppose qu'on aurait pu prendre **tous** ces tokens (faux : le capital est limité). C'est un ordre
+de grandeur pour comparer les filtres entre eux, pas un gain réel. Fichier : `data/regrets.json`.
+
+## 🧬 L'évolution (sélection naturelle des réglages)
+La mémoire des regrets est aussi un **jeu de données de backtest construit sur du vrai live et gratuit**.
+8 « génomes » (des jeux de réglages) s'affrontent dessus : chacun décide s'il aurait acheté chaque token avec
+**ses** seuils, puis on simule la sortie avec **ses** règles. Son score est le gain moyen par trade.
+
+À chaque génération (au plus toutes les 6 h, dès 40 observations) : les 3 meilleurs survivent, se croisent et
+mutent pour refaire une population de 8, les autres meurent. L'onglet 🧠 montre le champion, ses gènes, la
+courbe des scores et l'arbre généalogique (« né de G2-5 × G3-1 »).
+
+Le champion est ensuite **proposé au cerveau comme expérience** (marquée 🧬), que le cerveau teste en vrai
+puis annule si ça ne marche pas. La boucle est fermée : observer → rejouer → évoluer → tester → verdict.
+Ça marche même si l'IA est indisponible : l'évolution, elle, ne dépend d'aucun service extérieur.
+
+Garde-fous : les gènes restent dans les bornes de `brain.TUNABLE`, un génome doit avoir pris au moins
+8 trades sur le jeu de données pour être noté (sinon « ne rien acheter » gagnerait), et rien ne s'applique
+sans passer par le cerveau. Fichier : `data/evolution.json`.
+
 ## ⚖️ Réallocation automatique
 Chaque semaine, le bot regarde les 30 derniers jours : une stratégie qui perd (au moins 5 trades) cède
 jusqu'à 20 % de son cash aux stratégies qui gagnent, au prorata de leurs gains (chacune garde au moins 20 $).
