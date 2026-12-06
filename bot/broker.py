@@ -1,6 +1,6 @@
 """Courtier fictif : exécute les ordres avec frais et slippage réalistes.
 Un résultat paper sans frais ne compte pas."""
-from .state import iso, log
+from .state import fmt_px, iso, log
 
 
 class PaperBroker:
@@ -27,8 +27,8 @@ class PaperBroker:
         if extra:
             pos.update(extra)
         mk["positions"][symbol] = pos
-        msg = (f"🟢 ACHAT [{market}] {symbol} {qty:.6g} @ {fill:.6g} "
-               f"(≈{cost:.2f}$, stop {stop:.6g}) — {reason}")
+        msg = (f"🟢 ACHAT [{market}] {symbol} {qty:,.0f} @ {fmt_px(fill)} "
+               f"(≈{cost:.2f}$, stop {fmt_px(stop)}) — {reason}")
         log(self.st, msg)
         if self.record:
             self.events.append({"kind": "ACHAT", "market": market, "symbol": symbol,
@@ -73,7 +73,7 @@ class PaperBroker:
             pos["cost"] -= cost_part
             pos["fees"] *= (1 - fraction)
         emoji = "✅" if pnl >= 0 else "🔴"
-        msg = (f"{emoji} VENTE [{market}] {symbol} {qty:.6g} @ {fill:.6g} "
+        msg = (f"{emoji} VENTE [{market}] {symbol} {qty:,.0f} @ {fmt_px(fill)} "
                f"P&L {pnl:+.2f}$ ({trade['pnl_pct']:+.1f} %) — {reason}")
         log(self.st, msg)
         if self.record:

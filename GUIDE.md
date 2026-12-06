@@ -139,6 +139,18 @@ Le tableau « Par marché » affiche « 😴 réveil dans 9 h » ou « ✅ ½ ta
 Les sécurités globales ne bougent pas : perte du jour > 3 % → plus aucun achat jusqu'au lendemain,
 baisse du mois > 10 % → arrêt total avec relance manuelle.
 
+## 🔎 Il a failli acheter, et le comparatif bitcoin
+- **Il a failli acheter** (onglet Compte) : les tokens recalés sur **un seul** critère, et de peu —
+  « 28 k$ de liquidité au lieu de 30 k$ demandé ». La mémoire des regrets dira 24 h plus tard si
+  le bot a eu raison de les laisser filer.
+- **Le bot contre le bitcoin** : la courbe du bot face à « j'achète du bitcoin et je ne touche plus
+  à rien ». Le bot enregistre le prix du BTC et du SOL à chaque point de sa courbe, la comparaison
+  démarre donc à partir de maintenant.
+
+L'appli se recharge toute seule quand une nouvelle version est publiée, mais seulement si tu ne
+l'utilises pas à cet instant et que tu es en haut de la page — sinon elle affiche juste « nouveau »
+dans le bandeau. Le bouton **↻ actualiser** force le rechargement.
+
 ## 🎛 L'ambiance de l'appli (LOOK)
 En bas de l'accueil, un sélecteur **LOOK** change tout l'habillage, comme sur un terminal de trading :
 - **NEON** — l'ambiance d'origine, néon sur fond violet.

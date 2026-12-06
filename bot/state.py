@@ -81,6 +81,23 @@ def save(st, path=STATE_PATH):
     os.replace(tmp, path)  # écriture atomique : jamais d'état à moitié écrit
 
 
+def fmt_px(v):
+    """Prix lisible dans le journal : 0.0000042 plutôt que 4.2e-06."""
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return str(v)
+    if v == 0:
+        return "0"
+    if abs(v) >= 1000:
+        return f"{v:,.2f}".replace(",", " ")
+    if abs(v) >= 1:
+        return f"{v:.4g}"
+    import math as _m
+    d = min(12, max(2, 4 - int(_m.floor(_m.log10(abs(v))))))
+    return f"{v:.{d}f}".rstrip("0").rstrip(".")
+
+
 def log(st, msg):
     line = f"{iso()} {msg}"
     print(line)

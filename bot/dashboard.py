@@ -163,6 +163,73 @@ def fx_events(st):
     return json.dumps(evs[-20:], ensure_ascii=False).replace("</", "<\\/")
 
 
+def presque(reg, cfg, n=6):
+    """Les tokens qu'il a failli acheter : recalés sur un seul critère, et de peu."""
+    c = cfg.get("memecoins") or {}
+    bornes = {"liquidité": ("liq", c.get("liquidite_min_usd"), ">"),
+              "âge": ("age_h", c.get("age_max_heures"), "<"),
+              "accélération volume": ("accel", c.get("acceleration_volume_min"), ">"),
+              "achats/ventes": ("ratio", c.get("ratio_achats_ventes_min"), ">"),
+              "hausse 1h": ("ch1", c.get("hausse_h1_max_pct"), "<")}
+    out = []
+    for x in list(reg.get("pending", {}).values())[-700:]:
+        b = bornes.get(x.get("f"))
+        if not b or not b[1]:
+            continue
+        v = (x.get("met") or {}).get(b[0])
+        if v is None:
+            continue
+        ecart = (1 - v / b[1]) * 100 if b[2] == ">" else (v / b[1] - 1) * 100
+        if 0 < ecart <= 35:
+            out.append((ecart, x, b[0], v, b[1]))
+    out.sort(key=lambda t: t[0])
+    if not out:
+        return ""
+    unites = {"liq": lambda v: f"{v / 1000:.0f} k$", "age_h": lambda v: f"{v:.0f} h",
+              "accel": lambda v: f"{v:.2f}×", "ratio": lambda v: f"{v:.2f}", "ch1": lambda v: f"{v:+.0f} %"}
+    rows = ""
+    for ecart, x, cle, v, seuil in out[:n]:
+        f = unites.get(cle, str)
+        rows += (f'<div class="ex"><span class="chip c-test">−{ecart:.0f} %</span><div>'
+                 f'<b>{e(str(x.get("n", "?")))}</b> <span class="muted">{e(x.get("f", ""))}</span>'
+                 f'<div class="muted" style="font-size:11.5px">{f(v)} au lieu de {f(seuil)} demandé</div></div></div>')
+    return (f'<h2>Il a failli acheter <span class="muted">{len(out)} tokens</span></h2><div class="box">{rows}'
+            f'<p class="muted" style="font-size:11px;margin:8px 0 0">Recalés sur un seul critère, et de peu. '
+            f'La mémoire des regrets dira dans 24 h si le bot a eu raison de les laisser passer.</p></div>')
+
+
+def benchmark(st, jours=30):
+    """La courbe du bot contre « j'achète du BTC et je ne touche plus à rien »."""
+    h = [p for p in st.get("equity_history", []) if p.get("btc")][-400:]
+    if len(h) < 6:
+        return ""
+    e0, b0 = h[0]["total"], h[0]["btc"]
+    bot = [(p["total"] / e0 - 1) * 100 for p in h]
+    btc = [(p["btc"] / b0 - 1) * 100 for p in h]
+    lo, hi = min(bot + btc), max(bot + btc)
+    span = (hi - lo) or 1
+    W, H, P = 300.0, 92.0, 8.0
+
+    def pts(serie):
+        return " ".join(f"{P + i / (len(serie) - 1) * (W - 2 * P):.1f},"
+                        f"{P + (hi - v) / span * (H - 2 * P):.1f}" for i, v in enumerate(serie))
+    zero = P + (hi - 0) / span * (H - 2 * P) if lo <= 0 <= hi else None
+    ligne0 = (f'<line x1="{P}" x2="{W - P}" y1="{zero:.1f}" y2="{zero:.1f}" stroke="rgb(var(--off))" '
+              f'stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>') if zero is not None else ""
+    d_bot, d_btc = bot[-1], btc[-1]
+    verdict = ("Le bot fait mieux que de garder du bitcoin." if d_bot > d_btc
+               else "Garder du bitcoin aurait mieux marché sur cette période.")
+    return (f'<h2>Le bot contre le bitcoin</h2><div class="box">'
+            f'<svg viewBox="0 0 {W:.0f} {H:.0f}" style="width:100%;height:92px">{ligne0}'
+            f'<polyline points="{pts(btc)}" fill="none" stroke="rgb(var(--off))" stroke-width="1.4"/>'
+            f'<polyline points="{pts(bot)}" fill="none" stroke="rgb(var({"--up" if d_bot >= 0 else "--dn"}))" '
+            f'stroke-width="2"/></svg>'
+            f'<div class="lgd"><span><i style="background:rgb(var({"--up" if d_bot >= 0 else "--dn"}))"></i>'
+            f'bot {d_bot:+.1f} %</span><span><i style="background:rgb(var(--off))"></i>bitcoin {d_btc:+.1f} %</span></div>'
+            f'<p class="muted" style="font-size:11px;margin:8px 0 0">{verdict} Mesuré depuis le premier point '
+            f'enregistré, pas depuis le départ du bot.</p></div>')
+
+
 def repartition_r(trades, cfg):
     """Histogramme des résultats en R (le gain rapporté au risque pris)."""
     seaux = [("≤ −2 R", -99, -2), ("−2 à −1", -2, -1), ("−1 à 0", -1, 0),
@@ -266,10 +333,24 @@ def export_csv(trades):
             "fees", "opened", "reason_in", "reason_out"]
     lignes = [";".join(cols)]
     for t in trades:
-        lignes.append(";".join('"' + str(t.get(c, "")).replace('"', "'")[:120] + '"' for c in cols))
+        vals = []
+        for c in cols:
+            v = t.get(c, "")
+            if isinstance(v, (int, float)):
+                v = f"{v:.10f}".rstrip("0").rstrip(".").replace(".", ",")   # Excel français
+            vals.append('"' + str(v).replace('"', "'")[:120] + '"')
+        lignes.append(";".join(vals))
     data = quote("\n".join(lignes))
     return (f'<a class="ext" download="memebot-trades.csv" href="data:text/csv;charset=utf-8,{data}">'
             f'télécharger les {len(trades)} trades (CSV) ↓</a>')
+
+
+def _reg():
+    try:
+        from . import regrets
+        return regrets.load()
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 def px(v):
@@ -465,8 +546,8 @@ def specimens(st, cfg, n=6):
         titre = tick.group(0) if tick else _short(t.get("symbol", "?"))
         lignes = [("date", t.get("closed", "")[:10]), ("marché", LABELS.get(m, m)),
                   ("décidé par", "le bot, sans intervention"), ("pourquoi", _cut(t.get("reason_in", ""), 46)),
-                  ("sens", f"{side} · {t.get('qty', 0):.6g}"), ("entrée", f"{t.get('entry', 0):.8g} $"),
-                  ("sortie", f"{t.get('exit', 0):.8g} $"), ("variation", f"{pct_:+.2f} %"),
+                  ("sens", f"{side} · {t.get('qty', 0):,.0f}".replace(",", " ")), ("entrée", f"{px(t.get('entry', 0))} $"),
+                  ("sortie", f"{px(t.get('exit', 0))} $"), ("variation", f"{pct_:+.2f} %"),
                   ("frais", f"{t.get('fees', 0):.3f} $"), ("dans le trade", dur or "—")]
         grid = "".join(f"<u>{e(k)}</u><span>{e(str(v))}</span>" for k, v in lignes)
         net = t.get("pnl", 0)
@@ -792,7 +873,7 @@ def build(st, cfg, prices, buys_allowed, block_reason):
 
     page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="refresh" content="180"><title>MemeBot Pro</title>
+<title>MemeBot Pro</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MemeBot">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1020">
@@ -970,6 +1051,8 @@ nav button{{background:none;border:0;color:rgb(var(--off));font-size:11px;displa
  {par_raison(allt)}
  {par_heure(allt)}
  {calendrier(allt)}
+ {benchmark(st)}
+ {presque(_reg(), cfg)}
  <h2>Les filtres marchent-ils ? (suivi 24 h)</h2><div class="box">{shadow}</div>
  <h2>Prêt pour le réel ?</h2><div class="box">{ready_html}</div>
  <h2>Journal</h2><div class="box"><pre>{log}</pre></div>

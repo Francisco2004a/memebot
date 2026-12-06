@@ -105,6 +105,11 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
     total = risk.total_equity(st, prices)
     point = {"t": iso(), "total": round(total, 4),
              **{m: round(risk.market_equity(st, m, prices), 4) for m in state.MARKETS}}
+    # repères de marché : « aurait-on fait mieux en gardant simplement du BTC ou du SOL ? »
+    for sym in ("BTC", "SOL"):
+        px_ = prices.get(f"crypto:{sym}")
+        if px_:
+            point[sym.lower()] = round(float(px_), 2)
     hist = st["equity_history"]
     if hist and (state.now_utc() - datetime.strptime(hist[-1]["t"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() < 14 * 60:
         hist[-1].update({k: v for k, v in point.items() if k != "t"})  # un point toutes les ~15 min (le bot passe toutes les 3 min)

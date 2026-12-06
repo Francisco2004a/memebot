@@ -1,5 +1,6 @@
 """Tests : gestion du risque, comptabilité, stratégies et simulation complète hors ligne."""
 import math
+import re
 import os
 import tempfile
 import random
@@ -481,6 +482,62 @@ class TestSommeilEtReveil(unittest.TestCase):
         st["markets"]["memecoins"].update({"enabled": False, "prudence": 0.5})
         risk.judge_strategies(st, CFG)
         self.assertEqual(st["markets"]["memecoins"]["prudence"], 1.0)
+
+
+class TestTableauDeBord(unittest.TestCase):
+    """La page se construit et contient bien les nouvelles sections."""
+
+    def page(self):
+        import time
+        from bot import dashboard, regrets
+        st = fresh()
+        now = int(time.time())
+        st["markets"]["memecoins"]["positions"]["Mint1111111111111111111111111111111111"] = {
+            "symbol": "Mint1111111111111111111111111111111111", "name": "$TEST", "qty": 1000.0,
+            "entry_price": 0.00004, "cost": 40.0, "fees": 0.4, "stop": 0.000032,
+            "highest": 0.00006, "opened": "2026-12-06T10:00:00Z", "reason": "test",
+            "tp_done": False, "realized": 0.0, "last_price": 0.000055,
+            "hist": [[now - 600 + i * 60, 0.00004 * (1 + i / 40)] for i in range(10)]}
+        st["markets"]["lancements"].update({"enabled": False, "sleep_until": "2099-01-01T00:00:00Z",
+                                            "disabled_reason": "espérance négative"})
+        for i in range(12):
+            st["closed_trades"].append({
+                "market": "memecoins", "symbol": f"T{i}", "qty": 10, "entry": 1.0,
+                "exit": 1.2 if i % 2 else 0.8, "cost": 10.0, "proceeds": 12 if i % 2 else 8,
+                "pnl": 2.0 if i % 2 else -2.0, "pnl_pct": 20.0 if i % 2 else -20.0, "fees": 0.1,
+                "opened": f"2026-12-0{i % 5 + 1}T0{i % 9}:00:00Z",
+                "closed": f"2026-12-0{i % 5 + 1}T1{i % 9}:00:00Z",
+                "reason_in": "$T liquidité ok", "reason_out": "take profit partiel à +42 %" if i % 2 else "stop-loss touché",
+                "hist": [[now - 500 + k * 60, 1.0 + k / 50] for k in range(8)]})
+        st["equity_history"] = [{"t": f"2026-12-06T{h:02d}:00:00Z", "total": 1000 + h * 2,
+                                 "btc": 42000 + h * 30} for h in range(10)]
+        reg = regrets.empty()
+        reg["pending"]["Mint2"] = {"m": "Mint2", "n": "$PRESQUE", "t": 0, "px": 1.0, "f": "liquidité",
+                                   "d": "liquidité 27000$", "met": {"liq": 27000.0}, "path": [None, None, None]}
+        regrets.save(reg)
+        return dashboard.build(st, CFG, {}, True, "")
+
+    def test_sections_presentes(self):
+        p = self.page()
+        for attendu in ("$TEST", "Positions ouvertes", "pchart", "Gains et pertes en R",
+                        "Pourquoi il sort", "Par heure d", "Jour par jour",
+                        "memebot-trades.csv", "Il a failli acheter", "$PRESQUE",
+                        "Le bot contre le bitcoin", "data-look", "OBSIDIAN", "réveil dans"):
+            self.assertIn(attendu, p, f"section manquante : {attendu}")
+        # jamais de notation scientifique dans les blocs de prix (le journal archivé est à part)
+        for bloc in re.findall(r'<div class="pf">.*?</div>', p) + re.findall(r'<div class="sgrid">.*?</div>', p):
+            self.assertNotIn("e-0", bloc)
+        self.assertEqual(p.count("<body"), 1)
+        # les raisons de sortie sont regroupées, pas une par pourcentage
+        self.assertEqual(p.count(">take profit partiel<"), 1)
+
+    def test_courbe_et_prix(self):
+        from bot.dashboard import price_chart, px
+        self.assertIn("polyline", price_chart([[0, 1.0], [60, 1.2], [120, 1.1]], 1.0, 0.8, 1.4))
+        self.assertIn("constitution", price_chart([], 1.0))      # pas assez de points
+        self.assertEqual(px(0.00004212), "0.00004212")
+        self.assertEqual(px(0), "0")
+        self.assertEqual(px("x"), "—")
 
 
 if __name__ == "__main__":
