@@ -1,6 +1,6 @@
 # 🧪 Backtest — les règles du bot rejouées sur l'historique
 
-_Généré le 2026-12-04T15:36:02Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
+_Généré le 2026-12-06T01:10:10Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
 
 ![actions.png](actions.png)
 
@@ -9,17 +9,17 @@ _Généré le 2026-12-04T15:36:02Z (UTC). Mêmes stratégies, même gestion du r
 ## ₿ Cryptos — suivi de tendance 4h
 
 **Verdict : ✅ rentable sur la période**  
-Période testée : 2024-06-27 → 2026-12-04
+Période testée : 2024-06-29 → 2026-12-06
 
 | Indicateur | Résultat |
 |---|---|
 | Rendement total | **+146.8 %** |
 | Rendement annuel moyen | +44.9 % |
-| Bitcoin (acheter et garder) | -17.7 % |
+| Bitcoin (acheter et garder) | -29.5 % |
 | Pire baisse (drawdown max) | -26.8 % |
 | **Mois en bénéfice** | **35 %** des mois (9 mois sans aucune position) |
 | Meilleur / pire mois | +126.5 % / -8.6 % |
-| 1re moitié / 2e moitié de la période | +147.2 % / -0.2 % |
+| 1re moitié / 2e moitié de la période | +143.7 % / +1.3 % |
 | Pauses déclenchées (−10 %/mois) | 0 |
 | Trades | 123 |
 | Taux de réussite | 30 % |
@@ -73,13 +73,13 @@ Période testée : 2022-12-23 → 2026-12-04
 
 | Indicateur | Résultat |
 |---|---|
-| Rendement total | **+113.9 %** |
-| Rendement annuel moyen | +21.2 % |
-| SPY (acheter et garder) | +90.8 % |
+| Rendement total | **+114.4 %** |
+| Rendement annuel moyen | +21.3 % |
+| SPY (acheter et garder) | +90.1 % |
 | Pire baisse (drawdown max) | -23.1 % |
 | **Mois en bénéfice** | **63 %** des mois (0 mois sans aucune position) |
 | Meilleur / pire mois | +14.3 % / -13.8 % |
-| 1re moitié / 2e moitié de la période | +53.4 % / +39.5 % |
+| 1re moitié / 2e moitié de la période | +53.4 % / +39.8 % |
 | Pauses déclenchées (−10 %/mois) | 1 |
 | Trades | 26 |
 | Taux de réussite | 35 % |
@@ -140,7 +140,7 @@ Période testée : 2022-12-23 → 2026-12-04
 | 2026-09 | 🟢 +8.6 % |
 | 2026-10 | 🔴 -11.6 % |
 | 2026-11 | 🔴 -7.1 % |
-| 2026-12 | 🟢 +0.9 % |
+| 2026-12 | 🟢 +1.1 % |
 
 </details>
 
