@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-06T08:12:50Z (UTC)_
+_Mis à jour automatiquement : 2026-12-06T08:15:43Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **948.05 $** |
-| Depuis le départ (1000 $) | -5.20 % |
-| Ce mois-ci (2026-12) | **-5.20 %** (-51.95 $) |
-| Aujourd'hui | +0.59 % |
+| 💰 Total | **947.43 $** |
+| Depuis le départ (1000 $) | -5.26 % |
+| Ce mois-ci (2026-12) | **-5.26 %** (-52.57 $) |
+| Aujourd'hui | +0.53 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-06T08:12:50Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 176.55 $ | -11.73 % | 173.92 $ | 1/3 | 🚫 coupée : espérance négative (-0.81$/trade sur les 30 derniers trades) |
+| Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | 🚫 coupée : espérance négative (-0.81$/trade sur les 30 derniers trades) |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 69.77 $ | -30.23 % | 69.77 $ | 0/5 | 🚫 coupée : espérance négative (-1.01$/trade sur les 30 derniers trades) |
 
@@ -29,7 +29,6 @@ _Mis à jour automatiquement : 2026-12-06T08:12:50Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.895 | 47.34 | -1.01 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.385 | 136.95 | +2.74 $ | 2026-12-03 15:12 |
-| Memecoins | $MEMESTONK | 0.00292808 | 0.004357 | 0.0034856 | +0.86 $ | 2026-12-06 07:56 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -40,10 +39,10 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 30 | 43 % | +1.08 $ | -2.26 $ | 0.37 | -0.81 $ | -24.31 $ | 0.81 $ |
+| Memecoins | 31 | 45 % | +1.02 $ | -2.26 $ | 0.37 | -0.78 $ | -24.06 $ | 0.82 $ |
 | Or | 0 | – | – | – | – | – | – | – |
 | Lancements pump.fun | 30 | 17 % | +0.78 $ | -1.37 $ | 0.11 | -1.01 $ | -30.23 $ | 1.33 $ |
-| **Total** | 60 | 30 % | +1.00 $ | -1.73 $ | 0.25 | -0.91 $ | -54.54 $ | 2.14 $ |
+| **Total** | 61 | 31 % | +0.96 $ | -1.73 $ | 0.25 | -0.89 $ | -54.30 $ | 2.15 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -51,6 +50,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-06 08:13 | Memecoins | $MEMESTONK | +0.24 $ (+13.8 %) | $MEMESTONK : liq 118k$, âge 11 h, volume 1h 117k$ (1.6x), achats/ventes 2.6, 1h +7 %, aller-retour Jupiter −1.2 % | trailing stop touché |
 | 12-06 08:10 | Memecoins | $MEMESTONK | +0.68 $ (+38.2 %) | $MEMESTONK : liq 118k$, âge 11 h, volume 1h 117k$ (1.6x), achats/ventes 2.6, 1h +7 %, aller-retour Jupiter −1.2 % | take profit partiel à +40 % |
 | 12-06 06:00 | Memecoins | $FEPE | -0.82 $ (-23.1 %) | $FEPE : liq 35k$, âge 36 h, volume 1h 26k$ (2.1x), achats/ventes 1.2, 1h +23 %, aller-retour Jupiter −2.3 % | stop-loss touché (-22 %) |
 | 12-06 03:58 | Memecoins | $QUANTONK | -0.83 $ (-23.1 %) | $QUANTONK : liq 52k$, âge 11 h, volume 1h 26k$ (1.3x), achats/ventes 2.2, 1h +59 %, aller-retour Jupiter −2.1 % | stop-loss touché (-22 %) |
@@ -65,7 +65,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-06 02:29 | Lancements pump.fun | $Satoshi | -1.84 $ (-75.9 %) | $Satoshi : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | stop-loss touché (-74 %) |
 | 12-06 02:27 | Lancements pump.fun | $$EASYCRASH | -1.24 $ (-48.8 %) | $$EASYCRASH : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL | plus aucun échange : sortie à moitié prix |
 | 12-06 02:26 | Lancements pump.fun | $BUFFVAULT | -2.12 $ (-83.7 %) | $BUFFVAULT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | stop-loss touché (-82 %) |
-| 12-06 02:22 | Lancements pump.fun | $toast | -1.30 $ (-51.9 %) | $toast : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL | stop-loss touché (-48 %) |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -81,7 +80,6 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T02:32:01Z ✅ VENTE [lancements] DbZ8n3ZXqBzQJuksap9UcAbVzD3chYopo1vxN2BXpump 714633 @ 3.82707e-06 P&L +1.43$ (+111.8 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T02:32:32Z 🟢 ACHAT [lancements] 8mmRiCgqSJjZ2dw9nMrUC5znThvi3TDizXj4XG1Xpump 1.22237e+06 @ 1.79804e-06 (≈2.20$, stop 1.1987e-06) — $qDesk : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.5 SOL
 2026-12-06T02:34:14Z 🔴 VENTE [lancements] 8mmRiCgqSJjZ2dw9nMrUC5znThvi3TDizXj4XG1Xpump 1.22237e+06 @ 1.09535e-06 P&L -0.90$ (-40.6 %) — stop-loss touché (-36 %)
 2026-12-06T02:38:48Z 🔴 VENTE [lancements] BExRmUczK3ve3EigQDeidV2KxjbZt7ururPLWyFopump 1.43839e+06 @ 8.17e-07 P&L -1.36$ (-54.0 %) — plus aucun échange : sortie à moitié prix
@@ -101,6 +99,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-06T07:56:47Z 🟢 ACHAT [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 1207.41 @ 0.00292808 (≈3.54$, stop 0.0023192) — $MEMESTONK : liq 118k$, âge 11 h, volume 1h 117k$ (1.6x), achats/ventes 2.6, 1h +7 %, aller-retour Jupiter −1.2 %
 2026-12-06T08:10:25Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.00407073 P&L +0.68$ (+38.2 %) — take profit partiel à +40 %
 2026-12-06T08:10:32Z 🚫 Stratégie memecoins coupée : espérance négative (-0.81$/trade sur les 30 derniers trades)
+2026-12-06T08:13:33Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.0033511 P&L +0.24$ (+13.8 %) — trailing stop touché
 ```
 
 ---

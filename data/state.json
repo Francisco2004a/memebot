@@ -50,32 +50,9 @@
    "disabled_reason": ""
   },
   "memecoins": {
-   "cash": 173.9182806897833,
+   "cash": 175.93528523290078,
    "start_capital": 200.0,
-   "positions": {
-    "CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump": {
-     "symbol": "CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump",
-     "qty": 603.7051579048763,
-     "entry_price": 0.0029280762580833797,
-     "signal_price": 0.002899,
-     "cost": 1.7729978239629771,
-     "fees": 0.005303084219231238,
-     "stop": 0.0034856,
-     "initial_stop": 0.0023192,
-     "highest": 0.004357,
-     "opened": "2026-12-06T07:56:47Z",
-     "reason": "$MEMESTONK : liq 118k$, âge 11 h, volume 1h 117k$ (1.6x), achats/ventes 2.6, 1h +7 %, aller-retour Jupiter −1.2 %",
-     "tp_done": true,
-     "realized": 0.0,
-     "name": "$MEMESTONK",
-     "entry_liquidity": 117639.05,
-     "opened_ms": 1796543788064,
-     "pair_url": "https://dexscreener.com/solana/3qejh8vmm5ohikvoz4ztuk3xxxxgt6dgyrwznktzenum",
-     "pool": "3QEjh8vMM5ohiKvoZ4zTuk3XXxxGT6dGYRwznktzENuM",
-     "last_price": 0.004357,
-     "missing": 0
-    }
-   },
+   "positions": {},
    "enabled": false,
    "disabled_reason": "espérance négative (-0.81$/trade sur les 30 derniers trades)"
   },
@@ -1114,6 +1091,23 @@
    "reason_in": "$MEMESTONK : liq 118k$, âge 11 h, volume 1h 117k$ (1.6x), achats/ventes 2.6, 1h +7 %, aller-retour Jupiter −1.2 %",
    "reason_out": "take profit partiel à +40 %",
    "partial": true
+  },
+  {
+   "market": "memecoins",
+   "symbol": "CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump",
+   "qty": 603.7051579048763,
+   "entry": 0.0029280762580833797,
+   "exit": 0.0033510957094215654,
+   "cost": 1.7729978239629771,
+   "proceeds": 2.0170045431174675,
+   "pnl": 0.24400671915449035,
+   "pnl_pct": 13.76238119734915,
+   "fees": 0.011372305512463337,
+   "opened": "2026-12-06T07:56:47Z",
+   "closed": "2026-12-06T08:13:33Z",
+   "reason_in": "$MEMESTONK : liq 118k$, âge 11 h, volume 1h 117k$ (1.6x), achats/ventes 2.6, 1h +7 %, aller-retour Jupiter −1.2 %",
+   "reason_out": "trailing stop touché",
+   "partial": false
   }
  ],
  "equity_history": [
@@ -3472,10 +3466,10 @@
   },
   {
    "t": "2026-12-06T08:06:51Z",
-   "total": 948.0476,
+   "total": 947.4343,
    "crypto": 150.0,
    "actions": 401.7309,
-   "memecoins": 176.5486,
+   "memecoins": 175.9353,
    "or": 150.0,
    "lancements": 69.7681
   }
@@ -3542,12 +3536,11 @@
   },
   "or_bar": 1796543100,
   "lancements": {
-   "vus": 2198,
-   "refusés": 256,
+   "vus": 2203,
+   "refusés": 259,
    "achetés": 50
   },
   "lancements_seen": {
-   "ENTAXAZDyMVzqA5VwwJmZEe2RxrgaM3zx7HW7e31pump": 1796458450.5628378,
    "caTMqvnNoMxwYMqwDD42CSianvPiAYcR5zcH51qWyzs": 1796458567.693693,
    "WaCZWU1oAwDd2j6Tx6Adv7Gcrt1iG6VxERb2K1upump": 1796458629.5649574,
    "RMCFhL1RM48dtXhV5LDueEBLksmc5fuZxtiH4Tgpump": 1796458647.3613322,
@@ -4832,7 +4825,12 @@
    "3RdufkVTDWjG5e5DJv8ng6NXa6GqwoWi7x9t7nJDpump": 1796544457.6520946,
    "GRoqDDcZ9vh6oyJ5SKE28tRB7PfqSdcuVgu9qyyhcBto": 1796544529.3104558,
    "C7YT4RcwCyNtmRxEBu9LuJ2H5yZ3ywL5sg6XozNmpump": 1796544566.3929694,
-   "ALkuMp1aB8d7D2nZY7v6q8dEQGtjYAvFfgpuhmFNff5E": 1796544715.2837965
+   "ALkuMp1aB8d7D2nZY7v6q8dEQGtjYAvFfgpuhmFNff5E": 1796544715.2837965,
+   "GZYbGJWUY77FaD2iKjrJjS6gGT93fwqdJGrrPA9Upump": 1796544831.194123,
+   "GSrW8amyk3opdYM9WYSVQBiNuPK5NFV88BvqTZC8pump": 1796544859.89414,
+   "HS82N832PDEyhYLQ93zUczR8ngbtdUp2YF4j3b5Spump": 1796544868.9051778,
+   "Anw8jRHxx9Q4sDm48o7Rt72eVU6j5DuoUqDSgPx7pump": 1796544877.9141598,
+   "81q7CbaNiCS9v2Zwnjvj3C6H5SPLqokTw5nv37Zopump": 1796544915.2058501
   },
   "lancements_buys": [],
   "lancements_v": 2
@@ -5049,19 +5047,20 @@
   "2026-12-06T06:29:21Z [memecoins] Pinu refusé : LP verrouillée 71 %",
   "2026-12-06T07:56:47Z 🟢 ACHAT [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 1207.41 @ 0.00292808 (≈3.54$, stop 0.0023192) — $MEMESTONK : liq 118k$, âge 11 h, volume 1h 117k$ (1.6x), achats/ventes 2.6, 1h +7 %, aller-retour Jupiter −1.2 %",
   "2026-12-06T08:10:25Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.00407073 P&L +0.68$ (+38.2 %) — take profit partiel à +40 %",
-  "2026-12-06T08:10:32Z 🚫 Stratégie memecoins coupée : espérance négative (-0.81$/trade sur les 30 derniers trades)"
+  "2026-12-06T08:10:32Z 🚫 Stratégie memecoins coupée : espérance négative (-0.81$/trade sur les 30 derniers trades)",
+  "2026-12-06T08:13:33Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.0033511 P&L +0.24$ (+13.8 %) — trailing stop touché"
  ],
  "last_prices": {
-  "crypto:BTC": 43899.7,
-  "crypto:ETH": 1398.97,
-  "crypto:SOL": 59.08,
-  "crypto:XRP": 0.74717,
-  "crypto:ADA": 0.123121,
-  "crypto:AVAX": 5.443,
-  "crypto:LINK": 7.35862,
-  "crypto:DOT": 0.5092,
-  "crypto:LTC": 32.69,
-  "crypto:DOGE": 0.0460613,
+  "crypto:BTC": 43858.2,
+  "crypto:ETH": 1396.73,
+  "crypto:SOL": 59.07,
+  "crypto:XRP": 0.74653,
+  "crypto:ADA": 0.123024,
+  "crypto:AVAX": 5.449,
+  "crypto:LINK": 7.35412,
+  "crypto:DOT": 0.5107,
+  "crypto:LTC": 32.66,
+  "crypto:DOGE": 0.0460124,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -5096,7 +5095,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3754.26,
+  "or:XAU": 3754.49,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,
@@ -5157,7 +5156,7 @@
   "lancements:9gdEE8sdzgwBPyjL5tpqXSpCQK2jAwo63cLK21SFpump": 1.313e-06,
   "lancements:DjkDEg5scriCAQfFDhDk3Dgw4BpsAGUrjWrT1rocpump": 1.08e-06,
   "memecoins:5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump": 0.0002363,
-  "memecoins:CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump": 0.004357
+  "memecoins:CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump": 0.003385
  },
  "last_daily_report": "2026-12-05",
  "tg_commands_set": true,
@@ -5971,15 +5970,10 @@
   "filter": 174223,
   "analyst": 7,
   "sniper": 19,
-  "guard": 18,
+  "guard": 19,
   "copy_signals": 974
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-06T07:17:11Z",
-   "agent": "scout",
-   "text": "78 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-06T07:18:14Z",
    "agent": "scout",
@@ -6374,6 +6368,11 @@
    "t": "2026-12-06T08:10:00Z",
    "agent": "scout",
    "text": "80 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-06T08:13:33Z",
+   "agent": "guard",
+   "text": "$MEMESTONK sorti : trailing stop touché"
   }
  ],
  "error_streak": {
