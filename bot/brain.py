@@ -180,9 +180,15 @@ def _call(model, system, user, token, json_mode=True):
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
-    r = requests.post(API, timeout=120, json=body,
-                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                               "Accept": "application/json", "X-GitHub-Api-Version": "2022-11-28"})
+    # Accept doit être celui de l'API GitHub, sinon le routeur répond « OK » en text/plain.
+    # Et une redirection transformerait le POST en GET : on la suit nous-mêmes, en POST.
+    h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+         "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    r = requests.post(API, timeout=120, json=body, headers=h, allow_redirects=False)
+    for _ in range(3):
+        if r.status_code not in (301, 302, 303, 307, 308) or not r.headers.get("location"):
+            break
+        r = requests.post(r.headers["location"], timeout=120, json=body, headers=h, allow_redirects=False)
     if r.status_code >= 300:
         raise RuntimeError(f"HTTP {r.status_code} · {r.text[:160]}")
     try:
