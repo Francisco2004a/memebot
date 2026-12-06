@@ -27,7 +27,17 @@
      "reason": "dual momentum : rang 1, moyenne 3/6/12 mois +23.9 %, 12 mois +39 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 62.895
+     "last_price": 62.895,
+     "hist": [
+      [
+       1796310756,
+       63.15156
+      ],
+      [
+       1796577322,
+       62.895
+      ]
+     ]
     },
     "XLV": {
      "symbol": "XLV",
@@ -43,7 +53,17 @@
      "reason": "dual momentum : rang 2, moyenne 3/6/12 mois +21.5 %, 12 mois +18 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 185.385
+     "last_price": 185.385,
+     "hist": [
+      [
+       1796310756,
+       182.6913
+      ],
+      [
+       1796577322,
+       185.385
+      ]
+     ]
     }
    },
    "enabled": true,
@@ -54,7 +74,10 @@
    "start_capital": 200.0,
    "positions": {},
    "enabled": false,
-   "disabled_reason": "espérance négative (-0.81$/trade sur les 30 derniers trades)"
+   "disabled_reason": "espérance négative (-0.72 $/trade sur les 30 derniers trades) — en sommeil 12 h",
+   "sleep_until": "2026-12-07T05:15:21Z",
+   "prudence": 0.5,
+   "sommeils": 1
   },
   "or": {
    "cash": 150.0,
@@ -68,7 +91,10 @@
    "start_capital": 100.0,
    "positions": {},
    "enabled": false,
-   "disabled_reason": "espérance négative (-1.01$/trade sur les 30 derniers trades)"
+   "disabled_reason": "espérance négative (-1.01 $/trade sur les 30 derniers trades) — en sommeil 12 h",
+   "sleep_until": "2026-12-07T05:15:21Z",
+   "prudence": 0.5,
+   "sommeils": 1
   }
  },
  "closed_trades": [
@@ -3814,6 +3840,15 @@
    "memecoins": 175.9353,
    "or": 150.0,
    "lancements": 69.7681
+  },
+  {
+   "t": "2026-12-06T17:15:52Z",
+   "total": 947.4343,
+   "crypto": 150.0,
+   "actions": 401.7309,
+   "memecoins": 175.9353,
+   "or": 150.0,
+   "lancements": 69.7681
   }
  ],
  "day": {
@@ -3876,25 +3911,13 @@
     ]
    ]
   },
-  "or_bar": 1796575500,
+  "or_bar": 1796576400,
   "lancements": {
-   "vus": 2957,
-   "refusés": 377,
+   "vus": 2975,
+   "refusés": 378,
    "achetés": 50
   },
   "lancements_seen": {
-   "AsVTxY2kKXpy9Wg1o855b66LEDWM43PD7WQSv79swWas": 1796490426.0276337,
-   "DtWYuVb9j1Vjj5HZBZcZi4mWj9UoNTZe6dBrp8W34nAM": 1796490509.0689068,
-   "4Axm24VVs6zywNKH54bL5GU6ZZgum5KY4Px1bAX4eieR": 1796490554.2495673,
-   "HNew6j2wBobxnFymcDGVJXVMjTDa4CUBC1S5KCW5pump": 1796490625.2432837,
-   "6hSi7GHSxofwH9ufXFBfeg2Bxv2cDsWaRCEdoKaWHniA": 1796490655.4630103,
-   "72DUhN5Co96LN7FBjr9TDSk5S45uYWC4UXFq3FK4ADGu": 1796490751.9325032,
-   "79b9Reky5uQ1caZJRcyPW9bKbGh5XJPC6DqfKTLzpump": 1796490805.4993093,
-   "HdrN68s9sB25qMbUUwHF9RH1QKLNVitzLYVu8bmccv99": 1796490837.6802773,
-   "mR5n7fMCzER5dc5u55sQ4LBbXA3PmeTaurqavZnpump": 1796490930.6795278,
-   "AKcE6LuocHM3tvUp6uinFTSxfbL6qZcVeo7q59nDbHq7": 1796490948.5565102,
-   "59tYzFLLGuTAqHwdcSx5W3bWHaSxShuGF7bZNJvspump": 1796490983.773972,
-   "Au2h6DXhgGPhvWiMTBRrTUmSkThD1rQomasEc6pnHqL8": 1796491048.4827926,
    "5sUqbDcwUU1yXqaN8FeFZnQgeL2J5GhnGtXq9Ptp4nQq": 1796491181.922631,
    "8jUkrZ4eK8guqovNAs6Bf9GToW1rXRqCRDmet3PHpump": 1796491227.039905,
    "4hpSsUtBJCjw5xjpB7QHN9YG28vNtNM4pdTRsUu9pump": 1796491293.3177745,
@@ -5564,7 +5587,25 @@
    "3ARbRQ7GT2VzbvevqVFbddmBfx9wZ8GdVZRCXDTFpump": 1796576476.9288008,
    "5bkDtvewhHr92wVHLqaD6RAd36M4nM2Czm59QDahwCtk": 1796576637.8346531,
    "8efZdqgqxxjwdv7i6Gm9TF3WojarSqaic78R9Ygzpump": 1796576722.2476883,
-   "6kQ7phPjnqBnoat6RDSnwyKM99xtmwDnhU46EVTrsK5s": 1796576749.585627
+   "6kQ7phPjnqBnoat6RDSnwyKM99xtmwDnhU46EVTrsK5s": 1796576749.585627,
+   "3nsqH8syiEurgv8Cxf3Sdggm5KVRVdn38SMQeTZLpump": 1796576868.350358,
+   "2n1RhHp9J6BgbJSqRaBF7rKt2A5C9XxY5UpFpFk5VUZJ": 1796576916.2060428,
+   "H8Ck488Hf5TSwuP9WoqcbJMAPdJSJSV8bTQo8yMZpump": 1796576943.6138146,
+   "2nGQJnJR1jfm1auLUAbutAo5ZGy4kKa6f9ceiMTdpump": 1796576962.1596034,
+   "CzbXhF76KkH72zPx6oYZETVexiAH8eahJFEvs9Qwpump": 1796576998.4506006,
+   "7pVJafKxEBQcAFKE15Y3LW5yRMo4uMv7fCSjubbP8ARC": 1796577037.3733141,
+   "HQqqnC2EtnRLtd74FHmjDQXGPRCP48sNeVQryZHarLRu": 1796577064.5448759,
+   "Nm1DiBEFyd1BLPVcUSnjhxp136NmHJuNWm2FrGjD9Qg": 1796577178.920996,
+   "FdWiYHVTADs6cGgcQtvLHrDtm2hjQu74ECLTMeQsiXBg": 1796577188.428775,
+   "7qNtMg4VH8gQmJaT1QWcPwtDfjCfRHEduVG5TfwPQRF6": 1796577198.723176,
+   "EDfseXFfUaN4EA4QfEdNFEBLFc4oniYjwMkAzZjgpump": 1796577207.9449213,
+   "4Lt1MCbF8sN8NJ64og9BeYpe5jBGZYV3fA2FAnN4fQY8": 1796577216.9893088,
+   "2yYCTWLgosz5KieNz846EAwMiecNvdKVBQeN5kXbpump": 1796577284.8639219,
+   "8u4eur71b4nqBi7hCAQb6T4M3MSWMt7tN5JerVdMpump": 1796577321.5936587,
+   "HhgMYBdxZrWJcUVEj3smoWEGkwT4kgrwBEZPBkrHpump": 1796577331.6000526,
+   "Ai8tLYLozMojCew3nLQkYV71hH2N8fjGi4z4kSBTsAAS": 1796577352.1616933,
+   "hEcxgWRW3wxzA7RuHcGEE2JzA4vi1Pg2epbRqStpump": 1796577459.9454038,
+   "9q4jneYr4yM98TzChMqmS8LSnYwsBGrTbQGs91Tc2Rvf": 1796577487.0426087
   },
   "lancements_buys": [],
   "lancements_v": 2
@@ -5782,19 +5823,23 @@
   "2026-12-06T07:56:47Z 🟢 ACHAT [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 1207.41 @ 0.00292808 (≈3.54$, stop 0.0023192) — $MEMESTONK : liq 118k$, âge 11 h, volume 1h 117k$ (1.6x), achats/ventes 2.6, 1h +7 %, aller-retour Jupiter −1.2 %",
   "2026-12-06T08:10:25Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.00407073 P&L +0.68$ (+38.2 %) — take profit partiel à +40 %",
   "2026-12-06T08:10:32Z 🚫 Stratégie memecoins coupée : espérance négative (-0.81$/trade sur les 30 derniers trades)",
-  "2026-12-06T08:13:33Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.0033511 P&L +0.24$ (+13.8 %) — trailing stop touché"
+  "2026-12-06T08:13:33Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.0033511 P&L +0.24$ (+13.8 %) — trailing stop touché",
+  "2026-12-06T17:15:21Z ⏰ memecoins se réveille après son sommeil, à 50 % de la taille normale.",
+  "2026-12-06T17:15:21Z ⏰ lancements se réveille après son sommeil, à 50 % de la taille normale.",
+  "2026-12-06T17:15:21Z 😴 Stratégie memecoins en sommeil : espérance négative (-0.72 $/trade sur les 30 derniers trades) — en sommeil 12 h",
+  "2026-12-06T17:15:21Z 😴 Stratégie lancements en sommeil : espérance négative (-1.01 $/trade sur les 30 derniers trades) — en sommeil 12 h"
  ],
  "last_prices": {
-  "crypto:BTC": 46597.6,
-  "crypto:ETH": 1449.86,
-  "crypto:SOL": 62.36,
-  "crypto:XRP": 0.77961,
-  "crypto:ADA": 0.129241,
-  "crypto:AVAX": 5.718,
-  "crypto:LINK": 7.61366,
-  "crypto:DOT": 0.5329,
-  "crypto:LTC": 33.98,
-  "crypto:DOGE": 0.0491281,
+  "crypto:BTC": 46700.7,
+  "crypto:ETH": 1447.66,
+  "crypto:SOL": 62.09,
+  "crypto:XRP": 0.77851,
+  "crypto:ADA": 0.12907,
+  "crypto:AVAX": 5.706,
+  "crypto:LINK": 7.60575,
+  "crypto:DOT": 0.5292,
+  "crypto:LTC": 33.92,
+  "crypto:DOGE": 0.0490098,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -5829,7 +5874,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3762.83,
+  "or:XAU": 3763.2,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,

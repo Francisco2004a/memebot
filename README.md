@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-06T17:05:58Z (UTC)_
+_Mis à jour automatiquement : 2026-12-06T17:18:07Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -19,9 +19,9 @@ _Mis à jour automatiquement : 2026-12-06T17:05:58Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | 🚫 coupée : espérance négative (-0.81$/trade sur les 30 derniers trades) |
+| Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | 🚫 coupée : espérance négative (-0.72 $/trade sur les 30 derniers trades) — en sommeil 12 h |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
-| Lancements pump.fun | 69.77 $ | -30.23 % | 69.77 $ | 0/5 | 🚫 coupée : espérance négative (-1.01$/trade sur les 30 derniers trades) |
+| Lancements pump.fun | 69.77 $ | -30.23 % | 69.77 $ | 0/5 | 🚫 coupée : espérance négative (-1.01 $/trade sur les 30 derniers trades) — en sommeil 12 h |
 
 ## Positions ouvertes
 
@@ -80,10 +80,6 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T02:32:32Z 🟢 ACHAT [lancements] 8mmRiCgqSJjZ2dw9nMrUC5znThvi3TDizXj4XG1Xpump 1.22237e+06 @ 1.79804e-06 (≈2.20$, stop 1.1987e-06) — $qDesk : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.5 SOL
-2026-12-06T02:34:14Z 🔴 VENTE [lancements] 8mmRiCgqSJjZ2dw9nMrUC5znThvi3TDizXj4XG1Xpump 1.22237e+06 @ 1.09535e-06 P&L -0.90$ (-40.6 %) — stop-loss touché (-36 %)
-2026-12-06T02:38:48Z 🔴 VENTE [lancements] BExRmUczK3ve3EigQDeidV2KxjbZt7ururPLWyFopump 1.43839e+06 @ 8.17e-07 P&L -1.36$ (-54.0 %) — plus aucun échange : sortie à moitié prix
-2026-12-06T02:47:45Z 🟢 ACHAT [memecoins] 2z2dXiCVk4e6Y7zE7bNZhTBQK66AsUF2SqXqVko9pump 5656 @ 0.000630989 (≈3.57$, stop 0.00049976) — $QUANTONK : liq 52k$, âge 11 h, volume 1h 26k$ (1.3x), achats/ventes 2.2, 1h +59 %, aller-retour Jupiter −2.1 %
 2026-12-06T02:51:19Z 🔴 VENTE [lancements] DBKQvrdzLDEtq661yA2TvNikjnZzCFKSFS5vQ2fypump 1.1611e+06 @ 1.57035e-06 P&L -0.52$ (-22.5 %) — durée max (20 min) : sortie
 2026-12-06T03:13:51Z 🟢 ACHAT [lancements] 9gdEE8sdzgwBPyjL5tpqXSpCQK2jAwo63cLK21SFpump 1.07349e+06 @ 1.97633e-06 (≈2.12$, stop 1.31755e-06) — $QNT BULL : lancement pump.fun il y a quelques secondes, market cap 32 SOL, achat du créateur 2.0 SOL
 2026-12-06T03:14:28Z 🟢 ACHAT [lancements] DjkDEg5scriCAQfFDhDk3Dgw4BpsAGUrjWrT1rocpump 1.20934e+06 @ 1.75117e-06 (≈2.12$, stop 1.16744e-06) — $XDRK : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL
@@ -100,6 +96,10 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-06T08:10:25Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.00407073 P&L +0.68$ (+38.2 %) — take profit partiel à +40 %
 2026-12-06T08:10:32Z 🚫 Stratégie memecoins coupée : espérance négative (-0.81$/trade sur les 30 derniers trades)
 2026-12-06T08:13:33Z ✅ VENTE [memecoins] CqsfiKuJmC3TFFgM4uN3frQ6cphP2TMP5yXUbHpipump 603.705 @ 0.0033511 P&L +0.24$ (+13.8 %) — trailing stop touché
+2026-12-06T17:15:21Z ⏰ memecoins se réveille après son sommeil, à 50 % de la taille normale.
+2026-12-06T17:15:21Z ⏰ lancements se réveille après son sommeil, à 50 % de la taille normale.
+2026-12-06T17:15:21Z 😴 Stratégie memecoins en sommeil : espérance négative (-0.72 $/trade sur les 30 derniers trades) — en sommeil 12 h
+2026-12-06T17:15:21Z 😴 Stratégie lancements en sommeil : espérance négative (-1.01 $/trade sur les 30 derniers trades) — en sommeil 12 h
 ```
 
 ---
