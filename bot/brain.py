@@ -155,7 +155,10 @@ def regret_changes(summary, cfg, busy, mini=12, seuil=1.0):
 
 def local_brain(summary, cfg, evo, brain):
     """Le cerveau sans IA : il raisonne sur ses propres chiffres. Toujours disponible."""
-    esp = float(((summary.get("global") or {}).get("esperance_par_trade") or 0))
+    mk = summary.get("marches") or {}
+    n = sum(int(m.get("trades") or 0) for m in mk.values())
+    tot = sum(float(m.get("pnl_total") or 0) for m in mk.values())
+    esp = tot / n if n else 0.0
     reg = summary.get("memoire_des_regrets") or {}
     fil = (reg.get("filtres") or [])
     champ = evo.get("champion") or {}
@@ -163,7 +166,8 @@ def local_brain(summary, cfg, evo, brain):
     for seuil, emo, titre, cols in HUMEURS:
         if esp >= seuil:
             humeur = (seuil, emo, titre, cols)
-    phrases = [f"Espérance actuelle : {esp:+.3f} $ par trade."]
+    phrases = [f"Espérance actuelle : {esp:+.3f} $ par trade sur {n} trades ({tot:+.2f} $ au total)."
+               if n else "Aucun trade clôturé sur la période : je regarde surtout ce que je refuse."]
     if fil:
         pire = fil[0]
         phrases.append(f"Le filtre « {pire['filtre']} » a écarté {pire['n']} tokens pour "
@@ -174,7 +178,8 @@ def local_brain(summary, cfg, evo, brain):
     if champ:
         phrases.append(f"Mon meilleur génome ({champ.get('id')}) fait {champ.get('score', 0):+.1f} % "
                        f"par trade sur {champ.get('trades', 0)} trades rejoués.")
-    pensees = [f"Je compte, je compare, je recommence. {esp:+.3f} $ par trade pour l'instant.",
+    pensees = [(f"Je compte, je compare, je recommence. {esp:+.3f} $ par trade sur {n}."
+                if n else "Rien de clôturé pour l'instant. J'observe et je note."),
                (f"« {fil[0]['filtre']} » : {fil[0]['n']} refus, {fil[0]['regret_usd']:+.0f} $. J'en tire une leçon."
                 if fil else "Pas encore assez de refus résolus pour juger mes filtres."),
                (f"Génération {evo.get('generation', 0)} : la sélection continue sans moi."

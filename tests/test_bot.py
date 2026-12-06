@@ -394,7 +394,7 @@ class TestCerveauSansIA(unittest.TestCase):
     """Le cerveau doit continuer à apprendre quand l'IA de GitHub ne répond pas."""
 
     def summary(self, regret_usd=12.0, n=40):
-        return {"global": {"esperance_par_trade": -0.21},
+        return {"marches": {"memecoins": {"trades": 20, "pnl_total": -4.2}},
                 "memoire_des_regrets": {"en_attente": 300, "filtres": [
                     {"filtre": "liquidité", "n": n, "regret_usd": regret_usd, "mediane_pct": -5,
                      "moyenne_pct": 3, "part_gagnants": 0.3},
@@ -431,7 +431,7 @@ class TestCerveauSansIA(unittest.TestCase):
         self.assertTrue(a["theme"]["accent"].startswith("#"))
         self.assertTrue(brain.clean_theme(a["theme"], {}))
         # une espérance positive donne une humeur différente d'une négative
-        s2 = {"global": {"esperance_par_trade": 0.4}, "memoire_des_regrets": {}}
+        s2 = {"marches": {"memecoins": {"trades": 20, "pnl_total": 8.0}}, "memoire_des_regrets": {}}
         self.assertNotEqual(brain.local_brain(s2, CFG, {}, {})["theme"]["humeur"],
                             a["theme"]["humeur"])
 
