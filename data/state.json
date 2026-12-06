@@ -36,6 +36,10 @@
       [
        1796577322,
        62.895
+      ],
+      [
+       1796578222,
+       62.895
       ]
      ]
     },
@@ -61,6 +65,10 @@
       ],
       [
        1796577322,
+       185.385
+      ],
+      [
+       1796578222,
        185.385
       ]
      ]
@@ -3848,7 +3856,20 @@
    "actions": 401.7309,
    "memecoins": 175.9353,
    "or": 150.0,
-   "lancements": 69.7681
+   "lancements": 69.7681,
+   "btc": 46592.9,
+   "sol": 62.02
+  },
+  {
+   "t": "2026-12-06T17:29:57Z",
+   "total": 947.4343,
+   "crypto": 150.0,
+   "actions": 401.7309,
+   "memecoins": 175.9353,
+   "or": 150.0,
+   "lancements": 69.7681,
+   "btc": 46632.3,
+   "sol": 61.99
   }
  ],
  "day": {
@@ -3911,26 +3932,13 @@
     ]
    ]
   },
-  "or_bar": 1796576400,
+  "or_bar": 1796577300,
   "lancements": {
-   "vus": 2981,
-   "refusés": 378,
+   "vus": 3011,
+   "refusés": 379,
    "achetés": 50
   },
   "lancements_seen": {
-   "4hpSsUtBJCjw5xjpB7QHN9YG28vNtNM4pdTRsUu9pump": 1796491293.3177745,
-   "6TpS3KcsJPZaNwVYjhNwxSSZV8E3e4zgYvZrV9Kah4gf": 1796491310.8092206,
-   "HbUm3Gy86ZUJB8WgA8XiXDeWNSktkcHxEA85VCP1pump": 1796491391.9484682,
-   "9Y2fSdmBXWh2rhPQHTe4Lc6EzdAZAEPgGj5632Wuvbnf": 1796491546.1499965,
-   "3snnDjF6qfmg8dJtJkqkxmwYesauW4ssi5JiiEeDpump": 1796491638.5181608,
-   "4t5bBoVMH9mtcdXeU53urFgRoL8FnKFnqgSmJXAtpump": 1796491708.6189406,
-   "G8QucZ1YjkyGonvHWGhbYiTvfkgAq7pwicaKnVi3pump": 1796491726.230103,
-   "GjmaatV6jveomS6iMYxSMzfctVfFW3DUgsPkx8qq7oEb": 1796491774.0423532,
-   "8aeu4rj7sT77XMY77tWm1r6uGxmUZK5cUwd7tzV5pump": 1796491818.232971,
-   "3vmV2eTX5NXTkUo4CHhUuS7fAy153d4RrYpLZdiHpump": 1796491934.33006,
-   "2LqSVuUCADc9DDhru5J5AaA3VpuXf2jniSjNghLBpump": 1796491997.5980792,
-   "8yKYSCC67pKgZc2YUpesfY72k3PZLNSFGg1k7mDBmYag": 1796492067.700016,
-   "64LYSVtBqndVeSdqkHUudrXu22s2eGY9CWVLareV1KeU": 1796492151.4268746,
    "HWXBYWqAcnzETG2SBSHwUXYx9hD5djb35o1MxhA4pump": 1796492196.7371387,
    "GxgSWERmZ3PXXbi5FCYJi4GDVXTSAZ7mHHVeqAnBNrb": 1796492231.8985422,
    "A6dEH4Cwty3sQczuseXqGz5R43NMKTHoJaVi25uJ2XKo": 1796492249.421238,
@@ -5609,7 +5617,37 @@
    "4X2aUp3XwmvSi5whUSccww3qES6PLJ4DjRCShsHPpump": 1796577583.8722448,
    "4j8DpgGjBjXaGdjfap6jhkELUM8MuKZDFkRUbhYKpump": 1796577592.9271052,
    "A94CKwGxey1veP8NeofVQdgLcxPGYfCut4DFHirGpump": 1796577601.983316,
-   "3DiXCXWyZuCYMppiWoWmYLaBhN9YzP4x7xbDKU7Qpump": 1796577639.0232651
+   "3DiXCXWyZuCYMppiWoWmYLaBhN9YzP4x7xbDKU7Qpump": 1796577639.0232651,
+   "DxCa1ebKsKvqAjbfGdWqZj4StngQH8P6dhaZ775Tpump": 1796577690.6248593,
+   "6e7RGrFdxWpzLvDFYVsY2FX6nTNqsdbDCiVUPVespump": 1796577699.6945808,
+   "AzPYFrtgP6LrRpLd2FFJPGjMyCNXQ9J3do4KaZHYXBv3": 1796577736.249872,
+   "225ZEvTUMqtK3GdAd3sYTg8NbTL1gS44m81L5quDpump": 1796577776.4151115,
+   "Agw3Mce4N3fuWeFhZ3Ys3wc3Dy9bqi6kPNct28gxjVYn": 1796577794.8921287,
+   "H7r5kEV1V2mgGgg6grqN826GGQhcRhoA1igMTLS1Fhre": 1796577861.7094615,
+   "E6Jj7wTcYZeDE8rUQSFBWLAmaDh7KPNa8V4dZT6Bpump": 1796577935.8471758,
+   "3hzPGB4xdtFeQxZLph6xbSVCVHCpLd5Z3sTeY57Upump": 1796577964.3457198,
+   "2592KDmUpxbnVbLrAHvN9JT9B7JidDUEonGhJkJHpump": 1796578000.9350631,
+   "D6M38S3xmC8pmLJhYZdkufc5PBVGXNxz7p3wMCjHpump": 1796578020.2257,
+   "BpN156inNqX5NHE3bBxd3pqMYEqy8sRxwNB187tCxqGe": 1796578041.781646,
+   "HnZMu5BE4UfSCvvERD6yHuZ2r6V13mtFwiGtzPCwpump": 1796578050.813306,
+   "nYNA6kcJ6zKh4jiL2PqowmKsKJvSMQ6U5vAgpkLpump": 1796578068.9410493,
+   "GEKSm6AF92JN6kWAkzEiWUw6DBCX1b2coVeJcYW6pump": 1796578151.073685,
+   "3vmDfrnCBcXveWihZfuEMQXen1QdUUQwrqWX9QCBXh1f": 1796578197.0236263,
+   "7p6PgjaFWtKWYJuPESep66ik1jngrLarRQYCGAwKpump": 1796578231.573714,
+   "FE5VZAjrpGTQykF9fjC2GrympGZPGFdTUFCxE5vSpump": 1796578249.599526,
+   "32CFvXpkKSz14gXeMJgkMPFyMcaoQY7NGhFHYnXkpump": 1796578313.2695847,
+   "3dAVxr4ups2Y718WpaFaVndB5cN92orVcLM6YpH9pump": 1796578331.598008,
+   "8ngQUvfud99uekqwG4ybehQmRy23j3QfpSN8TTGVRyR9": 1796578349.8048942,
+   "7RrYniUyJNkYRau2VgtC8oUzytSo5JDtkCDF1boppump": 1796578401.771219,
+   "3bKK4JPSDWtEYZkcMe4QALECcgZhkwB9KtdLECAopump": 1796578410.8645906,
+   "42obe5Qj4TxC9Q5k8S4UY2BgdxqHy6naK64mN4NLNZsd": 1796578448.0771205,
+   "BijuBXzSbRcfmj5UxVECCLFfQ9tW5QYjTUaAmjCEnVTZ": 1796578457.272808,
+   "A5R6cjjavyHyZb3N7ffwkQxY2MeZHL8XLpE4mCo62Ngq": 1796578466.3548315,
+   "FopBmVYExpazSfYaEuS8dBSNWevuEoZZvJNdZ7cvLQL6": 1796578475.6956844,
+   "CMjfEwXZNupBxMWja1zDaAdMRc88biXEYcUVvPfpvnQ8": 1796578484.7463758,
+   "8jAhFFrwPvGVEYn6CoexcE2kFmQ6NEbvAXkaPDqNpump": 1796578505.2397404,
+   "EWXp1DGrwqsKHrbsXhkdmvg2DDraJJCKudBGZpvKpump": 1796578523.4400628,
+   "3spJyjHeWvjhdUmioWhn88hoyNv6pCgvi5erntLpvdwq": 1796578541.5629218
   },
   "lancements_buys": [],
   "lancements_v": 2
@@ -5834,16 +5872,16 @@
   "2026-12-06T17:15:21Z 😴 Stratégie lancements en sommeil : espérance négative (-1.01 $/trade sur les 30 derniers trades) — en sommeil 12 h"
  ],
  "last_prices": {
-  "crypto:BTC": 46630.0,
-  "crypto:ETH": 1445.65,
-  "crypto:SOL": 61.92,
-  "crypto:XRP": 0.77792,
-  "crypto:ADA": 0.128963,
-  "crypto:AVAX": 5.695,
-  "crypto:LINK": 7.59174,
-  "crypto:DOT": 0.5289,
-  "crypto:LTC": 33.94,
-  "crypto:DOGE": 0.0488592,
+  "crypto:BTC": 46632.3,
+  "crypto:ETH": 1443.33,
+  "crypto:SOL": 61.99,
+  "crypto:XRP": 0.77673,
+  "crypto:ADA": 0.129017,
+  "crypto:AVAX": 5.703,
+  "crypto:LINK": 7.5743,
+  "crypto:DOT": 0.5262,
+  "crypto:LTC": 33.9,
+  "crypto:DOGE": 0.0489229,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -5878,7 +5916,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3763.07,
+  "or:XAU": 3764.72,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,
@@ -7169,7 +7207,7 @@
  },
  "wallet_buys": {},
  "climate": {
-  "t": "2026-12-06T16:59:02Z",
+  "t": "2026-12-06T17:29:03Z",
   "fng": 8,
   "sol_vs_ema20": -0.1995247959391938,
   "mult": 0.42,
