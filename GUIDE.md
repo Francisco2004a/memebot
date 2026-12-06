@@ -97,7 +97,9 @@ sur 30 trades, le bot le coupe tout seul (/reprendre pour le relancer). Réglage
 
 ## 🧠 Le cerveau (IA)
 Toutes les 30 min, une IA (GitHub Models, gratuit, sans clé) lit les résultats des 30 derniers jours et son
-journal. En **mode autonome** (`cerveau.autonomie: true`, argent fictif) elle :
+journal. C'est la boucle principale du bot qui le réveille (GitHub saute souvent les tâches programmées), et
+il essaie plusieurs modèles l'un après l'autre : si aucun ne répond, il juge quand même ses expériences et
+fait tourner l'évolution, donc il ne s'arrête jamais. En **mode autonome** (`cerveau.autonomie: true`, argent fictif) elle :
 - juge ses expériences passées : après 10 trades, une idée qui n'améliore pas le gain moyen par trade est
   **annulée automatiquement**, sinon elle est **gardée** ;
 - lance au plus 2 nouvelles expériences sur une liste fermée de réglages, dans des bornes fixées ;
@@ -105,6 +107,22 @@ journal. En **mode autonome** (`cerveau.autonomie: true`, argent fictif) elle :
 Tout se voit en direct dans l'onglet **🧠 Cerveau** de l'appli (niveau, réseau, pensées, expériences, journal).
 Elle ne touche jamais au code, aux limites de perte globales ni au mode réel. Avec `autonomie: false`, elle
 propose seulement, via une pull request à valider.
+
+## 🎛 L'ambiance de l'appli (LOOK)
+En bas de l'accueil, un sélecteur **LOOK** change tout l'habillage, comme sur un terminal de trading :
+- **NEON** — l'ambiance d'origine, néon sur fond violet.
+- **OBSIDIAN** — fond noir, grille de points, police à chasse fixe, accents turquoise.
+- **PAPER** — version claire, pour lire en plein jour.
+- **CERVEAU** — les couleurs que le cerveau a choisies lui-même (c'est l'ambiance par défaut
+  tant qu'il en a choisi une).
+Ton choix est gardé sur ton téléphone. En haut de chaque page, un bandeau terminal affiche
+l'heure UTC et l'état des marchés (or, actions US, crypto et memecoins 24/7).
+
+Dans **Activité**, chaque trade clos devient une **fiche** : date, marché, pourquoi il est entré,
+entrée, sortie, variation, frais, temps passé dans le trade, et un anneau qui montre le **multiple
+de R** (le gain rapporté au risque pris, sur une échelle de 3). Sur l'accueil, l'**univers observé**
+est une sphère qui tourne : un point par token que le bot a jugé — rayon selon la liquidité, angles
+selon l'accélération du volume et la variation sur 1 h, couleur selon sa décision.
 
 ## 🧪 La mémoire des regrets (apprendre des trades NON pris)
 Le bot ne prend que quelques dizaines de positions, mais il voit passer des milliers de tokens. Chaque refus

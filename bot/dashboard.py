@@ -4,6 +4,7 @@ Une seule page HTML autonome, installable sur l'écran d'accueil de l'iPhone. To
 affichées viennent de l'état réel du bot (portefeuille fictif) : rien n'est inventé.
 """
 import json
+import math
 import re
 from datetime import datetime, timezone
 from html import escape as e
@@ -160,6 +161,134 @@ def fx_events(st):
     evs.sort(key=lambda x: x["ts"])
     return json.dumps(evs[-20:], ensure_ascii=False).replace("</", "<\\/")
 
+
+def _rgb(h):
+    """#rrggbb -> « r,g,b » pour les variables CSS."""
+    h = str(h or "").strip().lstrip("#")
+    if len(h) != 6 or any(c not in "0123456789abcdefABCDEF" for c in h):
+        return ""
+    return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+
+
+def _cut(txt, n):
+    txt = str(txt or "")
+    return txt if len(txt) <= n else txt[:n].rsplit(" ", 1)[0] + "…"
+
+
+def _short(s):
+    s = str(s or "?")
+    return s if len(s) <= 14 else s[:6] + "…" + s[-4:]
+
+
+def status_bar():
+    """Bandeau terminal : horloge, état des marchés, règle graduée."""
+    return ('<div class="sb"><u>horloge</u><b id="clk">--:--:--</b> <u>utc</u>'
+            '<u>or</u><b id="s-or">…</b><u>actions us</u><b id="s-us">…</b>'
+            '<u>crypto</u><b class="o">24/7</b><u>memecoins</u><b class="o">24/7</b>'
+            f'<u>passage</u><b>{iso()[11:16]}Z</b></div><div class="ruler"></div>')
+
+
+def look_picker():
+    """Sélecteur d'ambiance, comme sur les terminaux de trading."""
+    looks = [("neon", "NEON"), ("obsidian", "OBSIDIAN"), ("paper", "PAPER"), ("cerveau", "CERVEAU")]
+    opts = "".join(f'<option value="{k}">{v}</option>' for k, v in looks)
+    return (f'<div class="look"><span>pour tes écrans · look</span>'
+            f'<select id="look" onchange="setLook(this.value)">{opts}</select></div>')
+
+
+def r_gauge(r, net):
+    """Anneau du multiple de R, comme sur une fiche de trade pro."""
+    if r is None:
+        return '<div class="gauge" style="background:rgba(var(--off),.25)"><span><u>r</u>—</span></div>'
+    frac = max(0.02, min(1.0, abs(r) / 3))
+    col = "--up" if r >= 0 else "--dn"
+    return (f'<div class="gauge" style="background:conic-gradient(rgb(var({col})) 0 {frac * 100:.0f}%,'
+            f'rgba(var(--off),.22) {frac * 100:.0f}% 100%)">'
+            f'<span style="color:rgb(var({col}))">{r:+.2f}<u>r sur 3</u></span></div>')
+
+
+def specimens(st, cfg, n=6):
+    """Les derniers trades, présentés comme des fiches d'analyse."""
+    out = []
+    for i, t in enumerate(reversed(st.get("closed_trades", [])[-n:])):
+        m = t.get("market", "")
+        stop_pct = (cfg.get(m) or {}).get("stop_pct")
+        pct_ = t.get("pnl_pct") or 0
+        r = round(pct_ / stop_pct, 2) if stop_pct else None
+        dur = ""
+        try:
+            dur = f"{(_ts(t['closed']) - _ts(t['opened'])) / 60:.0f} min"
+        except Exception:  # noqa: BLE001
+            pass
+        num = len(st.get("closed_trades", [])) - i
+        side = "LONG"
+        tick = re.match(r"\$[A-Za-z0-9_]{1,12}", t.get("reason_in") or "")
+        titre = tick.group(0) if tick else _short(t.get("symbol", "?"))
+        lignes = [("date", t.get("closed", "")[:10]), ("marché", LABELS.get(m, m)),
+                  ("décidé par", "le bot, sans intervention"), ("pourquoi", _cut(t.get("reason_in", ""), 46)),
+                  ("sens", f"{side} · {t.get('qty', 0):.6g}"), ("entrée", f"{t.get('entry', 0):.8g} $"),
+                  ("sortie", f"{t.get('exit', 0):.8g} $"), ("variation", f"{pct_:+.2f} %"),
+                  ("frais", f"{t.get('fees', 0):.3f} $"), ("dans le trade", dur or "—")]
+        grid = "".join(f"<u>{e(k)}</u><span>{e(str(v))}</span>" for k, v in lignes)
+        net = t.get("pnl", 0)
+        col = "--up" if net >= 0 else "--dn"
+        out.append(f'<div class="spec"><div class="sh"><i>fiche {num:03d}</i>'
+                   f'<b>{e(titre)}</b>'
+                   f'<span style="color:rgb(var({col}))">{net:+.2f} $</span></div>'
+                   f'<div class="sgrid">{grid}</div>'
+                   f'<div class="sfoot">{r_gauge(r, net)}'
+                   f'<div class="swhy">{e(t.get("reason_out", ""))}'
+                   f'<div style="color:rgb(var(--off));font-size:10px;margin-top:3px">'
+                   f'{e(t.get("opened", "")[5:16].replace("T", " "))} → '
+                   f'{e(t.get("closed", "")[5:16].replace("T", " "))} utc</div></div></div></div>')
+    return "".join(out) or '<p class="muted">Aucun trade clôturé pour le moment.</p>'
+
+
+def constellation(st):
+    """Carte 3D de l'univers que le bot observe : chaque point est un token qu'il a jugé."""
+    try:
+        from . import regrets
+        reg = regrets.load()
+    except Exception:  # noqa: BLE001
+        return ""
+    src = (reg.get("replay") or [])[-350:] + list(reg.get("pending", {}).values())[-350:]
+    rows = []
+    for x in src:
+        met = x.get("met") or {}
+        try:
+            rows.append((max(1.0, float(met.get("liq") or 1)), float(met.get("accel") or 0),
+                         float(met.get("ch1") or 0),
+                         2 if x.get("f") == "acheté" else (1 if (x.get("res") or 0) > 0 else 0)))
+        except (TypeError, ValueError):
+            continue
+    pts = []
+    if rows:
+        # chaque mesure est transformée en rang (0 à 1) : le nuage reste lisible quelles que soient
+        # les valeurs réelles. Rayon = liquidité, angles = accélération et variation 1 h.
+        n = len(rows)
+        ranks = []
+        for k in range(3):
+            order = sorted(range(n), key=lambda i: rows[i][k])
+            r = [0.0] * n
+            for pos, i in enumerate(order):
+                r[i] = pos / max(1, n - 1)
+            ranks.append(r)
+        for i, (_, _, _, kind) in enumerate(rows):
+            rad = 0.55 + 1.15 * ranks[0][i]
+            theta = 6.28318 * ranks[1][i]
+            phi = math.acos(2 * ranks[2][i] - 1)
+            pts.append({"x": round(rad * math.sin(phi) * math.cos(theta), 3),
+                        "y": round(rad * math.cos(phi), 3),
+                        "z": round(rad * math.sin(phi) * math.sin(theta), 3), "k": kind})
+    if len(pts) < 12:
+        return ""
+    achetes = sum(1 for p in pts if p["k"] == 2)
+    return (f'<h2>Univers observé <span class="muted">{len(pts)} tokens</span></h2>'
+            f'<canvas class="cnv" id="cnv"></canvas>'
+            f'<div class="lgd"><span><i style="background:rgb(var(--b))"></i>acheté ({achetes})</span>'
+            f'<span><i style="background:rgb(var(--up))"></i>refusé mais gagnant</span>'
+            f'<span><i style="background:rgba(var(--sf),.55)"></i>refusé</span></div>'
+            f'<script>var PTS={json.dumps(pts, separators=(",", ":"))};</script>')
 
 def regrets_view(st):
     """Ce que sont devenus les tokens refusés : quels filtres nous coûtent de l'argent."""
@@ -422,6 +551,7 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     log = e("\n".join(st["log"][-14:]))
     fx = fx_events(st)
     brain_tab, theme = brain_view(st)
+    deflook = "cerveau" if theme.get("accent") else "neon"
 
     page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -430,52 +560,108 @@ def build(st, cfg, prices, buys_allowed, block_reason):
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MemeBot">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1020">
 <style>
-*{{box-sizing:border-box}} body{{margin:0;color:#f5e9ff;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 10px) 14px 96px;max-width:760px;margin:auto;
-background:radial-gradient(120% 60% at 50% -10%,#7a1d8f55,transparent 60%),radial-gradient(80% 40% at 100% 30%,#0e749044,transparent 60%),#0d0420;min-height:100vh}}
-h2{{font-size:12px;margin:22px 0 8px;color:#c084fc;text-transform:uppercase;letter-spacing:.14em;display:flex;justify-content:space-between}}
+:root{{--a:255,79,216;--b:34,211,238;--bg:13,4,32;--bg2:18,5,43;--bg3:27,8,51;--fg:245,233,255;
+--mut:180,151,214;--off:139,107,176;--lbl:192,132,252;--up:52,211,153;--dn:251,113,133;--wn:253,186,116;
+--upbg:5,46,43;--dnbg:63,13,29;--wnbg:67,20,7;--sf:255,255,255;--hi:255,255,255;--rad:16px;
+--ff:-apple-system,system-ui,sans-serif;--up:52,211,153}}
+body[data-look=obsidian]{{--a:148,163,184;--b:45,212,191;--bg:7,9,11;--bg2:13,16,20;--bg3:22,26,32;
+--fg:232,237,243;--mut:125,137,152;--off:88,98,111;--lbl:148,163,184;--up:74,222,128;--dn:248,113,113;
+--wn:251,191,36;--upbg:6,26,16;--dnbg:32,10,12;--wnbg:32,24,6;--rad:6px;
+--ff:ui-monospace,SFMono-Regular,Menlo,monospace;
+background:radial-gradient(rgba(var(--a),.17) 1px,transparent 1px) 0 0/21px 21px,rgb(var(--bg))}}
+body[data-look=paper]{{--a:24,28,34;--b:13,148,136;--bg:243,242,238;--bg2:255,255,255;--bg3:228,226,220;
+--fg:20,22,27;--mut:108,112,120;--off:152,156,164;--lbl:62,66,74;--up:21,128,61;--dn:190,30,45;
+--wn:180,100,10;--upbg:220,240,225;--dnbg:250,226,226;--wnbg:250,240,220;--sf:0,0,0;--hi:0,0,0;--rad:6px;
+--ff:ui-monospace,SFMono-Regular,Menlo,monospace;
+background:radial-gradient(rgba(var(--sf),.13) 1px,transparent 1px) 0 0/21px 21px,rgb(var(--bg))}}
+body[data-look=obsidian],body[data-look=paper]{{font-family:var(--ff)}}
+body[data-look=obsidian] [class],body[data-look=paper] [class]{{box-shadow:none}}
+body[data-look=obsidian] .neon,body[data-look=paper] .neon{{text-shadow:none;color:rgb(var(--fg))}}
+body[data-look=obsidian] .pnl,body[data-look=paper] .pnl{{text-shadow:none}}
+body[data-look=obsidian] h2,body[data-look=paper] h2{{font-weight:400}}
+body[data-look=obsidian] .big,body[data-look=paper] .big{{letter-spacing:-2px}}
+body[data-look=paper] nav{{background:rgba(255,255,255,.93)}}
+body[data-look=paper] .term,body[data-look=paper] .box,body[data-look=paper] .card,body[data-look=paper] .bc,body[data-look=paper] .synth{{background:rgb(var(--bg2))}}
+/* ——— barre d'état façon terminal ——— */
+.sb{{font:10px/1.5 var(--ff);letter-spacing:.1em;color:rgb(var(--mut));text-transform:uppercase;
+display:flex;flex-wrap:nowrap;gap:4px 11px;align-items:baseline;padding-bottom:5px;
+overflow-x:auto;white-space:nowrap;scrollbar-width:none}} .sb::-webkit-scrollbar{{display:none}}
+.sb b{{color:rgb(var(--fg));font-weight:600}} .sb u{{color:rgb(var(--off));text-decoration:none}}
+.sb .o{{color:rgb(var(--up))}} .sb .c{{color:rgb(var(--off))}}
+.ruler{{height:11px;margin-bottom:10px;border-bottom:1px solid rgba(var(--a),.28);
+background:repeating-linear-gradient(90deg,rgba(var(--a),.42) 0 1px,transparent 1px 100%) bottom/22px 5px no-repeat;
+background-size:22px 5px}}
+/* ——— fiche de trade (« specimen ») ——— */
+.spec{{border:1px solid rgba(var(--a),.3);border-radius:var(--rad);background:rgba(var(--sf),.04);
+margin-bottom:10px;overflow:hidden;font-family:var(--ff)}}
+.spec .sh{{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid rgba(var(--a),.24);
+font-size:11px;letter-spacing:.12em;text-transform:uppercase}}
+.spec .sh i{{font-style:normal;color:rgb(var(--off))}} .spec .sh b{{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.sgrid{{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;padding:8px 10px;font-size:11.5px}}
+.sgrid u{{color:rgb(var(--off));text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:10px}}
+.sgrid span{{text-align:right;color:rgb(var(--fg))}}
+.sfoot{{display:flex;align-items:center;gap:12px;padding:8px 10px;border-top:1px solid rgba(var(--a),.18)}}
+.gauge{{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+font-size:12px;font-weight:700;position:relative}}
+.gauge:before{{content:"";position:absolute;inset:5px;border-radius:50%;background:rgb(var(--bg))}}
+.gauge span{{position:relative}} .gauge u{{display:block;font-size:8px;color:rgb(var(--off));text-decoration:none;letter-spacing:.1em}}
+.swhy{{font-size:11px;color:rgb(var(--mut));flex:1;min-width:0}}
+/* ——— sélecteur de thème ——— */
+.look{{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font:10px var(--ff);
+letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--off))}}
+.look select{{font:11px var(--ff);letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--fg));
+background:rgba(var(--sf),.06);border:1px solid rgba(var(--a),.4);border-radius:var(--rad);padding:5px 9px}}
+/* ——— constellation ——— */
+.cnv{{width:100%;height:300px;display:block;border:1px solid rgba(var(--a),.24);border-radius:var(--rad);
+background:rgba(var(--sf),.03)}}
+.lgd{{display:flex;gap:12px;flex-wrap:wrap;font:10px var(--ff);letter-spacing:.08em;color:rgb(var(--off));margin-top:6px;text-transform:uppercase}}
+.lgd i{{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}}
+*{{box-sizing:border-box}} body{{margin:0;color:rgb(var(--fg));font:15px/1.4 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 10px) 14px 96px;max-width:760px;margin:auto;
+background:radial-gradient(120% 60% at 50% -10%,rgba(var(--a),.33),transparent 60%),radial-gradient(80% 40% at 100% 30%,rgba(var(--b),.27),transparent 60%),rgb(var(--bg));min-height:100vh}}
+h2{{font-size:12px;margin:22px 0 8px;color:rgb(var(--lbl));text-transform:uppercase;letter-spacing:.14em;display:flex;justify-content:space-between}}
 .hero{{padding:10px 0 2px}} .big{{font-size:46px;font-weight:800;letter-spacing:-1px;line-height:1.05}}
-.neon{{color:#fff;text-shadow:0 0 8px #ff4fd8,0 0 22px #ff4fd899,0 0 40px #22d3ee55}}
+.neon{{color:rgb(var(--hi));text-shadow:0 0 8px rgb(var(--a)),0 0 22px rgba(var(--a),.6),0 0 40px rgba(var(--b),.33)}}
 .pnl{{font-size:22px;font-weight:800;margin:2px 0 4px;text-shadow:0 0 12px currentColor}}
 .row{{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}}
-.badge{{padding:3px 10px;border-radius:99px;font-weight:700;font-size:12px;background:#2a0f45;border:1px solid #ff4fd855}}
-.badge.pos{{background:#052e2b;color:#34d399;border-color:#34d39955}} .badge.neg{{background:#3f0d1d;color:#fb7185;border-color:#fb718555}}
-.livep{{background:#052e2b;color:#34d399;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;border:1px solid #34d39966;box-shadow:0 0 10px #34d39944}}
-.livep.off{{background:#431407;color:#fdba74;border-color:#fdba7466;box-shadow:none}}
+.badge{{padding:3px 10px;border-radius:99px;font-weight:700;font-size:12px;background:rgb(var(--bg3));border:1px solid rgba(var(--a),.33)}}
+.badge.pos{{background:rgb(var(--upbg));color:rgb(var(--up));border-color:rgba(var(--up),.33)}} .badge.neg{{background:rgb(var(--dnbg));color:rgb(var(--dn));border-color:rgba(var(--dn),.33)}}
+.livep{{background:rgb(var(--upbg));color:rgb(var(--up));padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;border:1px solid rgba(var(--up),.4);box-shadow:0 0 10px rgba(var(--up),.27)}}
+.livep.off{{background:rgb(var(--wnbg));color:rgb(var(--wn));border-color:rgba(var(--wn),.4);box-shadow:none}}
 .tiles{{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}}
 .cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
-.card{{background:#ffffff0d;border:1px solid #ff4fd844;border-radius:14px;padding:9px;box-shadow:0 0 14px #ff4fd81f inset}} .k{{font-size:9px;color:#c084fc;letter-spacing:.12em}} .v{{font-size:16px;font-weight:800}}
-.bar{{height:5px;border-radius:9px;background:#3b1456;margin-top:6px;overflow:hidden}} .bar i{{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#34d399)}}
-.pos{{color:#34d399}} .neg{{color:#fb7185}} .muted{{color:#b497d6}} .s2{{font-size:11px;margin:2px 0 6px}}
-.synth{{border:1px solid #ff4fd844;border-radius:18px;padding:6px 6px 2px;background:linear-gradient(180deg,#1b0833cc,#0d0420cc),repeating-linear-gradient(0deg,transparent 0 22px,#ff4fd814 22px 23px),repeating-linear-gradient(90deg,transparent 0 40px,#ff4fd814 40px 41px);box-shadow:0 0 24px #ff4fd822}}
-.rbar{{display:flex;justify-content:space-between;margin-top:4px}} .rb{{background:none;border:0;color:#8b6bb0;font-weight:800;font-size:12px;padding:8px 12px;border-radius:99px}} .rb.on{{background:#ff4fd833;color:#fff;box-shadow:0 0 12px #ff4fd855}}
-table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:left;padding:7px 4px;border-bottom:1px solid #ff4fd822}} th{{color:#c084fc;font-weight:500}}
+.card{{background:rgba(var(--sf),.05);border:1px solid rgba(var(--a),.27);border-radius:14px;padding:9px;box-shadow:0 0 14px rgba(var(--a),.12) inset}} .k{{font-size:9px;color:rgb(var(--lbl));letter-spacing:.12em}} .v{{font-size:16px;font-weight:800}}
+.bar{{height:5px;border-radius:9px;background:rgb(var(--bg3));margin-top:6px;overflow:hidden}} .bar i{{display:block;height:100%;background:linear-gradient(90deg,rgb(var(--b)),rgb(var(--up)))}}
+.pos{{color:rgb(var(--up))}} .neg{{color:rgb(var(--dn))}} .muted{{color:rgb(var(--mut))}} .s2{{font-size:11px;margin:2px 0 6px}}
+.synth{{border:1px solid rgba(var(--a),.27);border-radius:18px;padding:6px 6px 2px;background:linear-gradient(180deg,rgba(var(--bg3),.8),rgba(var(--bg),.8)),repeating-linear-gradient(0deg,transparent 0 22px,rgba(var(--a),.08) 22px 23px),repeating-linear-gradient(90deg,transparent 0 40px,rgba(var(--a),.08) 40px 41px);box-shadow:0 0 24px rgba(var(--a),.13)}}
+.rbar{{display:flex;justify-content:space-between;margin-top:4px}} .rb{{background:none;border:0;color:rgb(var(--off));font-weight:800;font-size:12px;padding:8px 12px;border-radius:99px}} .rb.on{{background:rgba(var(--a),.2);color:rgb(var(--hi));box-shadow:0 0 12px rgba(var(--a),.33)}}
+table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:left;padding:7px 4px;border-bottom:1px solid rgba(var(--a),.13)}} th{{color:rgb(var(--lbl));font-weight:500}}
 .dot{{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}}
-.box{{background:#ffffff0a;border:1px solid #ff4fd833;border-radius:16px;padding:10px 12px}} pre{{white-space:pre-wrap;font-size:11px;color:#b497d6;margin:0}}
-.ag,.act{{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #ff4fd820}} .ag:last-child,.act:last-child{{border:0}}
+.box{{background:rgba(var(--sf),.04);border:1px solid rgba(var(--a),.2);border-radius:16px;padding:10px 12px}} pre{{white-space:pre-wrap;font-size:11px;color:rgb(var(--mut));margin:0}}
+.ag,.act{{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(var(--a),.13)}} .ag:last-child,.act:last-child{{border:0}}
 .gr{{flex:1;min-width:0;font-size:14px}} .gr .muted{{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .r{{text-align:right}}
 .ic{{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px}}
-.av{{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;box-shadow:0 0 10px #ff4fd855}} td .av{{width:26px;height:26px;font-size:9px}}
-.live{{color:#34d399;font-size:9px;animation:b 1.6s infinite}} @keyframes b{{50%{{opacity:.25}}}}
+.av{{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:rgb(var(--hi));box-shadow:0 0 10px rgba(var(--a),.33)}} td .av{{width:26px;height:26px;font-size:9px}}
+.live{{color:rgb(var(--up));font-size:9px;animation:b 1.6s infinite}} @keyframes b{{50%{{opacity:.25}}}}
 .pill{{font-size:11px;padding:4px 9px;border-radius:99px;white-space:nowrap;font-weight:700}}
-.scroll{{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}} .bc{{min-width:150px;background:#ffffff0d;border:1px solid #ff4fd833;border-radius:16px;padding:12px}}
-.fe{{font-size:12px;padding:3px 0}} .fn{{display:flex;gap:6px;margin-bottom:8px}} .fn div{{background:#ff4fd822;border-radius:10px;padding:8px 6px;text-align:center;font-weight:800;font-size:17px;min-width:70px}} .fn span{{display:block;font-size:10px;color:#c084fc;font-weight:500}}
-.ticker{{overflow:hidden;white-space:nowrap;font:11px ui-monospace,monospace;color:#22d3ee;border-bottom:1px solid #ff4fd833;padding-bottom:6px}} .ticker div{{display:inline-block;padding-left:100%;animation:tk 60s linear infinite}} .ticker span{{margin-right:34px}} @keyframes tk{{to{{transform:translateX(-100%)}}}}
-.term{{margin-top:12px;border:1px solid #22d3ee66;border-radius:16px;background:#0a0316d9;box-shadow:0 0 20px #22d3ee22;font-family:ui-monospace,Menlo,monospace;overflow:hidden}}
-.th{{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #22d3ee33;font-size:11px;color:#b497d6}} .th i{{width:9px;height:9px;border-radius:50%}} .th span{{flex:1;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.tb{{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:10px}} .tgt{{border:1px solid #22d3ee33;border-radius:12px;padding:8px;text-align:center}}
-.radar{{margin:8px auto;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:radial-gradient(circle,#22d3ee55 0 28%,transparent 29%),repeating-radial-gradient(circle,transparent 0 16px,#22d3ee33 16px 17px);box-shadow:0 0 24px #22d3ee55;position:relative}}
-.radar:after{{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#22d3ee00 70%,#22d3ee99);animation:sp 2.4s linear infinite}} @keyframes sp{{to{{transform:rotate(360deg)}}}} .radar span{{position:relative;z-index:1;font-size:12px}}
-.intel{{border:1px solid #ff4fd866;border-radius:12px;padding:8px}} .it{{display:flex;align-items:center;gap:8px;margin:6px 0}} .ig{{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-bottom:6px}} .ir{{font-size:11px;display:flex;flex-direction:column}} .ir span{{color:#b497d6;font-size:9px}}
-.ck{{font-size:10.5px;color:#34d399;padding:1px 0}}
-.logs{{padding:6px 10px 10px;border-top:1px solid #22d3ee22;font-size:11px}} .ln{{display:grid;grid-template-columns:38px 62px 1fr;gap:6px;padding:2px 0}} .ln span:last-child{{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-.tg-scout{{color:#22d3ee}} .tg-analyst{{color:#c084fc}} .tg-sniper{{color:#34d399}} .tg-guard{{color:#fb7185}}
-nav{{position:fixed;left:0;right:0;bottom:0;background:#12052bee;backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid #ff4fd844}}
-nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px}} nav button i{{font-style:normal;font-size:21px}} nav button.on{{color:#ff4fd8;text-shadow:0 0 10px #ff4fd8}}
+.scroll{{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}} .bc{{min-width:150px;background:rgba(var(--sf),.05);border:1px solid rgba(var(--a),.2);border-radius:16px;padding:12px}}
+.fe{{font-size:12px;padding:3px 0}} .fn{{display:flex;gap:6px;margin-bottom:8px}} .fn div{{background:rgba(var(--a),.13);border-radius:10px;padding:8px 6px;text-align:center;font-weight:800;font-size:17px;min-width:70px}} .fn span{{display:block;font-size:10px;color:rgb(var(--lbl));font-weight:500}}
+.ticker{{overflow:hidden;white-space:nowrap;font:11px ui-monospace,monospace;color:rgb(var(--b));border-bottom:1px solid rgba(var(--a),.2);padding-bottom:6px}} .ticker div{{display:inline-block;padding-left:100%;animation:tk 60s linear infinite}} .ticker span{{margin-right:34px}} @keyframes tk{{to{{transform:translateX(-100%)}}}}
+.term{{margin-top:12px;border:1px solid rgba(var(--b),.4);border-radius:16px;background:rgba(var(--bg),.85);box-shadow:0 0 20px rgba(var(--b),.13);font-family:ui-monospace,Menlo,monospace;overflow:hidden}}
+.th{{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid rgba(var(--b),.2);font-size:11px;color:rgb(var(--mut))}} .th i{{width:9px;height:9px;border-radius:50%}} .th span{{flex:1;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.tb{{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:10px}} .tgt{{border:1px solid rgba(var(--b),.2);border-radius:12px;padding:8px;text-align:center}}
+.radar{{margin:8px auto;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:rgb(var(--hi));background:radial-gradient(circle,rgba(var(--b),.33) 0 28%,transparent 29%),repeating-radial-gradient(circle,transparent 0 16px,rgba(var(--b),.2) 16px 17px);box-shadow:0 0 24px rgba(var(--b),.33);position:relative}}
+.radar:after{{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(var(--b),.0) 70%,rgba(var(--b),.6));animation:sp 2.4s linear infinite}} @keyframes sp{{to{{transform:rotate(360deg)}}}} .radar span{{position:relative;z-index:1;font-size:12px}}
+.intel{{border:1px solid rgba(var(--a),.4);border-radius:12px;padding:8px}} .it{{display:flex;align-items:center;gap:8px;margin:6px 0}} .ig{{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-bottom:6px}} .ir{{font-size:11px;display:flex;flex-direction:column}} .ir span{{color:rgb(var(--mut));font-size:9px}}
+.ck{{font-size:10.5px;color:rgb(var(--up));padding:1px 0}}
+.logs{{padding:6px 10px 10px;border-top:1px solid rgba(var(--b),.13);font-size:11px}} .ln{{display:grid;grid-template-columns:38px 62px 1fr;gap:6px;padding:2px 0}} .ln span:last-child{{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.tg-scout{{color:rgb(var(--b))}} .tg-analyst{{color:rgb(var(--lbl))}} .tg-sniper{{color:rgb(var(--up))}} .tg-guard{{color:rgb(var(--dn))}}
+nav{{position:fixed;left:0;right:0;bottom:0;background:rgba(var(--bg2),.93);backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid rgba(var(--a),.27)}}
+nav button{{background:none;border:0;color:rgb(var(--off));font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px}} nav button i{{font-style:normal;font-size:21px}} nav button.on{{color:rgb(var(--a));text-shadow:0 0 10px rgb(var(--a))}}
 .tab{{display:none}} .tab.on{{display:block}}
-.fx{{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:radial-gradient(circle,#0000 30%,#0d0420cc);animation:fxbg 2.6s ease forwards}}
-.fxc{{position:relative;text-align:center;padding:22px 28px;border-radius:24px;background:#12052bf2;border:2px solid var(--c);box-shadow:0 0 30px var(--c),0 0 80px var(--c) inset;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}}
+.fx{{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:radial-gradient(circle,#0000 30%,rgba(var(--bg),.8));animation:fxbg 2.6s ease forwards}}
+.fxc{{position:relative;text-align:center;padding:22px 28px;border-radius:24px;background:rgba(var(--bg2),.95);border:2px solid var(--c);box-shadow:0 0 30px var(--c),0 0 80px var(--c) inset;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}}
 .fxc .em{{font-size:54px;animation:bob .8s ease-in-out infinite alternate}} .fxc .t{{font-size:13px;letter-spacing:.2em;color:var(--c);font-weight:800}}
-.fxc .n{{font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 14px var(--c)}} .fxc .v{{font-size:22px;font-weight:800;color:var(--c)}} .fxc .m{{font-size:12px;color:#b497d6}}
+.fxc .n{{font-size:30px;font-weight:900;color:rgb(var(--hi));text-shadow:0 0 14px var(--c)}} .fxc .v{{font-size:22px;font-weight:800;color:var(--c)}} .fxc .m{{font-size:12px;color:rgb(var(--mut))}}
 .fx.loss .fxc{{animation:pop .5s both,shake .45s .5s 2}}
 .pt{{position:fixed;left:50%;top:50%;font-size:22px;pointer-events:none;z-index:51;animation:fly 1.6s ease-out forwards}}
 .fl{{position:fixed;inset:0;z-index:49;pointer-events:none;background:var(--c);animation:flash .5s ease-out forwards}}
@@ -484,15 +670,16 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
 @keyframes shake{{25%{{transform:translateX(-10px)}}75%{{transform:translateX(10px)}}}}
 @keyframes fly{{0%{{transform:translate(-50%,-50%) scale(.4);opacity:1}}100%{{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.1);opacity:0}}}}
 @keyframes flash{{from{{opacity:.35}}to{{opacity:0}}}} @keyframes fxbg{{0%,85%{{opacity:1}}100%{{opacity:0}}}}
-.bh{{display:flex;align-items:center;gap:14px;margin:6px 0 10px}} .bh .em{{font-size:54px;animation:bob 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #ff4fd8)}}
-.lvl{{font-size:12px;color:#c084fc;letter-spacing:.12em}} .bt{{font-size:22px;font-weight:900}}
-.net{{width:100%;height:auto;display:block}} .net .syn{{stroke:#22d3ee44;stroke-width:1}} .net .pulse{{stroke:#ff4fd8;stroke-width:2;stroke-dasharray:6 140;animation:fire 2.2s linear infinite}}
-.net .nd{{fill:#12052b;stroke:#22d3ee;stroke-width:2;animation:glow 2s ease-in-out infinite alternate}} @keyframes fire{{to{{stroke-dashoffset:-146}}}} @keyframes glow{{to{{fill:#22d3ee55}}}}
-.th{{font:13px ui-monospace,Menlo,monospace;color:#e9d5ff;margin:6px 0;min-height:1.4em}} .th.typing:after{{content:"▌";color:#ff4fd8;animation:caret .8s step-end infinite}} @keyframes caret{{50%{{opacity:0}}}}
-.ex{{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #ff4fd822;font-size:13px}} .ex:last-child{{border:0}}
-.chip{{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}} .c-test{{background:#22d3ee22;color:#22d3ee}} .c-ok{{background:#34d39922;color:#34d399}} .c-ko{{background:#fb718522;color:#fb7185}}
-.replay{{background:#ff4fd822;border:1px solid #ff4fd866;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:4px 10px}}
-</style></head><body>
+.bh{{display:flex;align-items:center;gap:14px;margin:6px 0 10px}} .bh .em{{font-size:54px;animation:bob 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px rgb(var(--a)))}}
+.lvl{{font-size:12px;color:rgb(var(--lbl));letter-spacing:.12em}} .bt{{font-size:22px;font-weight:900}}
+.net{{width:100%;height:auto;display:block}} .net .syn{{stroke:rgba(var(--b),.27);stroke-width:1}} .net .pulse{{stroke:rgb(var(--a));stroke-width:2;stroke-dasharray:6 140;animation:fire 2.2s linear infinite}}
+.net .nd{{fill:rgb(var(--bg2));stroke:rgb(var(--b));stroke-width:2;animation:glow 2s ease-in-out infinite alternate}} @keyframes fire{{to{{stroke-dashoffset:-146}}}} @keyframes glow{{to{{fill:rgba(var(--b),.33)}}}}
+.th{{font:13px ui-monospace,Menlo,monospace;color:rgb(var(--fg));margin:6px 0;min-height:1.4em}} .th.typing:after{{content:"▌";color:rgb(var(--a));animation:caret .8s step-end infinite}} @keyframes caret{{50%{{opacity:0}}}}
+.ex{{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(var(--a),.13);font-size:13px}} .ex:last-child{{border:0}}
+.chip{{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}} .c-test{{background:rgba(var(--b),.13);color:rgb(var(--b))}} .c-ok{{background:rgba(var(--up),.13);color:rgb(var(--up))}} .c-ko{{background:rgba(var(--dn),.13);color:rgb(var(--dn))}}
+.replay{{background:rgba(var(--a),.13);border:1px solid rgba(var(--a),.4);color:rgb(var(--hi));border-radius:99px;font-size:11px;font-weight:800;padding:4px 10px}}
+</style></head><body data-look="{deflook}">
+{status_bar()}
 <div class="tab on" id="t0">
  <div class="ticker"><div>{ticker}</div></div>
  <div class="hero"><div class="row" style="justify-content:space-between"><span class="muted" style="letter-spacing:3px;font-size:11px">EQUITY</span><span><button class="replay" onclick="fxReplay()">🎬 Rejouer</button> <span class="livep{" off" if paused else ""}">{status}</span></span></div>
@@ -506,6 +693,8 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
  {term_html}{climate_html}
  <h2>Bots <span class="muted">{len(BOTS)} en marche</span></h2><div class="scroll">{bot_cards}</div>
  <h2>Activité <a href="#" onclick="tab(2);return false" style="color:#22d3ee;text-transform:none">Tout voir</a></h2><div class="box">{act_top}</div>
+ {constellation(st)}
+ {look_picker()}
  <p class="muted" style="font-size:11px;margin-top:14px">Argent fictif · mis à jour {iso()[5:16].replace("T", " ")} UTC</p>
 </div>
 <div class="tab" id="t1">
@@ -515,7 +704,7 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
  <h2>Fil en direct</h2><div class="box">{feed_html}</div>
 </div>
 <div class="tab" id="t4">{brain_tab}</div>
-<div class="tab" id="t2"><h2>Activité</h2><div class="box">{act_html}</div></div>
+<div class="tab" id="t2"><h2>Derniers trades <span class="muted">fiches</span></h2>{specimens(st, cfg)}<h2>Activité</h2><div class="box">{act_html}</div></div>
 <div class="tab" id="t3">
  <h2>Par marché</h2><table><tr><th>Marché</th><th>Capital</th><th>Résultat</th><th>Pos.</th></tr>{mk_rows}</table>
  <h2>Positions ouvertes</h2>{positions}{etf}
@@ -553,11 +742,47 @@ function fxReplay(){{if(FX.length)fxPlay(FX.slice(-3),0)}}
 (function(){{var seen=0;try{{seen=+localStorage.getItem('fxSeen')||0}}catch(e){{}}
 var last=FX.length?FX[FX.length-1].ts:0;try{{localStorage.setItem('fxSeen',Math.max(seen,last))}}catch(e){{}}
 var fresh=seen?FX.filter(function(x){{return x.ts>seen}}).slice(-5):FX.slice(-1);setTimeout(function(){{fxPlay(fresh,0)}},600)}})();
+function two(n){{return (n<10?'0':'')+n}}
+function sess(){{
+var d=new Date(),u=d.getUTCDay(),h=d.getUTCHours()+d.getUTCMinutes()/60;
+var o=!((u==6)||(u==0&&h<22)||(u==5&&h>=21)),s=(u>=1&&u<=5&&h>=14.5&&h<21);
+var k=document.getElementById('clk');if(k)k.textContent=two(d.getUTCHours())+':'+two(d.getUTCMinutes())+':'+two(d.getUTCSeconds());
+var a=document.getElementById('s-or'),b=document.getElementById('s-us');
+if(a){{a.textContent=o?'ouvert':'fermé';a.className=o?'o':'c'}}
+if(b){{b.textContent=s?'ouvert':'fermé';b.className=s?'o':'c'}}}}
+setInterval(sess,1000);sess();
+function setLook(v){{document.body.dataset.look=v;try{{localStorage.setItem('look',v)}}catch(e){{}}
+var s=document.getElementById('look');if(s)s.value=v}}
+(function(){{var v=null;try{{v=localStorage.getItem('look')}}catch(e){{}}setLook(v||'{deflook}')}})();
+(function(){{var c=document.getElementById('cnv');if(!c||!window.PTS||!c.getContext)return;
+var ctx=c.getContext('2d'),ang=0,dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0;
+function cv(n,al){{var v=getComputedStyle(document.body).getPropertyValue(n).trim();return al?'rgba('+v+','+al+')':'rgb('+v+')'}}
+function size(){{W=c.width=c.clientWidth*dpr;H=c.height=c.clientHeight*dpr}}
+window.addEventListener('resize',size);size();
+function draw(){{
+if(document.hidden||!document.getElementById('t0').classList.contains('on')){{return setTimeout(draw,700)}}
+if(!W)size();
+var s=Math.min(W,H)*.95,ca=Math.cos(ang),sa=Math.sin(ang),pr=[],i,j;
+ctx.clearRect(0,0,W,H);
+for(i=0;i<PTS.length;i++){{var p=PTS[i],x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca,d=3.8+z;
+pr.push({{X:W/2+x*s/d,Y:H/2+p.y*s/d,d:d,k:p.k}})}}
+pr.sort(function(a,b){{return b.d-a.d}});
+ctx.lineWidth=Math.max(.5,dpr*.45);ctx.strokeStyle=cv('--a','.16');
+var lim=46*dpr*46*dpr;
+for(i=0;i<pr.length;i+=3){{for(j=i+1;j<Math.min(i+6,pr.length);j++){{
+var dx=pr[i].X-pr[j].X,dy=pr[i].Y-pr[j].Y;
+if(dx*dx+dy*dy<lim){{ctx.beginPath();ctx.moveTo(pr[i].X,pr[i].Y);ctx.lineTo(pr[j].X,pr[j].Y);ctx.stroke()}}}}}}
+for(i=0;i<pr.length;i++){{var r=Math.max(.9,3.2*dpr/pr[i].d*1.6);
+ctx.fillStyle=pr[i].k==2?cv('--b'):pr[i].k==1?cv('--up'):cv('--sf','.5');
+ctx.beginPath();ctx.arc(pr[i].X,pr[i].Y,r,0,6.284);ctx.fill()}}
+ang+=.0032;requestAnimationFrame(draw)}}
+draw()}})();
 </script></body></html>"""
-    if theme.get("accent"):
-        page = page.replace("#ff4fd8", theme["accent"])
-    if theme.get("accent2"):
-        page = page.replace("#22d3ee", theme["accent2"])
+    rgb = {k: _rgb(theme.get(k)) for k in ("accent", "accent2")}
+    if rgb["accent"] or rgb["accent2"]:
+        css = "body[data-look=cerveau]{" + "".join(
+            f"--{v}:{rgb[k]};" for k, v in (("accent", "a"), ("accent2", "b")) if rgb[k]) + "}"
+        page = page.replace("</style>", css + "</style>")
     if theme.get("titre"):
         page = page.replace("<title>MemeBot Pro</title>", f"<title>{e(theme['titre'])}</title>")
     return page

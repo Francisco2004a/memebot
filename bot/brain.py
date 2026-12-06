@@ -157,6 +157,43 @@ def summarize(st, cfg, days=30):
     return out
 
 
+MODELS = [m.strip() for m in os.environ.get(
+    "BRAIN_MODELS",
+    "openai/gpt-4o-mini,openai/gpt-4.1-mini,openai/gpt-4o,mistral-ai/Mistral-Small-2503,"
+    "meta/Llama-3.3-70B-Instruct").split(",") if m.strip()]
+
+
+def _json_from(txt):
+    """Le modèle répond parfois avec des ``` ou du texte autour : on récupère le JSON quand même."""
+    t = (txt or "").strip()
+    if t.startswith("```"):
+        t = t.split("```")[1] if "```" in t[3:] else t[3:]
+        t = t[4:] if t.lower().startswith("json") else t
+    a, b = t.find("{"), t.rfind("}")
+    if a < 0 or b <= a:
+        raise ValueError(f"réponse sans JSON : {t[:120]!r}")
+    return json.loads(t[a:b + 1])
+
+
+def _call(model, system, user, token, json_mode=True):
+    body = {"model": model, "temperature": 0.2,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
+    r = requests.post(API, timeout=120, json=body,
+                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                               "Accept": "application/json", "X-GitHub-Api-Version": "2022-11-28"})
+    if r.status_code >= 300:
+        raise RuntimeError(f"HTTP {r.status_code} · {r.text[:160]}")
+    try:
+        data = r.json()
+    except ValueError:
+        raise RuntimeError(f"réponse non-JSON ({r.headers.get('content-type')}) : {r.text[:160]!r}") from None
+    if "choices" not in data:
+        raise RuntimeError(f"réponse inattendue : {json.dumps(data)[:200]}")
+    return _json_from((data["choices"][0].get("message") or {}).get("content"))
+
+
 def ask_model(summary, journal, token):
     bounds = {f"{s}.{p}": list(b) for (s, p), b in TUNABLE.items()}
     system = (
@@ -182,11 +219,16 @@ def ask_model(summary, journal, token):
         '"changements": [{"section": "...", "parametre": "...", "valeur": nombre, "raison": "courte, en français"}]}'
     )
     user = json.dumps({"resultats": summary, "journal_des_analyses_precedentes": journal[-6:]}, ensure_ascii=False)
-    r = requests.post(API, timeout=120, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-                      json={"model": MODEL, "temperature": 0.2, "response_format": {"type": "json_object"},
-                            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
-    r.raise_for_status()
-    return json.loads(r.json()["choices"][0]["message"]["content"])
+    essais, erreurs = [(m, j) for m in ([MODEL] + [x for x in MODELS if x != MODEL]) for j in (True, False)], []
+    for model, json_mode in essais:
+        try:
+            out = _call(model, system, user, token, json_mode)
+            if model != MODEL or not json_mode:
+                print(f"Cerveau : modèle de secours {model}{'' if json_mode else ' (sans mode JSON)'}")
+            return out
+        except Exception as exc:  # noqa: BLE001
+            erreurs.append(f"{model}{'' if json_mode else ' (sans json)'} : {exc}")
+    raise RuntimeError("aucun modèle n'a répondu — " + " | ".join(erreurs[:4]))
 
 
 def validate(changes, cfg, busy=()):
@@ -288,8 +330,12 @@ def main():
         # l'évolution complète : même sans l'IA, le bot continue d'apprendre tout seul
         extra = evolution.proposals(evo, cfg, busy, maxi=1)
         changes += validate(extra, cfg, busy | {(c["section"], c["parametre"]) for c in changes})
-    if model_ko and not verdicts and not changes and not evolved:
-        return 0
+    if model_ko:
+        answer["analyse"] = ("Je n'ai pas pu joindre l'IA cette fois, alors j'ai travaillé seul : "
+                             "mes expériences sont jugées et l'évolution continue de chercher.")
+        answer["pensees"] = ["L'IA ne répond pas, mais j'apprends quand même.",
+                             f"Génération {evo.get('generation', 0)} de mes réglages.",
+                             "Je note tout, je comparerai plus tard."]
     if auto:
         # une seule expérience à la fois par marché (sinon impossible de savoir laquelle a joué)
         # et au plus 3 en test en même temps, même s'il réfléchit toutes les 30 min
