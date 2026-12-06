@@ -1,6 +1,6 @@
 # 🧪 Backtest — les règles du bot rejouées sur l'historique
 
-_Généré le 2026-12-06T17:29:32Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
+_Généré le 2026-12-06T17:35:19Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
 
 ![actions.png](actions.png)
 
