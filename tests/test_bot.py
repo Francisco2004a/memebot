@@ -436,6 +436,53 @@ class TestCerveauSansIA(unittest.TestCase):
                             a["theme"]["humeur"])
 
 
+class TestSommeilEtReveil(unittest.TestCase):
+    """Une stratégie perdante dort, puis réessaie toute seule à taille réduite."""
+
+    def st_with(self, pnl, n=30):
+        st = fresh()
+        st["closed_trades"] = [{"market": "memecoins", "pnl": pnl, "cost": 10, "pnl_pct": pnl * 10,
+                                "symbol": "X", "closed": "2026-12-01T10:00:00Z",
+                                "opened": "2026-12-01T09:00:00Z", "reason_out": "stop"} for _ in range(n)]
+        return st
+
+    def test_mise_en_sommeil_pas_arret_definitif(self):
+        st = self.st_with(-0.5)
+        risk.judge_strategies(st, CFG)
+        mk = st["markets"]["memecoins"]
+        self.assertFalse(mk["enabled"])
+        self.assertTrue(mk["sleep_until"])          # une date de réveil, pas un arrêt sec
+        self.assertEqual(mk["sommeils"], 1)
+        self.assertEqual(risk.wake_strategies(st, CFG), [])   # trop tôt
+
+    def test_reveil_a_taille_reduite(self):
+        st = self.st_with(-0.5)
+        risk.judge_strategies(st, CFG)
+        st["markets"]["memecoins"]["sleep_until"] = "2020-01-01T00:00:00Z"
+        self.assertEqual(risk.wake_strategies(st, CFG), ["memecoins"])
+        mk = st["markets"]["memecoins"]
+        self.assertTrue(mk["enabled"])
+        self.assertEqual(mk["prudence"], CFG["risque"]["reprise_taille"])
+        self.assertIsNone(mk["disabled_reason"])
+        # la taille de position est bien divisée
+        st2 = self.st_with(-0.5)
+        plein = risk.position_size(st2, CFG, "memecoins", 1.0, 0.8, {}, 0.9, 0.3)
+        reduit = risk.position_size(st, CFG, "memecoins", 1.0, 0.8, {}, 0.9, 0.3)
+        self.assertAlmostEqual(reduit, plein * CFG["risque"]["reprise_taille"], places=4)
+
+    def test_ancienne_coupure_est_reveillee(self):
+        """Les stratégies coupées par l'ancienne règle (sans date) repartent au prochain passage."""
+        st = fresh()
+        st["markets"]["memecoins"].update({"enabled": False, "disabled_reason": "espérance négative"})
+        self.assertEqual(risk.wake_strategies(st, CFG), ["memecoins"])
+
+    def test_prudence_levee_quand_ca_remarche(self):
+        st = self.st_with(0.5)
+        st["markets"]["memecoins"].update({"enabled": False, "prudence": 0.5})
+        risk.judge_strategies(st, CFG)
+        self.assertEqual(st["markets"]["memecoins"]["prudence"], 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
 

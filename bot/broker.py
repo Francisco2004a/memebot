@@ -61,6 +61,10 @@ class PaperBroker:
             "reason_in": pos["reason"], "reason_out": reason,
             "partial": fraction < 0.999,
         }
+        from .pricelog import thin
+        courbe = thin(pos.get("hist"))
+        if len(courbe) >= 3:
+            trade["hist"] = courbe   # la forme du trade, relisible après coup
         self.st["closed_trades"].append(trade)
         if fraction >= 0.999:
             del mk["positions"][symbol]

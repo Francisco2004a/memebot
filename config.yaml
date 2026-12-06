@@ -21,7 +21,9 @@ risque:
   drawdown_mois_max_pct: 10    # perte du mois > 10 % -> pause totale, relance manuelle
   ordre_min_usd: 2             # en dessous, on n'ouvre pas la position
   trades_min_avant_jugement: 30  # nb de trades avant de juger une stratégie
-  # Si l'espérance par trade (après frais) est négative après ce nombre de trades -> stratégie coupée
+  # Si l'espérance par trade (après frais) est négative après ce nombre de trades -> mise en sommeil
+  sommeil_heures: 12           # durée du sommeil avant que la stratégie réessaie toute seule
+  reprise_taille: 0.5          # au réveil, elle reprend à 50 % de la taille normale
 
 # ---------------- CERVEAU (IA, toutes les 30 min) ----------------
 cerveau:

@@ -6,12 +6,13 @@ affichées viennent de l'état réel du bot (portefeuille fictif) : rien n'est i
 import json
 import math
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import escape as e
+from urllib.parse import quote
 
 from . import funnel, risk
 from .report import LABELS, readiness, stats
-from .state import MARKETS, iso
+from .state import MARKETS, iso, now_utc
 
 COLORS = {"crypto": "#f59e0b", "actions": "#38bdf8", "memecoins": "#a78bfa", "or": "#facc15", "lancements": "#fb7185"}
 RANGES = [("1H", 3600), ("4H", 4 * 3600), ("1J", 86400), ("1S", 7 * 86400), ("TOUT", None)]
@@ -162,6 +163,243 @@ def fx_events(st):
     return json.dumps(evs[-20:], ensure_ascii=False).replace("</", "<\\/")
 
 
+def repartition_r(trades, cfg):
+    """Histogramme des résultats en R (le gain rapporté au risque pris)."""
+    seaux = [("≤ −2 R", -99, -2), ("−2 à −1", -2, -1), ("−1 à 0", -1, 0),
+             ("0 à +1", 0, 1), ("+1 à +2", 1, 2), ("+2 à +3", 2, 3), ("> +3 R", 3, 99)]
+    vals = []
+    for t in trades:
+        sp = (cfg.get(t.get("market")) or {}).get("stop_pct")
+        if sp:
+            vals.append((t.get("pnl_pct") or 0) / sp)
+    if len(vals) < 5:
+        return ""
+    cnt = [sum(1 for v in vals if lo <= v < hi) for _, lo, hi in seaux]
+    mx = max(cnt) or 1
+    moy = sum(vals) / len(vals)
+    barres = "".join(
+        f'<div class="hb"><u>{lab}</u><div class="hbar"><i style="width:{n / mx * 100:.0f}%;'
+        f'background:rgb(var({"--up" if lo >= 0 else "--dn"}))"></i></div><b>{n}</b></div>'
+        for (lab, lo, _), n in zip(seaux, cnt))
+    return (f'<h2>Gains et pertes en R <span class="muted">{len(vals)} trades</span></h2><div class="box">{barres}'
+            f'<p class="muted" style="font-size:11px;margin:8px 0 0">1 R = ce que le bot risquait sur le trade. '
+            f'Moyenne : <b class="{cls(moy)}">{moy:+.2f} R</b> par trade.</p></div>')
+
+
+def par_raison(trades, n=8):
+    """Ce qui rapporte et ce qui coûte, par raison de sortie."""
+    g = {}
+    for t in trades:
+        k = re.sub(r"\s*[:(].*", "", str(t.get("reason_out") or "?"))
+        k = re.sub(r"\s*(à|de)?\s*[+-]?[\d.,]+\s*%.*$", "", k).strip()[:28] or "?"
+        d = g.setdefault(k, {"n": 0, "pnl": 0.0, "win": 0})
+        d["n"] += 1
+        d["pnl"] += t.get("pnl") or 0
+        d["win"] += 1 if (t.get("pnl") or 0) > 0 else 0
+    rows = sorted(g.items(), key=lambda kv: -abs(kv[1]["pnl"]))[:n]
+    if not rows:
+        return ""
+    mx = max(abs(d["pnl"]) for _, d in rows) or 1
+    out = "".join(
+        f'<div class="hb"><u>{e(k)}</u><div class="hbar"><i style="width:{abs(d["pnl"]) / mx * 100:.0f}%;'
+        f'background:rgb(var({"--up" if d["pnl"] >= 0 else "--dn"}))"></i></div>'
+        f'<b class="{cls(d["pnl"])}">{d["pnl"]:+.1f} $</b></div>'
+        f'<div class="muted" style="font-size:10.5px;margin:-4px 0 6px">{d["n"]} trades · '
+        f'{d["win"] / d["n"] * 100:.0f} % gagnants</div>' for k, d in rows)
+    return f'<h2>Pourquoi il sort</h2><div class="box">{out}</div>'
+
+
+def par_heure(trades):
+    """À quelles heures le bot gagne — et à quelles heures il ferait mieux de dormir."""
+    h = [[0, 0.0] for _ in range(24)]
+    for t in trades:
+        try:
+            k = int(str(t.get("opened"))[11:13])
+        except (ValueError, TypeError):
+            continue
+        h[k][0] += 1
+        h[k][1] += t.get("pnl") or 0
+    if sum(x[0] for x in h) < 10:
+        return ""
+    mx = max(abs(x[1]) for x in h) or 1
+    cols = "".join(
+        f'<div class="hcol" title="{k}h : {x[0]} trades, {x[1]:+.2f} $">'
+        f'<i style="height:{abs(x[1]) / mx * 46 + 2:.0f}px;background:rgb(var({"--up" if x[1] >= 0 else "--dn"}));'
+        f'align-self:{"flex-end" if x[1] >= 0 else "flex-start"}"></i></div>' for k, x in enumerate(h))
+    return (f'<h2>Par heure d\'entrée <span class="muted">utc</span></h2><div class="box">'
+            f'<div class="hours">{cols}</div><div class="hax"><span>0 h</span><span>6 h</span>'
+            f'<span>12 h</span><span>18 h</span><span>23 h</span></div></div>')
+
+
+def calendrier(trades, jours=35):
+    """Un carré par jour, vert s'il a gagné, rouge s'il a perdu."""
+    par_jour = {}
+    for t in trades:
+        d = str(t.get("closed") or "")[:10]
+        if d:
+            par_jour[d] = par_jour.get(d, 0.0) + (t.get("pnl") or 0)
+    if len(par_jour) < 2:
+        return ""
+    fin = now_utc().date()
+    suite = [(fin - timedelta(days=i)) for i in range(jours - 1, -1, -1)]
+    mx = max(abs(v) for v in par_jour.values()) or 1
+    cases = ""
+    for d in suite:
+        k = d.strftime("%Y-%m-%d")
+        v = par_jour.get(k)
+        if v is None:
+            st_ = "background:rgba(var(--sf),.07)"
+        else:
+            op = 0.18 + min(1.0, abs(v) / mx) * 0.8
+            st_ = f"background:rgba(var({'--up' if v >= 0 else '--dn'}),{op:.2f})"
+        cases += f'<i style="{st_}" title="{k} : {("%+.2f $" % v) if v is not None else "aucun trade"}"></i>'
+    tot = sum(par_jour.values())
+    verts = sum(1 for v in par_jour.values() if v > 0)
+    return (f'<h2>Jour par jour <span class="muted">{jours} derniers jours</span></h2><div class="box">'
+            f'<div class="cal">{cases}</div><p class="muted" style="font-size:11px;margin:8px 0 0">'
+            f'{verts} journées positives sur {len(par_jour)} · total <b class="{cls(tot)}">{tot:+.2f} $</b></p></div>')
+
+
+def export_csv(trades):
+    """Un lien qui télécharge tous les trades, sans serveur."""
+    cols = ["closed", "market", "symbol", "entry", "exit", "qty", "cost", "pnl", "pnl_pct",
+            "fees", "opened", "reason_in", "reason_out"]
+    lignes = [";".join(cols)]
+    for t in trades:
+        lignes.append(";".join('"' + str(t.get(c, "")).replace('"', "'")[:120] + '"' for c in cols))
+    data = quote("\n".join(lignes))
+    return (f'<a class="ext" download="memebot-trades.csv" href="data:text/csv;charset=utf-8,{data}">'
+            f'télécharger les {len(trades)} trades (CSV) ↓</a>')
+
+
+def px(v):
+    """Prix lisible, jamais en notation scientifique (les memecoins ont beaucoup de zéros)."""
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return "—"
+    if v == 0:
+        return "0"
+    if abs(v) >= 1000:
+        return f"{v:,.2f}".replace(",", " ")
+    if abs(v) >= 1:
+        return f"{v:.4g}"
+    d = min(12, max(2, 4 - int(math.floor(math.log10(abs(v))))))
+    return f"{v:.{d}f}".rstrip("0").rstrip(".")
+
+
+def price_chart(hist, entry, stop=None, tp=None, h=78, idp=""):
+    """Courbe d'une position : le prix, l'entrée en pointillés, le stop en rouge, l'objectif en vert."""
+    pts = [(int(a), float(b)) for a, b in (hist or []) if b]
+    if len(pts) < 2:
+        return '<div class="muted" style="font-size:11px;padding:6px 0">Courbe en cours de constitution…</div>'
+    W, H, PAD = 300.0, float(h), 6.0
+    vals = [p[1] for p in pts] + [v for v in (entry, stop, tp) if v]
+    lo, hi = min(vals), max(vals)
+    span = (hi - lo) or (hi or 1) * 0.02
+    lo, hi = lo - span * 0.08, hi + span * 0.08
+    t0, t1 = pts[0][0], pts[-1][0]
+    dt = (t1 - t0) or 1
+
+    def X(t):
+        return PAD + (t - t0) / dt * (W - 2 * PAD)
+
+    def Y(v):
+        return PAD + (hi - v) / (hi - lo) * (H - 2 * PAD)
+
+    line = " ".join(f"{X(t):.1f},{Y(v):.1f}" for t, v in pts)
+    up = pts[-1][1] >= (entry or pts[0][1])
+    col = "--up" if up else "--dn"
+    area = f"{PAD:.1f},{Y(entry or pts[0][1]):.1f} {line} {X(t1):.1f},{Y(entry or pts[0][1]):.1f}"
+    rules, placed = "", []
+    for v, c, dash, lab in ((entry, "--lbl", "3 3", "entrée"), (stop, "--dn", "2 4", "stop"),
+                            (tp, "--up", "2 4", "objectif")):
+        if v and lo < v < hi:
+            y = Y(v)
+            if any(abs(y - o) < 8 for o in placed):      # trop près d'une autre étiquette
+                rules += (f'<line x1="{PAD}" x2="{W - PAD}" y1="{y:.1f}" y2="{y:.1f}" '
+                          f'stroke="rgb(var({c}))" stroke-width="1" stroke-dasharray="{dash}" opacity=".7"/>')
+                continue
+            placed.append(y)
+            rules += (f'<line x1="{PAD}" x2="{W - PAD}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" '
+                      f'stroke="rgb(var({c}))" stroke-width="1" stroke-dasharray="{dash}" opacity=".75"/>'
+                      f'<text x="{W - PAD - 1}" y="{Y(v) - 2.5:.1f}" text-anchor="end" font-size="7.5" '
+                      f'fill="rgb(var({c}))" opacity=".9">{lab}</text>')
+    gid = f"g{idp}"
+    return (f'<svg viewBox="0 0 {W:.0f} {H:.0f}" class="pchart" preserveAspectRatio="none">'
+            f'<defs><linearGradient id="{gid}" x1="0" x2="0" y1="0" y2="1">'
+            f'<stop offset="0" stop-color="rgb(var({col}))" stop-opacity=".30"/>'
+            f'<stop offset="1" stop-color="rgb(var({col}))" stop-opacity="0"/></linearGradient></defs>'
+            f'<polygon points="{area}" fill="url(#{gid})"/>{rules}'
+            f'<polyline points="{line}" fill="none" stroke="rgb(var({col}))" stroke-width="1.6" '
+            f'stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<circle cx="{X(t1):.1f}" cy="{Y(pts[-1][1]):.1f}" r="2.6" fill="rgb(var({col}))"/></svg>')
+
+
+def reveil_dans(quand):
+    """« réveil dans 3 h 20 » à partir d'une date ISO future."""
+    try:
+        s = (datetime.strptime(str(quand)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc) - now_utc()).total_seconds()
+    except (ValueError, TypeError):
+        return "en sommeil"
+    if s <= 0:
+        return "réveil imminent"
+    return f"réveil dans {s / 3600:.0f} h" if s >= 3600 else f"réveil dans {s / 60:.0f} min"
+
+
+def duree(depuis):
+    """« il y a 2 h 13 » à partir d'une date ISO."""
+    try:
+        s = (now_utc() - datetime.strptime(str(depuis)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)).total_seconds()
+    except (ValueError, TypeError):
+        return ""
+    if s < 3600:
+        return f"{s / 60:.0f} min"
+    if s < 86400:
+        return f"{s // 3600:.0f} h {(s % 3600) // 60:02.0f}"
+    return f"{s // 86400:.0f} j"
+
+
+def lien_token(market, sym):
+    if market in ("memecoins", "lancements") and len(str(sym)) > 20:
+        return f'<a class="ext" href="https://dexscreener.com/solana/{e(str(sym))}" target="_blank" rel="noopener">graphique complet ↗</a>'
+    if market == "actions":
+        return f'<a class="ext" href="https://finance.yahoo.com/quote/{e(str(sym))}" target="_blank" rel="noopener">cours ↗</a>'
+    return ""
+
+
+def positions_cards(st, cfg, prices):
+    """Chaque position ouverte avec sa courbe en direct."""
+    out, n = "", 0
+    for m in MARKETS:
+        c = cfg.get(m) or {}
+        for sym, p in st["markets"][m]["positions"].items():
+            n += 1
+            last_p = prices.get(f"{m}:{sym}", p.get("last_price", p["entry_price"]))
+            entry = p["entry_price"]
+            pnl = last_p * p["qty"] - p["cost"]
+            pc = (last_p / entry - 1) * 100 if entry else 0
+            tp = entry * (1 + c["tp_partiel_pct"] / 100) if c.get("tp_partiel_pct") and not p.get("tp_done") else None
+            stop = p.get("stop")
+            vers_stop = (last_p / stop - 1) * 100 if stop else None
+            out += (f'<div class="pcard"><div class="ph">{avatar(p.get("name", sym))}'
+                    f'<div style="flex:1;min-width:0"><b>{e(str(p.get("name", sym)))}</b>'
+                    f'<div class="muted" style="font-size:11px">{LABELS[m]} · depuis {duree(p.get("opened"))}'
+                    f'{" · moitié vendue" if p.get("tp_done") else ""}</div></div>'
+                    f'<div style="text-align:right"><b class="{cls(pnl)}">{pnl:+.2f} $</b>'
+                    f'<div class="{cls(pc)}" style="font-size:11px">{pc:+.1f} %</div></div></div>'
+                    f'{price_chart(p.get("hist"), entry, stop, tp, idp=f"{m}{n}")}'
+                    f'<div class="pf"><span><u>entrée</u>{px(entry)}</span>'
+                    f'<span><u>actuel</u>{px(last_p)}</span>'
+                    + (f'<span><u>stop</u>{px(stop)} <i class="muted">({vers_stop:+.0f} %)</i></span>' if stop else "")
+                    + (f'<span><u>plus haut</u>{px(p["highest"])}</span>' if p.get("highest") else "")
+                    + f'{lien_token(m, sym)}</div></div>')
+    if not out:
+        return ('<p class="muted">Aucune position ouverte. Dès que le bot achète, sa courbe apparaît ici, '
+                'avec le prix d\'entrée, le stop et l\'objectif.</p>')
+    return out
+
+
 def _rgb(h):
     """#rrggbb -> « r,g,b » pour les variables CSS."""
     h = str(h or "").strip().lstrip("#")
@@ -185,7 +423,8 @@ def status_bar():
     return ('<div class="sb"><u>horloge</u><b id="clk">--:--:--</b> <u>utc</u>'
             '<u>or</u><b id="s-or">…</b><u>actions us</u><b id="s-us">…</b>'
             '<u>crypto</u><b class="o">24/7</b><u>memecoins</u><b class="o">24/7</b>'
-            f'<u>passage</u><b>{iso()[11:16]}Z</b></div><div class="ruler"></div>')
+            f'<u>passage</u><b id="maj">{iso()[11:16]}Z</b>'
+            f'<b class="rfr" onclick="recharger()">↻ actualiser</b></div><div class="ruler"></div>')
 
 
 def look_picker():
@@ -235,7 +474,9 @@ def specimens(st, cfg, n=6):
         out.append(f'<div class="spec"><div class="sh"><i>fiche {num:03d}</i>'
                    f'<b>{e(titre)}</b>'
                    f'<span style="color:rgb(var({col}))">{net:+.2f} $</span></div>'
-                   f'<div class="sgrid">{grid}</div>'
+                   + (price_chart(t.get("hist"), t.get("entry"), None, None, h=52, idp=f"s{num}")
+                      if t.get("hist") else "")
+                   + f'<div class="sgrid">{grid}</div>'
                    f'<div class="sfoot">{r_gauge(r, net)}'
                    f'<div class="swhy">{e(t.get("reason_out", ""))}'
                    f'<div style="color:rgb(var(--off));font-size:10px;margin-top:3px">'
@@ -518,17 +759,13 @@ def build(st, cfg, prices, buys_allowed, block_reason):
         eq = risk.market_equity(st, m, prices)
         r = (eq / mk["start_capital"] - 1) * 100
         on = "✅" if mk["enabled"] and cfg[m].get("actif", True) else "🚫"
+        if not mk["enabled"] and mk.get("sleep_until"):
+            on = f'<span title="{e(str(mk.get("disabled_reason") or ""))}">😴 {e(reveil_dans(mk["sleep_until"]))}</span>'
+        elif mk.get("prudence", 1) < 1:
+            on = f'✅ <span class="muted" style="font-size:10px">½ taille</span>' 
         mk_rows += (f'<tr><td><span class="dot" style="background:{COLORS[m]}"></span>{LABELS[m]} {on}</td>'
                     f'<td>{eq:.2f} $</td><td class="{cls(r)}">{pct(r)}</td><td>{len(mk["positions"])}/{cfg[m]["positions_max"]}</td></tr>')
-    pos_rows = ""
-    for m in MARKETS:
-        for sym, p in st["markets"][m]["positions"].items():
-            last_p = prices.get(f"{m}:{sym}", p.get("last_price", p["entry_price"]))
-            pnl = last_p * p["qty"] - p["cost"]
-            pos_rows += (f'<tr><td>{avatar(p.get("name", sym))}</td><td>{e(str(p.get("name", sym)))}<div class="muted">{LABELS[m]}</div></td>'
-                         f'<td>{p["entry_price"]:.5g}</td><td>{last_p:.5g}</td><td class="{cls(pnl)}">{pnl:+.2f} $</td></tr>')
-    positions = (f'<table><tr><th></th><th>Actif</th><th>Entrée</th><th>Actuel</th><th>P&amp;L</th></tr>{pos_rows}</table>'
-                 if pos_rows else '<p class="muted">Aucune position. Le bot attend que tous les critères soient réunis.</p>')
+    positions = positions_cards(st, cfg, prices)
     st_rows = ""
     for m in list(MARKETS) + ["total"]:
         trades = allt if m == "total" else [t for t in allt if t["market"] == m]
@@ -582,12 +819,31 @@ body[data-look=obsidian] h2,body[data-look=paper] h2{{font-weight:400}}
 body[data-look=obsidian] .big,body[data-look=paper] .big{{letter-spacing:-2px}}
 body[data-look=paper] nav{{background:rgba(255,255,255,.93)}}
 body[data-look=paper] .term,body[data-look=paper] .box,body[data-look=paper] .card,body[data-look=paper] .bc,body[data-look=paper] .synth{{background:rgb(var(--bg2))}}
+.hb{{display:flex;align-items:center;gap:8px;font-size:11.5px;margin:5px 0}}
+.hb u{{text-decoration:none;color:rgb(var(--mut));min-width:74px;flex:none}}
+.hb b{{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}}
+.hbar{{flex:1;height:9px;border-radius:5px;background:rgba(var(--sf),.08);overflow:hidden}}
+.hbar i{{display:block;height:100%;border-radius:5px}}
+.hours{{display:flex;align-items:center;gap:1.5px;height:104px}}
+.hcol{{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center}}
+.hcol i{{display:block;width:100%;border-radius:2px;min-height:2px}}
+.hax{{display:flex;justify-content:space-between;font-size:9.5px;color:rgb(var(--off));margin-top:4px;letter-spacing:.06em}}
+.cal{{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}}
+.cal i{{display:block;aspect-ratio:1;border-radius:3px}}
+.pcard{{border:1px solid rgba(var(--a),.26);border-radius:var(--rad);background:rgba(var(--sf),.04);
+padding:10px;margin-bottom:10px}}
+.ph{{display:flex;align-items:center;gap:9px;margin-bottom:6px}}
+.pchart{{width:100%;height:78px;display:block;margin:2px 0 4px;overflow:visible}}
+.pf{{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:rgb(var(--fg));font-variant-numeric:tabular-nums}}
+.pf u{{color:rgb(var(--off));text-decoration:none;text-transform:uppercase;font-size:9.5px;letter-spacing:.08em;margin-right:4px}}
+.pf i{{font-style:normal}}
+a.ext{{color:rgb(var(--b));text-decoration:none;font-size:11px;border-bottom:1px dotted rgba(var(--b),.6)}}
 /* ——— barre d'état façon terminal ——— */
 .sb{{font:10px/1.5 var(--ff);letter-spacing:.1em;color:rgb(var(--mut));text-transform:uppercase;
 display:flex;flex-wrap:nowrap;gap:4px 11px;align-items:baseline;padding-bottom:5px;
 overflow-x:auto;white-space:nowrap;scrollbar-width:none}} .sb::-webkit-scrollbar{{display:none}}
 .sb b{{color:rgb(var(--fg));font-weight:600}} .sb u{{color:rgb(var(--off));text-decoration:none}}
-.sb .o{{color:rgb(var(--up))}} .sb .c{{color:rgb(var(--off))}}
+.sb .o{{color:rgb(var(--up))}} .sb .rfr{{cursor:pointer;color:rgb(var(--b));border-bottom:1px dotted}} .sb .c{{color:rgb(var(--off))}}
 .ruler{{height:11px;margin-bottom:10px;border-bottom:1px solid rgba(var(--a),.28);
 background:repeating-linear-gradient(90deg,rgba(var(--a),.42) 0 1px,transparent 1px 100%) bottom/22px 5px no-repeat;
 background-size:22px 5px}}
@@ -678,7 +934,7 @@ nav button{{background:none;border:0;color:rgb(var(--off));font-size:11px;displa
 .ex{{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(var(--a),.13);font-size:13px}} .ex:last-child{{border:0}}
 .chip{{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}} .c-test{{background:rgba(var(--b),.13);color:rgb(var(--b))}} .c-ok{{background:rgba(var(--up),.13);color:rgb(var(--up))}} .c-ko{{background:rgba(var(--dn),.13);color:rgb(var(--dn))}}
 .replay{{background:rgba(var(--a),.13);border:1px solid rgba(var(--a),.4);color:rgb(var(--hi));border-radius:99px;font-size:11px;font-weight:800;padding:4px 10px}}
-</style></head><body data-look="{deflook}">
+</style></head><body data-look="{deflook}" data-maj="{iso()}">
 {status_bar()}
 <div class="tab on" id="t0">
  <div class="ticker"><div>{ticker}</div></div>
@@ -709,6 +965,11 @@ nav button{{background:none;border:0;color:rgb(var(--off));font-size:11px;displa
  <h2>Par marché</h2><table><tr><th>Marché</th><th>Capital</th><th>Résultat</th><th>Pos.</th></tr>{mk_rows}</table>
  <h2>Positions ouvertes</h2>{positions}{etf}
  <h2>Statistiques</h2><table><tr><th>Marché</th><th>Trades</th><th>Réussite</th><th>P&amp;L</th></tr>{st_rows}</table>
+ <p style="margin:8px 0 0">{export_csv(allt)}</p>
+ {repartition_r(allt, cfg)}
+ {par_raison(allt)}
+ {par_heure(allt)}
+ {calendrier(allt)}
  <h2>Les filtres marchent-ils ? (suivi 24 h)</h2><div class="box">{shadow}</div>
  <h2>Prêt pour le réel ?</h2><div class="box">{ready_html}</div>
  <h2>Journal</h2><div class="box"><pre>{log}</pre></div>
@@ -777,6 +1038,18 @@ ctx.fillStyle=pr[i].k==2?cv('--b'):pr[i].k==1?cv('--up'):cv('--sf','.5');
 ctx.beginPath();ctx.arc(pr[i].X,pr[i].Y,r,0,6.284);ctx.fill()}}
 ang+=.0032;requestAnimationFrame(draw)}}
 draw()}})();
+var LASTMAJ='{iso()}',IDLE=0;
+['scroll','touchstart','click','keydown'].forEach(function(ev){{document.addEventListener(ev,function(){{IDLE=0}},{{passive:true}})}});
+function majAuto(){{
+IDLE++;
+if(document.hidden||IDLE<7)return;
+fetch(location.pathname+'?v='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.text()}}).then(function(t){{
+var m=t.match(/data-maj="([^"]+)"/);
+if(m&&m[1]!==LASTMAJ&&window.scrollY<40){{location.reload()}}
+else if(m&&m[1]!==LASTMAJ){{var d=document.getElementById('maj');if(d){{d.textContent='nouveau';d.className='o'}}}}
+}}).catch(function(){{}})}}
+setInterval(majAuto,10000);
+function recharger(){{location.reload()}}
 </script></body></html>"""
     rgb = {k: _rgb(theme.get(k)) for k in ("accent", "accent2")}
     if rgb["accent"] or rgb["accent2"]:

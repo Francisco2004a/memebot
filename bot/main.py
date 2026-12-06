@@ -7,12 +7,13 @@ Usage :
 """
 import argparse
 import os
-from datetime import datetime, timezone
+import time
 import traceback
+from datetime import datetime, timezone
 
 import yaml
 
-from . import regrets, report, risk, sources, state, tgbot
+from . import pricelog, regrets, report, risk, sources, state, tgbot
 from .broker import PaperBroker
 from .state import iso, log, now_utc
 from .telegram import Telegram, esc
@@ -90,7 +91,11 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
     was_paused = st["paused"]
     enabled_before = {m: st["markets"][m]["enabled"] for m in state.MARKETS}
     buys_allowed, block_reason = risk.update_periods(st, cfg, prices)
+    reveils = risk.wake_strategies(st, cfg)   # une stratégie endormie se relance toute seule
     risk.judge_strategies(st, cfg)
+    if reveils:
+        tg.send("⏰ <b>Réveil</b>\n" + "\n".join(
+            f"• {esc(report.LABELS.get(m, m))} reprend ses achats, à taille réduite" for m in reveils))
     moves = risk.rebalance(st, cfg)
     if moves:
         tg.send("⚖️ <b>Réallocation de la semaine</b>\n" + "\n".join(
@@ -105,6 +110,7 @@ def run_once(cfg, st, src=sources, action="run", ctx_extra=None, tg=None):
         hist[-1].update({k: v for k, v in point.items() if k != "t"})  # un point toutes les ~15 min (le bot passe toutes les 3 min)
     else:
         hist.append(point)
+    pricelog.record(st, prices, time.time() * 1000)   # la courbe de chaque position ouverte
     st["last_prices"] = prices
     regrets.save(reg)   # mémoire des regrets : tokens refusés et ce qu'ils sont devenus
 

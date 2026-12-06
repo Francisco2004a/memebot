@@ -1,4 +1,6 @@
 """Gestionnaire de risque : il a le dernier mot sur tout achat."""
+from datetime import datetime, timedelta, timezone
+
 from .state import MARKETS, log, now_utc
 
 
@@ -55,10 +57,49 @@ def judge_strategies(st, cfg):
             recent = trades[-n_min:]
             expectancy = sum(t["pnl"] for t in recent) / len(recent)
             if expectancy < 0:
+                # mise en sommeil, PAS un arrêt définitif : elle se réveillera toute seule, à
+                # taille réduite, et entre-temps le cerveau et l'évolution changent ses réglages.
+                heures = float(cfg["risque"].get("sommeil_heures", 12))
                 mk["enabled"] = False
-                mk["disabled_reason"] = (f"espérance négative ({expectancy:+.2f}$/trade "
-                                         f"sur les {n_min} derniers trades)")
-                log(st, f"🚫 Stratégie {m} coupée : {mk['disabled_reason']}")
+                mk["sommeils"] = int(mk.get("sommeils", 0)) + 1
+                mk["sleep_until"] = (now_utc() + timedelta(hours=heures)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                mk["disabled_reason"] = (f"espérance négative ({expectancy:+.2f} $/trade sur les "
+                                         f"{n_min} derniers trades) — en sommeil {heures:.0f} h")
+                log(st, f"😴 Stratégie {m} en sommeil : {mk['disabled_reason']}")
+        elif not mk["enabled"] and len(trades) >= n_min:
+            # elle dort : si elle a de nouveau une espérance positive, la prudence se lève
+            recent = trades[-n_min:]
+            if sum(t["pnl"] for t in recent) / len(recent) > 0 and mk.get("prudence", 1.0) < 1.0:
+                mk["prudence"] = 1.0
+                log(st, f"✅ {m} a retrouvé une espérance positive : taille normale.")
+
+
+def wake_strategies(st, cfg):
+    """Réveille les stratégies endormies dont l'heure est venue, à taille réduite.
+    Une stratégie n'est jamais coupée pour de bon : elle réessaie, prudemment."""
+    reveils = []
+    for m in MARKETS:
+        mk = st["markets"][m]
+        if mk["enabled"]:
+            continue
+        if not mk.get("sleep_until"):
+            if not mk.get("disabled_reason"):
+                continue
+            mk["sleep_until"] = "1970-01-01T00:00:00Z"   # coupée par l'ancienne règle : on la réveille
+        try:
+            fin = datetime.strptime(mk["sleep_until"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except (ValueError, TypeError):
+            fin = now_utc()
+        if now_utc() < fin:
+            continue
+        part = float(cfg["risque"].get("reprise_taille", 0.5))
+        mk["enabled"] = True
+        mk["sleep_until"] = None
+        mk["disabled_reason"] = None
+        mk["prudence"] = part
+        log(st, f"⏰ {m} se réveille après son sommeil, à {part * 100:.0f} % de la taille normale.")
+        reveils.append(m)
+    return reveils
 
 
 def can_open(st, cfg, market, buys_allowed):
@@ -76,7 +117,8 @@ def position_size(st, cfg, market, price, stop, prices, fee_pct, slip_pct, risk_
     if stop >= price or price <= 0:
         return 0.0
     eq = market_equity(st, market, prices)
-    risk_amount = eq * mcfg["risque_par_trade_pct"] / 100 * risk_mult
+    # « prudence » < 1 : la stratégie sort de sommeil, elle reprend à taille réduite
+    risk_amount = eq * mcfg["risque_par_trade_pct"] / 100 * risk_mult * float(st["markets"][market].get("prudence", 1.0) or 1.0)
     fill = price * (1 + slip_pct / 100)
     per_unit_risk = fill - stop
     qty = risk_amount / per_unit_risk

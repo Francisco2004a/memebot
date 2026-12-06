@@ -113,6 +113,32 @@ Tout se voit en direct dans l'onglet **🧠 Cerveau** de l'appli (niveau, résea
 Elle ne touche jamais au code, aux limites de perte globales ni au mode réel. Avec `autonomie: false`, elle
 propose seulement, via une pull request à valider.
 
+## 📈 Les courbes des positions
+Chaque position ouverte garde sa propre courbe de prix (un point par minute pour les memecoins,
+toutes les 15 min pour les actions). Dans **Compte → Positions ouvertes**, tu vois pour chaque
+token : la courbe depuis l'achat, le prix d'entrée en pointillés, le **stop** en rouge, l'**objectif**
+en vert, le point actuel, et un lien vers le graphique complet sur DexScreener.
+
+La courbe est recopiée dans le trade au moment de la vente : les **fiches** de l'onglet Activité
+montrent donc la forme de chaque trade passé.
+
+## 📊 Les statistiques (onglet Compte)
+- **Gains et pertes en R** — la répartition des résultats rapportés au risque pris, et la moyenne.
+- **Pourquoi il sort** — ce que rapporte ou coûte chaque raison de sortie (stop, trailing, take profit…).
+- **Par heure d'entrée** — à quelles heures le bot gagne, et à quelles heures il ferait mieux de dormir.
+- **Jour par jour** — un carré par jour sur 35 jours, vert s'il a gagné, rouge s'il a perdu.
+- **Export CSV** — tous les trades en un fichier, sans serveur.
+
+## 😴 Sommeil et réveil des stratégies
+Une stratégie dont l'espérance devient négative sur 30 trades n'est plus **coupée définitivement** :
+elle est mise **en sommeil 12 h**, puis se réveille toute seule et reprend à **50 % de la taille**
+normale. Elle retrouve sa taille entière quand son espérance redevient positive. Entre-temps, le
+cerveau et l'évolution ont changé ses réglages, donc elle ne refait pas exactement la même chose.
+Le tableau « Par marché » affiche « 😴 réveil dans 9 h » ou « ✅ ½ taille ».
+
+Les sécurités globales ne bougent pas : perte du jour > 3 % → plus aucun achat jusqu'au lendemain,
+baisse du mois > 10 % → arrêt total avec relance manuelle.
+
 ## 🎛 L'ambiance de l'appli (LOOK)
 En bas de l'accueil, un sélecteur **LOOK** change tout l'habillage, comme sur un terminal de trading :
 - **NEON** — l'ambiance d'origine, néon sur fond violet.
