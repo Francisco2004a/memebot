@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-06T02:02:14Z (UTC)_
+_Mis à jour automatiquement : 2026-12-06T02:14:15Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **962.10 $** |
-| Depuis le départ (1000 $) | -3.79 % |
-| Ce mois-ci (2026-12) | **-3.79 %** (-37.90 $) |
-| Aujourd'hui | +2.08 % |
+| 💰 Total | **961.81 $** |
+| Depuis le départ (1000 $) | -3.82 % |
+| Ce mois-ci (2026-12) | **-3.82 %** (-38.19 $) |
+| Aujourd'hui | +2.05 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -21,7 +21,7 @@ _Mis à jour automatiquement : 2026-12-06T02:02:14Z (UTC)_
 | Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 176.67 $ | -11.67 % | 176.67 $ | 0/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
-| Lancements pump.fun | 83.71 $ | -16.29 % | 83.71 $ | 0/5 | ✅ active |
+| Lancements pump.fun | 83.41 $ | -16.59 % | 78.63 $ | 2/5 | ✅ active |
 
 ## Positions ouvertes
 
@@ -29,6 +29,8 @@ _Mis à jour automatiquement : 2026-12-06T02:02:14Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.895 | 47.34 | -1.01 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.385 | 136.95 | +2.74 $ | 2026-12-03 15:12 |
+| Lancements pump.fun | $FTA | 1.75286e-06 | 1.672e-06 | 1.16857e-06 | -0.15 $ | 2026-12-06 02:11 |
+| Lancements pump.fun | $PURE | 1.7317e-06 | 1.64923e-06 | 1.15446e-06 | -0.15 $ | 2026-12-06 02:13 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -72,16 +74,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 12 | -99 % | 75 % |
 | acheté (copie) | 2 | -47 % | 50 % |
-| refusé (sécurité RugCheck) | 3 | -96 % | 67 % |
+| refusé (sécurité RugCheck) | 4 | -64 % | 75 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 82 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T01:21:23Z 🟢 ACHAT [lancements] AjbDmabaa39Afmz6Fk6k7s5i784b1k2R98QNiaPRpump 1.65414e+06 @ 1.70944e-06 (≈2.83$, stop 1.13962e-06) — $DOOROC : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL
-2026-12-06T01:21:42Z 🟢 ACHAT [lancements] 7nt7G9BAGh5mW9FNGNmMGGheixwsj9xA5uq7PLSrpump 1.54123e+06 @ 1.83136e-06 (≈2.82$, stop 1.22091e-06) — $X-RAY : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.1 SOL
 2026-12-06T01:21:42Z 🟢 ACHAT [lancements] C5oC1FGW31VLhHuGFSWM5YyNvWvXxTnPSCpfbDdupump 1.54106e+06 @ 1.82826e-06 (≈2.82$, stop 1.21884e-06) — $BRUTALS : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.1 SOL
 2026-12-06T01:22:00Z 🔴 VENTE [lancements] AjbDmabaa39Afmz6Fk6k7s5i784b1k2R98QNiaPRpump 1.65414e+06 @ 5.07015e-07 P&L -2.03$ (-71.1 %) — stop-loss touché (-69 %)
 2026-12-06T01:22:42Z ✅ VENTE [memecoins] 7xJyitSgMkx9uM9Wxsc5bukhXaeRah7W4LwkL3nWkbH5 6797.92 @ 0.000366351 P&L +0.70$ (+39.6 %) — take profit partiel à +42 %
@@ -100,6 +100,8 @@ _Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de march
 2026-12-06T01:40:14Z 🔴 VENTE [lancements] BMgzEnDzZxEz5vNu9ayEvpBj2kPSp3XqHXKQ6MB1pump 1.47702e+06 @ 8.759e-07 P&L -1.51$ (-54.2 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T01:41:42Z 🔴 VENTE [lancements] C5oC1FGW31VLhHuGFSWM5YyNvWvXxTnPSCpfbDdupump 1.54106e+06 @ 1.53805e-06 P&L -0.51$ (-18.0 %) — durée max (20 min) : sortie
 2026-12-06T01:41:42Z 🔴 VENTE [lancements] 6CEiN1nw8vgUneZEPtBMuKBAYEAzQYLP5WbFG2QBpump 747085 @ 1.2331e-06 P&L -0.41$ (-30.9 %) — plus aucun échange : sortie à moitié prix
+2026-12-06T02:11:44Z 🟢 ACHAT [lancements] DsaK1qkcjCBXT2nJxXWq8JV5aCgnuKbonqsQQLskpump 1.43265e+06 @ 1.75286e-06 (≈2.51$, stop 1.16857e-06) — $FTA : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.2 SOL
+2026-12-06T02:13:51Z 🟢 ACHAT [lancements] FBCTp518BU3pSTZct8S6WdeZg9X4GnzyJCW1u8yWsKZJ 1.44761e+06 @ 1.7317e-06 (≈2.51$, stop 1.15446e-06) — $PURE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 ```
 
 ---
