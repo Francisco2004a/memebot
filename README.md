@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-06T06:17:54Z (UTC)_
+_Mis à jour automatiquement : 2026-12-06T06:30:40Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 3 | -86 % | 67 % |
 | refusé (sécurité RugCheck) | 5 | -96 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 9 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 84 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T02:28:14Z 🟢 ACHAT [lancements] CcLhXi1zLcKGtx4EhV8FBjoPGZnzrMGwvPAue3aspump 1.37708e+06 @ 1.735e-06 (≈2.39$, stop 1.15666e-06) — $Satoshi : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-06T02:29:00Z 🔴 VENTE [lancements] CcLhXi1zLcKGtx4EhV8FBjoPGZnzrMGwvPAue3aspump 1.37708e+06 @ 4.28735e-07 P&L -1.84$ (-75.9 %) — stop-loss touché (-74 %)
 2026-12-06T02:31:14Z 🔴 VENTE [lancements] FBCTp518BU3pSTZct8S6WdeZg9X4GnzyJCW1u8yWsKZJ 1.44761e+06 @ 7.942e-07 P&L -1.40$ (-55.3 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T02:31:14Z 🟢 ACHAT [lancements] DBKQvrdzLDEtq661yA2TvNikjnZzCFKSFS5vQ2fypump 1.1611e+06 @ 1.977e-06 (≈2.30$, stop 1.318e-06) — $RIZZMAS : lancement pump.fun il y a quelques secondes, market cap 32 SOL, achat du créateur 2.0 SOL
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 84 tokens analysés → 0 passent les filtres de march
 2026-12-06T05:15:56Z [memecoins] PMC refusé : RugCheck : High holder correlation
 2026-12-06T05:41:31Z 🟢 ACHAT [memecoins] 5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump 11742.1 @ 0.000302525 (≈3.55$, stop 0.0002396) — $FEPE : liq 35k$, âge 36 h, volume 1h 26k$ (2.1x), achats/ventes 1.2, 1h +23 %, aller-retour Jupiter −2.3 %
 2026-12-06T06:00:51Z 🔴 VENTE [memecoins] 5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump 11742.1 @ 0.000233916 P&L -0.82$ (-23.1 %) — stop-loss touché (-22 %)
+2026-12-06T06:29:21Z [memecoins] Pinu refusé : LP verrouillée 71 %
 ```
 
 ---
