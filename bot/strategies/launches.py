@@ -43,10 +43,30 @@ def run(ctx):
     sol = sol_usd(src, prices)
     if not sol:
         return
+    fix_v2(st, mk)
     data = listen(list(mk["positions"]), c["ecoute_secondes"])
     now = ctx.get("now_s") or time.time()
     fee, slip = c["frais_pct"], c["slippage_pct"]
     stats = st["last_eval"].setdefault("lancements", {"vus": 0, "refusés": 0, "achetés": 0})
+
+    # Prix des tokens détenus : DexScreener (gratuit). Le flux d'échanges PumpPortal par token
+    # n'arrive plus sans clé payante : sans cette source, tous les prix restaient figés.
+    dex = getattr(src, "dex_best_pairs", None)
+    if dex and mk["positions"]:
+        try:
+            pairs = dex(list(mk["positions"]))
+        except Exception:  # noqa: BLE001
+            pairs = {}
+        for mint, pair in pairs.items():
+            try:
+                px = float(pair.get("priceUsd") or 0)
+            except (TypeError, ValueError):
+                px = 0
+            if px <= 0:
+                continue
+            m5 = (pair.get("txns") or {}).get("m5") or {}
+            data["trades"][mint] = {"price_sol": px / sol,
+                                    "n": (m5.get("buys") or 0) + (m5.get("sells") or 0)}
 
     # ---- gestion des positions ----
     for mint, pos in list(mk["positions"].items()):
@@ -111,3 +131,17 @@ def run(ctx):
             buys.append(now)
             stats["achetés"] += 1
     st["last_eval"]["lancements_buys"] = buys
+
+
+def fix_v2(st, mk):
+    """Annule une seule fois les trades faussés par le bug de prix figés (v1) et rend leur capital."""
+    if st["last_eval"].get("lancements_v", 1) >= 2:
+        return
+    bad = [t for t in st["closed_trades"] if t["market"] == "lancements"]
+    if bad:
+        st["closed_trades"] = [t for t in st["closed_trades"] if t["market"] != "lancements"]
+        st.setdefault("trades_annules", []).extend(bad)
+        mk["cash"] -= sum(t["pnl"] for t in bad)
+        from ..state import log
+        log(st, f"[lancements] {len(bad)} trades annulés (bug : prix jamais mis à jour), capital rendu")
+    st["last_eval"]["lancements_v"] = 2

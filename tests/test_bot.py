@@ -624,3 +624,31 @@ class TestLaunches(unittest.TestCase):
         t = st["closed_trades"][-1]
         self.assertIn("moitié prix", t["reason_out"])
         self.assertLess(t["pnl"], 0)
+
+
+class TestLaunchesDexPrice(unittest.TestCase):
+    def test_price_from_dexscreener(self):
+        from bot.strategies import launches
+        st, src = fresh(), LaunchSrc()
+        src.new = [{"mint": "A", "name": "a", "symbol": "AAA", "price_sol": 1e-7, "mcap_sol": 30, "dev_sol": 1}]
+        ctx = lambda now: {"st": st, "cfg": CFG, "broker": PaperBroker(st), "prices": {}, "src": src,
+                           "buys_allowed": True, "now_s": now}
+        launches.run(ctx(1000))
+        entry = st["markets"]["lancements"]["positions"]["A"]["entry_price"]
+        src.dex_best_pairs = lambda mints: {"A": {"priceUsd": str(entry * 1.6), "txns": {"m5": {"buys": 9, "sells": 4}}}}
+        launches.run(ctx(1030))
+        self.assertTrue(st["markets"]["lancements"]["positions"]["A"]["tp_done"])
+        launches.run(ctx(1030 + 6 * 60))  # le token échange encore : pas de sortie à moitié prix
+        self.assertNotIn("moitié prix", st["closed_trades"][-1]["reason_out"])
+
+    def test_bugged_trades_are_cancelled_once(self):
+        from bot.strategies import launches
+        st = fresh()
+        mk = st["markets"]["lancements"]
+        mk["cash"] = 65.0
+        st["closed_trades"].append({"market": "lancements", "pnl": -35.0})
+        st["last_eval"].pop("lancements_v", None)
+        launches.fix_v2(st, mk)
+        launches.fix_v2(st, mk)
+        self.assertAlmostEqual(mk["cash"], 100.0)
+        self.assertEqual(len(st["trades_annules"]), 1)
