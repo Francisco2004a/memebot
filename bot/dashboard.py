@@ -3,6 +3,7 @@
 Une seule page HTML autonome, installable sur l'écran d'accueil de l'iPhone. Toutes les données
 affichées viennent de l'état réel du bot (portefeuille fictif) : rien n'est inventé.
 """
+import json
 import re
 from datetime import datetime, timezone
 from html import escape as e
@@ -132,6 +133,34 @@ def terminal(st, cfg):
             f'<div class="logs">{lines}</div></div>')
 
 
+def fx_events(st):
+    """Derniers achats / ventes, pour les animations de la page (vrais trades uniquement)."""
+    def nm(market, symbol, reason, name=None):
+        if name:
+            return name
+        if market in ("memecoins", "lancements") and reason:
+            return reason.split(" :")[0]
+        return symbol
+    evs, seen = [], set()
+    for m in MARKETS:
+        for sym, p in st["markets"][m]["positions"].items():
+            seen.add((m, sym, p["opened"]))
+            evs.append({"ts": _ts(p["opened"]), "k": "buy", "n": nm(m, sym, p.get("reason"), p.get("name")),
+                        "m": LABELS.get(m, m), "v": round(p["cost"], 2)})
+    for t in st["closed_trades"][-40:]:
+        key = (t["market"], t["symbol"], t["opened"])
+        name = nm(t["market"], t["symbol"], t.get("reason_in"))
+        if key not in seen:
+            seen.add(key)
+            evs.append({"ts": _ts(t["opened"]), "k": "buy", "n": name, "m": LABELS.get(t["market"], t["market"]),
+                        "v": round(t["cost"], 2)})
+        evs.append({"ts": _ts(t["closed"]), "k": "win" if t["pnl"] > 0 else "loss", "n": name,
+                    "m": LABELS.get(t["market"], t["market"]), "v": round(t["pnl"], 2),
+                    "r": t.get("reason_out", "")[:60]})
+    evs.sort(key=lambda x: x["ts"])
+    return json.dumps(evs[-20:], ensure_ascii=False).replace("</", "<\\/")
+
+
 def build(st, cfg, prices, buys_allowed, block_reason):
     total = risk.total_equity(st, prices)
     start = float(cfg["capital_depart"])
@@ -259,6 +288,7 @@ def build(st, cfg, prices, buys_allowed, block_reason):
                   + ("✅ Critères réunis : tu peux envisager un tout petit test réel (le bot ne l'active jamais seul)."
                      if ready else "Le mode réel reste éteint tant que tous les critères ne sont pas verts.") + "</p>")
     log = e("\n".join(st["log"][-14:]))
+    fx = fx_events(st)
 
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -309,10 +339,23 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:le
 nav{{position:fixed;left:0;right:0;bottom:0;background:#12052bee;backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid #ff4fd844}}
 nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px}} nav button i{{font-style:normal;font-size:21px}} nav button.on{{color:#ff4fd8;text-shadow:0 0 10px #ff4fd8}}
 .tab{{display:none}} .tab.on{{display:block}}
+.fx{{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:radial-gradient(circle,#0000 30%,#0d0420cc);animation:fxbg 2.6s ease forwards}}
+.fxc{{position:relative;text-align:center;padding:22px 28px;border-radius:24px;background:#12052bf2;border:2px solid var(--c);box-shadow:0 0 30px var(--c),0 0 80px var(--c) inset;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}}
+.fxc .em{{font-size:54px;animation:bob .8s ease-in-out infinite alternate}} .fxc .t{{font-size:13px;letter-spacing:.2em;color:var(--c);font-weight:800}}
+.fxc .n{{font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 14px var(--c)}} .fxc .v{{font-size:22px;font-weight:800;color:var(--c)}} .fxc .m{{font-size:12px;color:#b497d6}}
+.fx.loss .fxc{{animation:pop .5s both,shake .45s .5s 2}}
+.pt{{position:fixed;left:50%;top:50%;font-size:22px;pointer-events:none;z-index:51;animation:fly 1.6s ease-out forwards}}
+.fl{{position:fixed;inset:0;z-index:49;pointer-events:none;background:var(--c);animation:flash .5s ease-out forwards}}
+@keyframes pop{{from{{transform:scale(.3) rotate(-8deg);opacity:0}}to{{transform:none;opacity:1}}}}
+@keyframes bob{{to{{transform:translateY(-8px) scale(1.08)}}}}
+@keyframes shake{{25%{{transform:translateX(-10px)}}75%{{transform:translateX(10px)}}}}
+@keyframes fly{{0%{{transform:translate(-50%,-50%) scale(.4);opacity:1}}100%{{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.1);opacity:0}}}}
+@keyframes flash{{from{{opacity:.35}}to{{opacity:0}}}} @keyframes fxbg{{0%,85%{{opacity:1}}100%{{opacity:0}}}}
+.replay{{background:#ff4fd822;border:1px solid #ff4fd866;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:4px 10px}}
 </style></head><body>
 <div class="tab on" id="t0">
  <div class="ticker"><div>{ticker}</div></div>
- <div class="hero"><div class="row" style="justify-content:space-between"><span class="muted" style="letter-spacing:3px;font-size:11px">EQUITY</span><span class="livep{" off" if paused else ""}">{status}</span></div>
+ <div class="hero"><div class="row" style="justify-content:space-between"><span class="muted" style="letter-spacing:3px;font-size:11px">EQUITY</span><span><button class="replay" onclick="fxReplay()">🎬 Rejouer</button> <span class="livep{" off" if paused else ""}">{status}</span></span></div>
  <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><div>
   <div class="big neon">{total:,.2f} $</div>
   <div class="pnl {cls(profit)}">{profit:+.2f} $ <span class="muted" style="font-size:12px">PNL depuis le départ</span></div>
@@ -347,6 +390,24 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
 function tab(i){{document.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('on',k==i));document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('on',k==i));try{{localStorage.setItem('tab',i)}}catch(e){{}};window.scrollTo(0,0)}}
 function rg(i){{document.querySelectorAll('.rg').forEach((r,k)=>r.style.display=k==i?'block':'none');document.querySelectorAll('.rb').forEach((b,k)=>b.classList.toggle('on',k==i))}}
 try{{var s=localStorage.getItem('tab');if(s)tab(+s)}}catch(e){{}}
+var FX={fx};
+var FXS={{buy:{{c:'#22d3ee',e:'🚀',t:'ACHAT',p:['💎','🚀','✨','🟢']}},win:{{c:'#34d399',e:'🤑',t:'VENTE GAGNANTE',p:['💰','💵','🤑','✨']}},loss:{{c:'#fb7185',e:'💀',t:'VENTE À PERTE',p:['💀','🩸','📉']}}}};
+function fxShow(ev){{var s=FXS[ev.k];var d=document.createElement('div');d.className='fx '+ev.k;d.style.setProperty('--c',s.c);
+var v=ev.k=='buy'?ev.v.toFixed(2)+' $ investis':(ev.v>0?'+':'')+ev.v.toFixed(2)+' $';
+d.innerHTML='<div class="fxc"><div class="em">'+s.e+'</div><div class="t">'+s.t+'</div><div class="n"></div><div class="v">'+v+'</div><div class="m"></div></div>';
+d.querySelector('.n').textContent=ev.n;d.querySelector('.m').textContent=ev.m+(ev.r?' · '+ev.r:'');
+d.onclick=function(){{d.remove()}};document.body.appendChild(d);
+var f=document.createElement('div');f.className='fl';f.style.setProperty('--c',s.c);document.body.appendChild(f);
+for(var i=0;i<(ev.k=='loss'?14:34);i++){{var p=document.createElement('span');p.className='pt';p.textContent=s.p[i%s.p.length];
+var a=Math.random()*6.28,r=120+Math.random()*220;p.style.setProperty('--x',Math.cos(a)*r+'px');p.style.setProperty('--y',(Math.sin(a)*r+(ev.k=='loss'?160:-40))+'px');
+p.style.setProperty('--r',(Math.random()*720-360)+'deg');p.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(p);setTimeout(function(x){{x.remove()}},2000,p)}}
+try{{navigator.vibrate&&navigator.vibrate(ev.k=='loss'?[80,60,80]:[40,30,40,30,120])}}catch(e){{}}
+setTimeout(function(){{d.remove();f.remove()}},2600)}}
+function fxPlay(l,i){{if(i>=l.length)return;fxShow(l[i]);setTimeout(function(){{fxPlay(l,i+1)}},2800)}}
+function fxReplay(){{if(FX.length)fxPlay(FX.slice(-3),0)}}
+(function(){{var seen=0;try{{seen=+localStorage.getItem('fxSeen')||0}}catch(e){{}}
+var last=FX.length?FX[FX.length-1].ts:0;try{{localStorage.setItem('fxSeen',Math.max(seen,last))}}catch(e){{}}
+var fresh=seen?FX.filter(function(x){{return x.ts>seen}}).slice(-5):FX.slice(-1);setTimeout(function(){{fxPlay(fresh,0)}},600)}})();
 </script></body></html>"""
 
 
