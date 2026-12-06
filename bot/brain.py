@@ -1,4 +1,14 @@
-"""🧠 Le cerveau : une IA qui analyse les résultats du bot chaque semaine et PROPOSE des réglages.
+"""🧠 Le cerveau : une IA qui analyse les résultats du bot, apprend et fait évoluer l'appli.
+
+MODE AUTONOME (cerveau.autonomie: true, argent fictif) : toutes les 6 h, il
+  - mesure l'effet de ses expériences passées : une expérience qui n'améliore pas le gain moyen
+    par trade après 10 trades est ANNULÉE automatiquement, sinon elle est GARDÉE ;
+  - lance au plus 2 nouvelles expériences de réglages (liste fermée, bornée) ;
+  - choisit le thème de l'appli (couleurs, humeur, titre) et écrit ses « pensées ».
+Tout est visible en direct dans l'onglet 🧠 de l'appli. Il ne modifie jamais le code, les limites
+de perte globales ni le mode réel. Avec cerveau.autonomie: false, les réglages passent par une pull request.
+
+(ancien fonctionnement ci-dessous)
 
 - Elle lit les résultats réels (30 derniers jours) : trades par stratégie, raisons de sortie,
   suivi fantôme des filtres memecoins, et son propre journal (changements passés + effet mesuré).
@@ -57,6 +67,51 @@ def _dt(t):
     return datetime.strptime(t, FMT).replace(tzinfo=timezone.utc)
 
 
+def expectancy(trades):
+    return sum(t["pnl"] for t in trades) / len(trades) if trades else 0.0
+
+
+def evaluate(brain, st, cfg_text, min_trades=10):
+    """Juge les expériences en cours. Retourne (texte config mis à jour, messages)."""
+    msgs = []
+    for x in brain["experiences"]:
+        if x["statut"] != "en test":
+            continue
+        after = [t for t in st["closed_trades"] if t["market"] == x["section"] and t.get("closed") and t["closed"] > x["date"]]
+        if len(after) < min_trades:
+            continue
+        x["esp_apres"] = round(expectancy(after), 3)
+        if x["esp_apres"] >= x["esp_avant"]:
+            x["statut"] = "gardé"
+            msgs.append(f"✅ {x['section']}.{x['parametre']} = {x['valeur']} gardé ({x['esp_avant']:+.2f} → {x['esp_apres']:+.2f} $/trade)")
+        else:
+            x["statut"] = "annulé"
+            cfg_text = apply_to_yaml(cfg_text, [{"section": x["section"], "parametre": x["parametre"], "valeur": x["avant"]}])
+            msgs.append(f"↩️ {x['section']}.{x['parametre']} remis à {x['avant']} ({x['esp_avant']:+.2f} → {x['esp_apres']:+.2f} $/trade)")
+    return cfg_text, msgs
+
+
+def level(brain):
+    xp = len(brain["journal"]) + 3 * sum(1 for x in brain["experiences"] if x["statut"] == "gardé")
+    return 1 + xp // 5, xp
+
+
+HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
+def clean_theme(t, old):
+    t = t if isinstance(t, dict) else {}
+    out = dict(old or {"accent": "#ff4fd8", "accent2": "#22d3ee", "humeur": "🧠", "titre": "MemeBot Pro"})
+    for k in ("accent", "accent2"):
+        if isinstance(t.get(k), str) and HEX.match(t[k]):
+            out[k] = t[k].lower()
+    if isinstance(t.get("humeur"), str) and 0 < len(t["humeur"]) <= 4:
+        out["humeur"] = t["humeur"]
+    if isinstance(t.get("titre"), str) and 0 < len(t["titre"].strip()) <= 24:
+        out["titre"] = re.sub(r"[<>&\"']", "", t["titre"].strip())
+    return out
+
+
 def summarize(st, cfg, days=30):
     since = datetime.now(timezone.utc) - timedelta(days=days)
     out = {"periode_jours": days, "marches": {}}
@@ -97,11 +152,17 @@ def ask_model(summary, journal, token):
         "de gain après frais, sans augmenter le risque. Sois honnête : avec peu de trades (< 15), propose peu ou rien. "
         "Ne change jamais un réglage modifié la semaine dernière sans avoir mesuré son effet. "
         f"Tu ne peux modifier QUE ces réglages, dans ces bornes : {json.dumps(bounds)}. "
-        f"Au plus {MAX_CHANGES} changements. Réponds UNIQUEMENT en JSON : "
-        '{"analyse": "texte en français simple, 6 phrases max", '
+        f"Au plus {MAX_CHANGES} changements, jamais sur un réglage déjà en test. "
+        "Tu choisis aussi le thème visuel de l'application selon ton humeur et les résultats "
+        "(2 couleurs néon lisibles sur fond très sombre, un emoji d'humeur, un titre court) "
+        "et tu écris 3 pensées courtes à la première personne, comme un cerveau qui apprend. "
+        "Réponds UNIQUEMENT en JSON : "
+        '{"analyse": "texte en français simple, 5 phrases max", '
+        '"pensees": ["...", "...", "..."], '
+        '"theme": {"accent": "#rrggbb", "accent2": "#rrggbb", "humeur": "emoji", "titre": "max 24 caractères"}, '
         '"changements": [{"section": "...", "parametre": "...", "valeur": nombre, "raison": "courte, en français"}]}'
     )
-    user = json.dumps({"resultats": summary, "journal_des_semaines_precedentes": journal[-6:]}, ensure_ascii=False)
+    user = json.dumps({"resultats": summary, "journal_des_analyses_precedentes": journal[-6:]}, ensure_ascii=False)
     r = requests.post(API, timeout=120, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
                       json={"model": MODEL, "temperature": 0.2, "response_format": {"type": "json_object"},
                             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
@@ -109,16 +170,17 @@ def ask_model(summary, journal, token):
     return json.loads(r.json()["choices"][0]["message"]["content"])
 
 
-def validate(changes, cfg):
+def validate(changes, cfg, busy=()):
     """Ne garde que les changements autorisés, bornés, et qui changent vraiment quelque chose."""
     ok = []
+    busy = set(busy)
     for ch in changes or []:
         try:
             key = (str(ch["section"]), str(ch["parametre"]))
             val = float(ch["valeur"])
         except (KeyError, TypeError, ValueError):
             continue
-        if key not in TUNABLE or any(c["section"] == key[0] and c["parametre"] == key[1] for c in ok):
+        if key not in TUNABLE or key in busy or any(c["section"] == key[0] and c["parametre"] == key[1] for c in ok):
             continue
         lo, hi = TUNABLE[key]
         val = min(max(val, lo), hi)
@@ -153,12 +215,18 @@ def apply_to_yaml(text, changes):
     return "\n".join(lines)
 
 
-def load_journal():
+def load_brain():
     try:
         with open(JOURNAL, encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except (OSError, ValueError):
-        return []
+        data = {}
+    if isinstance(data, list):  # ancien format : simple journal
+        data = {"journal": data}
+    data.setdefault("journal", [])
+    data.setdefault("experiences", [])
+    data.setdefault("theme", clean_theme({}, None))
+    return data
 
 
 def main():
@@ -167,25 +235,49 @@ def main():
     cfg = yaml.safe_load(raw)
     with open("data/state.json", encoding="utf-8") as f:
         st = json.load(f)
-    journal = load_journal()
+    auto = bool((cfg.get("cerveau") or {}).get("autonomie", True))
+    brain = load_brain()
+
+    # 1) apprentissage : juger les expériences passées (gardées ou annulées)
+    raw, verdicts = evaluate(brain, st, raw) if auto else (raw, [])
+    cfg = yaml.safe_load(raw)
+
+    # 2) nouvelle analyse
     summary = summarize(st, cfg)
-    token = os.environ.get("GITHUB_TOKEN", "")
+    summary["experiences_en_cours"] = [x for x in brain["experiences"] if x["statut"] == "en test"]
+    summary["experiences_jugees"] = [x for x in brain["experiences"] if x["statut"] != "en test"][-10:]
     try:
-        answer = ask_model(summary, journal, token)
+        answer = ask_model(summary, brain["journal"], os.environ.get("GITHUB_TOKEN", ""))
     except Exception as e:  # noqa: BLE001
         print(f"Cerveau indisponible : {e}")
-        return 0
-    changes = validate(answer.get("changements"), cfg)
-    entry = {"date": iso(), "analyse": str(answer.get("analyse", ""))[:1500], "changements": changes,
+        answer = {"analyse": "", "pensees": [], "changements": []}
+        if not verdicts:
+            return 0
+    busy = {(x["section"], x["parametre"]) for x in brain["experiences"] if x["statut"] == "en test"}
+    changes = validate(answer.get("changements"), cfg, busy)
+    if auto:
+        changes = changes[:2]
+        for c in changes:
+            before = [t for t in st["closed_trades"] if t["market"] == c["section"]][-15:]
+            brain["experiences"].append({"date": iso(), "section": c["section"], "parametre": c["parametre"],
+                                         "avant": c["avant"], "valeur": c["valeur"], "raison": c["raison"],
+                                         "esp_avant": round(expectancy(before), 3), "statut": "en test"})
+        brain["experiences"] = brain["experiences"][-60:]
+    brain["theme"] = clean_theme(answer.get("theme"), brain["theme"])
+    entry = {"date": iso(), "analyse": str(answer.get("analyse", ""))[:1500],
+             "pensees": [str(p)[:160] for p in (answer.get("pensees") or [])][:3],
+             "changements": changes, "verdicts": verdicts, "autonome": auto,
              "resultats": {m: {k: v for k, v in d.items() if k in ("trades", "gagnants", "pnl_total")}
                            for m, d in summary["marches"].items()}}
-    journal.append(entry)
+    brain["journal"].append(entry)
+    brain["journal"] = brain["journal"][-120:]
+    brain["niveau"], brain["xp"] = level(brain)
     os.makedirs("data", exist_ok=True)
     with open(JOURNAL, "w", encoding="utf-8") as f:
-        json.dump(journal[-52:], f, ensure_ascii=False, indent=1)
+        json.dump(brain, f, ensure_ascii=False, indent=1)
     with open("brain_changes.json", "w", encoding="utf-8") as f:
         json.dump(entry, f, ensure_ascii=False)
-    if changes:
+    if changes or verdicts:
         with open("config.yaml", "w", encoding="utf-8") as f:
             f.write(apply_to_yaml(raw, changes))
     print(json.dumps(entry, ensure_ascii=False, indent=1))
@@ -208,11 +300,16 @@ def notify(entry, url):
     from html import escape
     lines = [f"• {escape(c['section'])}.{escape(c['parametre'])} : {c['avant']} → <b>{c['valeur']}</b> ({escape(c['raison'])})"
              for c in entry["changements"]]
-    text = "🧠 <b>Le cerveau a analysé la semaine</b>\n" + escape(entry["analyse"])
+    if not lines and not entry.get("verdicts"):
+        return  # rien de neuf : pas de message toutes les 6 h
+    text = "🧠 <b>Le cerveau a appris quelque chose</b>\n" + escape(entry["analyse"])
+    if entry.get("verdicts"):
+        text += "\n\n<b>Expériences jugées</b>\n" + "\n".join(escape(v) for v in entry["verdicts"])
     if lines:
-        text += "\n\n<b>Réglages proposés</b>\n" + "\n".join(lines) + f"\n\n👉 Pour les appliquer : {url}"
-    else:
-        text += "\n\nAucun changement proposé cette semaine."
+        if entry.get("autonome"):
+            text += "\n\n<b>Nouvelles expériences lancées</b>\n" + "\n".join(lines)
+        else:
+            text += "\n\n<b>Réglages proposés</b>\n" + "\n".join(lines) + f"\n\n👉 Pour les appliquer : {url}"
     try:
         requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
                       data={"chat_id": chat, "text": text[:4000], "parse_mode": "HTML", "disable_web_page_preview": "true"})

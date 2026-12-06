@@ -706,3 +706,23 @@ class TestBrain(unittest.TestCase):
         from bot import brain
         s = brain.summarize(fresh(), CFG)
         self.assertIn("memecoins", s["marches"])
+
+
+class TestBrainAutonomy(unittest.TestCase):
+    def test_failed_experiment_is_reverted(self):
+        from bot import brain
+        raw = open("config.yaml", encoding="utf-8").read().replace("  stop_pct: 20\n", "  stop_pct: 25\n", 1)
+        b = {"journal": [], "experiences": [{"date": "2026-01-01T00:00:00Z", "section": "memecoins", "parametre": "stop_pct",
+                                             "avant": 20, "valeur": 25, "esp_avant": 0.5, "statut": "en test"}]}
+        st = fresh()
+        st["closed_trades"] += [{"market": "memecoins", "pnl": -1.0, "closed": "2026-02-01T00:00:00Z"} for _ in range(10)]
+        out, msgs = brain.evaluate(b, st, raw)
+        self.assertEqual(b["experiences"][0]["statut"], "annulé")
+        self.assertEqual(yaml.safe_load(out)["memecoins"]["stop_pct"], 20)
+
+    def test_theme_is_sanitized(self):
+        from bot import brain
+        t = brain.clean_theme({"accent": "red;}</style>", "accent2": "#7C5CFF", "titre": "<b>x</b>" * 9}, None)
+        self.assertEqual(t["accent"], "#ff4fd8")
+        self.assertEqual(t["accent2"], "#7c5cff")
+        self.assertEqual(t["titre"], "MemeBot Pro")

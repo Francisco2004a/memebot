@@ -161,6 +161,58 @@ def fx_events(st):
     return json.dumps(evs[-20:], ensure_ascii=False).replace("</", "<\\/")
 
 
+def brain_view():
+    """Onglet 🧠 : le cerveau en direct (niveau, réseau, pensées, expériences, journal) + thème choisi par l'IA."""
+    try:
+        with open("data/brain.json", encoding="utf-8") as fh:
+            b = json.load(fh)
+    except (OSError, ValueError):
+        b = {}
+    if isinstance(b, list):
+        b = {"journal": b}
+    journal, exps = b.get("journal") or [], b.get("experiences") or []
+    theme = b.get("theme") or {}
+    lvl, xp = b.get("niveau", 1), b.get("xp", 0)
+    # réseau de neurones animé : plus il a d'expériences, plus il a de synapses actives
+    layers = [4, 6, 6, 3]
+    pts = [[(30 + li * 100, 20 + (i + 0.5) * 160 / n) for i in range(n)] for li, n in enumerate(layers)]
+    lines, k = [], 0
+    for a, bl in zip(pts, pts[1:]):
+        for (x1, y1) in a:
+            for (x2, y2) in bl:
+                lines.append(f'<line class="syn" x1="{x1}" y1="{y1:.0f}" x2="{x2}" y2="{y2:.0f}"/>')
+                if k % max(1, 9 - min(8, len(exps))) == 0:
+                    lines.append(f'<line class="pulse" style="animation-delay:{(k % 11) * 0.2:.1f}s" x1="{x1}" y1="{y1:.0f}" x2="{x2}" y2="{y2:.0f}"/>')
+                k += 1
+    nodes = "".join(f'<circle class="nd" style="animation-delay:{(i % 7) * 0.3:.1f}s" cx="{x}" cy="{y:.0f}" r="7"/>'
+                    for i, (x, y) in enumerate(p for layer in pts for p in layer))
+    net = f'<svg class="net" viewBox="0 0 360 200">{"".join(lines)}{nodes}</svg>'
+    last = journal[-1] if journal else {}
+    thoughts = "".join(f'<div class="th" data-t="› {e(t)}"></div>'
+                       for t in (last.get("pensees") or [])) or '<div class="th" data-t="› Je me réveille… première analyse bientôt."></div>'
+    chip = {"en test": ("🧪 en test", "c-test"), "gardé": ("✅ gardé", "c-ok"), "annulé": ("↩️ annulé", "c-ko")}
+    ex_html = "".join(
+        f'<div class="ex"><span class="chip {chip.get(x["statut"], ("?", ""))[1]}">{chip.get(x["statut"], (x["statut"], ""))[0]}</span>'
+        f'<div><b>{e(x["section"])}.{e(x["parametre"])}</b> {e(str(x["avant"]))} → {e(str(x["valeur"]))}'
+        f'<div class="muted" style="font-size:12px">{e(x.get("raison", ""))} · avant {x.get("esp_avant", 0):+.2f} $/trade'
+        + (f' · après {x["esp_apres"]:+.2f} $/trade' if "esp_apres" in x else "") + '</div></div></div>'
+        for x in reversed(exps[-12:])) or '<p class="muted">Aucune expérience pour l\'instant.</p>'
+    jr = "".join(f'<div class="ex"><span class="chip c-test">{e(j["date"][5:16].replace("T", " "))}</span><div>{e(j.get("analyse", ""))}'
+                 + "".join(f'<div class="muted" style="font-size:12px">{e(v)}</div>' for v in j.get("verdicts", [])) + '</div></div>'
+                 for j in reversed(journal[-6:]) if j.get("analyse") or j.get("verdicts")) or '<p class="muted">Le journal se remplira à chaque analyse (toutes les 6 h).</p>'
+    kept = sum(1 for x in exps if x["statut"] == "gardé")
+    killed = sum(1 for x in exps if x["statut"] == "annulé")
+    html = (f'<div class="bh"><div class="em">{e(theme.get("humeur", "🧠"))}</div><div><div class="lvl">CERVEAU · NIVEAU {lvl}</div>'
+            f'<div class="bt neon">{e(theme.get("titre", "MemeBot Pro"))}</div>'
+            f'<div class="bar" style="width:180px"><i style="width:{(xp % 5) * 20}%"></i></div>'
+            f'<div class="muted" style="font-size:11px">{len(journal)} analyses · {kept} idées gardées · {killed} annulées</div></div></div>'
+            f'<div class="synth">{net}</div><h2>Pensées</h2><div class="box">{thoughts}</div>'
+            f'<h2>Expériences</h2><div class="box">{ex_html}</div><h2>Journal</h2><div class="box">{jr}</div>'
+            '<p class="muted" style="font-size:11px;margin-top:12px">Le cerveau ajuste seul des réglages bornés (argent fictif), '
+            'annule ce qui ne marche pas et choisit le style de l\'appli. Il ne touche ni au code ni au mode réel.</p>')
+    return html, theme
+
+
 def build(st, cfg, prices, buys_allowed, block_reason):
     total = risk.total_equity(st, prices)
     start = float(cfg["capital_depart"])
@@ -289,21 +341,9 @@ def build(st, cfg, prices, buys_allowed, block_reason):
                      if ready else "Le mode réel reste éteint tant que tous les critères ne sont pas verts.") + "</p>")
     log = e("\n".join(st["log"][-14:]))
     fx = fx_events(st)
-    brain_html = '<p class="muted">Première analyse dimanche soir.</p>'
-    try:
-        with open("data/brain.json", encoding="utf-8") as fh:
-            bj = json.load(fh)
-        if bj:
-            b = bj[-1]
-            chs = "".join(f'<div class="ck">⚙️ {e(c["section"])}.{e(c["parametre"])} : {e(str(c["avant"]))} → <b>{e(str(c["valeur"]))}</b> '
-                          f'<span class="muted">· {e(c["raison"])}</span></div>' for c in b.get("changements", []))
-            brain_html = (f'<p class="muted" style="font-size:11px;margin:0 0 6px">Analyse du {e(b["date"][:10])}</p>'
-                          f'<p style="margin:0 0 8px;font-size:13px">{e(b.get("analyse", ""))}</p>'
-                          + (chs or '<p class="muted" style="font-size:12px;margin:0">Aucun réglage proposé.</p>'))
-    except (OSError, ValueError, KeyError):
-        pass
+    brain_tab, theme = brain_view()
 
-    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
+    page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="refresh" content="180"><title>MemeBot Pro</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
@@ -364,6 +404,13 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
 @keyframes shake{{25%{{transform:translateX(-10px)}}75%{{transform:translateX(10px)}}}}
 @keyframes fly{{0%{{transform:translate(-50%,-50%) scale(.4);opacity:1}}100%{{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.1);opacity:0}}}}
 @keyframes flash{{from{{opacity:.35}}to{{opacity:0}}}} @keyframes fxbg{{0%,85%{{opacity:1}}100%{{opacity:0}}}}
+.bh{{display:flex;align-items:center;gap:14px;margin:6px 0 10px}} .bh .em{{font-size:54px;animation:bob 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #ff4fd8)}}
+.lvl{{font-size:12px;color:#c084fc;letter-spacing:.12em}} .bt{{font-size:22px;font-weight:900}}
+.net{{width:100%;height:auto;display:block}} .net .syn{{stroke:#22d3ee44;stroke-width:1}} .net .pulse{{stroke:#ff4fd8;stroke-width:2;stroke-dasharray:6 140;animation:fire 2.2s linear infinite}}
+.net .nd{{fill:#12052b;stroke:#22d3ee;stroke-width:2;animation:glow 2s ease-in-out infinite alternate}} @keyframes fire{{to{{stroke-dashoffset:-146}}}} @keyframes glow{{to{{fill:#22d3ee55}}}}
+.th{{font:13px ui-monospace,Menlo,monospace;color:#e9d5ff;margin:6px 0;min-height:1.4em}} .th.typing:after{{content:"▌";color:#ff4fd8;animation:caret .8s step-end infinite}} @keyframes caret{{50%{{opacity:0}}}}
+.ex{{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #ff4fd822;font-size:13px}} .ex:last-child{{border:0}}
+.chip{{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}} .c-test{{background:#22d3ee22;color:#22d3ee}} .c-ok{{background:#34d39922;color:#34d399}} .c-ko{{background:#fb718522;color:#fb7185}}
 .replay{{background:#ff4fd822;border:1px solid #ff4fd866;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:4px 10px}}
 </style></head><body>
 <div class="tab on" id="t0">
@@ -387,21 +434,21 @@ nav button{{background:none;border:0;color:#8b6bb0;font-size:11px;display:flex;f
  <h2>Bots <span class="muted">{len(BOTS)} en marche</span></h2><div class="box">{bot_rows}</div>
  <h2>Fil en direct</h2><div class="box">{feed_html}</div>
 </div>
+<div class="tab" id="t4">{brain_tab}</div>
 <div class="tab" id="t2"><h2>Activité</h2><div class="box">{act_html}</div></div>
 <div class="tab" id="t3">
  <h2>Par marché</h2><table><tr><th>Marché</th><th>Capital</th><th>Résultat</th><th>Pos.</th></tr>{mk_rows}</table>
  <h2>Positions ouvertes</h2>{positions}{etf}
  <h2>Statistiques</h2><table><tr><th>Marché</th><th>Trades</th><th>Réussite</th><th>P&amp;L</th></tr>{st_rows}</table>
  <h2>Les filtres marchent-ils ? (suivi 24 h)</h2><div class="box">{shadow}</div>
- <h2>🧠 Cerveau (IA)</h2><div class="box">{brain_html}</div>
  <h2>Prêt pour le réel ?</h2><div class="box">{ready_html}</div>
  <h2>Journal</h2><div class="box"><pre>{log}</pre></div>
  <p class="muted" style="margin-top:20px">⚠️ Argent fictif uniquement. Les performances passées ne garantissent rien.</p>
 </div>
 <nav><button class="on" onclick="tab(0)"><i>🏠</i>Accueil</button><button onclick="tab(1)"><i>🤖</i>Bots</button>
-<button onclick="tab(2)"><i>⚡</i>Activité</button><button onclick="tab(3)"><i>👤</i>Compte</button></nav>
+<button onclick="tab(2)"><i>⚡</i>Activité</button><button onclick="tab(4)"><i>🧠</i>Cerveau</button><button onclick="tab(3)"><i>👤</i>Compte</button></nav>
 <script>
-function tab(i){{document.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('on',k==i));document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('on',k==i));try{{localStorage.setItem('tab',i)}}catch(e){{}};window.scrollTo(0,0)}}
+function tab(i){{document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id=='t'+i));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick')=='tab('+i+')'));try{{localStorage.setItem('tab',i)}}catch(e){{}};window.scrollTo(0,0)}}
 function rg(i){{document.querySelectorAll('.rg').forEach((r,k)=>r.style.display=k==i?'block':'none');document.querySelectorAll('.rb').forEach((b,k)=>b.classList.toggle('on',k==i))}}
 try{{var s=localStorage.getItem('tab');if(s)tab(+s)}}catch(e){{}}
 var FX={fx};
@@ -417,12 +464,23 @@ var a=Math.random()*6.28,r=120+Math.random()*220;p.style.setProperty('--x',Math.
 p.style.setProperty('--r',(Math.random()*720-360)+'deg');p.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(p);setTimeout(function(x){{x.remove()}},2000,p)}}
 try{{navigator.vibrate&&navigator.vibrate(ev.k=='loss'?[80,60,80]:[40,30,40,30,120])}}catch(e){{}}
 setTimeout(function(){{d.remove();f.remove()}},2600)}}
+function typeTh(){{var els=[].slice.call(document.querySelectorAll('.th'));var i=0;function next(){{if(i>=els.length)return;var el=els[i++],t=el.getAttribute('data-t')||'',k=0;el.classList.add('typing');
+var iv=setInterval(function(){{el.textContent=t.slice(0,++k);if(k>=t.length){{clearInterval(iv);el.classList.remove('typing');setTimeout(next,500)}}}},28)}}next()}}
+var typed=0,_tab=tab;tab=function(i){{_tab(i);if(i==4&&!typed){{typed=1;typeTh()}}}};
+if(document.getElementById('t4').classList.contains('on')){{typed=1;typeTh()}}
 function fxPlay(l,i){{if(i>=l.length)return;fxShow(l[i]);setTimeout(function(){{fxPlay(l,i+1)}},2800)}}
 function fxReplay(){{if(FX.length)fxPlay(FX.slice(-3),0)}}
 (function(){{var seen=0;try{{seen=+localStorage.getItem('fxSeen')||0}}catch(e){{}}
 var last=FX.length?FX[FX.length-1].ts:0;try{{localStorage.setItem('fxSeen',Math.max(seen,last))}}catch(e){{}}
 var fresh=seen?FX.filter(function(x){{return x.ts>seen}}).slice(-5):FX.slice(-1);setTimeout(function(){{fxPlay(fresh,0)}},600)}})();
 </script></body></html>"""
+    if theme.get("accent"):
+        page = page.replace("#ff4fd8", theme["accent"])
+    if theme.get("accent2"):
+        page = page.replace("#22d3ee", theme["accent2"])
+    if theme.get("titre"):
+        page = page.replace("<title>MemeBot Pro</title>", f"<title>{e(theme['titre'])}</title>")
+    return page
 
 
 def mem_items(st, m):

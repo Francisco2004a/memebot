@@ -1,12 +1,13 @@
 name: Cerveau (IA)
 
-# Chaque dimanche soir, une IA (GitHub Models, gratuit) analyse les résultats de la semaine et
-# PROPOSE au plus 3 réglages, dans des bornes fixées. Rien ne s'applique sans ton accord :
-# la proposition arrive en pull request (ou via un lien sur Telegram) et tu touches « Merge ».
+# Toutes les 6 h, une IA (GitHub Models, gratuit) juge ses expériences passées, en lance de
+# nouvelles (réglages bornés), choisit le thème de l'appli et écrit ses pensées.
+# Mode autonome (config cerveau.autonomie: true) : appliqué directement, argent fictif.
+# Sinon : proposition en pull request à valider (« Merge »).
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 18 * * 0"
+    - cron: "17 */6 * * *"
 
 permissions:
   contents: write
@@ -43,6 +44,14 @@ jobs:
           [ -f brain_changes.json ] || { echo "Pas d'analyse cette fois."; exit 0; }
           git config user.name "memebot"
           git config user.email "memebot@users.noreply.github.com"
+          auto=$(python -c "import yaml;print(int(bool((yaml.safe_load(open('config.yaml')).get('cerveau') or {}).get('autonomie', True))))")
+          if [ "$auto" = "1" ]; then
+            git add data/brain.json config.yaml
+            git commit -q -m "cerveau: apprentissage $(date -u +%F\ %H:%M)" || true
+            for n in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
+            python -m bot.brain notify "https://francisco2004a.github.io/memebot/"
+            exit 0
+          fi
           changed=0
           git diff --quiet config.yaml || changed=1
           [ "$changed" -eq 1 ] && cp config.yaml /tmp/config_propose.yaml && git checkout -- config.yaml

@@ -96,11 +96,15 @@ d'entrée, frais 1,25 %) et un token qui n'échange plus est vendu à moitié pr
 sur 30 trades, le bot le coupe tout seul (/reprendre pour le relancer). Réglages : section `lancements:`.
 
 ## 🧠 Le cerveau (IA)
-Chaque dimanche soir, une IA (GitHub Models, gratuit, sans clé) lit les résultats des 30 derniers jours
-et son propre journal, écrit une analyse en français et **propose** au plus 3 réglages. Elle ne peut toucher
-qu'une liste fermée de réglages, dans des bornes fixées (jamais le code, le risque global ou le mode réel).
-La proposition arrive en pull request sur GitHub et sur Telegram : rien ne change tant que tu ne touches
-pas **Merge**. Son analyse s'affiche dans l'onglet Compte. Lancement à la main : Actions → Cerveau (IA) → Run workflow.
+Toutes les 6 h, une IA (GitHub Models, gratuit, sans clé) lit les résultats des 30 derniers jours et son
+journal. En **mode autonome** (`cerveau.autonomie: true`, argent fictif) elle :
+- juge ses expériences passées : après 10 trades, une idée qui n'améliore pas le gain moyen par trade est
+  **annulée automatiquement**, sinon elle est **gardée** ;
+- lance au plus 2 nouvelles expériences sur une liste fermée de réglages, dans des bornes fixées ;
+- choisit le thème de l'appli (couleurs, humeur, titre) et écrit ses pensées.
+Tout se voit en direct dans l'onglet **🧠 Cerveau** de l'appli (niveau, réseau, pensées, expériences, journal).
+Elle ne touche jamais au code, aux limites de perte globales ni au mode réel. Avec `autonomie: false`, elle
+propose seulement, via une pull request à valider.
 
 ## ⚖️ Réallocation automatique
 Chaque semaine, le bot regarde les 30 derniers jours : une stratégie qui perd (au moins 5 trades) cède

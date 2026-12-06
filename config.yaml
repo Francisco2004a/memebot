@@ -23,6 +23,11 @@ risque:
   trades_min_avant_jugement: 30  # nb de trades avant de juger une stratégie
   # Si l'espérance par trade (après frais) est négative après ce nombre de trades -> stratégie coupée
 
+# ---------------- CERVEAU (IA, toutes les 6 h) ----------------
+cerveau:
+  autonomie: true              # argent fictif : il applique et juge lui-même ses expériences
+                               # (false = il propose seulement, via une pull request à valider)
+
 # ---------------- RÉALLOCATION AUTOMATIQUE (chaque semaine) ----------------
 # Une part du cash des stratégies qui perdent (sur 30 jours) va à celles qui gagnent.
 reallocation:
