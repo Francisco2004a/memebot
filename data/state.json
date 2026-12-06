@@ -3301,7 +3301,7 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-06T04:34:55Z",
+   "t": "2026-12-06T04:37:57Z",
    "scannés": 83,
    "filtrés": 0
   },
@@ -3355,7 +3355,6 @@
    "achetés": 50
   },
   "lancements_seen": {
-   "m3SAHszxZWDL4szAA5L1MQVmZh94YDaDoA9Af3Zpump": 1796445397.9843903,
    "CdDdccjxcXzuFfnoqX3J1MBZnTJE21wxWw7WPcfTpump": 1796445594.1043699,
    "5LkQzgWXPo8gULPCTwDYTSYeAzSSpf7D8xkn7vqZKGSW": 1796445692.494565,
    "9j9ff7NzPzki8MiKyLRuM7EunTMJkjcTLGVsZrVg9t52": 1796445773.8358696,
@@ -4759,16 +4758,16 @@
   "2026-12-06T03:58:27Z 🔴 VENTE [memecoins] 2z2dXiCVk4e6Y7zE7bNZhTBQK66AsUF2SqXqVko9pump 5656 @ 0.000488238 P&L -0.83$ (-23.1 %) — stop-loss touché (-22 %)"
  ],
  "last_prices": {
-  "crypto:BTC": 44218.4,
-  "crypto:ETH": 1395.07,
-  "crypto:SOL": 58.87,
-  "crypto:XRP": 0.74073,
-  "crypto:ADA": 0.121845,
-  "crypto:AVAX": 5.453,
-  "crypto:LINK": 7.4142,
+  "crypto:BTC": 44162.0,
+  "crypto:ETH": 1394.19,
+  "crypto:SOL": 58.77,
+  "crypto:XRP": 0.74006,
+  "crypto:ADA": 0.121362,
+  "crypto:AVAX": 5.447,
+  "crypto:LINK": 7.40545,
   "crypto:DOT": 0.508,
-  "crypto:LTC": 32.88,
-  "crypto:DOGE": 0.0452844,
+  "crypto:LTC": 32.91,
+  "crypto:DOGE": 0.0452281,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -4803,7 +4802,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3752.65,
+  "or:XAU": 3752.41,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,
@@ -5025,7 +5024,8 @@
    "name": "$QBTC",
    "t": 1796445437459,
    "price": 0.0006038,
-   "decision": "refusé (sécurité RugCheck)"
+   "decision": "refusé (sécurité RugCheck)",
+   "change_24h": -0.9974908910235177
   },
   {
    "mint": "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH",
@@ -5643,29 +5643,14 @@
  },
  "funnel": {
   "wallets": 59,
-  "scout": 158294,
-  "filter": 158272,
+  "scout": 158523,
+  "filter": 158501,
   "analyst": 5,
   "sniper": 17,
   "guard": 17,
   "copy_signals": 874
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-06T03:37:36Z",
-   "agent": "scout",
-   "text": "85 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-06T03:38:05Z",
-   "agent": "scout",
-   "text": "66 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-06T03:39:30Z",
-   "agent": "scout",
-   "text": "84 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-06T03:40:39Z",
    "agent": "scout",
@@ -6048,6 +6033,21 @@
   },
   {
    "t": "2026-12-06T04:35:14Z",
+   "agent": "scout",
+   "text": "83 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-06T04:35:45Z",
+   "agent": "scout",
+   "text": "63 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-06T04:37:07Z",
+   "agent": "scout",
+   "text": "83 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-06T04:38:14Z",
    "agent": "scout",
    "text": "83 tokens scannés, 0 passent le Filter"
   }
