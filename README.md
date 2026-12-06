@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-06T03:19:16Z (UTC)_
+_Mis à jour automatiquement : 2026-12-06T03:34:31Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **948.02 $** |
-| Depuis le départ (1000 $) | -5.20 % |
-| Ce mois-ci (2026-12) | **-5.20 %** (-51.98 $) |
-| Aujourd'hui | +0.59 % |
+| 💰 Total | **947.72 $** |
+| Depuis le départ (1000 $) | -5.23 % |
+| Ce mois-ci (2026-12) | **-5.23 %** (-52.28 $) |
+| Aujourd'hui | +0.56 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-06T03:19:16Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 176.52 $ | -11.74 % | 173.09 $ | 1/3 | ✅ active |
+| Memecoins | 176.22 $ | -11.89 % | 173.09 $ | 1/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 69.77 $ | -30.23 % | 69.77 $ | 0/5 | 🚫 coupée : espérance négative (-1.01$/trade sur les 30 derniers trades) |
 
@@ -29,7 +29,7 @@ _Mis à jour automatiquement : 2026-12-06T03:19:16Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.895 | 47.34 | -1.01 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.385 | 136.95 | +2.74 $ | 2026-12-03 15:12 |
-| Memecoins | $QUANTONK | 0.000630989 | 0.0006078 | 0.00049976 | -0.14 $ | 2026-12-06 02:47 |
+| Memecoins | $QUANTONK | 0.000630989 | 0.0005539 | 0.00049976 | -0.45 $ | 2026-12-06 02:47 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -77,7 +77,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
