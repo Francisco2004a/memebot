@@ -1,6 +1,6 @@
 """🧠 Le cerveau : une IA qui analyse les résultats du bot, apprend et fait évoluer l'appli.
 
-MODE AUTONOME (cerveau.autonomie: true, argent fictif) : toutes les 6 h, il
+MODE AUTONOME (cerveau.autonomie: true, argent fictif) : toutes les 30 min, il
   - mesure l'effet de ses expériences passées : une expérience qui n'améliore pas le gain moyen
     par trade après 10 trades est ANNULÉE automatiquement, sinon elle est GARDÉE ;
   - lance au plus 2 nouvelles expériences de réglages (liste fermée, bornée) ;
@@ -256,7 +256,16 @@ def main():
     busy = {(x["section"], x["parametre"]) for x in brain["experiences"] if x["statut"] == "en test"}
     changes = validate(answer.get("changements"), cfg, busy)
     if auto:
-        changes = changes[:2]
+        # une seule expérience à la fois par marché (sinon impossible de savoir laquelle a joué)
+        # et au plus 3 en test en même temps, même s'il réfléchit toutes les 30 min
+        busy_markets = {s for s, _ in busy}
+        room = max(0, 3 - len(busy))
+        kept = []
+        for c in changes:
+            if c["section"] not in busy_markets and len(kept) < min(2, room):
+                kept.append(c)
+                busy_markets.add(c["section"])
+        changes = kept
         for c in changes:
             before = [t for t in st["closed_trades"] if t["market"] == c["section"]][-15:]
             brain["experiences"].append({"date": iso(), "section": c["section"], "parametre": c["parametre"],
@@ -270,7 +279,7 @@ def main():
              "resultats": {m: {k: v for k, v in d.items() if k in ("trades", "gagnants", "pnl_total")}
                            for m, d in summary["marches"].items()}}
     brain["journal"].append(entry)
-    brain["journal"] = brain["journal"][-120:]
+    brain["journal"] = brain["journal"][-200:]
     brain["niveau"], brain["xp"] = level(brain)
     os.makedirs("data", exist_ok=True)
     with open(JOURNAL, "w", encoding="utf-8") as f:
@@ -301,7 +310,7 @@ def notify(entry, url):
     lines = [f"• {escape(c['section'])}.{escape(c['parametre'])} : {c['avant']} → <b>{c['valeur']}</b> ({escape(c['raison'])})"
              for c in entry["changements"]]
     if not lines and not entry.get("verdicts"):
-        return  # rien de neuf : pas de message toutes les 6 h
+        return  # rien de neuf : pas de message toutes les 30 min
     text = "🧠 <b>Le cerveau a appris quelque chose</b>\n" + escape(entry["analyse"])
     if entry.get("verdicts"):
         text += "\n\n<b>Expériences jugées</b>\n" + "\n".join(escape(v) for v in entry["verdicts"])

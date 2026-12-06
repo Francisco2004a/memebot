@@ -23,7 +23,7 @@ risque:
   trades_min_avant_jugement: 30  # nb de trades avant de juger une stratégie
   # Si l'espérance par trade (après frais) est négative après ce nombre de trades -> stratégie coupée
 
-# ---------------- CERVEAU (IA, toutes les 6 h) ----------------
+# ---------------- CERVEAU (IA, toutes les 30 min) ----------------
 cerveau:
   autonomie: true              # argent fictif : il applique et juge lui-même ses expériences
                                # (false = il propose seulement, via une pull request à valider)

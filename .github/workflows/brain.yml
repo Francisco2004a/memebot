@@ -1,13 +1,13 @@
 name: Cerveau (IA)
 
-# Toutes les 6 h, une IA (GitHub Models, gratuit) juge ses expériences passées, en lance de
+# Toutes les 30 min, une IA (GitHub Models, gratuit) juge ses expériences passées, en lance de
 # nouvelles (réglages bornés), choisit le thème de l'appli et écrit ses pensées.
 # Mode autonome (config cerveau.autonomie: true) : appliqué directement, argent fictif.
 # Sinon : proposition en pull request à valider (« Merge »).
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write

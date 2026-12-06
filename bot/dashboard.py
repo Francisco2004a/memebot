@@ -199,7 +199,7 @@ def brain_view():
         for x in reversed(exps[-12:])) or '<p class="muted">Aucune expérience pour l\'instant.</p>'
     jr = "".join(f'<div class="ex"><span class="chip c-test">{e(j["date"][5:16].replace("T", " "))}</span><div>{e(j.get("analyse", ""))}'
                  + "".join(f'<div class="muted" style="font-size:12px">{e(v)}</div>' for v in j.get("verdicts", [])) + '</div></div>'
-                 for j in reversed(journal[-6:]) if j.get("analyse") or j.get("verdicts")) or '<p class="muted">Le journal se remplira à chaque analyse (toutes les 6 h).</p>'
+                 for j in reversed(journal[-6:]) if j.get("analyse") or j.get("verdicts")) or '<p class="muted">Le journal se remplira à chaque analyse (toutes les 30 min).</p>'
     kept = sum(1 for x in exps if x["statut"] == "gardé")
     killed = sum(1 for x in exps if x["statut"] == "annulé")
     html = (f'<div class="bh"><div class="em">{e(theme.get("humeur", "🧠"))}</div><div><div class="lvl">CERVEAU · NIVEAU {lvl}</div>'
