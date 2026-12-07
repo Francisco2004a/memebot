@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-07T14:27:10Z (UTC)_
+_Mis à jour automatiquement : 2026-12-07T14:42:51Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **939.73 $** |
-| Depuis le départ (1000 $) | -6.03 % |
-| Ce mois-ci (2026-12) | **-6.03 %** (-60.27 $) |
-| Aujourd'hui | -0.10 % |
+| 💰 Total | **941.18 $** |
+| Depuis le départ (1000 $) | -5.88 % |
+| Ce mois-ci (2026-12) | **-5.88 %** (-58.82 $) |
+| Aujourd'hui | +0.06 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-07T14:27:10Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 401.73 $ | +0.43 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 403.18 $ | +0.80 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-07T14:27:10Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.895 | 47.34 | -1.01 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 185.385 | 136.95 | +2.74 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 63.3 | 47.34 | +0.27 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 185.54 | 136.95 | +2.91 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -80,7 +80,6 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T23:47:58Z 🟢 ACHAT [lancements] 33krH5h2TWCAvBj89rzvuvam4hQFuSCzt1N5UB9Mpump 1,169,683 @ 0.0000017902 (≈2.09$, stop 0.0000011935) — $APPLE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-06T23:48:17Z 🔴 VENTE [lancements] fzbmXZsmg2PKEqGY3wQFHGLE1Uadjw6iTe4xWgmpump 563,354 @ 0.0000017062 P&L -0.11$ (-10.4 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T23:48:57Z 🟢 ACHAT [lancements] B3VBBwCR7y1LHaMJGgaqR4vzm64URqQdv67ysUVK3eWM 1,077,404 @ 0.00000191 (≈2.06$, stop 0.0000012733) — $WOVSUM : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.0 SOL
 2026-12-06T23:49:50Z 🔴 VENTE [lancements] B3VBBwCR7y1LHaMJGgaqR4vzm64URqQdv67ysUVK3eWM 1,077,404 @ 0.00000040242 P&L -1.66$ (-79.5 %) — stop-loss touché (-78 %)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 2026-12-07T09:42:38Z [memecoins] PumpFrog refusé : RugCheck : High holder correlation
 2026-12-07T10:18:02Z [or] pullback refusé : score 6/10 (minimum 7)
 2026-12-07T10:51:45Z [memecoins] LAURA validé mais position trop petite (capital insuffisant)
+2026-12-07T14:30:40Z [memecoins] QBTC validé mais position trop petite (capital insuffisant)
 ```
 
 ---
