@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-07T01:39:51Z (UTC)_
+_Mis à jour automatiquement : 2026-12-07T01:49:18Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 82 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 84 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T23:39:49Z ✅ VENTE [lancements] CmQQRpG4a1D9177gsBWXJPB1yEM5vwSaymYKExYGpump 595,918 @ 0.0000028794 P&L +0.62$ (+57.1 %) — take profit partiel à +70 %
 2026-12-06T23:41:47Z 🔴 VENTE [lancements] CmQQRpG4a1D9177gsBWXJPB1yEM5vwSaymYKExYGpump 595,918 @ 0.0000017081 P&L -0.07$ (-6.8 %) — trailing stop touché
 2026-12-06T23:42:05Z 🟢 ACHAT [lancements] 5yHPu9bPCwnGqKYSrQthdM3dRYu7eprLMdnWcTbDpump 1,196,486 @ 0.0000017931 (≈2.15$, stop 0.0000011954) — $BPCATE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL
 2026-12-06T23:43:10Z 🔴 VENTE [lancements] 5yHPu9bPCwnGqKYSrQthdM3dRYu7eprLMdnWcTbDpump 1,196,486 @ 0.00000029241 P&L -1.83$ (-84.1 %) — stop-loss touché (-83 %)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 82 tokens analysés → 0 passent les filtres de march
 2026-12-06T23:57:31Z 🔴 VENTE [lancements] 4HmRQcYdZSXZcvmkhWQbk5KbPVdrrhhYYn42FT7DB48Y 1,183,777 @ 0.0000010051 P&L -0.97$ (-45.1 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T23:58:25Z 🔴 VENTE [lancements] 33krH5h2TWCAvBj89rzvuvam4hQFuSCzt1N5UB9Mpump 1,169,683 @ 0.00000080845 P&L -1.19$ (-56.0 %) — plus aucun échange : sortie à moitié prix
 2026-12-07T00:06:17Z 🔴 VENTE [lancements] sSHibMMct1r4FqoVpdjkSoVcBGVnSKveQRbGsw4W4k6 1,002,883 @ 0.00000081463 P&L -1.23$ (-60.3 %) — plus aucun échange : sortie à moitié prix
+2026-12-07T01:48:57Z [memecoins] SCHROD validé mais position trop petite (capital insuffisant)
 ```
 
 ---
