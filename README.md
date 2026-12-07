@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-07T05:04:15Z (UTC)_
+_Mis à jour automatiquement : 2026-12-07T05:20:03Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -72,15 +72,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 16 | -99 % | 81 % |
 | acheté (copie) | 5 | -83 % | 60 % |
-| refusé (sécurité RugCheck) | 5 | -96 % | 80 % |
+| refusé (sécurité RugCheck) | 6 | -96 % | 83 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 84 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 88 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T23:42:05Z 🟢 ACHAT [lancements] 5yHPu9bPCwnGqKYSrQthdM3dRYu7eprLMdnWcTbDpump 1,196,486 @ 0.0000017931 (≈2.15$, stop 0.0000011954) — $BPCATE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL
 2026-12-06T23:43:10Z 🔴 VENTE [lancements] 5yHPu9bPCwnGqKYSrQthdM3dRYu7eprLMdnWcTbDpump 1,196,486 @ 0.00000029241 P&L -1.83$ (-84.1 %) — stop-loss touché (-83 %)
 2026-12-06T23:45:17Z 🟢 ACHAT [lancements] B5AM4jpgV4pA7NiipX8N6xcvaJ4tDydH1LiEMDu5pump 1,096,927 @ 0.0000019059 (≈2.09$, stop 0.0000012706) — $pill : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.0 SOL
 2026-12-06T23:45:33Z [memecoins] Blip refusé : LP verrouillée 63 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 84 tokens analysés → 0 passent les filtres de march
 2026-12-07T00:06:17Z 🔴 VENTE [lancements] sSHibMMct1r4FqoVpdjkSoVcBGVnSKveQRbGsw4W4k6 1,002,883 @ 0.00000081463 P&L -1.23$ (-60.3 %) — plus aucun échange : sortie à moitié prix
 2026-12-07T01:48:57Z [memecoins] SCHROD validé mais position trop petite (capital insuffisant)
 2026-12-07T02:23:46Z [memecoins] BITCOINER refusé : LP verrouillée 74 %
+2026-12-07T05:07:49Z [memecoins] BI validé mais position trop petite (capital insuffisant)
 ```
 
 ---
