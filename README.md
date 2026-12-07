@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-07T20:04:00Z (UTC)_
+_Mis à jour automatiquement : 2026-12-07T20:19:25Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **938.04 $** |
-| Depuis le départ (1000 $) | -6.20 % |
-| Ce mois-ci (2026-12) | **-6.20 %** (-61.96 $) |
-| Aujourd'hui | -0.28 % |
+| 💰 Total | **938.22 $** |
+| Depuis le départ (1000 $) | -6.18 % |
+| Ce mois-ci (2026-12) | **-6.18 %** (-61.78 $) |
+| Aujourd'hui | -0.26 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-07T20:04:00Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 400.04 $ | +0.01 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 400.22 $ | +0.05 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
 | Or | 150.00 $ | +0.00 % | 150.00 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-07T20:04:00Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.545 | 47.34 | -2.12 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 184.85 | 136.95 | +2.16 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 62.55 | 47.34 | -2.11 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 185 | 136.95 | +2.32 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 7 | -96 % | 86 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
 _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T23:57:31Z 🔴 VENTE [lancements] 8Ky3fQ3JY23MM5QYKjUxj8dt5nXmSyKWmqbQRhx4pump 1,168,715 @ 0.0000016254 P&L -0.24$ (-11.3 %) — durée max (20 min) : sortie
 2026-12-06T23:57:31Z 🔴 VENTE [lancements] 4HmRQcYdZSXZcvmkhWQbk5KbPVdrrhhYYn42FT7DB48Y 1,183,777 @ 0.0000010051 P&L -0.97$ (-45.1 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T23:58:25Z 🔴 VENTE [lancements] 33krH5h2TWCAvBj89rzvuvam4hQFuSCzt1N5UB9Mpump 1,169,683 @ 0.00000080845 P&L -1.19$ (-56.0 %) — plus aucun échange : sortie à moitié prix
 2026-12-07T00:06:17Z 🔴 VENTE [lancements] sSHibMMct1r4FqoVpdjkSoVcBGVnSKveQRbGsw4W4k6 1,002,883 @ 0.00000081463 P&L -1.23$ (-60.3 %) — plus aucun échange : sortie à moitié prix
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 2026-12-07T18:46:40Z [or] pullback refusé : score 5/10 (minimum 7)
 2026-12-07T18:49:51Z [memecoins] SANTAHAT refusé : LP verrouillée 58 %
 2026-12-07T19:53:12Z [memecoins] SOLCAT validé mais position trop petite (capital insuffisant)
+2026-12-07T20:09:48Z [memecoins] BTC refusé : RugCheck danger : Creator history of rugged tokens
 ```
 
 ---
