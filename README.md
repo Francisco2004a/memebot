@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-07T09:42:13Z (UTC)_
+_Mis à jour automatiquement : 2026-12-07T09:58:19Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 7 | -96 % | 86 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T23:46:12Z 🔴 VENTE [lancements] B5AM4jpgV4pA7NiipX8N6xcvaJ4tDydH1LiEMDu5pump 548,463 @ 0.0000018639 P&L -0.05$ (-4.6 %) — trailing stop touché
 2026-12-06T23:46:54Z 🟢 ACHAT [lancements] 4HmRQcYdZSXZcvmkhWQbk5KbPVdrrhhYYn42FT7DB48Y 1,183,777 @ 0.0000017864 (≈2.11$, stop 0.0000011909) — $SAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
 2026-12-06T23:47:49Z 🔴 VENTE [lancements] 8mUK61mxX44ScBGAUXKZRjMfnnFmg6fqLatojRe4pump 1,166,607 @ 0.00000080845 P&L -1.18$ (-55.9 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T23:47:58Z 🟢 ACHAT [lancements] 33krH5h2TWCAvBj89rzvuvam4hQFuSCzt1N5UB9Mpump 1,169,683 @ 0.0000017902 (≈2.09$, stop 0.0000011935) — $APPLE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de march
 2026-12-07T06:32:55Z [memecoins] MEME validé mais position trop petite (capital insuffisant)
 2026-12-07T07:23:02Z [memecoins] TERELAC validé mais position trop petite (capital insuffisant)
 2026-12-07T08:17:13Z [or] pullback refusé : score 5/10 (minimum 7)
+2026-12-07T09:42:38Z [memecoins] PumpFrog refusé : RugCheck : High holder correlation
 ```
 
 ---
