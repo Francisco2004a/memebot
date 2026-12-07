@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-07T21:07:21Z (UTC)_
+_Mis à jour automatiquement : 2026-12-07T21:23:20Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T23:57:31Z 🔴 VENTE [lancements] 4HmRQcYdZSXZcvmkhWQbk5KbPVdrrhhYYn42FT7DB48Y 1,183,777 @ 0.0000010051 P&L -0.97$ (-45.1 %) — plus aucun échange : sortie à moitié prix
 2026-12-06T23:58:25Z 🔴 VENTE [lancements] 33krH5h2TWCAvBj89rzvuvam4hQFuSCzt1N5UB9Mpump 1,169,683 @ 0.00000080845 P&L -1.19$ (-56.0 %) — plus aucun échange : sortie à moitié prix
 2026-12-07T00:06:17Z 🔴 VENTE [lancements] sSHibMMct1r4FqoVpdjkSoVcBGVnSKveQRbGsw4W4k6 1,002,883 @ 0.00000081463 P&L -1.23$ (-60.3 %) — plus aucun échange : sortie à moitié prix
 2026-12-07T01:48:57Z [memecoins] SCHROD validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-07T18:49:51Z [memecoins] SANTAHAT refusé : LP verrouillée 58 %
 2026-12-07T19:53:12Z [memecoins] SOLCAT validé mais position trop petite (capital insuffisant)
 2026-12-07T20:09:48Z [memecoins] BTC refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-07T21:12:33Z [memecoins] MIAOMIAO validé mais position trop petite (capital insuffisant)
 ```
 
 ---
