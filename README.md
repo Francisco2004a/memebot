@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-07T05:35:40Z (UTC)_
+_Mis à jour automatiquement : 2026-12-07T05:51:22Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -70,17 +70,16 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Décision du bot | Tokens | Variation médiane à 24 h | Effondrés (−50 % ou disparus) |
 |---|---|---|---|
-| acheté | 16 | -99 % | 81 % |
+| acheté | 17 | -99 % | 82 % |
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 6 | -96 % | 83 % |
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 88 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-06T23:43:10Z 🔴 VENTE [lancements] 5yHPu9bPCwnGqKYSrQthdM3dRYu7eprLMdnWcTbDpump 1,196,486 @ 0.00000029241 P&L -1.83$ (-84.1 %) — stop-loss touché (-83 %)
 2026-12-06T23:45:17Z 🟢 ACHAT [lancements] B5AM4jpgV4pA7NiipX8N6xcvaJ4tDydH1LiEMDu5pump 1,096,927 @ 0.0000019059 (≈2.09$, stop 0.0000012706) — $pill : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.0 SOL
 2026-12-06T23:45:33Z [memecoins] Blip refusé : LP verrouillée 63 %
 2026-12-06T23:45:38Z ✅ VENTE [lancements] B5AM4jpgV4pA7NiipX8N6xcvaJ4tDydH1LiEMDu5pump 548,463 @ 0.0000035216 P&L +0.85$ (+80.2 %) — take profit partiel à +94 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de march
 2026-12-07T01:48:57Z [memecoins] SCHROD validé mais position trop petite (capital insuffisant)
 2026-12-07T02:23:46Z [memecoins] BITCOINER refusé : LP verrouillée 74 %
 2026-12-07T05:07:49Z [memecoins] BI validé mais position trop petite (capital insuffisant)
+2026-12-07T05:49:56Z [memecoins] SATINU refusé : RugCheck : High holder correlation
 ```
 
 ---
