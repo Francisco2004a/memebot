@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T12:11:39Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T12:24:18Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **937.98 $** |
-| Depuis le départ (1000 $) | -6.20 % |
-| Ce mois-ci (2026-12) | **-6.20 %** (-62.02 $) |
-| Aujourd'hui | -0.01 % |
+| 💰 Total | **937.68 $** |
+| Depuis le départ (1000 $) | -6.23 % |
+| Ce mois-ci (2026-12) | **-6.23 %** (-62.32 $) |
+| Aujourd'hui | -0.05 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -20,7 +20,7 @@ _Mis à jour automatiquement : 2026-12-08T12:11:39Z (UTC)_
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 400.12 $ | +0.03 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
-| Or | 149.87 $ | -0.09 % | 0.00 $ | 1/1 | ✅ active |
+| Or | 149.57 $ | -0.29 % | 149.57 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
 ## Positions ouvertes
@@ -29,7 +29,6 @@ _Mis à jour automatiquement : 2026-12-08T12:11:39Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.47 | 47.34 | -2.36 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.14 | 136.95 | +2.48 $ | 2026-12-03 15:12 |
-| Or | Or | 3758.92 | 3755.96 | 3750.23 | -0.13 $ | 2026-12-08 09:31 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -41,9 +40,9 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
 | Memecoins | 31 | 45 % | +1.02 $ | -2.26 $ | 0.37 | -0.78 $ | -24.06 $ | 0.82 $ |
-| Or | 0 | – | – | – | – | – | – | – |
+| Or | 1 | 0 % | +0.00 $ | -0.43 $ | 0.00 | -0.43 $ | -0.43 $ | 0.03 $ |
 | Lancements pump.fun | 46 | 20 % | +0.74 $ | -1.21 $ | 0.15 | -0.82 $ | -37.94 $ | 1.87 $ |
-| **Total** | 77 | 30 % | +0.91 $ | -1.54 $ | 0.25 | -0.81 $ | -62.00 $ | 2.69 $ |
+| **Total** | 78 | 29 % | +0.91 $ | -1.52 $ | 0.25 | -0.80 $ | -62.44 $ | 2.72 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -51,6 +50,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-08 12:21 | Or | XAU | -0.43 $ (-0.3 %) | pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 21, RSI 53 | stop-loss touché (-1R) |
 | 12-07 00:06 | Lancements pump.fun | $SSHIFT | -1.23 $ (-60.3 %) | $SSHIFT : lancement pump.fun il y a quelques secondes, market cap 31 SOL, achat du créateur 1.7 SOL | plus aucun échange : sortie à moitié prix |
 | 12-06 23:58 | Lancements pump.fun | $APPLE | -1.19 $ (-56.0 %) | $APPLE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-06 23:57 | Lancements pump.fun | $SAT | -0.97 $ (-45.1 %) | $SAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
@@ -65,7 +65,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-06 23:41 | Lancements pump.fun | $FOMO | -0.07 $ (-6.8 %) | $FOMO : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | trailing stop touché |
 | 12-06 23:39 | Lancements pump.fun | $FOMO | +0.62 $ (+57.1 %) | $FOMO : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | take profit partiel à +70 % |
 | 12-06 23:39 | Lancements pump.fun | $Drug | -0.75 $ (-70.8 %) | $Drug : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | stop-loss touché (-69 %) |
-| 12-06 23:38 | Lancements pump.fun | $Drug | +0.45 $ (+43.0 %) | $Drug : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | take profit partiel à +54 % |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -77,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 49 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 47 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-07T07:23:02Z [memecoins] TERELAC validé mais position trop petite (capital insuffisant)
 2026-12-07T08:17:13Z [or] pullback refusé : score 5/10 (minimum 7)
 2026-12-07T09:42:38Z [memecoins] PumpFrog refusé : RugCheck : High holder correlation
 2026-12-07T10:18:02Z [or] pullback refusé : score 6/10 (minimum 7)
@@ -101,6 +99,7 @@ _Dernier scan memecoins : 49 tokens analysés → 0 passent les filtres de march
 2026-12-08T06:36:33Z [memecoins] MIM validé mais position trop petite (capital insuffisant)
 2026-12-08T09:31:23Z 🟢 ACHAT [or] XAU 0 @ 3 758.92 (≈149.99$, stop 3 750.23) — pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 21, RSI 53
 2026-12-08T10:05:26Z [memecoins] Flokimas validé mais position trop petite (capital insuffisant)
+2026-12-08T12:21:35Z 🔴 VENTE [or] XAU 0 @ 3 748.79 P&L -0.43$ (-0.3 %) — stop-loss touché (-1R)
 ```
 
 ---
