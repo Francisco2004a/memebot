@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T16:37:18Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T16:43:44Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **937.52 $** |
+| 💰 Total | **937.47 $** |
 | Depuis le départ (1000 $) | -6.25 % |
-| Ce mois-ci (2026-12) | **-6.25 %** (-62.48 $) |
-| Aujourd'hui | -0.06 % |
+| Ce mois-ci (2026-12) | **-6.25 %** (-62.53 $) |
+| Aujourd'hui | -0.07 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,18 +18,18 @@ _Mis à jour automatiquement : 2026-12-08T16:37:18Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 400.05 $ | +0.01 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 400.14 $ | +0.04 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
-| Or | 149.47 $ | -0.35 % | 0.00 $ | 1/1 | ✅ active |
+| Or | 149.33 $ | -0.45 % | 0.00 $ | 1/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
 ## Positions ouvertes
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.335 | 47.34 | -2.79 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 185.47 | 136.95 | +2.84 $ | 2026-12-03 15:12 |
-| Or | Or | 3760.06 | 3758.06 | 3739.1 | -0.09 $ | 2026-12-08 15:45 |
+| Actions | XLE | 63.1516 | 62.43 | 47.34 | -2.49 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 185.28 | 136.95 | +2.63 $ | 2026-12-03 15:12 |
+| Or | Or | 3760.06 | 3754.49 | 3739.1 | -0.24 $ | 2026-12-08 15:45 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -77,11 +77,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-07T10:51:45Z [memecoins] LAURA validé mais position trop petite (capital insuffisant)
 2026-12-07T14:30:40Z [memecoins] QBTC validé mais position trop petite (capital insuffisant)
 2026-12-07T15:02:20Z [or] pullback refusé : score 5/10 (minimum 7)
 2026-12-07T16:57:28Z [memecoins] Poppy refusé : LP verrouillée 63 %
@@ -101,6 +100,7 @@ _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de march
 2026-12-08T12:29:17Z [memecoins] URANUS validé mais position trop petite (capital insuffisant)
 2026-12-08T14:31:50Z [or] pullback refusé : score 6/10 (minimum 7)
 2026-12-08T15:45:51Z 🟢 ACHAT [or] XAU 0 @ 3 760.06 (≈149.55$, stop 3 739.10) — pullback haussier sur l'EMA21 (M15), score 7/10 : tendance H4 neutre, H1 haussière, ADX 17, RSI 54
+2026-12-08T16:41:00Z [memecoins] Shitcoin validé mais position trop petite (capital insuffisant)
 ```
 
 ---
