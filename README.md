@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T06:28:31Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T06:44:11Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 38 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-07T05:07:49Z [memecoins] BI validé mais position trop petite (capital insuffisant)
 2026-12-07T05:49:56Z [memecoins] SATINU refusé : RugCheck : High holder correlation
 2026-12-07T06:32:55Z [memecoins] MEME validé mais position trop petite (capital insuffisant)
 2026-12-07T07:23:02Z [memecoins] TERELAC validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 38 tokens analysés → 0 passent les filtres de march
 2026-12-08T02:04:08Z [memecoins] BitJesus validé mais position trop petite (capital insuffisant)
 2026-12-08T02:14:52Z [memecoins] Squirrel validé mais position trop petite (capital insuffisant)
 2026-12-08T02:35:08Z [memecoins] XStrategy validé mais position trop petite (capital insuffisant)
+2026-12-08T06:36:33Z [memecoins] MIM validé mais position trop petite (capital insuffisant)
 ```
 
 ---
