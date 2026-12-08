@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T15:48:41Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T16:04:50Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **937.61 $** |
-| Depuis le départ (1000 $) | -6.24 % |
-| Ce mois-ci (2026-12) | **-6.24 %** (-62.39 $) |
-| Aujourd'hui | -0.05 % |
+| 💰 Total | **937.44 $** |
+| Depuis le départ (1000 $) | -6.26 % |
+| Ce mois-ci (2026-12) | **-6.26 %** (-62.56 $) |
+| Aujourd'hui | -0.07 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,18 +18,18 @@ _Mis à jour automatiquement : 2026-12-08T15:48:41Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 400.08 $ | +0.02 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 400.05 $ | +0.01 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
-| Or | 149.54 $ | -0.31 % | 0.00 $ | 1/1 | ✅ active |
+| Or | 149.39 $ | -0.41 % | 0.00 $ | 1/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
 ## Positions ouvertes
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.44 | 47.34 | -2.45 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 185.19 | 136.95 | +2.53 $ | 2026-12-03 15:12 |
-| Or | Or | 3760.06 | 3759.68 | 3739.1 | -0.03 $ | 2026-12-08 15:45 |
+| Actions | XLE | 63.1516 | 62.33 | 47.34 | -2.80 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 185.48 | 136.95 | +2.85 $ | 2026-12-03 15:12 |
+| Or | Or | 3760.06 | 3756.05 | 3739.1 | -0.17 $ | 2026-12-08 15:45 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -77,7 +77,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 46 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
