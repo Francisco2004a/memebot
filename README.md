@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T22:39:15Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T22:45:35Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 15 | -95 % | 73 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 2 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 84 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-08T06:36:33Z [memecoins] MIM validé mais position trop petite (capital insuffisant)
 2026-12-08T09:31:23Z 🟢 ACHAT [or] XAU 0 @ 3 758.92 (≈149.99$, stop 3 750.23) — pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 21, RSI 53
 2026-12-08T10:05:26Z [memecoins] Flokimas validé mais position trop petite (capital insuffisant)
 2026-12-08T12:21:35Z 🔴 VENTE [or] XAU 0 @ 3 748.79 P&L -0.43$ (-0.3 %) — stop-loss touché (-1R)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 84 tokens analysés → 0 passent les filtres de march
 2026-12-08T20:53:13Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,9UQJh68FYFAdXgUQYZQXjdk7WrPdDMZY7zH9gG9ZywV6,J3YGucjN813yWeCER9FNKZhy8yLstFhitMn8CbAgpump,9Mgo8Z75s7cAfDtbhJbr2V7ibr3ProxtHVyXjT4n7U3Q,AsSWrJhrrRLMcU6F2KgUxWmWBNfnSM6CVuWWVDp6pump,DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump,9HRKEJjAwP7eUepmzo9zkQFDGY58EPYWjviEZyGcGoaT,4kHkXBo2fSpYFHHg8HPMvgVa6rGZfJitTNbBSBpepump,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump,4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump,Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump,Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump,GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump,SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb,8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump,BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy,CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH,9jrbg2xiBUqt36wVLCzrCoso98axXB6kit6NV4bNJNSW,ApMzCDjUhGTzSbeToijvztWmExU4XxH7n33NBpZpump,BW7es3U7mY2cwDTzzYjamsRWmZmrj63XGZZHbDo7pump,CnBj6qzUhCNeKMdrZhZgJr6u5eNWWVEGipNetBkXVi6y,4UmnRV8X2KQUMPvihDXaHoAFBVq8Z2EmzYgzPsf9bQMR,FEzbCjx9Qmpj8KtxsR2rchQoLn1tCa3D5tBxHCJvpump,5U6c93JaWL1taNSzgkmG9CgpdGUPWrhFijCkeApLpump: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=15))
 2026-12-08T20:57:00Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/3fWp9A3QXU5kkCSGPNazezMJ7ze99W15NKTbiST8pump,43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,9UQJh68FYFAdXgUQYZQXjdk7WrPdDMZY7zH9gG9ZywV6,J3YGucjN813yWeCER9FNKZhy8yLstFhitMn8CbAgpump,9Mgo8Z75s7cAfDtbhJbr2V7ibr3ProxtHVyXjT4n7U3Q,AsSWrJhrrRLMcU6F2KgUxWmWBNfnSM6CVuWWVDp6pump,4kHkXBo2fSpYFHHg8HPMvgVa6rGZfJitTNbBSBpepump,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump,4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump,Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump,Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump,GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump,SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb,8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump,BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy,CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH,9oXcaWkM1ux9o5zYpmnopYkHHsWY67JkC6qH9zeFpump,D5rtCyjz4NATYe5fkBMdNZa4MpNzR5qLACkdTFS4pump,28d2L85jWtZX4ZrnZX1yfF2J1a58GAE581epbJT9pump,HcwkRpC7i5SVfseRPoUrEfNKQof5KWhz9sZBeLsRpump,Btzea3Vb7kKwWhfu378oeC4hMoPLUFViksuJXHKxpump,47JJAVYUwXQH2oPcFDdE7yL41AviXoFZ1uqfn7BWpump,2977BVcFt5yvCsBGeFNiPwDiSG19MXPhsq6mR1Kkpump,vioc2fPFp6n5cv3JGUB7HuQA9vLC7jxNUGjXddBpump: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=15))
 2026-12-08T21:07:33Z 🔴 VENTE [or] XAU 0 @ 3 738.09 P&L -0.90$ (-0.6 %) — stop-loss touché (-1R)
+2026-12-08T22:44:13Z [memecoins] ALM refusé : LP verrouillée 25 %
 ```
 
 ---
