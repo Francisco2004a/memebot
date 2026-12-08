@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T12:27:30Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T12:30:39Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 46 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-07T08:17:13Z [or] pullback refusé : score 5/10 (minimum 7)
 2026-12-07T09:42:38Z [memecoins] PumpFrog refusé : RugCheck : High holder correlation
 2026-12-07T10:18:02Z [or] pullback refusé : score 6/10 (minimum 7)
 2026-12-07T10:51:45Z [memecoins] LAURA validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de march
 2026-12-08T09:31:23Z 🟢 ACHAT [or] XAU 0 @ 3 758.92 (≈149.99$, stop 3 750.23) — pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 21, RSI 53
 2026-12-08T10:05:26Z [memecoins] Flokimas validé mais position trop petite (capital insuffisant)
 2026-12-08T12:21:35Z 🔴 VENTE [or] XAU 0 @ 3 748.79 P&L -0.43$ (-0.3 %) — stop-loss touché (-1R)
+2026-12-08T12:29:17Z [memecoins] URANUS validé mais position trop petite (capital insuffisant)
 ```
 
 ---
