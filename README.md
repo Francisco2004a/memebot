@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T01:52:00Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T02:07:44Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -80,7 +80,6 @@ _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-07T00:06:17Z 🔴 VENTE [lancements] sSHibMMct1r4FqoVpdjkSoVcBGVnSKveQRbGsw4W4k6 1,002,883 @ 0.00000081463 P&L -1.23$ (-60.3 %) — plus aucun échange : sortie à moitié prix
 2026-12-07T01:48:57Z [memecoins] SCHROD validé mais position trop petite (capital insuffisant)
 2026-12-07T02:23:46Z [memecoins] BITCOINER refusé : LP verrouillée 74 %
 2026-12-07T05:07:49Z [memecoins] BI validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de march
 2026-12-07T20:09:48Z [memecoins] BTC refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-07T21:12:33Z [memecoins] MIAOMIAO validé mais position trop petite (capital insuffisant)
 2026-12-08T00:26:09Z [memecoins] ZOGE refusé : RugCheck : Single holder ownership
+2026-12-08T02:04:08Z [memecoins] BitJesus validé mais position trop petite (capital insuffisant)
 ```
 
 ---
