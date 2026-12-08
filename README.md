@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T11:24:15Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T11:40:07Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **938.20 $** |
-| Depuis le départ (1000 $) | -6.18 % |
-| Ce mois-ci (2026-12) | **-6.18 %** (-61.80 $) |
-| Aujourd'hui | +0.01 % |
+| 💰 Total | **938.08 $** |
+| Depuis le départ (1000 $) | -6.19 % |
+| Ce mois-ci (2026-12) | **-6.19 %** (-61.92 $) |
+| Aujourd'hui | -0.00 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -20,7 +20,7 @@ _Mis à jour automatiquement : 2026-12-08T11:24:15Z (UTC)_
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 400.12 $ | +0.03 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
-| Or | 150.08 $ | +0.06 % | 0.00 $ | 1/1 | ✅ active |
+| Or | 149.97 $ | -0.02 % | 0.00 $ | 1/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
 ## Positions ouvertes
@@ -29,7 +29,7 @@ _Mis à jour automatiquement : 2026-12-08T11:24:15Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.47 | 47.34 | -2.36 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.14 | 136.95 | +2.48 $ | 2026-12-03 15:12 |
-| Or | Or | 3758.92 | 3761.42 | 3750.23 | +0.08 $ | 2026-12-08 09:31 |
+| Or | Or | 3758.92 | 3758.5 | 3750.23 | -0.03 $ | 2026-12-08 09:31 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -77,7 +77,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 65 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
