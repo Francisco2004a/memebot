@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T09:49:52Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T10:05:39Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **938.04 $** |
-| Depuis le départ (1000 $) | -6.20 % |
-| Ce mois-ci (2026-12) | **-6.20 %** (-61.96 $) |
-| Aujourd'hui | -0.01 % |
+| 💰 Total | **938.15 $** |
+| Depuis le départ (1000 $) | -6.18 % |
+| Ce mois-ci (2026-12) | **-6.18 %** (-61.85 $) |
+| Aujourd'hui | +0.00 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -20,7 +20,7 @@ _Mis à jour automatiquement : 2026-12-08T09:49:52Z (UTC)_
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 400.12 $ | +0.03 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
-| Or | 149.92 $ | -0.05 % | 0.00 $ | 1/1 | ✅ active |
+| Or | 150.04 $ | +0.02 % | 0.00 $ | 1/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
 ## Positions ouvertes
@@ -29,7 +29,7 @@ _Mis à jour automatiquement : 2026-12-08T09:49:52Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.47 | 47.34 | -2.36 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.14 | 136.95 | +2.48 $ | 2026-12-03 15:12 |
-| Or | Or | 3758.92 | 3757.34 | 3750.23 | -0.08 $ | 2026-12-08 09:31 |
+| Or | Or | 3758.92 | 3760.22 | 3750.23 | +0.04 $ | 2026-12-08 09:31 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -77,11 +77,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 49 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-07T06:32:55Z [memecoins] MEME validé mais position trop petite (capital insuffisant)
 2026-12-07T07:23:02Z [memecoins] TERELAC validé mais position trop petite (capital insuffisant)
 2026-12-07T08:17:13Z [or] pullback refusé : score 5/10 (minimum 7)
 2026-12-07T09:42:38Z [memecoins] PumpFrog refusé : RugCheck : High holder correlation
@@ -101,6 +100,7 @@ _Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de march
 2026-12-08T02:35:08Z [memecoins] XStrategy validé mais position trop petite (capital insuffisant)
 2026-12-08T06:36:33Z [memecoins] MIM validé mais position trop petite (capital insuffisant)
 2026-12-08T09:31:23Z 🟢 ACHAT [or] XAU 0 @ 3 758.92 (≈149.99$, stop 3 750.23) — pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 21, RSI 53
+2026-12-08T10:05:26Z [memecoins] Flokimas validé mais position trop petite (capital insuffisant)
 ```
 
 ---
