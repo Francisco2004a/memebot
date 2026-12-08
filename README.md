@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T23:10:30Z (UTC)_
+_Mis à jour automatiquement : 2026-12-08T23:26:19Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,14 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 15 | -95 % | 73 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 82 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-08T09:31:23Z 🟢 ACHAT [or] XAU 0 @ 3 758.92 (≈149.99$, stop 3 750.23) — pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 21, RSI 53
-2026-12-08T10:05:26Z [memecoins] Flokimas validé mais position trop petite (capital insuffisant)
 2026-12-08T12:21:35Z 🔴 VENTE [or] XAU 0 @ 3 748.79 P&L -0.43$ (-0.3 %) — stop-loss touché (-1R)
 2026-12-08T12:29:17Z [memecoins] URANUS validé mais position trop petite (capital insuffisant)
 2026-12-08T14:31:50Z [or] pullback refusé : score 6/10 (minimum 7)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de march
 2026-12-08T20:57:00Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/3fWp9A3QXU5kkCSGPNazezMJ7ze99W15NKTbiST8pump,43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,9UQJh68FYFAdXgUQYZQXjdk7WrPdDMZY7zH9gG9ZywV6,J3YGucjN813yWeCER9FNKZhy8yLstFhitMn8CbAgpump,9Mgo8Z75s7cAfDtbhJbr2V7ibr3ProxtHVyXjT4n7U3Q,AsSWrJhrrRLMcU6F2KgUxWmWBNfnSM6CVuWWVDp6pump,4kHkXBo2fSpYFHHg8HPMvgVa6rGZfJitTNbBSBpepump,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump,4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump,Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump,Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump,GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump,SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb,8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump,BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy,CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH,9oXcaWkM1ux9o5zYpmnopYkHHsWY67JkC6qH9zeFpump,D5rtCyjz4NATYe5fkBMdNZa4MpNzR5qLACkdTFS4pump,28d2L85jWtZX4ZrnZX1yfF2J1a58GAE581epbJT9pump,HcwkRpC7i5SVfseRPoUrEfNKQof5KWhz9sZBeLsRpump,Btzea3Vb7kKwWhfu378oeC4hMoPLUFViksuJXHKxpump,47JJAVYUwXQH2oPcFDdE7yL41AviXoFZ1uqfn7BWpump,2977BVcFt5yvCsBGeFNiPwDiSG19MXPhsq6mR1Kkpump,vioc2fPFp6n5cv3JGUB7HuQA9vLC7jxNUGjXddBpump: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=15))
 2026-12-08T21:07:33Z 🔴 VENTE [or] XAU 0 @ 3 738.09 P&L -0.90$ (-0.6 %) — stop-loss touché (-1R)
 2026-12-08T22:44:13Z [memecoins] ALM refusé : LP verrouillée 25 %
+2026-12-08T23:15:21Z [memecoins] RUMORS refusé : LP verrouillée 67 %
+2026-12-08T23:21:43Z [memecoins] Cepsey validé mais position trop petite (capital insuffisant)
 ```
 
 ---
