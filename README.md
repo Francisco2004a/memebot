@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-09T13:26:34Z (UTC)_
+_Mis à jour automatiquement : 2026-12-09T13:39:20Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **937.21 $** |
-| Depuis le départ (1000 $) | -6.28 % |
-| Ce mois-ci (2026-12) | **-6.28 %** (-62.79 $) |
-| Aujourd'hui | -0.03 % |
+| 💰 Total | **937.43 $** |
+| Depuis le départ (1000 $) | -6.26 % |
+| Ce mois-ci (2026-12) | **-6.26 %** (-62.57 $) |
+| Aujourd'hui | -0.01 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -20,7 +20,7 @@ _Mis à jour automatiquement : 2026-12-09T13:26:34Z (UTC)_
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 400.84 $ | +0.21 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
-| Or | 148.38 $ | -1.08 % | 0.00 $ | 1/1 | ✅ active |
+| Or | 148.59 $ | -0.94 % | 74.29 $ | 1/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
 ## Positions ouvertes
@@ -29,7 +29,7 @@ _Mis à jour automatiquement : 2026-12-09T13:26:34Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.685 | 47.34 | -1.68 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.175 | 136.95 | +2.51 $ | 2026-12-03 15:12 |
-| Or | Or | 3751.46 | 3752.55 | 3745.25 | +0.03 $ | 2026-12-09 13:01 |
+| Or | Or | 3751.46 | 3758.33 | 3752.08 | +0.13 $ | 2026-12-09 13:01 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -41,9 +41,9 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
 | Memecoins | 31 | 45 % | +1.02 $ | -2.26 $ | 0.37 | -0.78 $ | -24.06 $ | 0.82 $ |
-| Or | 3 | 0 % | +0.00 $ | -0.55 $ | 0.00 | -0.55 $ | -1.65 $ | 0.09 $ |
+| Or | 4 | 25 % | +0.11 $ | -0.55 $ | 0.07 | -0.38 $ | -1.54 $ | 0.10 $ |
 | Lancements pump.fun | 46 | 20 % | +0.74 $ | -1.21 $ | 0.15 | -0.82 $ | -37.94 $ | 1.87 $ |
-| **Total** | 80 | 29 % | +0.91 $ | -1.48 $ | 0.25 | -0.80 $ | -63.65 $ | 2.78 $ |
+| **Total** | 81 | 30 % | +0.88 $ | -1.48 $ | 0.25 | -0.78 $ | -63.54 $ | 2.79 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -51,6 +51,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-09 13:36 | Or | XAU | +0.11 $ (+0.2 %) | pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55 | gain partiel à +1.1R |
 | 12-09 12:13 | Or | XAU | -0.31 $ (-0.2 %) | pullback haussier sur l'EMA21 (M15), score 7/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55 | stop-loss touché (-1R) |
 | 12-08 21:07 | Or | XAU | -0.90 $ (-0.6 %) | pullback haussier sur l'EMA21 (M15), score 7/10 : tendance H4 neutre, H1 haussière, ADX 17, RSI 54 | stop-loss touché (-1R) |
 | 12-08 12:21 | Or | XAU | -0.43 $ (-0.3 %) | pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 21, RSI 53 | stop-loss touché (-1R) |
@@ -65,7 +66,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-06 23:46 | Lancements pump.fun | $pill | -0.05 $ (-4.6 %) | $pill : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.0 SOL | trailing stop touché |
 | 12-06 23:45 | Lancements pump.fun | $pill | +0.85 $ (+80.2 %) | $pill : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.0 SOL | take profit partiel à +94 % |
 | 12-06 23:43 | Lancements pump.fun | $BPCATE | -1.83 $ (-84.1 %) | $BPCATE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.1 SOL | stop-loss touché (-83 %) |
-| 12-06 23:41 | Lancements pump.fun | $FOMO | -0.07 $ (-6.8 %) | $FOMO : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | trailing stop touché |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -77,12 +77,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 44 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 65 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-08T22:44:13Z [memecoins] ALM refusé : LP verrouillée 25 %
-2026-12-08T23:15:21Z [memecoins] RUMORS refusé : LP verrouillée 67 %
 2026-12-08T23:21:43Z [memecoins] Cepsey validé mais position trop petite (capital insuffisant)
 2026-12-08T23:32:16Z [memecoins] UEI validé mais position trop petite (capital insuffisant)
 2026-12-08T23:44:34Z [memecoins] BITCAT validé mais position trop petite (capital insuffisant)
@@ -101,6 +99,8 @@ _Dernier scan memecoins : 44 tokens analysés → 0 passent les filtres de march
 2026-12-09T12:00:42Z 🟢 ACHAT [or] XAU 0 @ 3 755.23 (≈148.65$, stop 3 748.89) — pullback haussier sur l'EMA21 (M15), score 7/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55
 2026-12-09T12:13:21Z 🔴 VENTE [or] XAU 0 @ 3 748.08 P&L -0.31$ (-0.2 %) — stop-loss touché (-1R)
 2026-12-09T13:01:39Z 🟢 ACHAT [or] XAU 0 @ 3 751.46 (≈148.33$, stop 3 745.25) — pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55
+2026-12-09T13:36:32Z ✅ VENTE [or] XAU 0 @ 3 757.95 P&L +0.11$ (+0.2 %) — gain partiel à +1.1R
+2026-12-09T13:36:32Z [or] stop remonté à l'entrée (+0.1R) : trade sécurisé
 ```
 
 ---
