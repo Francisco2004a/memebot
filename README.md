@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-09T12:54:50Z (UTC)_
+_Mis à jour automatiquement : 2026-12-09T13:04:23Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **937.18 $** |
+| 💰 Total | **937.15 $** |
 | Depuis le départ (1000 $) | -6.28 % |
-| Ce mois-ci (2026-12) | **-6.28 %** (-62.82 $) |
-| Aujourd'hui | -0.03 % |
+| Ce mois-ci (2026-12) | **-6.28 %** (-62.85 $) |
+| Aujourd'hui | -0.04 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -20,7 +20,7 @@ _Mis à jour automatiquement : 2026-12-09T12:54:50Z (UTC)_
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 400.84 $ | +0.21 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
-| Or | 148.35 $ | -1.10 % | 148.35 $ | 0/1 | ✅ active |
+| Or | 148.32 $ | -1.12 % | 0.00 $ | 1/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
 ## Positions ouvertes
@@ -29,6 +29,7 @@ _Mis à jour automatiquement : 2026-12-09T12:54:50Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.685 | 47.34 | -1.68 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 185.175 | 136.95 | +2.51 $ | 2026-12-03 15:12 |
+| Or | Or | 3751.46 | 3751.08 | 3745.25 | -0.03 $ | 2026-12-09 13:01 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -76,11 +77,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 65 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-08T21:07:33Z 🔴 VENTE [or] XAU 0 @ 3 738.09 P&L -0.90$ (-0.6 %) — stop-loss touché (-1R)
 2026-12-08T22:44:13Z [memecoins] ALM refusé : LP verrouillée 25 %
 2026-12-08T23:15:21Z [memecoins] RUMORS refusé : LP verrouillée 67 %
 2026-12-08T23:21:43Z [memecoins] Cepsey validé mais position trop petite (capital insuffisant)
@@ -100,6 +100,7 @@ _Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de march
 2026-12-09T11:36:43Z [memecoins] LDR validé mais position trop petite (capital insuffisant)
 2026-12-09T12:00:42Z 🟢 ACHAT [or] XAU 0 @ 3 755.23 (≈148.65$, stop 3 748.89) — pullback haussier sur l'EMA21 (M15), score 7/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55
 2026-12-09T12:13:21Z 🔴 VENTE [or] XAU 0 @ 3 748.08 P&L -0.31$ (-0.2 %) — stop-loss touché (-1R)
+2026-12-09T13:01:39Z 🟢 ACHAT [or] XAU 0 @ 3 751.46 (≈148.33$, stop 3 745.25) — pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55
 ```
 
 ---
