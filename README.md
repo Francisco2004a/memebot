@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-09T16:39:05Z (UTC)_
+_Mis à jour automatiquement : 2026-12-09T16:48:39Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **937.12 $** |
-| Depuis le départ (1000 $) | -6.29 % |
-| Ce mois-ci (2026-12) | **-6.29 %** (-62.88 $) |
-| Aujourd'hui | -0.04 % |
+| 💰 Total | **936.91 $** |
+| Depuis le départ (1000 $) | -6.31 % |
+| Ce mois-ci (2026-12) | **-6.31 %** (-63.09 $) |
+| Aujourd'hui | -0.06 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-09T16:39:05Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 400.30 $ | +0.07 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 400.08 $ | +0.02 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
 | Or | 148.83 $ | -0.78 % | 148.83 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-09T16:39:05Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 63.01 | 47.34 | -0.65 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 183.74 | 136.95 | +0.95 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 62.93 | 47.34 | -0.90 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 183.775 | 136.95 | +0.98 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 64 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-08T23:44:34Z [memecoins] BITCAT validé mais position trop petite (capital insuffisant)
 2026-12-09T00:10:38Z [memecoins] bullieve validé mais position trop petite (capital insuffisant)
 2026-12-09T02:05:28Z [memecoins] AMEP validé mais position trop petite (capital insuffisant)
 2026-12-09T02:50:49Z [memecoins] RUMORS validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de march
 2026-12-09T13:36:32Z [or] stop remonté à l'entrée (+0.1R) : trade sécurisé
 2026-12-09T14:33:02Z [memecoins] VCITY refusé : LP verrouillée 74 %
 2026-12-09T14:50:38Z ✅ VENTE [or] XAU 0 @ 3 770.55 P&L +0.36$ (+0.5 %) — objectif final atteint (+3R)
+2026-12-09T16:45:50Z [or] pullback refusé : score 6/10 (minimum 7)
 ```
 
 ---
