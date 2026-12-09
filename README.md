@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-08T23:58:20Z (UTC)_
+_Mis à jour automatiquement : 2026-12-09T00:14:02Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -9,7 +9,7 @@ _Mis à jour automatiquement : 2026-12-08T23:58:20Z (UTC)_
 | 💰 Total | **937.50 $** |
 | Depuis le départ (1000 $) | -6.25 % |
 | Ce mois-ci (2026-12) | **-6.25 %** (-62.50 $) |
-| Aujourd'hui | -0.07 % |
+| Aujourd'hui | +0.00 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-08T14:31:50Z [or] pullback refusé : score 6/10 (minimum 7)
 2026-12-08T15:45:51Z 🟢 ACHAT [or] XAU 0 @ 3 760.06 (≈149.55$, stop 3 739.10) — pullback haussier sur l'EMA21 (M15), score 7/10 : tendance H4 neutre, H1 haussière, ADX 17, RSI 54
 2026-12-08T16:41:00Z [memecoins] Shitcoin validé mais position trop petite (capital insuffisant)
 2026-12-08T19:40:41Z [memecoins] jim validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de march
 2026-12-08T23:21:43Z [memecoins] Cepsey validé mais position trop petite (capital insuffisant)
 2026-12-08T23:32:16Z [memecoins] UEI validé mais position trop petite (capital insuffisant)
 2026-12-08T23:44:34Z [memecoins] BITCAT validé mais position trop petite (capital insuffisant)
+2026-12-09T00:10:38Z [memecoins] bullieve validé mais position trop petite (capital insuffisant)
 ```
 
 ---
