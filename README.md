@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-09T05:40:22Z (UTC)_
+_Mis à jour automatiquement : 2026-12-09T05:56:33Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 16 | -65 % | 69 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-08T19:40:41Z [memecoins] jim validé mais position trop petite (capital insuffisant)
 2026-12-08T20:16:51Z [memecoins] GRINDOOR refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-08T20:38:15Z [memecoins] SATS validé mais position trop petite (capital insuffisant)
 2026-12-08T20:44:40Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,9UQJh68FYFAdXgUQYZQXjdk7WrPdDMZY7zH9gG9ZywV6,J3YGucjN813yWeCER9FNKZhy8yLstFhitMn8CbAgpump,9Mgo8Z75s7cAfDtbhJbr2V7ibr3ProxtHVyXjT4n7U3Q,AsSWrJhrrRLMcU6F2KgUxWmWBNfnSM6CVuWWVDp6pump,DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump,9HRKEJjAwP7eUepmzo9zkQFDGY58EPYWjviEZyGcGoaT,4kHkXBo2fSpYFHHg8HPMvgVa6rGZfJitTNbBSBpepump,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump,4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump,Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump,Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump,GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump,8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ,SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump,BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy,39guzzQKgLc4fRvXro28AcS8WJs2eJmMJX4CL11YFQUC,34xzyGcYjmaKFMouaXkAnLj3Qje9gYC5XwUVi7rXHA7U,6uRP5tJEJstmFyD8TAcg2Au8xENC5LCfQpwmK3vUpump,78dsBE3BHTdZ8gpqCihLjB3xuHYoyT1P9YytzLqSpump,9tE7Kuiu2EYFG96KZKGjf2Q3SZsxcyMCCNc8gdzyXPtD,GFosUZoGuVu6QfsGRthA8v8j6RrCmjbYZkgkQnnFpump,EtjjN4ZbrSKsFfnSTmc5VtB1Yp5oQuSEHTufLaLizVJK,3dUb5iRn2Kkj6qznr1cqYSvPqbgcqhAu52wHvhMWVjhH: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=15))
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de march
 2026-12-09T00:10:38Z [memecoins] bullieve validé mais position trop petite (capital insuffisant)
 2026-12-09T02:05:28Z [memecoins] AMEP validé mais position trop petite (capital insuffisant)
 2026-12-09T02:50:49Z [memecoins] RUMORS validé mais position trop petite (capital insuffisant)
+2026-12-09T05:46:46Z [memecoins] Retail refusé : LP verrouillée 73 %
 ```
 
 ---
