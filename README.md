@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-09T00:29:57Z (UTC)_
+_Mis à jour automatiquement : 2026-12-09T00:45:37Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,7 +76,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 61 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
