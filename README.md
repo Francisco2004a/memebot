@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-09T02:42:19Z (UTC)_
+_Mis à jour automatiquement : 2026-12-09T02:58:30Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-08T16:41:00Z [memecoins] Shitcoin validé mais position trop petite (capital insuffisant)
 2026-12-08T19:40:41Z [memecoins] jim validé mais position trop petite (capital insuffisant)
 2026-12-08T20:16:51Z [memecoins] GRINDOOR refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-08T20:38:15Z [memecoins] SATS validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-08T23:44:34Z [memecoins] BITCAT validé mais position trop petite (capital insuffisant)
 2026-12-09T00:10:38Z [memecoins] bullieve validé mais position trop petite (capital insuffisant)
 2026-12-09T02:05:28Z [memecoins] AMEP validé mais position trop petite (capital insuffisant)
+2026-12-09T02:50:49Z [memecoins] RUMORS validé mais position trop petite (capital insuffisant)
 ```
 
 ---
