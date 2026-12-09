@@ -1517,13 +1517,13 @@
      "fees": 0.007416729963809892,
      "stop": 3752.0756191333376,
      "initial_stop": 3745.249996666625,
-     "highest": 3758.33,
+     "highest": 3759.12,
      "opened": "2026-12-09T13:01:39Z",
      "reason": "pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55",
      "tp_done": true,
      "realized": 0.0,
      "name": "Or",
-     "last_price": 3758.33,
+     "last_price": 3759.12,
      "r": 6.205111333375044,
      "target": 3770.0704420001252,
      "hist": [
@@ -1557,7 +1557,11 @@
       ],
       [
        1796823444,
-       3758.33
+       3759.12
+      ],
+      [
+       1796823749,
+       3759.12
       ]
      ]
     }
@@ -9807,14 +9811,14 @@
   },
   {
    "t": "2026-12-09T13:39:20Z",
-   "total": 937.4265,
+   "total": 937.4421,
    "crypto": 150.0,
    "actions": 400.8364,
    "memecoins": 175.9353,
-   "or": 148.5916,
+   "or": 148.6072,
    "lancements": 62.0633,
-   "btc": 49706.2,
-   "sol": 62.31
+   "btc": 49700.0,
+   "sol": 62.38
   }
  ],
  "day": {
@@ -9830,8 +9834,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-09T13:38:50Z",
-   "scannés": 65,
+   "t": "2026-12-09T13:42:05Z",
+   "scannés": 46,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -9879,13 +9883,11 @@
   },
   "or_bar": 1796822100,
   "lancements": {
-   "vus": 9419,
-   "refusés": 1388,
+   "vus": 9426,
+   "refusés": 1389,
    "achetés": 62
   },
   "lancements_seen": {
-   "FmdDiuyAwte8d3PLs6Pc6TrAPcNMw6PJ1arriHAVpump": 1796737296.3511536,
-   "NJWruTXVcMDCoTuK4wJt2sRn4cVCBAGx2oXUhBmpump": 1796737352.5787764,
    "4U8bjg3vcevj5goTy5hvruNsdURVv9PAiBrcMSMvL23U": 1796737361.4448538,
    "8RC8EQJfzwAbp9buT9zQSte6mpcydNFaqGFSuJzUpump": 1796737401.481683,
    "FBtk6gU3v3QFYgXGjkUYJCSr2dnxcLTF2ggfqDVppump": 1796737454.875506,
@@ -12119,7 +12121,14 @@
    "9a57eDT5fN4DduH9cNfBkna3CFdYmvsVoByQP8PXpump": 1796823492.8466125,
    "8w6QeFgsP71CFd5qeHtTA5mKG9suUhqtjhwowHWoLni2": 1796823510.7672577,
    "GKYD1cQPCXsLkrX4NtotV4z3JiLcmCEcyKWN3qxFHyn7": 1796823551.8900504,
-   "DkQGnaTNG6X7bEnjfoWaLCPyCH7DLeXaZYsiR8e2oi9x": 1796823560.8788028
+   "DkQGnaTNG6X7bEnjfoWaLCPyCH7DLeXaZYsiR8e2oi9x": 1796823560.8788028,
+   "DW6dbuXP5s41uQ2CnLTZsbnRWpDd5ssPoSxQ6rwfpump": 1796823612.3101022,
+   "D7B75jn6FR5WZw3AxxnGXUmCikuwcxqMSxGwb3SCpump": 1796823621.3360739,
+   "8MjxVkVvDnJaX8FX8PGRdaN5mkjCAVbAqoqLA2iVRYDn": 1796823630.320941,
+   "J7behrD6YwiKXDQbNCc3L6F8cxk7ep2dT3XBhsgPUEQ6": 1796823639.5410829,
+   "EuVSitNZcU2xTfY33AxnhNY1P4RtMzcWZLf6KPXsfnFP": 1796823688.058533,
+   "TnWo4u2u32zZzY3i2tZ1AztJM5JLHJdWBChSzhyqHaX": 1796823696.9938369,
+   "4DXVLv5gubSGzBBpCDbpomFiDVwY492Gaq9xqf5QVyFK": 1796823749.4533944
   },
   "lancements_buys": [],
   "lancements_v": 2
@@ -12478,16 +12487,16 @@
   "2026-12-09T13:36:32Z [or] stop remonté à l'entrée (+0.1R) : trade sécurisé"
  ],
  "last_prices": {
-  "crypto:BTC": 49706.2,
-  "crypto:ETH": 1476.93,
-  "crypto:SOL": 62.31,
-  "crypto:XRP": 0.81136,
-  "crypto:ADA": 0.130513,
-  "crypto:AVAX": 5.794,
-  "crypto:LINK": 7.4873,
-  "crypto:DOT": 0.5296,
-  "crypto:LTC": 36.07,
-  "crypto:DOGE": 0.0495628,
+  "crypto:BTC": 49700.0,
+  "crypto:ETH": 1477.0,
+  "crypto:SOL": 62.38,
+  "crypto:XRP": 0.81088,
+  "crypto:ADA": 0.130518,
+  "crypto:AVAX": 5.792,
+  "crypto:LINK": 7.48854,
+  "crypto:DOT": 0.531,
+  "crypto:LTC": 36.0,
+  "crypto:DOGE": 0.0496177,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -12522,7 +12531,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3758.33,
+  "or:XAU": 3759.12,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,
@@ -13693,7 +13702,6 @@
   "GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k": 1796733043906,
   "8XCYgR5xjribxgmvmLeGD6xtKXwLHfVE9A9bYcJSQUHa": 1796653820737,
   "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz": 1796740089189,
-  "FCvuBjBbCJvUBuMGjadGG9gARZgvqPL4eNZnLs4FQE5F": 1796650902359,
   "4g8vVoErx8xXtmPfUqctndP7QqV8w6Z34Epv1gxgazSC": 1796650968631,
   "AXY2bUiiXM7tBBjs5hDW3ThP941e5d9x35zfAw3xt14q": 1796652223175,
   "5jRwGcguoumyTeZg24L5jstDrd8Cvv5ah5ga1EcXmRvQ": 1796652473287,
@@ -13920,34 +13928,14 @@
  },
  "funnel": {
   "wallets": 134,
-  "scout": 425610,
-  "filter": 425546,
+  "scout": 425788,
+  "filter": 425724,
   "analyst": 20,
   "sniper": 19,
   "guard": 19,
-  "copy_signals": 4049
+  "copy_signals": 4050
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-09T12:59:54Z",
-   "agent": "scout",
-   "text": "64 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-09T13:00:43Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent STONK"
-  },
-  {
-   "t": "2026-12-09T13:00:51Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent MEMEMAN"
-  },
-  {
-   "t": "2026-12-09T13:00:55Z",
-   "agent": "scout",
-   "text": "64 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-09T13:01:38Z",
    "agent": "scout",
@@ -14327,6 +14315,26 @@
    "t": "2026-12-09T13:39:07Z",
    "agent": "scout",
    "text": "65 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-09T13:39:48Z",
+   "agent": "scout",
+   "text": "68 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-09T13:41:04Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent STONK"
+  },
+  {
+   "t": "2026-12-09T13:41:14Z",
+   "agent": "scout",
+   "text": "64 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-09T13:42:25Z",
+   "agent": "scout",
+   "text": "46 tokens scannés, 0 passent le Filter"
   }
  ],
  "error_streak": {
