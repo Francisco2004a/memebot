@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-10T21:22:33Z (UTC)_
+_Mis à jour automatiquement : 2026-12-10T21:38:27Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 21 | -90 % | 71 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-09T22:59:27Z [memecoins] HOLD refusé : RugCheck : High holder correlation
 2026-12-09T23:39:35Z [memecoins] CAT validé mais position trop petite (capital insuffisant)
 2026-12-10T00:21:57Z [memecoins] QEPE validé mais position trop petite (capital insuffisant)
 2026-12-10T01:56:43Z [memecoins] RUNES refusé : RugCheck : Copycat token
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de march
 2026-12-10T19:10:14Z [memecoins] Mittens validé mais position trop petite (capital insuffisant)
 2026-12-10T19:13:26Z [memecoins] qrBTC refusé : RugCheck : High holder correlation
 2026-12-10T19:26:03Z [memecoins] PQC validé mais position trop petite (capital insuffisant)
+2026-12-10T21:35:01Z [memecoins] NOVA refusé : LP verrouillée 74 %
 ```
 
 ---
