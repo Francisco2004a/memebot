@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-10T18:27:02Z (UTC)_
+_Mis à jour automatiquement : 2026-12-10T18:42:56Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **929.41 $** |
-| Depuis le départ (1000 $) | -7.06 % |
-| Ce mois-ci (2026-12) | **-7.06 %** (-70.59 $) |
-| Aujourd'hui | -0.71 % |
+| 💰 Total | **928.93 $** |
+| Depuis le départ (1000 $) | -7.11 % |
+| Ce mois-ci (2026-12) | **-7.11 %** (-71.07 $) |
+| Aujourd'hui | -0.76 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-10T18:27:02Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 392.98 $ | -1.75 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 392.51 $ | -1.87 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-10T18:27:02Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 61.875 | 47.34 | -4.24 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 180.335 | 136.95 | -2.77 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 61.74 | 47.34 | -4.67 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 180.29 | 136.95 | -2.82 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 75 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-09T21:11:24Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/BBMpZ9mse6hiG2SyWVBSgZFwNqRQSoZ8PaarMzvZpump,4PDTNapHGtoD7V6SbTK8pQpL2g6p8BoFKoGcZA6Ypump,7Lw8b3r8vVGEQ1gVaVeJi7zWaDEqqk8h7WKUPrvzpump,DxmGwrbKeeeJvDxR3iKDBXeupRzNKMJkuvmvNE5npump,JAEhmT9LMvLLj8yVB9aLDrKraz4ksUPb6wxqPmhupump,2NR1QyU8QBuW6C8cdady7MZEiNkwDRh28A2nsCHFpump,F46b9KbV7XJLYgcPkxXbcrYVVqgm8J9cgUqF9Mbppump,8nLYWB1q3aAHuMJznxQJpGgazyWo6uxEKxQchmuypump,F5FKx32VRZQZvJkqpsEoQVeHEj3pmUnXkWuihKDspump,HABZEAtTZ9txGyweL8Gd3gN6FNUAoNQd7SBdGUNLpump,Ztpw29P9fS8GdyVK6bcTk5hHaJBVctRyxp6Tm7cpump,FpMtPA26TtzoZnkdRSzbb6gfLWdyDfYCzwiwFgWwGfL6,8HmK32WbLmR1apJ11grddmKpNHzZi1Va4269c5Kspump,F8qwE875ehxvxbRfD4CqDeaEd7iMcgnne3BgzqgEpump,FjuAfwptre7T5YMuzz7SvjFcTTJQhhxtH1ChqUaEpump,AYXk9DpAPPS1auGsiD2ZMtjRJSzzvVw8KpqVjdUxpump,H9MdqwsM732QEpXuCR9mWMVR3NgXLcPUVms6vxtLfore,DjX2YyVube5P5mRWj6pn22AHMxV3KExyJGGA9fgWpump,28eFjDeKaojH6WiZTqXEP2egbJhduLEjHtR5uRq4pump,BCY7pwqYV3fqBRw7coiAUuWKWz81nFzsGAtKaDoPpump,H1iuYpK5KfRPVkN3tGHhncyV8w8fKPNRxyQk4KNCpump,Ee7bXdJtTHtbHGQbQePLGcLKyiF5dVkr3Go62Ptxpump,3iU78xV1MeqD8XYLfPxjMBeVRaJz4ybYC9LMWZtWSdNC,8rjgC1GsBo4fwuXjq7Hy12SAFxgFxbtSJJSFBYkVpump,J3YGucjN813yWeCER9FNKZhy8yLstFhitMn8CbAgpump,8v6QPLVosppiwts7DEhfqz4EdTXyGnSBny1yS5HCpump,38csQhbiRZo2D2jWaz3utcSzj8QxoHe61f5f2kpcRgqG,DL5ArTF4A4oMgXS2H5BQn8PBJGvUGeVy3gCjxKz5pump,FzSxyXnvYBSNTeAwM4AXAH7Co49HhwZy9kzXFKcxpump,14LDSTYaRtuwZdq6DAAPqzGqBb2e6JNiyACcggX3CB9r: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Read timed out. (read timeout=15))
 2026-12-09T21:13:29Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/6T5vWx7WCWqbRb2MqtzXJ812JSeQyTKbFwpRRKHhpump,Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump,5MzF4oHZyG6uzyLDeXtoNb8JoTZLfVUvoFpDYPFvpump,6yBriiw6ukJLS5uoZ2VmtPAF7P3geWvNFoF8B3rPAPrR,Do9a3cTwTgUXEGmGeAQyWANeM5FkiNwabMf6xb3mYmef,43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,k1u9673fBAApT846fwXgy83ZzQfDV8iv8SJNws9pump,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,GLD4EL1xa9aFScbAiCys2Ej2T3bJhSYANfGyDxYipump,EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM,C5rESMoTgMwPyzyWMaaMyvX41h9FADR7w3fhTn76pump,6E3JFy7g8QSw6qSnUXMPX6WQj2EGKaM9zYNETiuWWAVE,DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump,Gnio79n5tAMUDXzY8C19XK2pvWs9uG4cmkYRQsBy1oD5,6xCyXtBL8wPcGoe4Tj4qLy8rhkpWqnJQwgjQzLZrpump,3X5tBnCBcdmj83tRuuR9M3vYemx5q2CbBxnB4Csif82P,FPLLeu68F6EfGRANii88Qyk4BpWhsUEDfMrUJTKzpump,EoFosDd8Rz2S94CR81yVd3AMTcdSvMztmgarovPhpump,99BS9fw8Ai2MyeRLASApSdfAn3fRfYwaMdm1J57WVmEJ,2WbQUo9bwNaPeuTdZuf8SZbZRR3WJdw9LbYPcVGepump,8E5Lm9L7EVPnyTPVWqTRteT5dGaLcrzarys9aX9rd28o,6rh9kuAKSGvcjnbeubBGdbYpp3GcxVQ3bAddwgGJpump,12SDdQ1RYpYASddkeUgHX9kj5VaBHKowoo9LRYdNmnsR,nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ,BPoGkRkffMWioG33h74XxZ4e1gU5CQkoCVadNDotEBjy,CMfGCUAbxAQsxJXPYJKK8cyPS91DXUXSajtmRSAfpump,79hQSeQtMsVLFH8vCT8LysFnJDqiwSxQyTA7cMVgyaHB: 500 Server Error: Internal Server Error for url: https://api.dexscreener.com/tokens/v1/solana/6T5vWx7WCWqbRb2MqtzXJ812JSeQyTKbFwpRRKHhpump,Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump,5MzF4oHZyG6uzyLDeXtoNb8JoTZLfVUvoFpDYPFvpump,6yBriiw6ukJLS5uoZ2VmtPAF7P3geWvNFoF8B3rPAPrR,Do9a3cTwTgUXEGmGeAQyWANeM5FkiNwabMf6xb3mYmef,43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,k1u9673fBAApT846fwXgy83ZzQfDV8iv8SJNws9pump,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,GLD4EL1xa9aFScbAiCys2Ej2T3bJhSYANfGyDxYipump,EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM,C5rESMoTgMwPyzyWMaaMyvX41h9FADR7w3fhTn76pump,6E3JFy7g8QSw6qSnUXMPX6WQj2EGKaM9zYNETiuWWAVE,DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump,Gnio79n5tAMUDXzY8C19XK2pvWs9uG4cmkYRQsBy1oD5,6xCyXtBL8wPcGoe4Tj4qLy8rhkpWqnJQwgjQzLZrpump,3X5tBnCBcdmj83tRuuR9M3vYemx5q2CbBxnB4Csif82P,FPLLeu68F6EfGRANii88Qyk4BpWhsUEDfMrUJTKzpump,EoFosDd8Rz2S94CR81yVd3AMTcdSvMztmgarovPhpump,99BS9fw8Ai2MyeRLASApSdfAn3fRfYwaMdm1J57WVmEJ,2WbQUo9bwNaPeuTdZuf8SZbZRR3WJdw9LbYPcVGepump,8E5Lm9L7EVPnyTPVWqTRteT5dGaLcrzarys9aX9rd28o,6rh9kuAKSGvcjnbeubBGdbYpp3GcxVQ3bAddwgGJpump,12SDdQ1RYpYASddkeUgHX9kj5VaBHKowoo9LRYdNmnsR,nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ,BPoGkRkffMWioG33h74XxZ4e1gU5CQkoCVadNDotEBjy,CMfGCUAbxAQsxJXPYJKK8cyPS91DXUXSajtmRSAfpump,79hQSeQtMsVLFH8vCT8LysFnJDqiwSxQyTA7cMVgyaHB)
 2026-12-09T22:19:25Z [memecoins] REVBTC validé mais position trop petite (capital insuffisant)
 2026-12-09T22:39:48Z [memecoins] QNTS refusé : RugCheck danger : Top 10 holders high ownership
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de march
 2026-12-10T13:51:38Z [memecoins] Cupsey validé mais position trop petite (capital insuffisant)
 2026-12-10T17:50:42Z [memecoins] bob refusé : LP verrouillée 75 %
 2026-12-10T18:16:05Z [memecoins] QOGE validé mais position trop petite (capital insuffisant)
+2026-12-10T18:36:58Z [memecoins] QLAUDIA validé mais position trop petite (capital insuffisant)
 ```
 
 ---
