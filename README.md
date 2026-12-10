@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-10T18:58:52Z (UTC)_
+_Mis à jour automatiquement : 2026-12-10T19:14:41Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **928.78 $** |
-| Depuis le départ (1000 $) | -7.12 % |
-| Ce mois-ci (2026-12) | **-7.12 %** (-71.22 $) |
-| Aujourd'hui | -0.78 % |
+| 💰 Total | **928.16 $** |
+| Depuis le départ (1000 $) | -7.18 % |
+| Ce mois-ci (2026-12) | **-7.18 %** (-71.84 $) |
+| Aujourd'hui | -0.84 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-10T18:58:52Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 392.36 $ | -1.91 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 391.74 $ | -2.06 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-10T18:58:52Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 61.715 | 47.34 | -4.75 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 180.23 | 136.95 | -2.89 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 61.65 | 47.34 | -4.96 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 179.85 | 136.95 | -3.30 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -74,15 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 21 | -90 % | 71 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
 _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-09T21:13:29Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/6T5vWx7WCWqbRb2MqtzXJ812JSeQyTKbFwpRRKHhpump,Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump,5MzF4oHZyG6uzyLDeXtoNb8JoTZLfVUvoFpDYPFvpump,6yBriiw6ukJLS5uoZ2VmtPAF7P3geWvNFoF8B3rPAPrR,Do9a3cTwTgUXEGmGeAQyWANeM5FkiNwabMf6xb3mYmef,43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,k1u9673fBAApT846fwXgy83ZzQfDV8iv8SJNws9pump,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,GLD4EL1xa9aFScbAiCys2Ej2T3bJhSYANfGyDxYipump,EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM,C5rESMoTgMwPyzyWMaaMyvX41h9FADR7w3fhTn76pump,6E3JFy7g8QSw6qSnUXMPX6WQj2EGKaM9zYNETiuWWAVE,DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump,Gnio79n5tAMUDXzY8C19XK2pvWs9uG4cmkYRQsBy1oD5,6xCyXtBL8wPcGoe4Tj4qLy8rhkpWqnJQwgjQzLZrpump,3X5tBnCBcdmj83tRuuR9M3vYemx5q2CbBxnB4Csif82P,FPLLeu68F6EfGRANii88Qyk4BpWhsUEDfMrUJTKzpump,EoFosDd8Rz2S94CR81yVd3AMTcdSvMztmgarovPhpump,99BS9fw8Ai2MyeRLASApSdfAn3fRfYwaMdm1J57WVmEJ,2WbQUo9bwNaPeuTdZuf8SZbZRR3WJdw9LbYPcVGepump,8E5Lm9L7EVPnyTPVWqTRteT5dGaLcrzarys9aX9rd28o,6rh9kuAKSGvcjnbeubBGdbYpp3GcxVQ3bAddwgGJpump,12SDdQ1RYpYASddkeUgHX9kj5VaBHKowoo9LRYdNmnsR,nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ,BPoGkRkffMWioG33h74XxZ4e1gU5CQkoCVadNDotEBjy,CMfGCUAbxAQsxJXPYJKK8cyPS91DXUXSajtmRSAfpump,79hQSeQtMsVLFH8vCT8LysFnJDqiwSxQyTA7cMVgyaHB: 500 Server Error: Internal Server Error for url: https://api.dexscreener.com/tokens/v1/solana/6T5vWx7WCWqbRb2MqtzXJ812JSeQyTKbFwpRRKHhpump,Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump,5MzF4oHZyG6uzyLDeXtoNb8JoTZLfVUvoFpDYPFvpump,6yBriiw6ukJLS5uoZ2VmtPAF7P3geWvNFoF8B3rPAPrR,Do9a3cTwTgUXEGmGeAQyWANeM5FkiNwabMf6xb3mYmef,43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,k1u9673fBAApT846fwXgy83ZzQfDV8iv8SJNws9pump,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,GLD4EL1xa9aFScbAiCys2Ej2T3bJhSYANfGyDxYipump,EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM,C5rESMoTgMwPyzyWMaaMyvX41h9FADR7w3fhTn76pump,6E3JFy7g8QSw6qSnUXMPX6WQj2EGKaM9zYNETiuWWAVE,DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump,Gnio79n5tAMUDXzY8C19XK2pvWs9uG4cmkYRQsBy1oD5,6xCyXtBL8wPcGoe4Tj4qLy8rhkpWqnJQwgjQzLZrpump,3X5tBnCBcdmj83tRuuR9M3vYemx5q2CbBxnB4Csif82P,FPLLeu68F6EfGRANii88Qyk4BpWhsUEDfMrUJTKzpump,EoFosDd8Rz2S94CR81yVd3AMTcdSvMztmgarovPhpump,99BS9fw8Ai2MyeRLASApSdfAn3fRfYwaMdm1J57WVmEJ,2WbQUo9bwNaPeuTdZuf8SZbZRR3WJdw9LbYPcVGepump,8E5Lm9L7EVPnyTPVWqTRteT5dGaLcrzarys9aX9rd28o,6rh9kuAKSGvcjnbeubBGdbYpp3GcxVQ3bAddwgGJpump,12SDdQ1RYpYASddkeUgHX9kj5VaBHKowoo9LRYdNmnsR,nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ,BPoGkRkffMWioG33h74XxZ4e1gU5CQkoCVadNDotEBjy,CMfGCUAbxAQsxJXPYJKK8cyPS91DXUXSajtmRSAfpump,79hQSeQtMsVLFH8vCT8LysFnJDqiwSxQyTA7cMVgyaHB)
-2026-12-09T22:19:25Z [memecoins] REVBTC validé mais position trop petite (capital insuffisant)
-2026-12-09T22:39:48Z [memecoins] QNTS refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-09T22:41:51Z [memecoins] CLAWDE validé mais position trop petite (capital insuffisant)
 2026-12-09T22:59:27Z [memecoins] HOLD refusé : RugCheck : High holder correlation
 2026-12-09T23:39:35Z [memecoins] CAT validé mais position trop petite (capital insuffisant)
@@ -100,6 +97,9 @@ _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de march
 2026-12-10T17:50:42Z [memecoins] bob refusé : LP verrouillée 75 %
 2026-12-10T18:16:05Z [memecoins] QOGE validé mais position trop petite (capital insuffisant)
 2026-12-10T18:36:58Z [memecoins] QLAUDIA validé mais position trop petite (capital insuffisant)
+2026-12-10T19:10:13Z [memecoins] BITPE validé mais position trop petite (capital insuffisant)
+2026-12-10T19:10:14Z [memecoins] Mittens validé mais position trop petite (capital insuffisant)
+2026-12-10T19:13:26Z [memecoins] qrBTC refusé : RugCheck : High holder correlation
 ```
 
 ---
