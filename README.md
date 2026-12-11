@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-11T22:09:34Z (UTC)_
+_Mis à jour automatiquement : 2026-12-11T22:25:14Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,12 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-10T21:35:01Z [memecoins] NOVA refusé : LP verrouillée 74 %
-2026-12-11T00:40:06Z [memecoins] CLAVTOSHI refusé : RugCheck : High holder correlation
 2026-12-11T01:17:49Z [memecoins] PUMPCHAN validé mais position trop petite (capital insuffisant)
 2026-12-11T02:13:43Z [memecoins] MOONCAT refusé : LP verrouillée 60 %
 2026-12-11T03:10:59Z [memecoins] QWOJAK validé mais position trop petite (capital insuffisant)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de march
 2026-12-11T17:21:54Z [memecoins] FOOL validé mais position trop petite (capital insuffisant)
 2026-12-11T18:02:53Z [memecoins] UOF refusé : RugCheck danger : Large Amount of LP Unlocked
 2026-12-11T18:04:38Z [memecoins] PUNCH refusé : RugCheck : Copycat token
+2026-12-11T22:14:32Z [memecoins] CALYPSO validé mais position trop petite (capital insuffisant)
+2026-12-11T22:19:25Z [memecoins] TRUMP validé mais position trop petite (capital insuffisant)
 ```
 
 ---
