@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-11T13:20:59Z (UTC)_
+_Mis à jour automatiquement : 2026-12-11T13:36:29Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -80,7 +80,6 @@ _Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-10T18:16:05Z [memecoins] QOGE validé mais position trop petite (capital insuffisant)
 2026-12-10T18:36:58Z [memecoins] QLAUDIA validé mais position trop petite (capital insuffisant)
 2026-12-10T19:10:13Z [memecoins] BITPE validé mais position trop petite (capital insuffisant)
 2026-12-10T19:10:14Z [memecoins] Mittens validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de march
 2026-12-11T08:18:13Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T09:53:53Z [memecoins] パンチ validé mais position trop petite (capital insuffisant)
 2026-12-11T12:37:08Z [memecoins] Punch refusé : RugCheck : Copycat token
+2026-12-11T13:30:39Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 ```
 
 ---
