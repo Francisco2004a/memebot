@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-11T08:11:23Z (UTC)_
+_Mis à jour automatiquement : 2026-12-11T08:27:18Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-10T13:33:08Z [or] pullback refusé : score 6/10 (minimum 7)
 2026-12-10T13:51:38Z [memecoins] Cupsey validé mais position trop petite (capital insuffisant)
 2026-12-10T17:50:42Z [memecoins] bob refusé : LP verrouillée 75 %
 2026-12-10T18:16:05Z [memecoins] QOGE validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de march
 2026-12-11T07:31:09Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T07:46:47Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T08:02:21Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
+2026-12-11T08:18:13Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 ```
 
 ---
