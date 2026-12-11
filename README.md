@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-11T03:02:42Z (UTC)_
+_Mis à jour automatiquement : 2026-12-11T03:18:46Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-10T03:25:32Z [memecoins] SHRINCS validé mais position trop petite (capital insuffisant)
 2026-12-10T10:05:41Z [memecoins] מלחמה validé mais position trop petite (capital insuffisant)
 2026-12-10T11:16:06Z [or] pullback refusé : score 4/10 (minimum 7)
 2026-12-10T11:30:27Z [memecoins] SC validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de march
 2026-12-11T00:40:06Z [memecoins] CLAVTOSHI refusé : RugCheck : High holder correlation
 2026-12-11T01:17:49Z [memecoins] PUMPCHAN validé mais position trop petite (capital insuffisant)
 2026-12-11T02:13:43Z [memecoins] MOONCAT refusé : LP verrouillée 60 %
+2026-12-11T03:10:59Z [memecoins] QWOJAK validé mais position trop petite (capital insuffisant)
 ```
 
 ---
