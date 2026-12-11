@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-11T06:53:05Z (UTC)_
+_Mis à jour automatiquement : 2026-12-11T07:08:48Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 24 | -88 % | 71 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
 _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-10T11:30:27Z [memecoins] SC validé mais position trop petite (capital insuffisant)
 2026-12-10T11:48:00Z [or] pullback refusé : score 4/10 (minimum 7)
 2026-12-10T12:32:39Z [or] pullback refusé : score 4/10 (minimum 7)
 2026-12-10T13:17:09Z [or] pullback refusé : score 5/10 (minimum 7)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de march
 2026-12-11T03:10:59Z [memecoins] QWOJAK validé mais position trop petite (capital insuffisant)
 2026-12-11T03:21:47Z [memecoins] CLAVTOSHI refusé : RugCheck : High holder correlation
 2026-12-11T04:21:48Z [memecoins] Minechy validé mais position trop petite (capital insuffisant)
+2026-12-11T07:05:22Z [memecoins] Bubblana refusé : RugCheck danger : Creator history of rugged tokens
 ```
 
 ---
