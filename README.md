@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-11T01:59:06Z (UTC)_
+_Mis à jour automatiquement : 2026-12-11T02:14:59Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 24 | -88 % | 71 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
 _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-10T01:56:43Z [memecoins] RUNES refusé : RugCheck : Copycat token
 2026-12-10T03:25:32Z [memecoins] SHRINCS validé mais position trop petite (capital insuffisant)
 2026-12-10T10:05:41Z [memecoins] מלחמה validé mais position trop petite (capital insuffisant)
 2026-12-10T11:16:06Z [or] pullback refusé : score 4/10 (minimum 7)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de march
 2026-12-10T21:35:01Z [memecoins] NOVA refusé : LP verrouillée 74 %
 2026-12-11T00:40:06Z [memecoins] CLAVTOSHI refusé : RugCheck : High holder correlation
 2026-12-11T01:17:49Z [memecoins] PUMPCHAN validé mais position trop petite (capital insuffisant)
+2026-12-11T02:13:43Z [memecoins] MOONCAT refusé : LP verrouillée 60 %
 ```
 
 ---
