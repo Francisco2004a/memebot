@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-12T02:14:48Z (UTC)_
+_Mis à jour automatiquement : 2026-12-12T02:18:07Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 29 | -90 % | 76 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 61 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 64 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-11T02:13:43Z [memecoins] MOONCAT refusé : LP verrouillée 60 %
 2026-12-11T03:10:59Z [memecoins] QWOJAK validé mais position trop petite (capital insuffisant)
 2026-12-11T03:21:47Z [memecoins] CLAVTOSHI refusé : RugCheck : High holder correlation
 2026-12-11T04:21:48Z [memecoins] Minechy validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 61 tokens analysés → 0 passent les filtres de march
 2026-12-11T22:14:32Z [memecoins] CALYPSO validé mais position trop petite (capital insuffisant)
 2026-12-11T22:19:25Z [memecoins] TRUMP validé mais position trop petite (capital insuffisant)
 2026-12-11T23:04:47Z [memecoins] TA validé mais position trop petite (capital insuffisant)
+2026-12-12T02:16:49Z [memecoins] Calypsius refusé : RugCheck : High holder correlation
 ```
 
 ---
