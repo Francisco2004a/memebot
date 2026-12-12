@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-12T23:22:38Z (UTC)_
+_Mis à jour automatiquement : 2026-12-12T23:38:38Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-11T08:02:21Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T08:18:13Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T09:53:53Z [memecoins] パンチ validé mais position trop petite (capital insuffisant)
 2026-12-11T12:37:08Z [memecoins] Punch refusé : RugCheck : Copycat token
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-12T08:24:38Z [memecoins] DUBS validé mais position trop petite (capital insuffisant)
 2026-12-12T13:21:24Z [memecoins] ADAM refusé : LP verrouillée 80 %
 2026-12-12T18:05:01Z [memecoins] FAUCAT refusé : LP verrouillée 72 %
+2026-12-12T23:26:18Z [memecoins] PUMPBEAT validé mais position trop petite (capital insuffisant)
 ```
 
 ---
