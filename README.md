@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-12T08:15:22Z (UTC)_
+_Mis à jour automatiquement : 2026-12-12T08:31:11Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 55 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-11T07:05:22Z [memecoins] Bubblana refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-11T07:31:09Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T07:46:47Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T08:02:21Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 55 tokens analysés → 0 passent les filtres de march
 2026-12-12T04:37:48Z [memecoins] MoonPepe refusé : RugCheck : High holder correlation
 2026-12-12T06:48:56Z [memecoins] BEAT refusé : LP verrouillée 37 %
 2026-12-12T07:37:03Z [memecoins] CLAVICULAR refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-12T08:24:38Z [memecoins] DUBS validé mais position trop petite (capital insuffisant)
 ```
 
 ---
