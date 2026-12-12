@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-12T17:56:42Z (UTC)_
+_Mis à jour automatiquement : 2026-12-12T18:12:43Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -72,15 +72,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 18 | -99 % | 83 % |
 | acheté (copie) | 5 | -83 % | 60 % |
-| refusé (sécurité RugCheck) | 33 | -90 % | 79 % |
+| refusé (sécurité RugCheck) | 35 | -90 % | 77 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-11T07:46:47Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T08:02:21Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T08:18:13Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T09:53:53Z [memecoins] パンチ validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de march
 2026-12-12T07:37:03Z [memecoins] CLAVICULAR refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-12T08:24:38Z [memecoins] DUBS validé mais position trop petite (capital insuffisant)
 2026-12-12T13:21:24Z [memecoins] ADAM refusé : LP verrouillée 80 %
+2026-12-12T18:05:01Z [memecoins] FAUCAT refusé : LP verrouillée 72 %
 ```
 
 ---
