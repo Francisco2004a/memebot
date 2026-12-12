@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-12T23:38:38Z (UTC)_
+_Mis à jour automatiquement : 2026-12-12T23:54:32Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 35 | -90 % | 77 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 60 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-11T08:18:13Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-11T09:53:53Z [memecoins] パンチ validé mais position trop petite (capital insuffisant)
 2026-12-11T12:37:08Z [memecoins] Punch refusé : RugCheck : Copycat token
 2026-12-11T13:30:39Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de march
 2026-12-12T13:21:24Z [memecoins] ADAM refusé : LP verrouillée 80 %
 2026-12-12T18:05:01Z [memecoins] FAUCAT refusé : LP verrouillée 72 %
 2026-12-12T23:26:18Z [memecoins] PUMPBEAT validé mais position trop petite (capital insuffisant)
+2026-12-12T23:50:02Z [memecoins] CONCENTRIC refusé : LP verrouillée 74 %
 ```
 
 ---
