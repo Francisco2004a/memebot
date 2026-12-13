@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-13T04:58:13Z (UTC)_
+_Mis à jour automatiquement : 2026-12-13T05:13:46Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 54 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-11T18:04:38Z [memecoins] PUNCH refusé : RugCheck : Copycat token
 2026-12-11T22:14:32Z [memecoins] CALYPSO validé mais position trop petite (capital insuffisant)
 2026-12-11T22:19:25Z [memecoins] TRUMP validé mais position trop petite (capital insuffisant)
 2026-12-11T23:04:47Z [memecoins] TA validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de march
 2026-12-13T02:39:49Z [memecoins] xQc refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-13T02:44:42Z [memecoins] TRUMPMAS validé mais position trop petite (capital insuffisant)
 2026-12-13T03:54:18Z [memecoins] BITPENGU validé mais position trop petite (capital insuffisant)
+2026-12-13T04:59:56Z [memecoins] CHEWNALD validé mais position trop petite (capital insuffisant)
 ```
 
 ---
