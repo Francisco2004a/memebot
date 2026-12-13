@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-13T07:50:52Z (UTC)_
+_Mis à jour automatiquement : 2026-12-13T08:06:42Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 39 | -93 % | 77 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-11T22:14:32Z [memecoins] CALYPSO validé mais position trop petite (capital insuffisant)
 2026-12-11T22:19:25Z [memecoins] TRUMP validé mais position trop petite (capital insuffisant)
 2026-12-11T23:04:47Z [memecoins] TA validé mais position trop petite (capital insuffisant)
 2026-12-12T02:16:49Z [memecoins] Calypsius refusé : RugCheck : High holder correlation
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de march
 2026-12-13T02:44:42Z [memecoins] TRUMPMAS validé mais position trop petite (capital insuffisant)
 2026-12-13T03:54:18Z [memecoins] BITPENGU validé mais position trop petite (capital insuffisant)
 2026-12-13T04:59:56Z [memecoins] CHEWNALD validé mais position trop petite (capital insuffisant)
+2026-12-13T08:03:29Z [memecoins] zk256 refusé : LP verrouillée 68 %
 ```
 
 ---
