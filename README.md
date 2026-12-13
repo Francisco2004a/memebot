@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-13T23:41:35Z (UTC)_
+_Mis à jour automatiquement : 2026-12-13T23:51:07Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -72,15 +72,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 18 | -99 % | 83 % |
 | acheté (copie) | 5 | -83 % | 60 % |
-| refusé (sécurité RugCheck) | 41 | -90 % | 78 % |
+| refusé (sécurité RugCheck) | 42 | -88 % | 79 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 9 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 59 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-12T08:24:38Z [memecoins] DUBS validé mais position trop petite (capital insuffisant)
 2026-12-12T13:21:24Z [memecoins] ADAM refusé : LP verrouillée 80 %
 2026-12-12T18:05:01Z [memecoins] FAUCAT refusé : LP verrouillée 72 %
 2026-12-12T23:26:18Z [memecoins] PUMPBEAT validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 59 tokens analysés → 0 passent les filtres de march
 2026-12-13T21:04:00Z [memecoins] ORDILINK refusé : LP verrouillée 69 %
 2026-12-13T21:51:53Z [memecoins] BROK refusé : LP verrouillée 70 %
 2026-12-13T22:20:32Z [memecoins] Vibed refusé : vérification impossible (https://api.rugcheck.xyz/v1/tokens/3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump/report/summary: 400 Client Error: Bad Request for url: https://api.rugcheck.xyz/v1/tokens/3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump/report/summary)
+2026-12-13T23:48:20Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 ```
 
 ---
