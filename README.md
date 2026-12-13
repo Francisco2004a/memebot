@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-13T20:49:34Z (UTC)_
+_Mis à jour automatiquement : 2026-12-13T21:05:23Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 41 | -90 % | 78 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 55 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-12T04:37:48Z [memecoins] MoonPepe refusé : RugCheck : High holder correlation
 2026-12-12T06:48:56Z [memecoins] BEAT refusé : LP verrouillée 37 %
 2026-12-12T07:37:03Z [memecoins] CLAVICULAR refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-12T08:24:38Z [memecoins] DUBS validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 55 tokens analysés → 0 passent les filtres de march
 2026-12-13T09:37:39Z [memecoins] zk256 refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-13T09:40:44Z [memecoins] PULSE validé mais position trop petite (capital insuffisant)
 2026-12-13T20:46:08Z [memecoins] xQc refusé : LP verrouillée 72 %
+2026-12-13T21:04:00Z [memecoins] ORDILINK refusé : LP verrouillée 69 %
 ```
 
 ---
