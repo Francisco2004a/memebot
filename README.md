@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-13T02:38:07Z (UTC)_
+_Mis à jour automatiquement : 2026-12-13T02:53:36Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,14 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 36 | -90 % | 78 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-11T15:41:01Z [memecoins] PERPUP validé mais position trop petite (capital insuffisant)
-2026-12-11T17:21:54Z [memecoins] FOOL validé mais position trop petite (capital insuffisant)
 2026-12-11T18:02:53Z [memecoins] UOF refusé : RugCheck danger : Large Amount of LP Unlocked
 2026-12-11T18:04:38Z [memecoins] PUNCH refusé : RugCheck : Copycat token
 2026-12-11T22:14:32Z [memecoins] CALYPSO validé mais position trop petite (capital insuffisant)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de march
 2026-12-13T01:21:55Z [memecoins] BEPE validé mais position trop petite (capital insuffisant)
 2026-12-13T01:35:39Z ⚖️ Réallocation : rien à déplacer cette semaine
 2026-12-13T01:38:28Z [memecoins] BTC validé mais position trop petite (capital insuffisant)
+2026-12-13T02:39:49Z [memecoins] xQc refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-13T02:44:42Z [memecoins] TRUMPMAS validé mais position trop petite (capital insuffisant)
 ```
 
 ---
