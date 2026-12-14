@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-14T00:58:15Z (UTC)_
+_Mis à jour automatiquement : 2026-12-14T01:14:14Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 81 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-12T13:21:24Z [memecoins] ADAM refusé : LP verrouillée 80 %
 2026-12-12T18:05:01Z [memecoins] FAUCAT refusé : LP verrouillée 72 %
 2026-12-12T23:26:18Z [memecoins] PUMPBEAT validé mais position trop petite (capital insuffisant)
 2026-12-12T23:50:02Z [memecoins] CONCENTRIC refusé : LP verrouillée 74 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de march
 2026-12-13T21:51:53Z [memecoins] BROK refusé : LP verrouillée 70 %
 2026-12-13T22:20:32Z [memecoins] Vibed refusé : vérification impossible (https://api.rugcheck.xyz/v1/tokens/3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump/report/summary: 400 Client Error: Bad Request for url: https://api.rugcheck.xyz/v1/tokens/3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump/report/summary)
 2026-12-13T23:48:20Z [memecoins] SI validé mais position trop petite (capital insuffisant)
+2026-12-14T01:01:14Z [memecoins] BitDog validé mais position trop petite (capital insuffisant)
 ```
 
 ---
