@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-14T04:41:50Z (UTC)_
+_Mis à jour automatiquement : 2026-12-14T04:57:38Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 44 | -90 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 55 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-13T01:21:55Z [memecoins] BEPE validé mais position trop petite (capital insuffisant)
 2026-12-13T01:35:39Z ⚖️ Réallocation : rien à déplacer cette semaine
 2026-12-13T01:38:28Z [memecoins] BTC validé mais position trop petite (capital insuffisant)
 2026-12-13T02:39:49Z [memecoins] xQc refusé : RugCheck danger : Creator history of rugged tokens
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de march
 2026-12-14T03:07:56Z [memecoins] Dogeball validé mais position trop petite (capital insuffisant)
 2026-12-14T03:52:29Z [memecoins] ADELIE validé mais position trop petite (capital insuffisant)
 2026-12-14T04:06:30Z [memecoins] SI-01 validé mais position trop petite (capital insuffisant)
+2026-12-14T04:53:14Z [memecoins] WEIGHTS refusé : LP verrouillée 62 %
 ```
 
 ---
