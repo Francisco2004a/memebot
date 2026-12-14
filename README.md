@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-14T21:40:37Z (UTC)_
+_Mis à jour automatiquement : 2026-12-14T21:56:23Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -72,9 +72,9 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 18 | -99 % | 83 % |
 | acheté (copie) | 5 | -83 % | 60 % |
-| refusé (sécurité RugCheck) | 48 | -92 % | 81 % |
+| refusé (sécurité RugCheck) | 49 | -92 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
 _Dernier scan memecoins : 82 tokens analysés → 0 passent les filtres de marché._
 
