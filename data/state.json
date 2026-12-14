@@ -27,12 +27,8 @@
      "reason": "dual momentum : rang 1, moyenne 3/6/12 mois +23.9 %, 12 mois +39 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 59.07,
+     "last_price": 58.86,
      "hist": [
-      [
-       1797098128,
-       58.77
-      ],
       [
        1797099031,
        58.77
@@ -747,7 +743,11 @@
       ],
       [
        1797260490,
-       59.07
+       58.982
+      ],
+      [
+       1797261395,
+       58.86
       ]
      ]
     },
@@ -765,12 +765,8 @@
      "reason": "dual momentum : rang 2, moyenne 3/6/12 mois +21.5 %, 12 mois +18 % > T-bills -2.0 %",
      "tp_done": false,
      "realized": 0.0,
-     "last_price": 178.92,
+     "last_price": 179.37,
      "hist": [
-      [
-       1797098128,
-       179.55
-      ],
       [
        1797099031,
        179.55
@@ -1485,7 +1481,11 @@
       ],
       [
        1797260490,
-       178.92
+       179.11
+      ],
+      [
+       1797261395,
+       179.37
       ]
      ]
     }
@@ -15575,14 +15575,25 @@
   },
   {
    "t": "2026-12-14T15:09:05Z",
-   "total": 918.9768,
+   "total": 919.0015,
    "crypto": 150.0,
-   "actions": 382.5538,
+   "actions": 382.5785,
    "memecoins": 175.9353,
    "or": 148.4245,
    "lancements": 62.0633,
-   "btc": 46891.9,
-   "sol": 57.9
+   "btc": 47085.7,
+   "sol": 57.86
+  },
+  {
+   "t": "2026-12-14T15:23:06Z",
+   "total": 918.8034,
+   "crypto": 150.0,
+   "actions": 382.3804,
+   "memecoins": 175.9353,
+   "or": 148.4245,
+   "lancements": 62.0633,
+   "btc": 47034.6,
+   "sol": 57.69
   }
  ],
  "day": {
@@ -15598,8 +15609,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-14T15:13:41Z",
-   "scannés": 76,
+   "t": "2026-12-14T15:29:41Z",
+   "scannés": 74,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -15645,50 +15656,13 @@
     ]
    ]
   },
-  "or_bar": 1797259500,
+  "or_bar": 1797260400,
   "lancements": {
-   "vus": 22503,
-   "refusés": 3465,
+   "vus": 22529,
+   "refusés": 3468,
    "achetés": 62
   },
   "lancements_seen": {
-   "GpSmbr1r5b6aLGygdmFLcFXA4EYE1KCkQFwHKnKYpump": 1797174858.527353,
-   "A3bx3Tn4BzMVEReEMQ6KyoTK2ZaPtNExDGDGoVe4pump": 1797174880.1632788,
-   "BxamYzPdJ228cSVraNu5hH98WhJi2TQRkAFo5yQ4pump": 1797174922.827577,
-   "GXqEhbcT5fGLtMuAYDLdQkcirgpGw18rbPMXiUm6pump": 1797174956.2135732,
-   "FoTXi3iTbuiXRwEeh4964yvT8yvuVU4BmLh81H8Npump": 1797175030.4665368,
-   "GZ3V1ssJxud19ny1p9ya16AfJgFY2oYzouT6G61Bpump": 1797175039.482478,
-   "6MfyL9WgnMmRpmPo8HLTPun3XXQQQ9k2f6vByqJkeFbA": 1797175048.814877,
-   "3K6Ue7cbbGtmYR5Hr1JgkE5KDXiCKWZE1aruwABRpump": 1797175092.4164262,
-   "DkSGb2QUCuyNFX5kSNTUCYHtkUkWmx64DLJNRyNApump": 1797175101.4813716,
-   "RXu6qgobiUxYpZYyAht5nCUqSFBRGxv35jwHfoBpump": 1797175134.5925233,
-   "2E65y47dvt4YRg4puEK5mVebRLktQf4pcxcXymcwpump": 1797175170.9436235,
-   "4KSULBxi96G31oW5vVETxXG2uoYtuBqopZ42B7typump": 1797175192.6108215,
-   "FqZNuFt9MFsGjUd2kGgc93WDPUMRLpWurw6GT3yupump": 1797175201.886135,
-   "4fv7gvBhQsKMXQU9oGzunXRgpom3kRWXM7ndM1inpump": 1797175223.1131253,
-   "5eTNrpYn6DK5L1Wjdtv2ndnryJvtcRzcN416y48Ypump": 1797175232.5546665,
-   "GA13VfxK689bHZgwHs9L9sAjN6s8yyvqvg6FE3EvxKEx": 1797175255.2408555,
-   "6HqAwuRBUtXp3WapC5m1wghq7riNGbNEqzsbiHFdpump": 1797175291.6840627,
-   "CGxPZtFB2SFh9L3HuJz1wiDVGGWWWEsAMiyzyCzfCA3": 1797175300.7274017,
-   "7FYTb4yG1RuQnbbavAE4gKMQXiPKshbBv7zLoEkFpump": 1797175323.147883,
-   "4Nt3TWJVYXQHueopXTS4nK72K4G4ie4u4UG1Y4hEckpd": 1797175332.1833096,
-   "B2sbhFbyXXxmDsiV7dN6etszhjR3g7pt7LWkdi7k9RZX": 1797175368.8336873,
-   "3gHegMDUoHZTGDF8wAV6yn5wMJgQzXDVkgvNE8Awpump": 1797175387.145329,
-   "ED6dwZ4NitpcsycsHZtjtFtWgtfTLTjBKSAWZscrpump": 1797175396.165298,
-   "4LNfrzAK4hszCkPBC3GhrvRuRaKMwigkdu3DR7ncpump": 1797175414.3363888,
-   "HWrZh9HKKyKWbY9GB9aib41n8dyCvnyxRBKxL9aLfQxy": 1797175445.0833342,
-   "94jk9HG9eFKipu6DPB5VeRfygaoV2jgZnhHF8Tskn1rm": 1797175454.5745406,
-   "G72fxdF3SErwQPgy4PsCFpAwsRYgm1xWUUxCP65apump": 1797175510.7499695,
-   "381qAVgmbevVqx4noMsHu4gV8gHvRRVbmtve1d3mPmaa": 1797175519.9084334,
-   "2xyDbhYmstaxtkc4oBiQsSgj88YWMW8Xwk6RUv1WUM2n": 1797175579.8868694,
-   "F5hpdozjXS8EUKmHbB7gQ2aKavxymusW8i6M7MZAxP9a": 1797175589.0774891,
-   "ALP8tsAW7XnFZD6gyuqa5eJJTwYjhZLq3RXDWvafaz87": 1797175640.4343762,
-   "8UhBzHonxUFDDFQYEbJF2eUtzTuApXMhtVMSZt53Wx4o": 1797175658.5343823,
-   "8chAFyvyQrC7uJGreZzujqKSkC9xXNy6hPegbwwqpump": 1797175751.7928152,
-   "8Udmu2nEjm8NkEDzokNUFj6x9Fxotkzb4xzYUiUMtuyM": 1797175760.8375723,
-   "2waBHBAQUbsUuJw6Ry7wVkKQpwrtPokDECCozFzS7pND": 1797175769.8745325,
-   "Ampt92srrjd3Go28hD7FsHFZrZbDBujeF3WGMhZhXMub": 1797175797.643499,
-   "4YERnvMUPdoKFZVhz4zuLozS17pX1sHpZbCFeRn3xNvh": 1797175806.7390497,
    "DWS7aV4vzfTD5YuizTaoQvHoAYY4HbswvumKAb6vpump": 1797175828.8426764,
    "DqB3H9UxTxzzMG8fyh2SpDrpMBLyRwdMds1t6uU2pump": 1797175857.2317536,
    "6HwFWnAC3XL6jnZoJY4SUBLhkQndixZDmzBVss3z7PTC": 1797175866.4515822,
@@ -18652,7 +18626,33 @@
    "2zNReKuWKaTnhrCELySACaUceB2BPseVU8YQG5WApump": 1797261110.964757,
    "4jeNtSHmvyvrhk7fZA1HWvMgjVSmFmywbRX5xgD57r4q": 1797261128.678931,
    "AKkRfjfagyLEQtZHk6KKaKLm1bPyCx7qyJLrh7HkF2LL": 1797261181.2728589,
-   "Ur23dys7dCLiNDVj774ZJjQmy5e7Y8PQfq12Njm4F1v": 1797261190.2505257
+   "Ur23dys7dCLiNDVj774ZJjQmy5e7Y8PQfq12Njm4F1v": 1797261190.2505257,
+   "EthmCRaZ7UEC7m4cXwvSgb2moggBxCfqPhHWJJpV2DEY": 1797261281.6417418,
+   "D51AVauHd8sV7REk7Z8gjFjvaqSojAW5MB4jhvvepump": 1797261291.610151,
+   "EZ3XsS7wwYVLtZoChaPHpNYvaRb38d3CyyRmHysk49nV": 1797261387.0656102,
+   "CxQEqutcR1bosq7QbkToF2YkPyXdnMAUB2mKcH5wPVFL": 1797261395.868401,
+   "DB5q5P24rm8Nv99LnBoF6SDVr7zq7cukbnofxcC9pump": 1797261414.182126,
+   "3BeT1ry1m9AJPzniREFbY1kPpM6jLgNGnTZqeJX6ZUD8": 1797261436.2962813,
+   "cVsLKPjgENUDYb6FCH422oPbrPd2RvxqRGm6MFWpump": 1797261513.7940953,
+   "ANaEKpiR6S1GTAjP9DPYmU1eFmr8zJtb81ka7beYLwar": 1797261522.5992167,
+   "CQfhSw9fSGjS6qRjZ5TVsQWLLZJbghhmvTYX7xiLpump": 1797261531.4120224,
+   "Ge1ReS3NfzVTmeTG6kD1ybJrWp24cqnkzEpsHJHApump": 1797261540.203553,
+   "2B6vAx3M1mEcejsR3rnvKPfRkqEmAnHXHqXvLCcApump": 1797261562.5686488,
+   "DxExEuUuKLEhBeej79xQrcnV27v6j1wVaXr7GvFKS4Ph": 1797261590.6162724,
+   "BHweVyZXVR3JmEsvXbrNdJwyA3SUPEw1XUuF4p3unXFw": 1797261639.1694112,
+   "GpmnQnKWtUikVT5jN3GxC8Lcpa5Zuh78MnbA3LMReAqG": 1797261701.28949,
+   "EM9UKqLPhmGhVC7bXeimCbcAugPdR3c23r5VGGUbjkCq": 1797261719.9785442,
+   "29DrNdFkyoowfdka1DxaqQVFe9VqX3itJvsvmwaxpump": 1797261728.751911,
+   "7ZbnmHJdZ5FGKJsEHfLfdpbBQkBqxbfvELH19o9Dar1H": 1797261777.96493,
+   "HG3LWaGJdNC1T5tA26quj24ScvzxJE9aMy7qMUJHETRJ": 1797261786.8752384,
+   "DmbToZSuwggG4eb5p1fk1GXY25592A96ADKz2Mpipump": 1797261886.7356718,
+   "7Fjj32XTQ36NUzcK4N7nTRVuFDiSY8wuVipR3oXwYCPR": 1797261913.2602875,
+   "8JCGPasBf6XEJB7R5Np74mQLrxKLLij34eiSnytrvgFi": 1797261922.0417407,
+   "J3ttw1ASggpMPXTaVnr1eE2aSianHaG6RqrkisT7WkcY": 1797262019.5853055,
+   "9nakoiVMTX9nSkyH1tKgsbsipdZeJVgQk6S9gtND1V5m": 1797262095.8998802,
+   "APqxQXmWa1kthp82i2egusmZqQpgEthwTHEscmucY9ks": 1797262095.8998802,
+   "88EX1yvKdqT4cv55WQ36u9Wu6QVvcxQDeUsYvDGopump": 1797262135.6802351,
+   "J3rZDf7SN2KZ2mqSDYJYEn1w3QqKF3pazRAHzHXVpump": 1797262171.2859023
   },
   "lancements_buys": [],
   "lancements_v": 2
@@ -19062,16 +19062,16 @@
   "2026-12-14T13:01:45Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)"
  ],
  "last_prices": {
-  "crypto:BTC": 46891.9,
-  "crypto:ETH": 1463.62,
-  "crypto:SOL": 57.9,
-  "crypto:XRP": 0.77735,
-  "crypto:ADA": 0.12393,
-  "crypto:AVAX": 5.753,
-  "crypto:LINK": 7.25286,
-  "crypto:DOT": 0.5638,
-  "crypto:LTC": 39.91,
-  "crypto:DOGE": 0.0476734,
+  "crypto:BTC": 47034.6,
+  "crypto:ETH": 1464.76,
+  "crypto:SOL": 57.69,
+  "crypto:XRP": 0.77581,
+  "crypto:ADA": 0.123537,
+  "crypto:AVAX": 5.747,
+  "crypto:LINK": 7.23955,
+  "crypto:DOT": 0.5601,
+  "crypto:LTC": 39.86,
+  "crypto:DOGE": 0.0475714,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -19085,8 +19085,8 @@
   "actions:EWJ": 91.29,
   "actions:XLK": 165.1,
   "actions:XLF": 56.335,
-  "actions:XLE": 59.07,
-  "actions:XLV": 178.92,
+  "actions:XLE": 58.86,
+  "actions:XLV": 179.37,
   "actions:XLI": 171.54,
   "actions:XLY": 120.45,
   "actions:XLP": 91.405,
@@ -19106,7 +19106,7 @@
   "memecoins:As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump": 0.0002149,
   "memecoins:9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh": 0.0001462,
   "memecoins:HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": 0.0002846,
-  "or:XAU": 3653.29,
+  "or:XAU": 3655.31,
   "lancements:JmAmJsJso4HBo826kPB2KN2Nb6cdJq1wPUs7rCAPqHK": 1.791332712022367e-06,
   "lancements:EhLNhivnz5fqPXGPN8pmvVjoCRiz8hou6asjgRmkpump": 1.8869335561078337e-06,
   "lancements:Aqi9PSGmGW3sUL2M61m16NKHRZ7TVY5wr84MsM1Zpump": 1.8116097944160394e-06,
@@ -21390,149 +21390,14 @@
  },
  "funnel": {
   "wallets": 291,
-  "scout": 893823,
-  "filter": 893686,
+  "scout": 894913,
+  "filter": 894776,
   "analyst": 52,
   "sniper": 19,
   "guard": 19,
-  "copy_signals": 11584
+  "copy_signals": 11596
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-14T14:34:46Z",
-   "agent": "scout",
-   "text": "72 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:35:43Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent Punch"
-  },
-  {
-   "t": "2026-12-14T14:35:53Z",
-   "agent": "scout",
-   "text": "72 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:36:31Z",
-   "agent": "scout",
-   "text": "73 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:37:46Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent Punch"
-  },
-  {
-   "t": "2026-12-14T14:37:46Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent USELESS"
-  },
-  {
-   "t": "2026-12-14T14:37:56Z",
-   "agent": "scout",
-   "text": "72 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:38:52Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent Punch"
-  },
-  {
-   "t": "2026-12-14T14:38:53Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent USELESS"
-  },
-  {
-   "t": "2026-12-14T14:39:01Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent mihao"
-  },
-  {
-   "t": "2026-12-14T14:39:01Z",
-   "agent": "scout",
-   "text": "73 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:39:26Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent Punch"
-  },
-  {
-   "t": "2026-12-14T14:39:37Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent ETCHY"
-  },
-  {
-   "t": "2026-12-14T14:39:39Z",
-   "agent": "scout",
-   "text": "54 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:40:55Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent Punch"
-  },
-  {
-   "t": "2026-12-14T14:40:55Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent USELESS"
-  },
-  {
-   "t": "2026-12-14T14:41:02Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent ETCHY"
-  },
-  {
-   "t": "2026-12-14T14:41:04Z",
-   "agent": "scout",
-   "text": "70 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:41:59Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent Punch"
-  },
-  {
-   "t": "2026-12-14T14:42:01Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent snowball"
-  },
-  {
-   "t": "2026-12-14T14:42:09Z",
-   "agent": "scout",
-   "text": "72 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:42:37Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent Punch"
-  },
-  {
-   "t": "2026-12-14T14:42:50Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent mihao"
-  },
-  {
-   "t": "2026-12-14T14:42:50Z",
-   "agent": "scout",
-   "text": "69 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:44:08Z",
-   "agent": "scout",
-   "text": "3 smart wallets achètent Punch"
-  },
-  {
-   "t": "2026-12-14T14:44:20Z",
-   "agent": "scout",
-   "text": "72 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-14T14:45:31Z",
-   "agent": "scout",
-   "text": "76 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-14T14:46:01Z",
    "agent": "scout",
@@ -21797,6 +21662,141 @@
    "t": "2026-12-14T15:13:57Z",
    "agent": "scout",
    "text": "76 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:14:37Z",
+   "agent": "scout",
+   "text": "77 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:15:56Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent BDOG"
+  },
+  {
+   "t": "2026-12-14T15:15:56Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Punch"
+  },
+  {
+   "t": "2026-12-14T15:16:05Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:17:00Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent BDOG"
+  },
+  {
+   "t": "2026-12-14T15:17:01Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Punch"
+  },
+  {
+   "t": "2026-12-14T15:17:12Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:17:51Z",
+   "agent": "scout",
+   "text": "58 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:19:06Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Punch"
+  },
+  {
+   "t": "2026-12-14T15:19:18Z",
+   "agent": "scout",
+   "text": "76 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:20:25Z",
+   "agent": "scout",
+   "text": "57 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:21:01Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:22:15Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Punch"
+  },
+  {
+   "t": "2026-12-14T15:22:16Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent ABR"
+  },
+  {
+   "t": "2026-12-14T15:22:26Z",
+   "agent": "scout",
+   "text": "75 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:23:36Z",
+   "agent": "scout",
+   "text": "77 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:24:15Z",
+   "agent": "scout",
+   "text": "75 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:25:32Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Punch"
+  },
+  {
+   "t": "2026-12-14T15:25:42Z",
+   "agent": "scout",
+   "text": "76 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:26:33Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Punch"
+  },
+  {
+   "t": "2026-12-14T15:26:46Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:27:26Z",
+   "agent": "scout",
+   "text": "75 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:28:40Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent BDOG"
+  },
+  {
+   "t": "2026-12-14T15:28:41Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Punch"
+  },
+  {
+   "t": "2026-12-14T15:28:51Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-14T15:29:47Z",
+   "agent": "scout",
+   "text": "2 smart wallets achètent Punch"
+  },
+  {
+   "t": "2026-12-14T15:29:58Z",
+   "agent": "scout",
+   "text": "74 tokens scannés, 0 passent le Filter"
   }
  ],
  "error_streak": {
