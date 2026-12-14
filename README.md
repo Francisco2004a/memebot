@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-14T23:11:51Z (UTC)_
+_Mis à jour automatiquement : 2026-12-14T23:27:22Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 50 | -90 % | 78 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 86 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-13T21:51:53Z [memecoins] BROK refusé : LP verrouillée 70 %
 2026-12-13T22:20:32Z [memecoins] Vibed refusé : vérification impossible (https://api.rugcheck.xyz/v1/tokens/3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump/report/summary: 400 Client Error: Bad Request for url: https://api.rugcheck.xyz/v1/tokens/3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump/report/summary)
 2026-12-13T23:48:20Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 2026-12-14T01:01:14Z [memecoins] BitDog validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 86 tokens analysés → 0 passent les filtres de march
 2026-12-14T17:58:46Z [memecoins] CLANKER refusé : RugCheck danger : Large Amount of LP Unlocked
 2026-12-14T18:16:20Z [memecoins] BEIGHTS validé mais position trop petite (capital insuffisant)
 2026-12-14T18:25:42Z [memecoins] Solchy refusé : LP verrouillée 59 %
+2026-12-14T23:13:32Z [memecoins] HAMX refusé : LP verrouillée 66 %
 ```
 
 ---
