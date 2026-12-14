@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-14T06:07:39Z (UTC)_
+_Mis à jour automatiquement : 2026-12-14T06:23:26Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-13T01:38:28Z [memecoins] BTC validé mais position trop petite (capital insuffisant)
 2026-12-13T02:39:49Z [memecoins] xQc refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-13T02:44:42Z [memecoins] TRUMPMAS validé mais position trop petite (capital insuffisant)
 2026-12-13T03:54:18Z [memecoins] BITPENGU validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de march
 2026-12-14T04:06:30Z [memecoins] SI-01 validé mais position trop petite (capital insuffisant)
 2026-12-14T04:53:14Z [memecoins] WEIGHTS refusé : LP verrouillée 62 %
 2026-12-14T05:05:55Z [memecoins] BCAT refusé : LP verrouillée 49 %
+2026-12-14T06:18:49Z [memecoins] GLOOSH validé mais position trop petite (capital insuffisant)
 ```
 
 ---
