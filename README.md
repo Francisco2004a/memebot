@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-15T22:33:18Z (UTC)_
+_Mis à jour automatiquement : 2026-12-15T22:48:46Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-15T07:34:24Z [memecoins] illusion validé mais position trop petite (capital insuffisant)
 2026-12-15T10:00:35Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-15T12:30:50Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-15T12:38:23Z [memecoins] LUCI validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-15T18:20:49Z [memecoins] ISO validé mais position trop petite (capital insuffisant)
 2026-12-15T19:28:02Z [memecoins] FINU validé mais position trop petite (capital insuffisant)
 2026-12-15T21:11:00Z [memecoins] DMR refusé : LP verrouillée 51 %
+2026-12-15T22:39:04Z [memecoins] Anthropig validé mais position trop petite (capital insuffisant)
 ```
 
 ---
