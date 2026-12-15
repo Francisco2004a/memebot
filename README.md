@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-15T09:54:00Z (UTC)_
+_Mis à jour automatiquement : 2026-12-15T10:03:24Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -80,7 +80,6 @@ _Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-14T04:53:14Z [memecoins] WEIGHTS refusé : LP verrouillée 62 %
 2026-12-14T05:05:55Z [memecoins] BCAT refusé : LP verrouillée 49 %
 2026-12-14T06:18:49Z [memecoins] GLOOSH validé mais position trop petite (capital insuffisant)
 2026-12-14T07:06:12Z [memecoins] BCAT validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de march
 2026-12-15T04:56:00Z [memecoins] BASILISK refusé : LP verrouillée 61 %
 2026-12-15T05:42:28Z [memecoins] 2HEARTS validé mais position trop petite (capital insuffisant)
 2026-12-15T07:34:24Z [memecoins] illusion validé mais position trop petite (capital insuffisant)
+2026-12-15T10:00:35Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
