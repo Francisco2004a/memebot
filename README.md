@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-15T03:06:07Z (UTC)_
+_Mis à jour automatiquement : 2026-12-15T03:21:35Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 50 | -90 % | 78 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 53 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-14T02:40:14Z [memecoins] Snowloop validé mais position trop petite (capital insuffisant)
 2026-12-14T03:07:56Z [memecoins] Dogeball validé mais position trop petite (capital insuffisant)
 2026-12-14T03:52:29Z [memecoins] ADELIE validé mais position trop petite (capital insuffisant)
 2026-12-14T04:06:30Z [memecoins] SI-01 validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de march
 2026-12-15T00:22:00Z [memecoins] Hamsey validé mais position trop petite (capital insuffisant)
 2026-12-15T00:42:17Z [memecoins] BI refusé : LP verrouillée 73 %
 2026-12-15T00:51:01Z [memecoins] HAMX validé mais position trop petite (capital insuffisant)
+2026-12-15T03:21:23Z [memecoins] FRENS refusé : LP verrouillée 50 %
 ```
 
 ---
