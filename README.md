@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-15T14:01:07Z (UTC)_
+_Mis à jour automatiquement : 2026-12-15T14:16:24Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-14T09:37:29Z [memecoins] TWENIGHT validé mais position trop petite (capital insuffisant)
 2026-12-14T12:45:59Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-14T13:01:45Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-14T15:52:54Z [memecoins] Chiikawa validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de march
 2026-12-15T12:30:50Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-15T12:38:23Z [memecoins] LUCI validé mais position trop petite (capital insuffisant)
 2026-12-15T12:46:29Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-15T14:08:42Z [memecoins] UEI validé mais position trop petite (capital insuffisant)
 ```
 
 ---
