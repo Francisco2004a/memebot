@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-15T12:27:21Z (UTC)_
+_Mis à jour automatiquement : 2026-12-15T12:42:56Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,12 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-14T05:05:55Z [memecoins] BCAT refusé : LP verrouillée 49 %
-2026-12-14T06:18:49Z [memecoins] GLOOSH validé mais position trop petite (capital insuffisant)
 2026-12-14T07:06:12Z [memecoins] BCAT validé mais position trop petite (capital insuffisant)
 2026-12-14T09:37:29Z [memecoins] TWENIGHT validé mais position trop petite (capital insuffisant)
 2026-12-14T12:45:59Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de march
 2026-12-15T05:42:28Z [memecoins] 2HEARTS validé mais position trop petite (capital insuffisant)
 2026-12-15T07:34:24Z [memecoins] illusion validé mais position trop petite (capital insuffisant)
 2026-12-15T10:00:35Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-15T12:30:50Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-15T12:38:23Z [memecoins] LUCI validé mais position trop petite (capital insuffisant)
 ```
 
 ---
