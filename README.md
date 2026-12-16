@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-15T23:50:58Z (UTC)_
+_Mis à jour automatiquement : 2026-12-16T00:06:37Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -9,7 +9,7 @@ _Mis à jour automatiquement : 2026-12-15T23:50:58Z (UTC)_
 | 💰 Total | **909.06 $** |
 | Depuis le départ (1000 $) | -9.09 % |
 | Ce mois-ci (2026-12) | **-9.09 %** (-90.94 $) |
-| Aujourd'hui | -0.80 % |
+| Aujourd'hui | +0.00 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 73 tokens analysés → 1 passent les filtres de marché._
+_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-15T12:46:29Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-15T14:08:42Z [memecoins] UEI validé mais position trop petite (capital insuffisant)
 2026-12-15T15:19:06Z [memecoins] LAST validé mais position trop petite (capital insuffisant)
 2026-12-15T16:00:43Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 73 tokens analysés → 1 passent les filtres de march
 2026-12-15T22:56:39Z [memecoins] ODALL refusé : RugCheck danger : Single holder ownership
 2026-12-15T23:43:17Z [memecoins] Albert refusé : LP verrouillée 56 %
 2026-12-15T23:50:37Z [memecoins] wifmas validé mais position trop petite (capital insuffisant)
+2026-12-15T23:53:47Z [memecoins] BitBalls validé mais position trop petite (capital insuffisant)
 ```
 
 ---
