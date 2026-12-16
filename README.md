@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-16T22:39:02Z (UTC)_
+_Mis à jour automatiquement : 2026-12-16T22:55:02Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 10 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 82 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 84 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-15T21:11:00Z [memecoins] DMR refusé : LP verrouillée 51 %
 2026-12-15T22:39:04Z [memecoins] Anthropig validé mais position trop petite (capital insuffisant)
 2026-12-15T22:56:39Z [memecoins] ODALL refusé : RugCheck danger : Single holder ownership
 2026-12-15T23:43:17Z [memecoins] Albert refusé : LP verrouillée 56 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 82 tokens analysés → 0 passent les filtres de march
 2026-12-16T20:57:03Z [memecoins] BEANIE refusé : LP verrouillée 79 %
 2026-12-16T21:11:40Z [memecoins] ASSTRA refusé : LP verrouillée 59 %
 2026-12-16T21:32:55Z [memecoins] ULTIMA validé mais position trop petite (capital insuffisant)
+2026-12-16T22:54:40Z [memecoins] BROKBTC validé mais position trop petite (capital insuffisant)
 ```
 
 ---
