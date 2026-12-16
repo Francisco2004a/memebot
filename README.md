@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-16T02:58:35Z (UTC)_
+_Mis à jour automatiquement : 2026-12-16T03:08:08Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 77 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-15T16:00:43Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-15T16:26:57Z [memecoins] BITCAT validé mais position trop petite (capital insuffisant)
 2026-12-15T16:30:39Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-15T16:37:26Z [memecoins] PUMPC refusé : RugCheck danger : Single holder ownership
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 2026-12-15T23:53:47Z [memecoins] BitBalls validé mais position trop petite (capital insuffisant)
 2026-12-16T01:15:42Z [memecoins] MIM validé mais position trop petite (capital insuffisant)
 2026-12-16T01:23:12Z [memecoins] Zach refusé : LP verrouillée 77 %
+2026-12-16T03:07:47Z [memecoins] Freefall validé mais position trop petite (capital insuffisant)
 ```
 
 ---
