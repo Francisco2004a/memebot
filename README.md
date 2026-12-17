@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-17T13:00:29Z (UTC)_
+_Mis à jour automatiquement : 2026-12-17T13:16:26Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-16T04:57:16Z [memecoins] NEURALINK refusé : RugCheck : Copycat token
 2026-12-16T06:31:42Z [memecoins] Achi validé mais position trop petite (capital insuffisant)
 2026-12-16T07:47:19Z [memecoins] SONNY refusé : LP verrouillée 55 %
 2026-12-16T14:38:29Z [memecoins] BROK refusé : LP verrouillée 77 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de march
 2026-12-17T10:07:03Z [memecoins] AI validé mais position trop petite (capital insuffisant)
 2026-12-17T10:15:16Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-17T12:32:15Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-17T13:00:58Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
