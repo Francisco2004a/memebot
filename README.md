@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-17T10:05:09Z (UTC)_
+_Mis à jour automatiquement : 2026-12-17T10:21:14Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,12 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-16T01:15:42Z [memecoins] MIM validé mais position trop petite (capital insuffisant)
-2026-12-16T01:23:12Z [memecoins] Zach refusé : LP verrouillée 77 %
 2026-12-16T03:07:47Z [memecoins] Freefall validé mais position trop petite (capital insuffisant)
 2026-12-16T04:57:16Z [memecoins] NEURALINK refusé : RugCheck : Copycat token
 2026-12-16T06:31:42Z [memecoins] Achi validé mais position trop petite (capital insuffisant)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 2026-12-17T02:31:32Z [memecoins] BI refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-17T06:47:55Z [memecoins] TOYS refusé : RugCheck danger : Single holder ownership
 2026-12-17T09:30:29Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-17T10:07:03Z [memecoins] AI validé mais position trop petite (capital insuffisant)
+2026-12-17T10:15:16Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
