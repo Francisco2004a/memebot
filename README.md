@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-17T22:34:05Z (UTC)_
+_Mis à jour automatiquement : 2026-12-17T22:50:00Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 71 | -93 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-16T20:57:03Z [memecoins] BEANIE refusé : LP verrouillée 79 %
 2026-12-16T21:11:40Z [memecoins] ASSTRA refusé : LP verrouillée 59 %
 2026-12-16T21:32:55Z [memecoins] ULTIMA validé mais position trop petite (capital insuffisant)
 2026-12-16T22:54:40Z [memecoins] BROKBTC validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de march
 2026-12-17T18:15:02Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-17T19:14:51Z [memecoins] PUMPERS refusé : RugCheck danger : Low Liquidity
 2026-12-17T20:32:05Z [memecoins] DOOM refusé : RugCheck danger : Low Liquidity
+2026-12-17T22:40:48Z [memecoins] MDX refusé : RugCheck danger : Low Liquidity
 ```
 
 ---
