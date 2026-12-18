@@ -1,14 +1,14 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-18T19:29:06Z (UTC)_
+_Mis à jour automatiquement : 2026-12-18T19:44:55Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **920.28 $** |
+| 💰 Total | **920.27 $** |
 | Depuis le départ (1000 $) | -7.97 % |
-| Ce mois-ci (2026-12) | **-7.97 %** (-79.72 $) |
+| Ce mois-ci (2026-12) | **-7.97 %** (-79.73 $) |
 | Aujourd'hui | +0.46 % |
 
 ![Courbe du capital](equity.svg)
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-18T19:29:06Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 59.76 | 47.34 | -10.94 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 178.11 | 136.95 | -5.20 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 59.785 | 47.34 | -10.86 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 178.03 | 136.95 | -5.29 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
