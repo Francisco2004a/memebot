@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-18T07:17:23Z (UTC)_
+_Mis à jour automatiquement : 2026-12-18T07:33:07Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 73 | -93 % | 79 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-17T01:15:50Z [memecoins] AgenTWO validé mais position trop petite (capital insuffisant)
 2026-12-17T02:17:01Z [memecoins] Matrioshka validé mais position trop petite (capital insuffisant)
 2026-12-17T02:31:32Z [memecoins] BI refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-17T06:47:55Z [memecoins] TOYS refusé : RugCheck danger : Single holder ownership
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de march
 2026-12-18T03:37:44Z [memecoins] Santadia refusé : RugCheck danger : Low Liquidity
 2026-12-18T03:46:57Z [memecoins] DOOMSDAY refusé : RugCheck danger : Low Liquidity
 2026-12-18T04:45:25Z [memecoins] ARUNIKA refusé : RugCheck danger : Low Liquidity
+2026-12-18T07:22:27Z [memecoins] e/opt refusé : RugCheck danger : Low Liquidity
 ```
 
 ---
