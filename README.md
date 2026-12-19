@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-19T20:53:03Z (UTC)_
+_Mis à jour automatiquement : 2026-12-19T21:08:53Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-18T11:51:26Z [memecoins] EARTH validé mais position trop petite (capital insuffisant)
 2026-12-18T14:10:14Z [memecoins] pixel refusé : LP verrouillée 76 %
 2026-12-18T18:32:30Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 2026-12-18T18:54:48Z [memecoins] WALTER validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de march
 2026-12-19T13:06:48Z [memecoins] INUTILITY validé mais position trop petite (capital insuffisant)
 2026-12-19T14:27:43Z [memecoins] RATTLE refusé : LP verrouillée 68 %
 2026-12-19T20:42:22Z [memecoins] INSTAR refusé : LP verrouillée 68 %
+2026-12-19T20:54:51Z [memecoins] SixM validé mais position trop petite (capital insuffisant)
 ```
 
 ---
