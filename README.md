@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-19T04:05:20Z (UTC)_
+_Mis à jour automatiquement : 2026-12-19T04:21:11Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 78 | -95 % | 79 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 86 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-17T18:02:21Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-17T18:15:02Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-17T19:14:51Z [memecoins] PUMPERS refusé : RugCheck danger : Low Liquidity
 2026-12-17T20:32:05Z [memecoins] DOOM refusé : RugCheck danger : Low Liquidity
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 86 tokens analysés → 0 passent les filtres de march
 2026-12-19T01:19:44Z [memecoins] Claude refusé : LP verrouillée 56 %
 2026-12-19T01:26:09Z [memecoins] ANGELS validé mais position trop petite (capital insuffisant)
 2026-12-19T02:51:05Z [memecoins] tip validé mais position trop petite (capital insuffisant)
+2026-12-19T04:08:25Z [memecoins] CLAVICULAR refusé : LP verrouillée 72 %
 ```
 
 ---
