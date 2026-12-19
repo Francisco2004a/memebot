@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-19T14:22:50Z (UTC)_
+_Mis à jour automatiquement : 2026-12-19T14:38:24Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 81 | -95 % | 79 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 47 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 64 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-18T04:45:25Z [memecoins] ARUNIKA refusé : RugCheck danger : Low Liquidity
 2026-12-18T07:22:27Z [memecoins] e/opt refusé : RugCheck danger : Low Liquidity
 2026-12-18T11:51:26Z [memecoins] EARTH validé mais position trop petite (capital insuffisant)
 2026-12-18T14:10:14Z [memecoins] pixel refusé : LP verrouillée 76 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 47 tokens analysés → 0 passent les filtres de march
 2026-12-19T10:18:11Z [memecoins] SANTAMUS validé mais position trop petite (capital insuffisant)
 2026-12-19T12:00:00Z [memecoins] WHOSRIGHT validé mais position trop petite (capital insuffisant)
 2026-12-19T13:06:48Z [memecoins] INUTILITY validé mais position trop petite (capital insuffisant)
+2026-12-19T14:27:43Z [memecoins] RATTLE refusé : LP verrouillée 68 %
 ```
 
 ---
