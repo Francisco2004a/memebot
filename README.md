@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-19T10:14:36Z (UTC)_
+_Mis à jour automatiquement : 2026-12-19T10:30:27Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 60 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-17T22:40:48Z [memecoins] MDX refusé : RugCheck danger : Low Liquidity
 2026-12-18T03:37:44Z [memecoins] Santadia refusé : RugCheck danger : Low Liquidity
 2026-12-18T03:46:57Z [memecoins] DOOMSDAY refusé : RugCheck danger : Low Liquidity
 2026-12-18T04:45:25Z [memecoins] ARUNIKA refusé : RugCheck danger : Low Liquidity
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de march
 2026-12-19T04:42:04Z [memecoins] Santa validé mais position trop petite (capital insuffisant)
 2026-12-19T09:56:09Z [memecoins] CLAV validé mais position trop petite (capital insuffisant)
 2026-12-19T10:04:55Z [memecoins] CLAV validé mais position trop petite (capital insuffisant)
+2026-12-19T10:18:11Z [memecoins] SANTAMUS validé mais position trop petite (capital insuffisant)
 ```
 
 ---
