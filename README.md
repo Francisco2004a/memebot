@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-20T18:40:30Z (UTC)_
+_Mis à jour automatiquement : 2026-12-20T18:56:16Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 86 | -96 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 55 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 71 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-19T09:56:09Z [memecoins] CLAV validé mais position trop petite (capital insuffisant)
 2026-12-19T10:04:55Z [memecoins] CLAV validé mais position trop petite (capital insuffisant)
 2026-12-19T10:18:11Z [memecoins] SANTAMUS validé mais position trop petite (capital insuffisant)
 2026-12-19T12:00:00Z [memecoins] WHOSRIGHT validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 55 tokens analysés → 0 passent les filtres de march
 2026-12-20T13:06:55Z [memecoins] e/opt refusé : LP verrouillée 70 %
 2026-12-20T15:30:51Z [memecoins] KIN3TIQ validé mais position trop petite (capital insuffisant)
 2026-12-20T17:44:55Z [memecoins] SANTAMOUSE validé mais position trop petite (capital insuffisant)
+2026-12-20T18:56:01Z [memecoins] RUNES refusé : RugCheck : Copycat token
 ```
 
 ---
