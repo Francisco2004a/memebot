@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-20T21:58:57Z (UTC)_
+_Mis à jour automatiquement : 2026-12-20T22:14:51Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-19T10:18:11Z [memecoins] SANTAMUS validé mais position trop petite (capital insuffisant)
 2026-12-19T12:00:00Z [memecoins] WHOSRIGHT validé mais position trop petite (capital insuffisant)
 2026-12-19T13:06:48Z [memecoins] INUTILITY validé mais position trop petite (capital insuffisant)
 2026-12-19T14:27:43Z [memecoins] RATTLE refusé : LP verrouillée 68 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de march
 2026-12-20T17:44:55Z [memecoins] SANTAMOUSE validé mais position trop petite (capital insuffisant)
 2026-12-20T18:56:01Z [memecoins] RUNES refusé : RugCheck : Copycat token
 2026-12-20T21:00:13Z [memecoins] FROGBOY refusé : LP verrouillée 62 %
+2026-12-20T22:05:08Z [memecoins] ETHCH validé mais position trop petite (capital insuffisant)
 ```
 
 ---
