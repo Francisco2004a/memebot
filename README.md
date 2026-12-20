@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-20T02:31:06Z (UTC)_
+_Mis à jour automatiquement : 2026-12-20T02:46:32Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-18T22:22:49Z [memecoins] BAWK validé mais position trop petite (capital insuffisant)
 2026-12-19T01:19:44Z [memecoins] Claude refusé : LP verrouillée 56 %
 2026-12-19T01:26:09Z [memecoins] ANGELS validé mais position trop petite (capital insuffisant)
 2026-12-19T02:51:05Z [memecoins] tip validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de march
 2026-12-20T00:45:06Z [memecoins] BOOBILLIONS validé mais position trop petite (capital insuffisant)
 2026-12-20T01:35:45Z ⚖️ Réallocation : rien à déplacer cette semaine
 2026-12-20T01:47:14Z [memecoins] WAVE refusé : LP verrouillée 59 %
+2026-12-20T02:38:57Z [memecoins] Claudn't validé mais position trop petite (capital insuffisant)
 ```
 
 ---
