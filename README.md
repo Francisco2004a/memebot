@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-20T07:16:14Z (UTC)_
+_Mis à jour automatiquement : 2026-12-20T07:32:07Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 85 | -97 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-19T01:26:09Z [memecoins] ANGELS validé mais position trop petite (capital insuffisant)
 2026-12-19T02:51:05Z [memecoins] tip validé mais position trop petite (capital insuffisant)
 2026-12-19T04:08:25Z [memecoins] CLAVICULAR refusé : LP verrouillée 72 %
 2026-12-19T04:42:04Z [memecoins] Santa validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de march
 2026-12-20T01:47:14Z [memecoins] WAVE refusé : LP verrouillée 59 %
 2026-12-20T02:38:57Z [memecoins] Claudn't validé mais position trop petite (capital insuffisant)
 2026-12-20T03:49:18Z [memecoins] PEPEMAS refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-20T07:29:20Z [memecoins] DOGEMAS refusé : RugCheck danger : Top 10 holders high ownership
 ```
 
 ---
