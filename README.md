@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-20T17:36:44Z (UTC)_
+_Mis à jour automatiquement : 2026-12-20T17:52:38Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 75 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-19T04:42:04Z [memecoins] Santa validé mais position trop petite (capital insuffisant)
 2026-12-19T09:56:09Z [memecoins] CLAV validé mais position trop petite (capital insuffisant)
 2026-12-19T10:04:55Z [memecoins] CLAV validé mais position trop petite (capital insuffisant)
 2026-12-19T10:18:11Z [memecoins] SANTAMUS validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 75 tokens analysés → 0 passent les filtres de march
 2026-12-20T07:29:20Z [memecoins] DOGEMAS refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-20T13:06:55Z [memecoins] e/opt refusé : LP verrouillée 70 %
 2026-12-20T15:30:51Z [memecoins] KIN3TIQ validé mais position trop petite (capital insuffisant)
+2026-12-20T17:44:55Z [memecoins] SANTAMOUSE validé mais position trop petite (capital insuffisant)
 ```
 
 ---
