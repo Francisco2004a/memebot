@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-21T00:38:00Z (UTC)_
+_Mis à jour automatiquement : 2026-12-21T00:53:51Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,12 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 77 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-19T13:06:48Z [memecoins] INUTILITY validé mais position trop petite (capital insuffisant)
-2026-12-19T14:27:43Z [memecoins] RATTLE refusé : LP verrouillée 68 %
 2026-12-19T20:42:22Z [memecoins] INSTAR refusé : LP verrouillée 68 %
 2026-12-19T20:54:51Z [memecoins] SixM validé mais position trop petite (capital insuffisant)
 2026-12-19T23:42:36Z [memecoins] DECLAUDE validé mais position trop petite (capital insuffisant)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de march
 2026-12-20T21:00:13Z [memecoins] FROGBOY refusé : LP verrouillée 62 %
 2026-12-20T22:05:08Z [memecoins] ETHCH validé mais position trop petite (capital insuffisant)
 2026-12-21T00:35:16Z [memecoins] MISANTHROPIC refusé : LP verrouillée 76 %
+2026-12-21T00:47:29Z [memecoins] Dariowa validé mais position trop petite (capital insuffisant)
+2026-12-21T00:53:47Z [memecoins] SCLAUDE validé mais position trop petite (capital insuffisant)
 ```
 
 ---
