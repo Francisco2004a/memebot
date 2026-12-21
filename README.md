@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-21T09:52:40Z (UTC)_
+_Mis à jour automatiquement : 2026-12-21T10:08:23Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 91 | -96 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 56 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-19T23:52:38Z [memecoins] OSTR refusé : LP verrouillée 74 %
 2026-12-20T00:40:43Z [memecoins] SANTABALLS validé mais position trop petite (capital insuffisant)
 2026-12-20T00:45:06Z [memecoins] BOOBILLIONS validé mais position trop petite (capital insuffisant)
 2026-12-20T01:35:45Z ⚖️ Réallocation : rien à déplacer cette semaine
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 56 tokens analysés → 0 passent les filtres de march
 2026-12-21T01:38:22Z [memecoins] Cheese refusé : LP verrouillée 74 %
 2026-12-21T07:13:52Z [memecoins] SPEPE refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-21T08:26:00Z [memecoins] SOLC refusé : LP verrouillée 52 %
+2026-12-21T10:03:52Z [memecoins] MIRIN refusé : LP verrouillée 77 %
 ```
 
 ---
