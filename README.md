@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-22T03:34:53Z (UTC)_
+_Mis à jour automatiquement : 2026-12-22T03:50:44Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -80,7 +80,6 @@ _Dernier scan memecoins : 87 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-20T15:30:51Z [memecoins] KIN3TIQ validé mais position trop petite (capital insuffisant)
 2026-12-20T17:44:55Z [memecoins] SANTAMOUSE validé mais position trop petite (capital insuffisant)
 2026-12-20T18:56:01Z [memecoins] RUNES refusé : RugCheck : Copycat token
 2026-12-20T21:00:13Z [memecoins] FROGBOY refusé : LP verrouillée 62 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 87 tokens analysés → 0 passent les filtres de march
 2026-12-22T00:04:54Z [memecoins] OBLIT validé mais position trop petite (capital insuffisant)
 2026-12-22T00:32:29Z [memecoins] CLANKER validé mais position trop petite (capital insuffisant)
 2026-12-22T01:20:58Z [memecoins] Pilly refusé : LP verrouillée 55 %
+2026-12-22T03:49:31Z [memecoins] J*B validé mais position trop petite (capital insuffisant)
 ```
 
 ---
