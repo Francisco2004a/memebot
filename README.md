@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-22T04:22:36Z (UTC)_
+_Mis à jour automatiquement : 2026-12-22T04:38:30Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 96 | -93 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 87 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-20T17:44:55Z [memecoins] SANTAMOUSE validé mais position trop petite (capital insuffisant)
 2026-12-20T18:56:01Z [memecoins] RUNES refusé : RugCheck : Copycat token
 2026-12-20T21:00:13Z [memecoins] FROGBOY refusé : LP verrouillée 62 %
 2026-12-20T22:05:08Z [memecoins] ETHCH validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 87 tokens analysés → 0 passent les filtres de march
 2026-12-22T00:32:29Z [memecoins] CLANKER validé mais position trop petite (capital insuffisant)
 2026-12-22T01:20:58Z [memecoins] Pilly refusé : LP verrouillée 55 %
 2026-12-22T03:49:31Z [memecoins] J*B validé mais position trop petite (capital insuffisant)
+2026-12-22T04:35:04Z [memecoins] SOLCASH refusé : RugCheck danger : Single holder ownership
 ```
 
 ---
