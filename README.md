@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-22T23:18:11Z (UTC)_
+_Mis à jour automatiquement : 2026-12-22T23:33:54Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,12 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-21T21:11:13Z [memecoins] CC refusé : RugCheck : Copycat token
-2026-12-21T22:03:12Z [memecoins] YOKAI refusé : RugCheck danger : Large Amount of LP Unlocked
 2026-12-22T00:04:54Z [memecoins] OBLIT validé mais position trop petite (capital insuffisant)
 2026-12-22T00:32:29Z [memecoins] CLANKER validé mais position trop petite (capital insuffisant)
 2026-12-22T01:20:58Z [memecoins] Pilly refusé : LP verrouillée 55 %
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de march
 2026-12-22T21:55:17Z [memecoins] SYRUP validé mais position trop petite (capital insuffisant)
 2026-12-22T21:57:02Z [memecoins] NOTE refusé : RugCheck : Copycat token
 2026-12-22T22:48:41Z [memecoins] ROBO refusé : LP verrouillée 48 %
+2026-12-22T23:21:43Z [memecoins] ZSHIB validé mais position trop petite (capital insuffisant)
+2026-12-22T23:30:33Z [memecoins] KISHU validé mais position trop petite (capital insuffisant)
 ```
 
 ---
