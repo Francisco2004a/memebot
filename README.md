@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-22T20:56:52Z (UTC)_
+_Mis à jour automatiquement : 2026-12-22T21:12:25Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **926.60 $** |
-| Depuis le départ (1000 $) | -7.34 % |
-| Ce mois-ci (2026-12) | **-7.34 %** (-73.40 $) |
-| Aujourd'hui | +0.38 % |
+| 💰 Total | **926.55 $** |
+| Depuis le départ (1000 $) | -7.35 % |
+| Ce mois-ci (2026-12) | **-7.35 %** (-73.45 $) |
+| Aujourd'hui | +0.37 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-22T20:56:52Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 390.17 $ | -2.46 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 390.12 $ | -2.47 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-22T20:56:52Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 61.535 | 47.34 | -5.32 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 178.75 | 136.95 | -4.51 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 61.515 | 47.34 | -5.38 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 178.76 | 136.95 | -4.49 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -72,11 +72,11 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 18 | -99 % | 83 % |
 | acheté (copie) | 5 | -83 % | 60 % |
-| refusé (sécurité RugCheck) | 100 | -92 % | 80 % |
+| refusé (sécurité RugCheck) | 101 | -93 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 74 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
