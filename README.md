@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-22T10:18:51Z (UTC)_
+_Mis à jour automatiquement : 2026-12-22T10:34:37Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 56 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-20T22:05:08Z [memecoins] ETHCH validé mais position trop petite (capital insuffisant)
 2026-12-21T00:35:16Z [memecoins] MISANTHROPIC refusé : LP verrouillée 76 %
 2026-12-21T00:47:29Z [memecoins] Dariowa validé mais position trop petite (capital insuffisant)
 2026-12-21T00:53:47Z [memecoins] SCLAUDE validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de march
 2026-12-22T04:35:04Z [memecoins] SOLCASH refusé : RugCheck danger : Single holder ownership
 2026-12-22T08:25:11Z [memecoins] Light validé mais position trop petite (capital insuffisant)
 2026-12-22T09:30:43Z [memecoins] SPILLY validé mais position trop petite (capital insuffisant)
+2026-12-22T10:31:49Z [memecoins] SANTADOGE validé mais position trop petite (capital insuffisant)
 ```
 
 ---
