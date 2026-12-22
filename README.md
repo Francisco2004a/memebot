@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-22T21:43:56Z (UTC)_
+_Mis à jour automatiquement : 2026-12-22T21:59:47Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,14 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 101 | -93 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 74 tokens analysés → 1 passent les filtres de marché._
+_Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-21T10:13:25Z [memecoins] BANTHROPIC refusé : RugCheck : High holder correlation
-2026-12-21T17:30:53Z [memecoins] BUBU validé mais position trop petite (capital insuffisant)
 2026-12-21T20:31:34Z [memecoins] Cheesemas validé mais position trop petite (capital insuffisant)
 2026-12-21T21:11:13Z [memecoins] CC refusé : RugCheck : Copycat token
 2026-12-21T22:03:12Z [memecoins] YOKAI refusé : RugCheck danger : Large Amount of LP Unlocked
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 74 tokens analysés → 1 passent les filtres de march
 2026-12-22T15:55:49Z [memecoins] Trilly validé mais position trop petite (capital insuffisant)
 2026-12-22T17:08:05Z [memecoins] SWEENY validé mais position trop petite (capital insuffisant)
 2026-12-22T21:43:43Z [memecoins] zANT validé mais position trop petite (capital insuffisant)
+2026-12-22T21:55:17Z [memecoins] SYRUP validé mais position trop petite (capital insuffisant)
+2026-12-22T21:57:02Z [memecoins] NOTE refusé : RugCheck : Copycat token
 ```
 
 ---
