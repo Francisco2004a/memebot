@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-22T22:46:50Z (UTC)_
+_Mis à jour automatiquement : 2026-12-22T23:02:27Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 102 | -92 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 75 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-21T20:31:34Z [memecoins] Cheesemas validé mais position trop petite (capital insuffisant)
 2026-12-21T21:11:13Z [memecoins] CC refusé : RugCheck : Copycat token
 2026-12-21T22:03:12Z [memecoins] YOKAI refusé : RugCheck danger : Large Amount of LP Unlocked
 2026-12-22T00:04:54Z [memecoins] OBLIT validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de march
 2026-12-22T21:43:43Z [memecoins] zANT validé mais position trop petite (capital insuffisant)
 2026-12-22T21:55:17Z [memecoins] SYRUP validé mais position trop petite (capital insuffisant)
 2026-12-22T21:57:02Z [memecoins] NOTE refusé : RugCheck : Copycat token
+2026-12-22T22:48:41Z [memecoins] ROBO refusé : LP verrouillée 48 %
 ```
 
 ---
