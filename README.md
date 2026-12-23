@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-23T10:44:52Z (UTC)_
+_Mis à jour automatiquement : 2026-12-23T11:00:45Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -80,7 +80,6 @@ _Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-22T15:55:49Z [memecoins] Trilly validé mais position trop petite (capital insuffisant)
 2026-12-22T17:08:05Z [memecoins] SWEENY validé mais position trop petite (capital insuffisant)
 2026-12-22T21:43:43Z [memecoins] zANT validé mais position trop petite (capital insuffisant)
 2026-12-22T21:55:17Z [memecoins] SYRUP validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de march
 2026-12-23T10:05:23Z [memecoins] BTCC validé mais position trop petite (capital insuffisant)
 2026-12-23T10:06:36Z [memecoins] Monkey validé mais position trop petite (capital insuffisant)
 2026-12-23T10:16:43Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
+2026-12-23T10:45:19Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 ```
 
 ---
