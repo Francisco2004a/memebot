@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-23T04:27:27Z (UTC)_
+_Mis à jour automatiquement : 2026-12-23T04:43:13Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -72,15 +72,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 18 | -99 % | 83 % |
 | acheté (copie) | 5 | -83 % | 60 % |
-| refusé (sécurité RugCheck) | 103 | -92 % | 81 % |
+| refusé (sécurité RugCheck) | 104 | -92 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 2 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-22T03:49:31Z [memecoins] J*B validé mais position trop petite (capital insuffisant)
 2026-12-22T04:35:04Z [memecoins] SOLCASH refusé : RugCheck danger : Single holder ownership
 2026-12-22T08:25:11Z [memecoins] Light validé mais position trop petite (capital insuffisant)
 2026-12-22T09:30:43Z [memecoins] SPILLY validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de march
 2026-12-23T01:40:13Z [memecoins] ZOLC validé mais position trop petite (capital insuffisant)
 2026-12-23T02:53:58Z [memecoins] ZECC validé mais position trop petite (capital insuffisant)
 2026-12-23T04:10:26Z [memecoins] SOLG validé mais position trop petite (capital insuffisant)
+2026-12-23T04:36:40Z [memecoins] ZEPE validé mais position trop petite (capital insuffisant)
 ```
 
 ---
