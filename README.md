@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-23T23:18:11Z (UTC)_
+_Mis à jour automatiquement : 2026-12-23T23:33:41Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,14 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 106 | -93 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 1 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 2 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 61 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-23T04:36:40Z [memecoins] ZEPE validé mais position trop petite (capital insuffisant)
-2026-12-23T07:05:35Z [memecoins] Qavvi validé mais position trop petite (capital insuffisant)
 2026-12-23T07:31:03Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-23T07:47:09Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-23T08:02:58Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de march
 2026-12-23T18:19:31Z [memecoins] humanso validé mais position trop petite (capital insuffisant)
 2026-12-23T20:27:01Z [memecoins] DOUGH validé mais position trop petite (capital insuffisant)
 2026-12-23T21:44:10Z [memecoins] ELONIUS refusé : LP verrouillée 61 %
+2026-12-23T23:21:02Z [memecoins] QBTC refusé : LP verrouillée 66 %
+2026-12-23T23:27:07Z [memecoins] PLEDGY validé mais position trop petite (capital insuffisant)
 ```
 
 ---
