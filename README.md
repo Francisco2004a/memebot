@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-23T17:07:07Z (UTC)_
+_Mis à jour automatiquement : 2026-12-23T17:22:47Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **927.80 $** |
-| Depuis le départ (1000 $) | -7.22 % |
-| Ce mois-ci (2026-12) | **-7.22 %** (-72.20 $) |
-| Aujourd'hui | +0.14 % |
+| 💰 Total | **927.94 $** |
+| Depuis le départ (1000 $) | -7.21 % |
+| Ce mois-ci (2026-12) | **-7.21 %** (-72.06 $) |
+| Aujourd'hui | +0.15 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-23T17:07:07Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 391.37 $ | -2.16 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 391.51 $ | -2.12 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-23T17:07:07Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 61.59 | 47.34 | -5.15 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 179.689 | 136.95 | -3.48 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 61.67 | 47.34 | -4.89 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 179.585 | 136.95 | -3.59 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 2 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-22T22:48:41Z [memecoins] ROBO refusé : LP verrouillée 48 %
 2026-12-22T23:21:43Z [memecoins] ZSHIB validé mais position trop petite (capital insuffisant)
 2026-12-22T23:30:33Z [memecoins] KISHU validé mais position trop petite (capital insuffisant)
 2026-12-23T01:40:13Z [memecoins] ZOLC validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de march
 2026-12-23T14:41:44Z [memecoins] GRINCH validé mais position trop petite (capital insuffisant)
 2026-12-23T16:40:47Z [memecoins] CHIPS validé mais position trop petite (capital insuffisant)
 2026-12-23T16:41:50Z [memecoins] NOCLAUDE validé mais position trop petite (capital insuffisant)
+2026-12-23T17:16:50Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 ```
 
 ---
