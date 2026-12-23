@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-23T02:53:23Z (UTC)_
+_Mis à jour automatiquement : 2026-12-23T03:09:21Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-22T00:32:29Z [memecoins] CLANKER validé mais position trop petite (capital insuffisant)
 2026-12-22T01:20:58Z [memecoins] Pilly refusé : LP verrouillée 55 %
 2026-12-22T03:49:31Z [memecoins] J*B validé mais position trop petite (capital insuffisant)
 2026-12-22T04:35:04Z [memecoins] SOLCASH refusé : RugCheck danger : Single holder ownership
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de march
 2026-12-22T23:21:43Z [memecoins] ZSHIB validé mais position trop petite (capital insuffisant)
 2026-12-22T23:30:33Z [memecoins] KISHU validé mais position trop petite (capital insuffisant)
 2026-12-23T01:40:13Z [memecoins] ZOLC validé mais position trop petite (capital insuffisant)
+2026-12-23T02:53:58Z [memecoins] ZECC validé mais position trop petite (capital insuffisant)
 ```
 
 ---
