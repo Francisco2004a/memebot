@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-24T22:36:18Z (UTC)_
+_Mis à jour automatiquement : 2026-12-24T22:51:51Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 52 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T00:13:05Z [memecoins] XMAS validé mais position trop petite (capital insuffisant)
 2026-12-24T03:06:14Z [memecoins] ZOLC validé mais position trop petite (capital insuffisant)
 2026-12-24T04:34:24Z [memecoins] JUNE validé mais position trop petite (capital insuffisant)
 2026-12-24T04:39:57Z [memecoins] thitcho refusé : RugCheck danger : Creator history of rugged tokens
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de march
 2026-12-24T19:13:38Z [memecoins] RUDOLPH validé mais position trop petite (capital insuffisant)
 2026-12-24T19:33:16Z [memecoins] Ultron validé mais position trop petite (capital insuffisant)
 2026-12-24T22:26:34Z [memecoins] ONLYPUMP validé mais position trop petite (capital insuffisant)
+2026-12-24T22:42:49Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 ```
 
 ---
