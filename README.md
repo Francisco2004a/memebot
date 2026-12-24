@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-24T18:29:26Z (UTC)_
+_Mis à jour automatiquement : 2026-12-24T18:45:13Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **931.42 $** |
-| Depuis le départ (1000 $) | -6.86 % |
-| Ce mois-ci (2026-12) | **-6.86 %** (-68.58 $) |
-| Aujourd'hui | +0.44 % |
+| 💰 Total | **931.31 $** |
+| Depuis le départ (1000 $) | -6.87 % |
+| Ce mois-ci (2026-12) | **-6.87 %** (-68.69 $) |
+| Aujourd'hui | +0.43 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-24T18:29:26Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 394.99 $ | -1.25 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,7 +27,7 @@ _Mis à jour automatiquement : 2026-12-24T18:29:26Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.115 | 47.34 | -3.48 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
@@ -80,8 +80,6 @@ _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-23T18:19:31Z [memecoins] humanso validé mais position trop petite (capital insuffisant)
-2026-12-23T20:27:01Z [memecoins] DOUGH validé mais position trop petite (capital insuffisant)
 2026-12-23T21:44:10Z [memecoins] ELONIUS refusé : LP verrouillée 61 %
 2026-12-23T23:21:02Z [memecoins] QBTC refusé : LP verrouillée 66 %
 2026-12-23T23:27:07Z [memecoins] PLEDGY validé mais position trop petite (capital insuffisant)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de march
 2026-12-24T17:08:35Z [memecoins] KEKIUS refusé : LP verrouillée 61 %
 2026-12-24T17:43:38Z [memecoins] SantaHat validé mais position trop petite (capital insuffisant)
 2026-12-24T17:47:52Z [memecoins] MOOVEON validé mais position trop petite (capital insuffisant)
+2026-12-24T18:31:16Z [memecoins] ANTC validé mais position trop petite (capital insuffisant)
+2026-12-24T18:33:03Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
