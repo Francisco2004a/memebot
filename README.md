@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-24T08:58:54Z (UTC)_
+_Mis à jour automatiquement : 2026-12-24T09:14:55Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 73 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-23T10:16:43Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-23T10:45:19Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-23T11:17:04Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-23T14:41:44Z [memecoins] GRINCH validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de march
 2026-12-24T04:39:57Z [memecoins] thitcho refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-24T05:23:53Z [memecoins] KolMas validé mais position trop petite (capital insuffisant)
 2026-12-24T05:51:16Z [memecoins] QSOLC refusé : RugCheck danger : Top 10 holders high ownership
+2026-12-24T09:03:55Z [memecoins] Ladder validé mais position trop petite (capital insuffisant)
 ```
 
 ---
