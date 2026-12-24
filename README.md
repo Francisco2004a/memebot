@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-24T10:57:36Z (UTC)_
+_Mis à jour automatiquement : 2026-12-24T11:13:31Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,15 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 106 | -93 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 53 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-23T10:45:19Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
-2026-12-23T11:17:04Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
-2026-12-23T14:41:44Z [memecoins] GRINCH validé mais position trop petite (capital insuffisant)
 2026-12-23T16:40:47Z [memecoins] CHIPS validé mais position trop petite (capital insuffisant)
 2026-12-23T16:41:50Z [memecoins] NOCLAUDE validé mais position trop petite (capital insuffisant)
 2026-12-23T17:16:50Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
@@ -100,6 +97,9 @@ _Dernier scan memecoins : 53 tokens analysés → 0 passent les filtres de march
 2026-12-24T05:23:53Z [memecoins] KolMas validé mais position trop petite (capital insuffisant)
 2026-12-24T05:51:16Z [memecoins] QSOLC refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-24T09:03:55Z [memecoins] Ladder validé mais position trop petite (capital insuffisant)
+2026-12-24T10:59:30Z [memecoins] ZECT validé mais position trop petite (capital insuffisant)
+2026-12-24T11:10:02Z [memecoins] PAIR refusé : LP verrouillée 63 %
+2026-12-24T11:10:03Z [memecoins] GOAT refusé : RugCheck : Copycat token
 ```
 
 ---
