@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-24T23:23:12Z (UTC)_
+_Mis à jour automatiquement : 2026-12-24T23:39:00Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 108 | -95 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T04:34:24Z [memecoins] JUNE validé mais position trop petite (capital insuffisant)
 2026-12-24T04:39:57Z [memecoins] thitcho refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-24T05:23:53Z [memecoins] KolMas validé mais position trop petite (capital insuffisant)
 2026-12-24T05:51:16Z [memecoins] QSOLC refusé : RugCheck danger : Top 10 holders high ownership
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de march
 2026-12-24T22:26:34Z [memecoins] ONLYPUMP validé mais position trop petite (capital insuffisant)
 2026-12-24T22:42:49Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 2026-12-24T23:04:41Z [memecoins] SA refusé : LP verrouillée 54 %
+2026-12-24T23:37:32Z [memecoins] KEKIUS refusé : LP verrouillée 22 %
 ```
 
 ---
