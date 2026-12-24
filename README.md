@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-24T19:01:08Z (UTC)_
+_Mis à jour automatiquement : 2026-12-24T19:17:01Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 59 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 51 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-23T21:44:10Z [memecoins] ELONIUS refusé : LP verrouillée 61 %
 2026-12-23T23:21:02Z [memecoins] QBTC refusé : LP verrouillée 66 %
 2026-12-23T23:27:07Z [memecoins] PLEDGY validé mais position trop petite (capital insuffisant)
 2026-12-24T00:13:05Z [memecoins] XMAS validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 59 tokens analysés → 0 passent les filtres de march
 2026-12-24T17:47:52Z [memecoins] MOOVEON validé mais position trop petite (capital insuffisant)
 2026-12-24T18:31:16Z [memecoins] ANTC validé mais position trop petite (capital insuffisant)
 2026-12-24T18:33:03Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-24T19:13:38Z [memecoins] RUDOLPH validé mais position trop petite (capital insuffisant)
 ```
 
 ---
