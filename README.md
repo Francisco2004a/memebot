@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T03:02:57Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T03:06:01Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **931.31 $** |
+| 💰 Total | **931.30 $** |
 | Depuis le départ (1000 $) | -6.87 % |
-| Ce mois-ci (2026-12) | **-6.87 %** (-68.69 $) |
-| Aujourd'hui | +0.00 % |
+| Ce mois-ci (2026-12) | **-6.87 %** (-68.70 $) |
+| Aujourd'hui | -0.00 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-25T03:02:57Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 175.94 $ | -12.03 % | 175.94 $ | 0/3 | ✅ active |
+| Memecoins | 175.93 $ | -12.04 % | 173.39 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,6 +29,7 @@ _Mis à jour automatiquement : 2026-12-25T03:02:57Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
+| Memecoins | $JESUS | 0.000459272 | 0.0004591 | 0.00036376 | -0.01 $ | 2026-12-25 03:05 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -74,13 +75,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 108 | -95 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 9 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 10 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 69 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T05:23:53Z [memecoins] KolMas validé mais position trop petite (capital insuffisant)
 2026-12-24T05:51:16Z [memecoins] QSOLC refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-24T09:03:55Z [memecoins] Ladder validé mais position trop petite (capital insuffisant)
 2026-12-24T10:59:30Z [memecoins] ZECT validé mais position trop petite (capital insuffisant)
@@ -100,6 +100,7 @@ _Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de march
 2026-12-24T23:04:41Z [memecoins] SA refusé : LP verrouillée 54 %
 2026-12-24T23:37:32Z [memecoins] KEKIUS refusé : LP verrouillée 22 %
 2026-12-25T02:46:56Z [memecoins] SANTAKEK refusé : LP verrouillée 33 %
+2026-12-25T03:05:47Z 🟢 ACHAT [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 5,528 @ 0.00045927 (≈2.54$, stop 0.00036376) — $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 %
 ```
 
 ---
