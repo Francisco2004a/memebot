@@ -1,14 +1,14 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T03:43:34Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T03:47:29Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **932.16 $** |
+| 💰 Total | **932.19 $** |
 | Depuis le départ (1000 $) | -6.78 % |
-| Ce mois-ci (2026-12) | **-6.78 %** (-67.84 $) |
+| Ce mois-ci (2026-12) | **-6.78 %** (-67.81 $) |
 | Aujourd'hui | +0.09 % |
 
 ![Courbe du capital](equity.svg)
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-25T03:43:34Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 176.79 $ | -11.61 % | 173.39 $ | 1/3 | ✅ active |
+| Memecoins | 176.81 $ | -11.59 % | 173.39 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,7 +29,7 @@ _Mis à jour automatiquement : 2026-12-25T03:43:34Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
-| Memecoins | $JESUS | 0.000459272 | 0.0006144 | 0.00036376 | +0.85 $ | 2026-12-25 03:05 |
+| Memecoins | $JESUS | 0.000459272 | 0.0006197 | 0.00036376 | +0.88 $ | 2026-12-25 03:05 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -77,7 +77,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 10 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
