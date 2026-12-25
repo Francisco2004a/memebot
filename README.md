@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T12:04:39Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T12:20:23Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -80,7 +80,6 @@ _Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T19:33:16Z [memecoins] Ultron validé mais position trop petite (capital insuffisant)
 2026-12-24T22:26:34Z [memecoins] ONLYPUMP validé mais position trop petite (capital insuffisant)
 2026-12-24T22:42:49Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 2026-12-24T23:04:41Z [memecoins] SA refusé : LP verrouillée 54 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de march
 2026-12-25T11:02:36Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-25T11:30:37Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-25T11:50:50Z 🔴 VENTE [memecoins] 8RXajqePTQccu34s3pmD4BMnHh152xuEzZgoqrhKPDGt 14,050 @ 0.00013958 P&L -0.60$ (-23.5 %) — stop-loss touché (-22 %)
+2026-12-25T12:17:40Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
