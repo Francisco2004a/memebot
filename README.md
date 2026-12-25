@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T19:25:17Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T19:41:12Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **931.60 $** |
-| Depuis le départ (1000 $) | -6.84 % |
-| Ce mois-ci (2026-12) | **-6.84 %** (-68.40 $) |
-| Aujourd'hui | +0.03 % |
+| 💰 Total | **930.74 $** |
+| Depuis le départ (1000 $) | -6.93 % |
+| Ce mois-ci (2026-12) | **-6.93 %** (-69.26 $) |
+| Aujourd'hui | -0.06 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-25T19:25:17Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 176.23 $ | -11.88 % | 173.48 $ | 1/3 | ✅ active |
+| Memecoins | 175.37 $ | -12.32 % | 175.37 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,7 +29,6 @@ _Mis à jour automatiquement : 2026-12-25T19:25:17Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
-| Memecoins | $wobbles | 0.000309081 | 0.0003346 | 0.0002448 | +0.20 $ | 2026-12-25 19:11 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -40,10 +39,10 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 34 | 47 % | +0.94 $ | -2.17 $ | 0.39 | -0.70 $ | -23.97 $ | 0.85 $ |
+| Memecoins | 35 | 46 % | +0.94 $ | -2.09 $ | 0.38 | -0.70 $ | -24.63 $ | 0.87 $ |
 | Or | 6 | 33 % | +0.24 $ | -0.51 $ | 0.23 | -0.26 $ | -1.58 $ | 0.15 $ |
 | Lancements pump.fun | 46 | 20 % | +0.74 $ | -1.21 $ | 0.15 | -0.82 $ | -37.94 $ | 1.87 $ |
-| **Total** | 86 | 31 % | +0.82 $ | -1.45 $ | 0.26 | -0.74 $ | -63.48 $ | 2.87 $ |
+| **Total** | 87 | 31 % | +0.82 $ | -1.44 $ | 0.26 | -0.74 $ | -64.15 $ | 2.88 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -51,6 +50,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-25 19:40 | Memecoins | $wobbles | -0.66 $ (-26.0 %) | $wobbles : liq 36k$, âge 1 h, volume 1h 402k$ (5.3x), achats/ventes 4.6, 1h +58 %, aller-retour Jupiter −2.3 % | stop-loss touché (-25 %) |
 | 12-25 11:50 | Memecoins | $RACCT | -0.60 $ (-23.5 %) | $RACCT : COPIE 2 smart wallets — liq 30k$, âge 7 h, volume 1h 76k$ (0.5x), achats/ventes 1.2, 1h +38 %, aller-retour Jupiter −2.6 % | stop-loss touché (-22 %) |
 | 12-25 04:01 | Memecoins | $JESUS | +0.16 $ (+12.3 %) | $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 % | trailing stop touché |
 | 12-25 03:59 | Memecoins | $JESUS | +0.54 $ (+42.4 %) | $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 % | take profit partiel à +45 % |
@@ -65,7 +65,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-06 23:57 | Lancements pump.fun | $SAT | -0.97 $ (-45.1 %) | $SAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-06 23:57 | Lancements pump.fun | $yieldr | -0.24 $ (-11.3 %) | $yieldr : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | durée max (20 min) : sortie |
 | 12-06 23:51 | Lancements pump.fun | $SS | -1.20 $ (-55.9 %) | $SS : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
-| 12-06 23:49 | Lancements pump.fun | $WOVSUM | -1.66 $ (-79.5 %) | $WOVSUM : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.0 SOL | stop-loss touché (-78 %) |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -77,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 14 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 60 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-25T03:05:47Z 🟢 ACHAT [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 5,528 @ 0.00045927 (≈2.54$, stop 0.00036376) — $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 %
 2026-12-25T03:59:00Z ✅ VENTE [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 2,764 @ 0.00065811 P&L +0.54$ (+42.4 %) — take profit partiel à +45 %
 2026-12-25T04:01:36Z ✅ VENTE [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 2,764 @ 0.00051865 P&L +0.16$ (+12.3 %) — trailing stop touché
 2026-12-25T05:27:56Z [memecoins] 2099 refusé : LP verrouillée 53 %
@@ -101,6 +99,7 @@ _Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de march
 2026-12-25T15:32:46Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-25T18:24:42Z [memecoins] TAPP refusé : LP verrouillée 56 %
 2026-12-25T19:11:06Z 🟢 ACHAT [memecoins] 49wR7hXJhdJQ5Ji6S6gvQFBkNE7wS6EZL87pz2YSpump 8,218 @ 0.00030908 (≈2.54$, stop 0.0002448) — $wobbles : liq 36k$, âge 1 h, volume 1h 402k$ (5.3x), achats/ventes 4.6, 1h +58 %, aller-retour Jupiter −2.3 %
+2026-12-25T19:40:21Z 🔴 VENTE [memecoins] 49wR7hXJhdJQ5Ji6S6gvQFBkNE7wS6EZL87pz2YSpump 8,218 @ 0.00022996 P&L -0.66$ (-26.0 %) — stop-loss touché (-25 %)
 ```
 
 ---
