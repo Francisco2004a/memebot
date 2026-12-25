@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T03:47:29Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T04:00:08Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **932.19 $** |
-| Depuis le départ (1000 $) | -6.78 % |
-| Ce mois-ci (2026-12) | **-6.78 %** (-67.81 $) |
-| Aujourd'hui | +0.09 % |
+| 💰 Total | **932.40 $** |
+| Depuis le départ (1000 $) | -6.76 % |
+| Ce mois-ci (2026-12) | **-6.76 %** (-67.60 $) |
+| Aujourd'hui | +0.12 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-25T03:47:29Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 176.81 $ | -11.59 % | 173.39 $ | 1/3 | ✅ active |
+| Memecoins | 177.02 $ | -11.49 % | 175.20 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,7 +29,7 @@ _Mis à jour automatiquement : 2026-12-25T03:47:29Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
-| Memecoins | $JESUS | 0.000459272 | 0.0006197 | 0.00036376 | +0.88 $ | 2026-12-25 03:05 |
+| Memecoins | $JESUS | 0.000459272 | 0.0006592 | 0.00053184 | +0.55 $ | 2026-12-25 03:05 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -40,10 +40,10 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 31 | 45 % | +1.02 $ | -2.26 $ | 0.37 | -0.78 $ | -24.06 $ | 0.82 $ |
+| Memecoins | 32 | 47 % | +0.99 $ | -2.26 $ | 0.39 | -0.74 $ | -23.52 $ | 0.83 $ |
 | Or | 6 | 33 % | +0.24 $ | -0.51 $ | 0.23 | -0.26 $ | -1.58 $ | 0.15 $ |
 | Lancements pump.fun | 46 | 20 % | +0.74 $ | -1.21 $ | 0.15 | -0.82 $ | -37.94 $ | 1.87 $ |
-| **Total** | 83 | 30 % | +0.86 $ | -1.47 $ | 0.25 | -0.77 $ | -63.58 $ | 2.84 $ |
+| **Total** | 84 | 31 % | +0.85 $ | -1.47 $ | 0.26 | -0.75 $ | -63.04 $ | 2.85 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -51,6 +51,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-25 03:59 | Memecoins | $JESUS | +0.54 $ (+42.4 %) | $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 % | take profit partiel à +45 % |
 | 12-09 18:12 | Or | XAU | -0.40 $ (-0.3 %) | pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 16, RSI 51 | stop-loss touché (-1R) |
 | 12-09 14:50 | Or | XAU | +0.36 $ (+0.5 %) | pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55 | objectif final atteint (+3R) |
 | 12-09 13:36 | Or | XAU | +0.11 $ (+0.2 %) | pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 12, RSI 55 | gain partiel à +1.1R |
@@ -65,7 +66,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-06 23:49 | Lancements pump.fun | $WOVSUM | -1.66 $ (-79.5 %) | $WOVSUM : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.0 SOL | stop-loss touché (-78 %) |
 | 12-06 23:48 | Lancements pump.fun | $Roy | -0.11 $ (-10.4 %) | $Roy : lancement pump.fun il y a quelques secondes, market cap 29 SOL, achat du créateur 0.6 SOL | plus aucun échange : sortie à moitié prix |
 | 12-06 23:47 | Lancements pump.fun | $yieldr | -1.18 $ (-55.9 %) | $yieldr : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
-| 12-06 23:46 | Lancements pump.fun | $pill | -0.05 $ (-4.6 %) | $pill : lancement pump.fun il y a quelques secondes, market cap 30 SOL, achat du créateur 1.0 SOL | trailing stop touché |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -77,11 +77,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 10 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 65 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T05:51:16Z [memecoins] QSOLC refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-24T09:03:55Z [memecoins] Ladder validé mais position trop petite (capital insuffisant)
 2026-12-24T10:59:30Z [memecoins] ZECT validé mais position trop petite (capital insuffisant)
 2026-12-24T11:10:02Z [memecoins] PAIR refusé : LP verrouillée 63 %
@@ -101,6 +100,7 @@ _Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de march
 2026-12-24T23:37:32Z [memecoins] KEKIUS refusé : LP verrouillée 22 %
 2026-12-25T02:46:56Z [memecoins] SANTAKEK refusé : LP verrouillée 33 %
 2026-12-25T03:05:47Z 🟢 ACHAT [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 5,528 @ 0.00045927 (≈2.54$, stop 0.00036376) — $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 %
+2026-12-25T03:59:00Z ✅ VENTE [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 2,764 @ 0.00065811 P&L +0.54$ (+42.4 %) — take profit partiel à +45 %
 ```
 
 ---
