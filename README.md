@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T07:29:54Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T07:45:53Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 110 | -95 % | 82 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 11 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 12 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 52 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T14:38:56Z [memecoins] PLAY refusé : LP verrouillée 30 %
 2026-12-24T15:15:36Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-24T17:08:35Z [memecoins] KEKIUS refusé : LP verrouillée 61 %
 2026-12-24T17:43:38Z [memecoins] SantaHat validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de march
 2026-12-25T05:27:56Z [memecoins] 2099 refusé : LP verrouillée 53 %
 2026-12-25T06:48:11Z [memecoins] SANT refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-25T07:26:34Z [memecoins] ULTRON refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-25T07:44:27Z [memecoins] JESUS refusé : RugCheck danger : Top 10 holders high ownership
 ```
 
 ---
