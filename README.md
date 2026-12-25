@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T14:09:43Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T14:25:19Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 14 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 54 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 55 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T22:26:34Z [memecoins] ONLYPUMP validé mais position trop petite (capital insuffisant)
 2026-12-24T22:42:49Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 2026-12-24T23:04:41Z [memecoins] SA refusé : LP verrouillée 54 %
 2026-12-24T23:37:32Z [memecoins] KEKIUS refusé : LP verrouillée 22 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 54 tokens analysés → 0 passent les filtres de march
 2026-12-25T11:30:37Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-25T11:50:50Z 🔴 VENTE [memecoins] 8RXajqePTQccu34s3pmD4BMnHh152xuEzZgoqrhKPDGt 14,050 @ 0.00013958 P&L -0.60$ (-23.5 %) — stop-loss touché (-22 %)
 2026-12-25T12:17:40Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-25T14:16:20Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
