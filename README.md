@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T20:29:13Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T20:45:12Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 114 | -95 % | 82 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 15 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 16 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-25T04:01:36Z ✅ VENTE [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 2,764 @ 0.00051865 P&L +0.16$ (+12.3 %) — trailing stop touché
 2026-12-25T05:27:56Z [memecoins] 2099 refusé : LP verrouillée 53 %
 2026-12-25T06:48:11Z [memecoins] SANT refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-25T07:26:34Z [memecoins] ULTRON refusé : RugCheck danger : Creator history of rugged tokens
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de march
 2026-12-25T19:11:06Z 🟢 ACHAT [memecoins] 49wR7hXJhdJQ5Ji6S6gvQFBkNE7wS6EZL87pz2YSpump 8,218 @ 0.00030908 (≈2.54$, stop 0.0002448) — $wobbles : liq 36k$, âge 1 h, volume 1h 402k$ (5.3x), achats/ventes 4.6, 1h +58 %, aller-retour Jupiter −2.3 %
 2026-12-25T19:40:21Z 🔴 VENTE [memecoins] 49wR7hXJhdJQ5Ji6S6gvQFBkNE7wS6EZL87pz2YSpump 8,218 @ 0.00022996 P&L -0.66$ (-26.0 %) — stop-loss touché (-25 %)
 2026-12-25T20:11:53Z [memecoins] GOAT refusé : RugCheck : Copycat token
+2026-12-25T20:35:29Z [memecoins] MEMEMAS refusé : RugCheck danger : Creator history of rugged tokens
 ```
 
 ---
