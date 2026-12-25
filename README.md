@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T11:02:08Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T11:05:26Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **932.00 $** |
-| Depuis le départ (1000 $) | -6.80 % |
-| Ce mois-ci (2026-12) | **-6.80 %** (-68.00 $) |
-| Aujourd'hui | +0.07 % |
+| 💰 Total | **931.75 $** |
+| Depuis le départ (1000 $) | -6.82 % |
+| Ce mois-ci (2026-12) | **-6.82 %** (-68.25 $) |
+| Aujourd'hui | +0.05 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-25T11:02:08Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 176.63 $ | -11.68 % | 176.63 $ | 0/3 | ✅ active |
+| Memecoins | 176.38 $ | -11.81 % | 174.08 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,6 +29,7 @@ _Mis à jour automatiquement : 2026-12-25T11:02:08Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
+| Memecoins | $RACCT | 0.000181411 | 0.000164 | 0.00014368 | -0.25 $ | 2026-12-25 11:02 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -74,14 +75,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 110 | -95 % | 82 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 15 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 16 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 56 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T17:47:52Z [memecoins] MOOVEON validé mais position trop petite (capital insuffisant)
-2026-12-24T18:31:16Z [memecoins] ANTC validé mais position trop petite (capital insuffisant)
 2026-12-24T18:33:03Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-24T19:13:38Z [memecoins] RUDOLPH validé mais position trop petite (capital insuffisant)
 2026-12-24T19:33:16Z [memecoins] Ultron validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,8 @@ _Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de march
 2026-12-25T09:10:36Z [memecoins] HELP refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-25T09:25:28Z [memecoins] DSI refusé : LP verrouillée 59 %
 2026-12-25T09:33:06Z [memecoins] KEKMAS refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-25T11:02:35Z 🟢 ACHAT [memecoins] 8RXajqePTQccu34s3pmD4BMnHh152xuEzZgoqrhKPDGt 14,050 @ 0.00018141 (≈2.55$, stop 0.00014368) — $RACCT : COPIE 2 smart wallets — liq 30k$, âge 7 h, volume 1h 76k$ (0.5x), achats/ventes 1.2, 1h +38 %, aller-retour Jupiter −2.6 %
+2026-12-25T11:02:36Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
