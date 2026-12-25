@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T21:23:13Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T21:38:45Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 114 | -95 % | 82 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 16 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 17 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 64 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 48 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-25T05:27:56Z [memecoins] 2099 refusé : LP verrouillée 53 %
 2026-12-25T06:48:11Z [memecoins] SANT refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-25T07:26:34Z [memecoins] ULTRON refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-25T07:44:27Z [memecoins] JESUS refusé : RugCheck danger : Top 10 holders high ownership
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 64 tokens analysés → 0 passent les filtres de march
 2026-12-25T19:40:21Z 🔴 VENTE [memecoins] 49wR7hXJhdJQ5Ji6S6gvQFBkNE7wS6EZL87pz2YSpump 8,218 @ 0.00022996 P&L -0.66$ (-26.0 %) — stop-loss touché (-25 %)
 2026-12-25T20:11:53Z [memecoins] GOAT refusé : RugCheck : Copycat token
 2026-12-25T20:35:29Z [memecoins] MEMEMAS refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-25T21:34:10Z [memecoins] ZECARD refusé : LP verrouillée 65 %
 ```
 
 ---
