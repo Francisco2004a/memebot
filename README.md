@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T15:25:57Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T15:41:56Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 13 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 59 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T23:04:41Z [memecoins] SA refusé : LP verrouillée 54 %
 2026-12-24T23:37:32Z [memecoins] KEKIUS refusé : LP verrouillée 22 %
 2026-12-25T02:46:56Z [memecoins] SANTAKEK refusé : LP verrouillée 33 %
 2026-12-25T03:05:47Z 🟢 ACHAT [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 5,528 @ 0.00045927 (≈2.54$, stop 0.00036376) — $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de march
 2026-12-25T12:17:40Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-25T14:16:20Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-25T15:00:10Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-25T15:32:46Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
