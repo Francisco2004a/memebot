@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T05:22:45Z (UTC)_
+_Mis à jour automatiquement : 2026-12-25T05:29:13Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 109 | -95 % | 82 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 9 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 10 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 62 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-24T10:59:30Z [memecoins] ZECT validé mais position trop petite (capital insuffisant)
 2026-12-24T11:10:02Z [memecoins] PAIR refusé : LP verrouillée 63 %
 2026-12-24T11:10:03Z [memecoins] GOAT refusé : RugCheck : Copycat token
 2026-12-24T14:38:56Z [memecoins] PLAY refusé : LP verrouillée 30 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de march
 2026-12-25T03:05:47Z 🟢 ACHAT [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 5,528 @ 0.00045927 (≈2.54$, stop 0.00036376) — $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 %
 2026-12-25T03:59:00Z ✅ VENTE [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 2,764 @ 0.00065811 P&L +0.54$ (+42.4 %) — take profit partiel à +45 %
 2026-12-25T04:01:36Z ✅ VENTE [memecoins] 2CWbZQxKoGrYcodNjyPChfqpZX439jy3WL3bhR8Spump 2,764 @ 0.00051865 P&L +0.16$ (+12.3 %) — trailing stop touché
+2026-12-25T05:27:56Z [memecoins] 2099 refusé : LP verrouillée 53 %
 ```
 
 ---
