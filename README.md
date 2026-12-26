@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-26T23:04:06Z (UTC)_
+_Mis à jour automatiquement : 2026-12-26T23:16:41Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **930.50 $** |
-| Depuis le départ (1000 $) | -6.95 % |
-| Ce mois-ci (2026-12) | **-6.95 %** (-69.50 $) |
-| Aujourd'hui | -0.03 % |
+| 💰 Total | **930.84 $** |
+| Depuis le départ (1000 $) | -6.92 % |
+| Ce mois-ci (2026-12) | **-6.92 %** (-69.16 $) |
+| Aujourd'hui | +0.01 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-26T23:04:06Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 175.13 $ | -12.43 % | 175.13 $ | 0/3 | ✅ active |
+| Memecoins | 175.47 $ | -12.26 % | 172.60 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,6 +29,7 @@ _Mis à jour automatiquement : 2026-12-26T23:04:06Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
+| Memecoins | $BELIEVE | 0.000216764 | 0.0002464 | 0.00017168 | +0.34 $ | 2026-12-26 23:13 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -74,13 +75,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 6 | -82 % | 67 % |
 | refusé (sécurité RugCheck) | 129 | -97 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 12 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 13 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 51 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T06:07:19Z [regrets] relevé de prix indisponible (https://api.dexscreener.com/tokens/v1/solana/8tK57tfZ28rcEQPz8z2Gd7mUZZdgM6sKU3NmPkni3Gyy,6Yj6NT1iW6djJaWKxDbZi69Xpyy5ypxx5FhYP6uhpump,EaPUen5ykH1zVZaWJxWZZuJVwFUEwEaSmf6aqw6Epump,DWt43eK3nEQ3uzhVrzw8KPvQGfgiSR9PzNegC2wETxhm,3Q5tGi3WVhrVkmMCyjdiUQHsH5a7UhYLNxMD7UKYpump,Bog4r3uuBJm1wrGg3HfVjsPspr9mR7iWEt9ovFWJpump,FK4GbsMPitVeWorC3quFfHihB42he1U7UMSQvZ5FDME,5u9JB4qp5BLdChepxYwQ1vZ23RzrqzNfW3aWyFt2pump,Cg1RMfRvPTZ8YakCv9mFU1A1ncreXF17eoGRuUEDpump,6YvunBUTEV94uzH3iqyVCTuGRWPs1R9Yfp42bcJju1F9,cshRHy7UPVkbd2mXcGqrWCgZu4wtu9Juv4KLn64pump,6LkTeokzGD7KVwJz1UzDSghf73aezvm1G2dQrt12pump,8ehVQAwzghnYabn7y5beihaTiDRh22Rgqgff2BD81Sfz,ET9uyQkJM1FLjV7e76qPafWf1KYyt9uYyoURsJiS5iSM: 429 https://api.dexscreener.com/tokens/v1/solana/8tK57tfZ28rcEQPz8z2Gd7mUZZdgM6sKU3NmPkni3Gyy,6Yj6NT1iW6djJaWKxDbZi69Xpyy5ypxx5FhYP6uhpump,EaPUen5ykH1zVZaWJxWZZuJVwFUEwEaSmf6aqw6Epump,DWt43eK3nEQ3uzhVrzw8KPvQGfgiSR9PzNegC2wETxhm,3Q5tGi3WVhrVkmMCyjdiUQHsH5a7UhYLNxMD7UKYpump,Bog4r3uuBJm1wrGg3HfVjsPspr9mR7iWEt9ovFWJpump,FK4GbsMPitVeWorC3quFfHihB42he1U7UMSQvZ5FDME,5u9JB4qp5BLdChepxYwQ1vZ23RzrqzNfW3aWyFt2pump,Cg1RMfRvPTZ8YakCv9mFU1A1ncreXF17eoGRuUEDpump,6YvunBUTEV94uzH3iqyVCTuGRWPs1R9Yfp42bcJju1F9,cshRHy7UPVkbd2mXcGqrWCgZu4wtu9Juv4KLn64pump,6LkTeokzGD7KVwJz1UzDSghf73aezvm1G2dQrt12pump,8ehVQAwzghnYabn7y5beihaTiDRh22Rgqgff2BD81Sfz,ET9uyQkJM1FLjV7e76qPafWf1KYyt9uYyoURsJiS5iSM)
 2026-12-26T06:07:55Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,AtGb2rVBvMvNSL4RGjdzKzRhVU147xjhBcdTbyQPpump,EWLnBMnyAtdCi82UeuyTxrxxGP9KaZRPkQ82nhykgmmo,CwGYVSH5BkGy5z99vKvnHkvVfCrCTbFVfkV3GHaBpump,F89fiAGDaFefjgeJ1AEriZ1zbFu6sugM1mNfjuk1pump,8dyfdMCgM7WiqqoXTo1cYgAXC89qQEEkfYeSBpFRpump,AUNhJQTN4RswmStmzkNMxsfuRtuZeyetNP8U5T2Zpump,CtQ7Qa8wqUtVYNk8UTMm8D42SzHm8pnt9g4onZTEpump,6QTczd3xpQeRwyUmHzd76gV2u26UrG3NqUM7mUAupump,6HLDJxzmEzde34bgxgcL44Z6reUWv1W7EL4hyErxQxxx,9C9RSWxsTcNMBmKpWBC3qTethW6ND6hcPA7opRRwBz3h,C4eT7QEbGtjLFzCcaaGRkeH5j3TF3aVdWoSzT3Fnvba,41Qs29KWK2TsyryumjiiESsDN5C6rxC1md16ed5Mpump,EyAC4HP5HWEb6rWXLm1UsmTqngPQMJRM8MJDQkBspump,FVFQkQ5b7nf3DuGCC1dAucGPBdQffXf5UDnBxod2wLG,FWQt94bk2nqNGL2PQTnxvCvpc5v89ZS4c8oxT5s3pump,2YhNPd4meiHqt3RRWPjjBo3W6sTgGB1wajmoBzLfpump,F8GrZjvgNM8ofsLYRQGxH7Zs5Sm5Lh2HMn4nF3y5pump,56iyjA4RZFFfJDyjUXqdWGRK1NdnXDyxSZdSd7iDUMQt: 429 https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,AtGb2rVBvMvNSL4RGjdzKzRhVU147xjhBcdTbyQPpump,EWLnBMnyAtdCi82UeuyTxrxxGP9KaZRPkQ82nhykgmmo,CwGYVSH5BkGy5z99vKvnHkvVfCrCTbFVfkV3GHaBpump,F89fiAGDaFefjgeJ1AEriZ1zbFu6sugM1mNfjuk1pump,8dyfdMCgM7WiqqoXTo1cYgAXC89qQEEkfYeSBpFRpump,AUNhJQTN4RswmStmzkNMxsfuRtuZeyetNP8U5T2Zpump,CtQ7Qa8wqUtVYNk8UTMm8D42SzHm8pnt9g4onZTEpump,6QTczd3xpQeRwyUmHzd76gV2u26UrG3NqUM7mUAupump,6HLDJxzmEzde34bgxgcL44Z6reUWv1W7EL4hyErxQxxx,9C9RSWxsTcNMBmKpWBC3qTethW6ND6hcPA7opRRwBz3h,C4eT7QEbGtjLFzCcaaGRkeH5j3TF3aVdWoSzT3Fnvba,41Qs29KWK2TsyryumjiiESsDN5C6rxC1md16ed5Mpump,EyAC4HP5HWEb6rWXLm1UsmTqngPQMJRM8MJDQkBspump,FVFQkQ5b7nf3DuGCC1dAucGPBdQffXf5UDnBxod2wLG,FWQt94bk2nqNGL2PQTnxvCvpc5v89ZS4c8oxT5s3pump,2YhNPd4meiHqt3RRWPjjBo3W6sTgGB1wajmoBzLfpump,F8GrZjvgNM8ofsLYRQGxH7Zs5Sm5Lh2HMn4nF3y5pump,56iyjA4RZFFfJDyjUXqdWGRK1NdnXDyxSZdSd7iDUMQt)
 2026-12-26T06:13:21Z [regrets] relevé de prix indisponible (https://api.dexscreener.com/tokens/v1/solana/GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,ErSKUTZtj33dAv4EybrrcFrudscEEEjtVYntGDirgC1f,DPpz6Jo6w1MaswudDuXFLQXiUoDH94YtVVWTAX6upump,HeArbeEbvrE9BG9witjQ2udo5dp3apqbKPs31xbbpump,Qd3vktAPJS7j4pKCQsA74etxTkQwdhMwCWhiNLH8aym,Bpue3dkCeSMJbVHErxMvxCVCCWu46UyXBrPPw4mGuNtw,6frG3VgooUUxGyZR9omAYEkzbLVHMeEgviRtmnckW1Qs,3pzRP76QKYML1uAakKppFTN1EhR9CQ7EPR8DBXbYXreG,4vUmNkaDQPxCMVECbzcGLP8kqnTNHN6nM9r2PU8TBAGS,6AGRJgvGZmgEaxXmkhGCxyxVmVgTDcuyxvQH7FiaTFsk,CdbPqh9p8o3CHLisFqcYLjevyvGxFWgrhyyDQ6M7pump,3E95oLuwJEAj5Y68RHw3hbkm1yad41THX5BsAibEorD9,2r9fwhNuhx9VoWr7JJsDPNcphZGaSxGb1pRw2fCPQnzy,6aCnGAdktcd32TWXiCfjEFi1wQCZ8rAtLVoKi2vWpump,ARioJ2g85PG99vFGpjf3iLuhFXs9shJRcqBJmx8HArZ2,9EQY1KVWJEWc2XAYEJeEvRWWoywx3LYxAaMaMesFCJo7: 429 https://api.dexscreener.com/tokens/v1/solana/GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,ErSKUTZtj33dAv4EybrrcFrudscEEEjtVYntGDirgC1f,DPpz6Jo6w1MaswudDuXFLQXiUoDH94YtVVWTAX6upump,HeArbeEbvrE9BG9witjQ2udo5dp3apqbKPs31xbbpump,Qd3vktAPJS7j4pKCQsA74etxTkQwdhMwCWhiNLH8aym,Bpue3dkCeSMJbVHErxMvxCVCCWu46UyXBrPPw4mGuNtw,6frG3VgooUUxGyZR9omAYEkzbLVHMeEgviRtmnckW1Qs,3pzRP76QKYML1uAakKppFTN1EhR9CQ7EPR8DBXbYXreG,4vUmNkaDQPxCMVECbzcGLP8kqnTNHN6nM9r2PU8TBAGS,6AGRJgvGZmgEaxXmkhGCxyxVmVgTDcuyxvQH7FiaTFsk,CdbPqh9p8o3CHLisFqcYLjevyvGxFWgrhyyDQ6M7pump,3E95oLuwJEAj5Y68RHw3hbkm1yad41THX5BsAibEorD9,2r9fwhNuhx9VoWr7JJsDPNcphZGaSxGb1pRw2fCPQnzy,6aCnGAdktcd32TWXiCfjEFi1wQCZ8rAtLVoKi2vWpump,ARioJ2g85PG99vFGpjf3iLuhFXs9shJRcqBJmx8HArZ2,9EQY1KVWJEWc2XAYEJeEvRWWoywx3LYxAaMaMesFCJo7)
 2026-12-26T06:13:55Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,QRLUK6d3tb4qxT9hmfffEpAVgTeuyydoXceCY3Cpump,2KfZr1WV3PTcHu4Ss5294GE59K1c1MosUZaH9MSBtQzo,GFX4BFq7jQQGXnJh2napyZ87b4bvnqvHXHvRXykwcShU,HibhFh8ZpMTC6C14u9RaSxBCqH2u578BjPvUqQNRpump,EtRB2fiQD24ccd1ALbPp6TpdGFLgjs1ZxekLs4soYEF4,EMPZvThvQ8pjPfT13XXmDh1UJgDetYA3LjLZUmLcpump,FQ8gd7fF8EXz8mkeNpduRb6eVnhava34ZXRyAAkspump,5AMPaqApLqiLXme4rN2rdCmZAeg8AhcsSBQxYu38pump,5MCe1iksT8fgrr1sT91MooyEo9gigzgJoftEpZHKpump,6qieJed3VMezjxykfL92Hd3utD9W7P4VJ71qZhADpump,E3kDZJmmjSLi277zsana6TBxEPA4ShWqytH3b6MJpump,AWmn91Snwf2PR8ut7SCsYH2obMnXyRs2hp6uDFDU26TU,Emi2ANVZNsvwC7mjQQY6pzSbPvHm96RdEw5h2NkGpump,DugPYeyqW9vFFzDGWnwr1hj5KLxZU6vhfGeEpqaEhnyw,2nkNxR2tRTWo1h7YK9MCFMAjLG4LTxxLHjYmhfxVGMjZ,CwwJpca9E1xuiFMjy7Wr8neM5HGTVp8PWrrVD577k2Ap,EsWd8x6k8N6izXoBBVihB5A8sZZ5raYtVEZ24UtApump,AtDwnhddLQMRUUSfAcvaNFcu4CBdNnmZUuZNVgXzpump: 429 https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,QRLUK6d3tb4qxT9hmfffEpAVgTeuyydoXceCY3Cpump,2KfZr1WV3PTcHu4Ss5294GE59K1c1MosUZaH9MSBtQzo,GFX4BFq7jQQGXnJh2napyZ87b4bvnqvHXHvRXykwcShU,HibhFh8ZpMTC6C14u9RaSxBCqH2u578BjPvUqQNRpump,EtRB2fiQD24ccd1ALbPp6TpdGFLgjs1ZxekLs4soYEF4,EMPZvThvQ8pjPfT13XXmDh1UJgDetYA3LjLZUmLcpump,FQ8gd7fF8EXz8mkeNpduRb6eVnhava34ZXRyAAkspump,5AMPaqApLqiLXme4rN2rdCmZAeg8AhcsSBQxYu38pump,5MCe1iksT8fgrr1sT91MooyEo9gigzgJoftEpZHKpump,6qieJed3VMezjxykfL92Hd3utD9W7P4VJ71qZhADpump,E3kDZJmmjSLi277zsana6TBxEPA4ShWqytH3b6MJpump,AWmn91Snwf2PR8ut7SCsYH2obMnXyRs2hp6uDFDU26TU,Emi2ANVZNsvwC7mjQQY6pzSbPvHm96RdEw5h2NkGpump,DugPYeyqW9vFFzDGWnwr1hj5KLxZU6vhfGeEpqaEhnyw,2nkNxR2tRTWo1h7YK9MCFMAjLG4LTxxLHjYmhfxVGMjZ,CwwJpca9E1xuiFMjy7Wr8neM5HGTVp8PWrrVD577k2Ap,EsWd8x6k8N6izXoBBVihB5A8sZZ5raYtVEZ24UtApump,AtDwnhddLQMRUUSfAcvaNFcu4CBdNnmZUuZNVgXzpump)
@@ -100,6 +100,7 @@ _Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de march
 2026-12-26T22:51:51Z 🟢 ACHAT [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 4,678 @ 0.00053795 (≈2.52$, stop 0.00042608) — $$1PILLY : liq 48k$, âge 1 h, volume 1h 170k$ (2.3x), achats/ventes 4.0, 1h +60 %, aller-retour Jupiter −2.1 %
 2026-12-26T22:52:59Z ✅ VENTE [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 2,339 @ 0.00080383 P&L +0.61$ (+48.5 %) — take profit partiel à +51 %
 2026-12-26T22:53:31Z ✅ VENTE [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 2,339 @ 0.00058854 P&L +0.11$ (+8.7 %) — trailing stop touché
+2026-12-26T23:13:52Z 🟢 ACHAT [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 11,658 @ 0.00021676 (≈2.53$, stop 0.00017168) — $BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 %
 ```
 
 ---
