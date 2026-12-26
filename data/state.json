@@ -1494,29 +1494,29 @@
    "disabled_reason": ""
   },
   "memecoins": {
-   "cash": 172.59819608117934,
+   "cash": 174.3482701103902,
    "start_capital": 200.0,
    "positions": {
     "HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump": {
      "symbol": "HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump",
-     "qty": 11658.427837101803,
+     "qty": 5829.213918550901,
      "entry_price": 0.00021676383355806377,
      "signal_price": 0.0002146,
-     "cost": 2.534706887763923,
-     "fees": 0.007581376533690698,
-     "stop": 0.00017168,
+     "cost": 1.2673534438819616,
+     "fees": 0.003790688266845349,
+     "stop": 0.00025648,
      "initial_stop": 0.00017168,
-     "highest": 0.0002767,
+     "highest": 0.0003206,
      "opened": "2026-12-26T23:13:52Z",
      "reason": "$BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 %",
-     "tp_done": false,
+     "tp_done": true,
      "realized": 0.0,
      "name": "$BELIEVE",
      "entry_liquidity": 30106.58,
      "opened_ms": 1798326814238,
      "pair_url": "https://dexscreener.com/solana/7yh55vqpuydhhfzvkwtgdyw1y1jsdjkaqlveagomrgtz",
      "pool": "7yH55VqpuYdHhfzvkwTGDyw1Y1JSdJkaQLVeagoMRGtZ",
-     "last_price": 0.0002767,
+     "last_price": 0.0003206,
      "hist": [
       [
        1798326832,
@@ -1541,6 +1541,18 @@
       [
        1798327160,
        0.0002767
+      ],
+      [
+       1798327223,
+       0.0002909
+      ],
+      [
+       1798327285,
+       0.0003042
+      ],
+      [
+       1798327351,
+       0.0003206
       ]
      ],
      "missing": 0
@@ -5371,6 +5383,57 @@
    "reason_in": "$$1PILLY : liq 48k$, âge 1 h, volume 1h 170k$ (2.3x), achats/ventes 4.0, 1h +60 %, aller-retour Jupiter −2.1 %",
    "reason_out": "trailing stop touché",
    "partial": false
+  },
+  {
+   "market": "memecoins",
+   "symbol": "HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump",
+   "qty": 5829.213918550901,
+   "entry": 0.00021676383355806377,
+   "exit": 0.0003011280892905183,
+   "cost": 1.2673534438819616,
+   "proceeds": 1.750074029210851,
+   "pnl": 0.4827205853288894,
+   "pnl_pct": 38.08886839414695,
+   "fees": 0.009056708414922131,
+   "opened": "2026-12-26T23:13:52Z",
+   "closed": "2026-12-26T23:21:56Z",
+   "reason_in": "$BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 %",
+   "reason_out": "take profit partiel à +40 %",
+   "partial": true,
+   "hist": [
+    [
+     1798326832,
+     0.0002091
+    ],
+    [
+     1798326893,
+     0.0002257
+    ],
+    [
+     1798326959,
+     0.0002464
+    ],
+    [
+     1798327032,
+     0.0002744
+    ],
+    [
+     1798327094,
+     0.0002753
+    ],
+    [
+     1798327160,
+     0.0002767
+    ],
+    [
+     1798327223,
+     0.0002909
+    ],
+    [
+     1798327285,
+     0.0002949
+    ]
+   ]
   }
  ],
  "equity_history": [
@@ -30729,14 +30792,25 @@
   },
   {
    "t": "2026-12-26T23:08:46Z",
-   "total": 931.1952,
+   "total": 931.5387,
    "crypto": 150.0,
    "actions": 394.8834,
-   "memecoins": 175.8241,
+   "memecoins": 176.1676,
    "or": 148.4245,
    "lancements": 62.0633,
-   "btc": 49258.3,
-   "sol": 59.94
+   "btc": 49261.1,
+   "sol": 59.93
+  },
+  {
+   "t": "2026-12-26T23:22:54Z",
+   "total": 931.5882,
+   "crypto": 150.0,
+   "actions": 394.8834,
+   "memecoins": 176.2171,
+   "or": 148.4245,
+   "lancements": 62.0633,
+   "btc": 49261.1,
+   "sol": 59.93
   }
  ],
  "day": {
@@ -30752,8 +30826,8 @@
  "last_eval": {
   "crypto_exit": {},
   "memecoins_scan": {
-   "t": "2026-12-26T23:19:21Z",
-   "scannés": 53,
+   "t": "2026-12-26T23:22:32Z",
+   "scannés": 71,
    "filtrés": 0
   },
   "actions_rebal_month": "2026-12",
@@ -30801,29 +30875,11 @@
   },
   "or_bar": 1798326000,
   "lancements": {
-   "vus": 76333,
-   "refusés": 9371,
+   "vus": 76345,
+   "refusés": 9373,
    "achetés": 62
   },
   "lancements_seen": {
-   "BGK51bi57kKwaJxghDAY5vyDHVQSkTXdGrUC9hpSpxTa": 1798240800.598316,
-   "B7zVoV6cy2g7zxsBW9mTKDjSXaGUdeQcShoRWMptg8Dp": 1798240821.2698495,
-   "3Xj2JiiJukVbgEzbBes1GFbzYW5PmcH71FBK8emH4Lqb": 1798240830.0577958,
-   "2c6NAdJ6XN41ixi6d3SQWxfYAqnvbL6gvicQzY95CfKN": 1798240841.1138947,
-   "y4J4Fsq77WcWbuJ3hQgjctTnotaVJYbj6rn8Va6pump": 1798240849.6829152,
-   "2wGYwD9yVjbTWhdVBtBeNQFDSFAw23eqerDpa5T1Ctki": 1798240849.6829152,
-   "DEjkGgbtGSgcAyF8z1eNAWMaMn3nMSUTJFqtu7pLFLAh": 1798240858.2889175,
-   "DRGsJp8U3AgUNmhmKS9E4dt2wUSPcdsTceKNWHvsSzJe": 1798240866.8421185,
-   "3Y7F1qvu1Ef6vS2mcGzwJS7UyTk5FhwiGeQnSsAhHyCg": 1798240891.2302456,
-   "3k3RcsLTPJCFNm2Z8EjM6oLfCH9dtJHUq7fh4cf2rhCJ": 1798240899.7709455,
-   "64dWizvXJcqQFdU4NZJcYqZ6YqCHaN9R5mRUMoEyRQGd": 1798240927.1123424,
-   "8hzmEuo7FYFqee8YQL1xrRcVWsDY1uAtg8q88w1CQP8v": 1798240935.7665958,
-   "C4rXe3FLWb8kKa5qmepexuraDM39H8RzzqxukP6A4CNx": 1798240944.664991,
-   "FJjsekFi4D5W8jkpMegwR2PiWPMhnGbE4ADheqSdpump": 1798240953.3859706,
-   "CtkhtKyd7an6CH9GCqp4Effdj8vPL81fRBpZkFbsKk6C": 1798240953.3859706,
-   "HdCr1QDb462uX2S7RXx5LSAw3RQQNeYVDvfqw7ppump": 1798240962.1134279,
-   "A28oRZBmTSe11wCoMfnKfUT27d8cfPdRDXPzmBydB3q6": 1798240970.835676,
-   "EPQS9dEbsgAMF1nh6PuWc6S6vmT32vgq6MoSGZewwFWN": 1798240979.7930007,
    "KZVRsC4CA983YdRve64ueJGGUPF1pVMgJxpKvLPpump": 1798241008.5967298,
    "A3qfTq9nkMEjzeMLAEF4BC6YECinwjA7yDEvaV4BaKPE": 1798241008.5967298,
    "8ZdebXcAF7wwzpHnt4bFkFUsinCZnXGqSo5ctXVUYQwB": 1798241017.3662682,
@@ -36633,7 +36689,19 @@
    "JE5evkZAQBB7GBeKW242BGVia5MQD1zFUuvAPxo97Dxu": 1798327133.5663044,
    "GUmZTgc9PjN4XyM16DxqzbfaMFocoLzt5dtQCMnfB3o5": 1798327142.631976,
    "DfJn7D54et3dZ6vRZo2a7fNt6iKQwWUDcTX5szVRZNeD": 1798327151.4043086,
-   "CYhPipj1igyRwmBJS5pzD5A5tpritFBTBUYmj9QCdhfo": 1798327160.4543834
+   "CYhPipj1igyRwmBJS5pzD5A5tpritFBTBUYmj9QCdhfo": 1798327160.4543834,
+   "8wyPBzLp4kyMrNoy15LFv7Ek9eZuSkeNmCoBjm9Xpump": 1798327250.283542,
+   "CdKctPfYRDFbG6YzRQmfB2s5hd6c7X6pnZgtS5oeGSky": 1798327259.0577393,
+   "yMksjrA2jSL5d7okiB1FS18mxgeCiJQYg9E3X4nM3r7": 1798327285.2895813,
+   "9rwwcFYfmf4bv5UufWSDapKBu2ZQuGW8Zh6BJ5pRPTC7": 1798327306.4983974,
+   "3wDYVNZdqkmBnWHg1krwE7eqXP2dPkkmc2G5Fjnspump": 1798327315.3811033,
+   "EoyE8ANxvU88fTmt7rMm5PqJ5ewgdA3a7H8MTZgNij1x": 1798327315.3811033,
+   "FoTPwz11ucxRhWbeirpi1R1ht9A8A4Fn4zDk8ac5pump": 1798327324.1613696,
+   "AQPYGNrDNHg76gQ4bJD3JTBWiu8FSnRAnEpKsFiizCzP": 1798327333.2761922,
+   "BNGYkryHGqPeYisBHCsbg3src7Kg2AWd8UqGBTJEsvmA": 1798327342.2358017,
+   "CCoAC7nKBjFvt1kNjKN9iiTANhCKREXohwufQfbSpump": 1798327351.3428893,
+   "HNfkJS2GHpG8cVLi79FBecaJ5AmRDTrySSwd4Zxwc2Yv": 1798327351.3428893,
+   "GPiv3VWMdThQVgovLuaqqfnasXywiUYdCr5WfthPpump": 1798327382.9071155
   },
   "lancements_buys": [],
   "lancements_v": 2
@@ -36751,7 +36819,6 @@
   "HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump": 1798326814238
  },
  "log": [
-  "2026-12-15T23:50:37Z [memecoins] wifmas validé mais position trop petite (capital insuffisant)",
   "2026-12-15T23:53:47Z [memecoins] BitBalls validé mais position trop petite (capital insuffisant)",
   "2026-12-16T01:15:42Z [memecoins] MIM validé mais position trop petite (capital insuffisant)",
   "2026-12-16T01:23:12Z [memecoins] Zach refusé : LP verrouillée 77 %",
@@ -37050,19 +37117,20 @@
   "2026-12-26T22:51:51Z 🟢 ACHAT [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 4,678 @ 0.00053795 (≈2.52$, stop 0.00042608) — $$1PILLY : liq 48k$, âge 1 h, volume 1h 170k$ (2.3x), achats/ventes 4.0, 1h +60 %, aller-retour Jupiter −2.1 %",
   "2026-12-26T22:52:59Z ✅ VENTE [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 2,339 @ 0.00080383 P&L +0.61$ (+48.5 %) — take profit partiel à +51 %",
   "2026-12-26T22:53:31Z ✅ VENTE [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 2,339 @ 0.00058854 P&L +0.11$ (+8.7 %) — trailing stop touché",
-  "2026-12-26T23:13:52Z 🟢 ACHAT [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 11,658 @ 0.00021676 (≈2.53$, stop 0.00017168) — $BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 %"
+  "2026-12-26T23:13:52Z 🟢 ACHAT [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 11,658 @ 0.00021676 (≈2.53$, stop 0.00017168) — $BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 %",
+  "2026-12-26T23:21:56Z ✅ VENTE [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 5,829 @ 0.00030113 P&L +0.48$ (+38.1 %) — take profit partiel à +40 %"
  ],
  "last_prices": {
-  "crypto:BTC": 49258.3,
-  "crypto:ETH": 1574.9,
-  "crypto:SOL": 59.94,
-  "crypto:XRP": 0.80306,
-  "crypto:ADA": 0.126895,
+  "crypto:BTC": 49261.1,
+  "crypto:ETH": 1574.62,
+  "crypto:SOL": 59.93,
+  "crypto:XRP": 0.80339,
+  "crypto:ADA": 0.126893,
   "crypto:AVAX": 5.744,
   "crypto:LINK": 7.79808,
-  "crypto:DOT": 0.5411,
-  "crypto:LTC": 42.15,
-  "crypto:DOGE": 0.0488572,
+  "crypto:DOT": 0.5409,
+  "crypto:LTC": 42.14,
+  "crypto:DOGE": 0.0488744,
   "memecoins:HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump": 0.0002162,
   "memecoins:6BtodjPi4BaFPecCpKFxvSiwXLtsh4PmLJKUGqSycvi3": 0.0002757,
   "memecoins:DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump": 0.0009507,
@@ -37180,7 +37248,7 @@
   "memecoins:hnnqquBhsDMByZ8mX2WUoxBTPGH8oL9Z7EbpsiCpump": 0.0001927,
   "memecoins:BgHCnHmCWa9hsC9s9LaBuVCoLv36wNp2FRp57V3vpump": 0.0003881,
   "memecoins:2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump": 0.0005945,
-  "memecoins:HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump": 0.0002767
+  "memecoins:HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump": 0.0003206
  },
  "last_daily_report": "2026-12-26",
  "tg_commands_set": true,
@@ -41612,29 +41680,14 @@
  },
  "funnel": {
   "wallets": 580,
-  "scout": 2045426,
-  "filter": 2045103,
+  "scout": 2045630,
+  "filter": 2045307,
   "analyst": 135,
   "sniper": 29,
   "guard": 28,
   "copy_signals": 28728
  },
  "funnel_feed": [
-  {
-   "t": "2026-12-26T22:20:23Z",
-   "agent": "scout",
-   "text": "66 tokens scannés, 0 passent le Filter"
-  },
-  {
-   "t": "2026-12-26T22:21:41Z",
-   "agent": "scout",
-   "text": "2 smart wallets achètent $1"
-  },
-  {
-   "t": "2026-12-26T22:21:47Z",
-   "agent": "scout",
-   "text": "58 tokens scannés, 0 passent le Filter"
-  },
   {
    "t": "2026-12-26T22:22:59Z",
    "agent": "scout",
@@ -42019,6 +42072,21 @@
    "t": "2026-12-26T23:19:41Z",
    "agent": "scout",
    "text": "53 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-26T23:20:19Z",
+   "agent": "scout",
+   "text": "70 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-26T23:21:42Z",
+   "agent": "scout",
+   "text": "63 tokens scannés, 0 passent le Filter"
+  },
+  {
+   "t": "2026-12-26T23:22:49Z",
+   "agent": "scout",
+   "text": "71 tokens scannés, 0 passent le Filter"
   }
  ],
  "error_streak": {
