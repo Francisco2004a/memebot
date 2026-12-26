@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-26T02:03:47Z (UTC)_
+_Mis à jour automatiquement : 2026-12-26T02:19:25Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 116 | -95 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 16 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 17 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 48 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-25T07:26:34Z [memecoins] ULTRON refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-25T07:44:27Z [memecoins] JESUS refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-25T09:10:36Z [memecoins] HELP refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-25T09:25:28Z [memecoins] DSI refusé : LP verrouillée 59 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de march
 2026-12-25T20:35:29Z [memecoins] MEMEMAS refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-25T21:34:10Z [memecoins] ZECARD refusé : LP verrouillée 65 %
 2026-12-25T21:58:13Z [memecoins] DOGEHELP refusé : RugCheck danger : Creator history of rugged tokens
+2026-12-26T02:09:47Z [memecoins] Pepe++ refusé : LP verrouillée 66 %
 ```
 
 ---
