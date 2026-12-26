@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-26T02:19:25Z (UTC)_
+_Mis à jour automatiquement : 2026-12-26T02:28:50Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **930.74 $** |
-| Depuis le départ (1000 $) | -6.93 % |
-| Ce mois-ci (2026-12) | **-6.93 %** (-69.26 $) |
-| Aujourd'hui | +0.00 % |
+| 💰 Total | **930.52 $** |
+| Depuis le départ (1000 $) | -6.95 % |
+| Ce mois-ci (2026-12) | **-6.95 %** (-69.48 $) |
+| Aujourd'hui | -0.02 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-26T02:19:25Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 175.37 $ | -12.32 % | 175.37 $ | 0/3 | ✅ active |
+| Memecoins | 175.15 $ | -12.43 % | 172.83 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,6 +29,7 @@ _Mis à jour automatiquement : 2026-12-26T02:19:25Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
+| Memecoins | $PEPE++ | 0.000200194 | 0.0001833 | 0.00015856 | -0.22 $ | 2026-12-26 02:27 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -74,13 +75,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 5 | -83 % | 60 % |
 | refusé (sécurité RugCheck) | 116 | -95 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 17 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 18 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 48 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 65 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-25T07:44:27Z [memecoins] JESUS refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-25T09:10:36Z [memecoins] HELP refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-25T09:25:28Z [memecoins] DSI refusé : LP verrouillée 59 %
 2026-12-25T09:33:06Z [memecoins] KEKMAS refusé : RugCheck danger : Creator history of rugged tokens
@@ -100,6 +100,7 @@ _Dernier scan memecoins : 48 tokens analysés → 0 passent les filtres de march
 2026-12-25T21:34:10Z [memecoins] ZECARD refusé : LP verrouillée 65 %
 2026-12-25T21:58:13Z [memecoins] DOGEHELP refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-26T02:09:47Z [memecoins] Pepe++ refusé : LP verrouillée 66 %
+2026-12-26T02:27:29Z 🟢 ACHAT [memecoins] 5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump 12,640 @ 0.00020019 (≈2.53$, stop 0.00015856) — $PEPE++ : COPIE 4 smart wallets — liq 40k$, âge 2 h, volume 1h 138k$ (0.7x), achats/ventes 1.2, 1h +23 %, aller-retour Jupiter −1.4 %
 ```
 
 ---
