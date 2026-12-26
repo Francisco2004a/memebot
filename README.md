@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-25T23:58:50Z (UTC)_
+_Mis à jour automatiquement : 2026-12-26T00:14:24Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -9,7 +9,7 @@ _Mis à jour automatiquement : 2026-12-25T23:58:50Z (UTC)_
 | 💰 Total | **930.74 $** |
 | Depuis le départ (1000 $) | -6.93 % |
 | Ce mois-ci (2026-12) | **-6.93 %** (-69.26 $) |
-| Aujourd'hui | -0.06 % |
+| Aujourd'hui | +0.00 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -76,7 +76,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 16 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 68 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
