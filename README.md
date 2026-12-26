@@ -1,14 +1,14 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-26T02:45:39Z (UTC)_
+_Mis à jour automatiquement : 2026-12-26T02:48:55Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **929.91 $** |
+| 💰 Total | **929.93 $** |
 | Depuis le départ (1000 $) | -7.01 % |
-| Ce mois-ci (2026-12) | **-7.01 %** (-70.09 $) |
+| Ce mois-ci (2026-12) | **-7.01 %** (-70.07 $) |
 | Aujourd'hui | -0.09 % |
 
 ![Courbe du capital](equity.svg)
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-26T02:45:39Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 174.54 $ | -12.73 % | 172.26 $ | 1/3 | ✅ active |
+| Memecoins | 174.56 $ | -12.72 % | 172.26 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,7 +29,7 @@ _Mis à jour automatiquement : 2026-12-26T02:45:39Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
-| Memecoins | $JellyStocks | 0.000832877 | 0.0007507 | 0.00065968 | -0.26 $ | 2026-12-26 02:35 |
+| Memecoins | $JellyStocks | 0.000832877 | 0.0007574 | 0.00065968 | -0.24 $ | 2026-12-26 02:35 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -73,18 +73,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 18 | -99 % | 83 % |
 | acheté (copie) | 5 | -83 % | 60 % |
-| refusé (sécurité RugCheck) | 116 | -95 % | 81 % |
+| refusé (sécurité RugCheck) | 117 | -95 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 19 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 18 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 64 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-25T21:34:10Z [memecoins] ZECARD refusé : LP verrouillée 65 %
-2026-12-25T21:58:13Z [memecoins] DOGEHELP refusé : RugCheck danger : Creator history of rugged tokens
-2026-12-26T02:09:47Z [memecoins] Pepe++ refusé : LP verrouillée 66 %
-2026-12-26T02:27:29Z 🟢 ACHAT [memecoins] 5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump 12,640 @ 0.00020019 (≈2.53$, stop 0.00015856) — $PEPE++ : COPIE 4 smart wallets — liq 40k$, âge 2 h, volume 1h 138k$ (0.7x), achats/ventes 1.2, 1h +23 %, aller-retour Jupiter −1.4 %
 2026-12-26T02:31:30Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump)
 2026-12-26T02:31:47Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump)
 2026-12-26T02:32:03Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump)
@@ -101,6 +97,10 @@ _Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de march
 2026-12-26T02:43:42Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
 2026-12-26T02:43:59Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
 2026-12-26T02:44:10Z 🔴 VENTE [memecoins] 5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump 12,640 @ 0.00015621 P&L -0.57$ (-22.4 %) — stop-loss touché (-21 %)
+2026-12-26T02:46:31Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:46:47Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:47:03Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:47:19Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
 ```
 
 ---
