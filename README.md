@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-26T02:39:16Z (UTC)_
+_Mis à jour automatiquement : 2026-12-26T02:45:39Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **930.64 $** |
-| Depuis le départ (1000 $) | -6.94 % |
-| Ce mois-ci (2026-12) | **-6.94 %** (-69.36 $) |
-| Aujourd'hui | -0.01 % |
+| 💰 Total | **929.91 $** |
+| Depuis le départ (1000 $) | -7.01 % |
+| Ce mois-ci (2026-12) | **-7.01 %** (-70.09 $) |
+| Aujourd'hui | -0.09 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-26T02:39:16Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 175.27 $ | -12.37 % | 170.29 $ | 2/3 | ✅ active |
+| Memecoins | 174.54 $ | -12.73 % | 172.26 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,8 +29,7 @@ _Mis à jour automatiquement : 2026-12-26T02:39:16Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
-| Memecoins | $PEPE++ | 0.000200194 | 0.000176 | 0.00015856 | -0.31 $ | 2026-12-26 02:27 |
-| Memecoins | $JellyStocks | 0.000832877 | 0.0009066 | 0.00065968 | +0.22 $ | 2026-12-26 02:35 |
+| Memecoins | $JellyStocks | 0.000832877 | 0.0007507 | 0.00065968 | -0.26 $ | 2026-12-26 02:35 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -41,10 +40,10 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 35 | 46 % | +0.94 $ | -2.09 $ | 0.38 | -0.70 $ | -24.63 $ | 0.87 $ |
+| Memecoins | 36 | 44 % | +0.94 $ | -2.01 $ | 0.37 | -0.70 $ | -25.20 $ | 0.88 $ |
 | Or | 6 | 33 % | +0.24 $ | -0.51 $ | 0.23 | -0.26 $ | -1.58 $ | 0.15 $ |
 | Lancements pump.fun | 46 | 20 % | +0.74 $ | -1.21 $ | 0.15 | -0.82 $ | -37.94 $ | 1.87 $ |
-| **Total** | 87 | 31 % | +0.82 $ | -1.44 $ | 0.26 | -0.74 $ | -64.15 $ | 2.88 $ |
+| **Total** | 88 | 31 % | +0.82 $ | -1.42 $ | 0.26 | -0.74 $ | -64.71 $ | 2.89 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -52,6 +51,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-26 02:44 | Memecoins | $PEPE++ | -0.57 $ (-22.4 %) | $PEPE++ : COPIE 4 smart wallets — liq 40k$, âge 2 h, volume 1h 138k$ (0.7x), achats/ventes 1.2, 1h +23 %, aller-retour Jupiter −1.4 % | stop-loss touché (-21 %) |
 | 12-25 19:40 | Memecoins | $wobbles | -0.66 $ (-26.0 %) | $wobbles : liq 36k$, âge 1 h, volume 1h 402k$ (5.3x), achats/ventes 4.6, 1h +58 %, aller-retour Jupiter −2.3 % | stop-loss touché (-25 %) |
 | 12-25 11:50 | Memecoins | $RACCT | -0.60 $ (-23.5 %) | $RACCT : COPIE 2 smart wallets — liq 30k$, âge 7 h, volume 1h 76k$ (0.5x), achats/ventes 1.2, 1h +38 %, aller-retour Jupiter −2.6 % | stop-loss touché (-22 %) |
 | 12-25 04:01 | Memecoins | $JESUS | +0.16 $ (+12.3 %) | $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 % | trailing stop touché |
@@ -66,7 +66,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-06 23:58 | Lancements pump.fun | $APPLE | -1.19 $ (-56.0 %) | $APPLE : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-06 23:57 | Lancements pump.fun | $SAT | -0.97 $ (-45.1 %) | $SAT : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 | 12-06 23:57 | Lancements pump.fun | $yieldr | -0.24 $ (-11.3 %) | $yieldr : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | durée max (20 min) : sortie |
-| 12-06 23:51 | Lancements pump.fun | $SS | -1.20 $ (-55.9 %) | $SS : lancement pump.fun il y a quelques secondes, market cap 28 SOL, achat du créateur 0.0 SOL | plus aucun échange : sortie à moitié prix |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -78,17 +77,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 19 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 37 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-25T15:00:10Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
-2026-12-25T15:32:46Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
-2026-12-25T18:24:42Z [memecoins] TAPP refusé : LP verrouillée 56 %
-2026-12-25T19:11:06Z 🟢 ACHAT [memecoins] 49wR7hXJhdJQ5Ji6S6gvQFBkNE7wS6EZL87pz2YSpump 8,218 @ 0.00030908 (≈2.54$, stop 0.0002448) — $wobbles : liq 36k$, âge 1 h, volume 1h 402k$ (5.3x), achats/ventes 4.6, 1h +58 %, aller-retour Jupiter −2.3 %
-2026-12-25T19:40:21Z 🔴 VENTE [memecoins] 49wR7hXJhdJQ5Ji6S6gvQFBkNE7wS6EZL87pz2YSpump 8,218 @ 0.00022996 P&L -0.66$ (-26.0 %) — stop-loss touché (-25 %)
-2026-12-25T20:11:53Z [memecoins] GOAT refusé : RugCheck : Copycat token
-2026-12-25T20:35:29Z [memecoins] MEMEMAS refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-25T21:34:10Z [memecoins] ZECARD refusé : LP verrouillée 65 %
 2026-12-25T21:58:13Z [memecoins] DOGEHELP refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-26T02:09:47Z [memecoins] Pepe++ refusé : LP verrouillée 66 %
@@ -102,6 +94,13 @@ _Dernier scan memecoins : 37 tokens analysés → 0 passent les filtres de march
 2026-12-26T02:37:25Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
 2026-12-26T02:37:42Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
 2026-12-26T02:37:52Z [regrets] relevé de prix indisponible (https://api.dexscreener.com/tokens/v1/solana/79aDRtQiyrou9HC1DRRQrfPSVKn3cLX2ocj3PbGJqZvg,RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump,qtVgR1TMqB8co6XQES7oGM188Br7yJVeFDdeqb7xFsL: 429 https://api.dexscreener.com/tokens/v1/solana/79aDRtQiyrou9HC1DRRQrfPSVKn3cLX2ocj3PbGJqZvg,RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump,qtVgR1TMqB8co6XQES7oGM188Br7yJVeFDdeqb7xFsL)
+2026-12-26T02:40:25Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:40:41Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:40:58Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:43:26Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:43:42Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:43:59Z [memecoins] prix indisponibles (https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump: 429 https://api.dexscreener.com/tokens/v1/solana/5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump)
+2026-12-26T02:44:10Z 🔴 VENTE [memecoins] 5FsVPJKQKmhN4LhTBSsFwfHBS9fyb7BZhMpodbx2pump 12,640 @ 0.00015621 P&L -0.57$ (-22.4 %) — stop-loss touché (-21 %)
 ```
 
 ---
