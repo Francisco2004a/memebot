@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-27T02:07:23Z (UTC)_
+_Mis à jour automatiquement : 2026-12-27T02:23:03Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -72,15 +72,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 20 | -99 % | 85 % |
 | acheté (copie) | 6 | -82 % | 67 % |
-| refusé (sécurité RugCheck) | 129 | -97 % | 81 % |
+| refusé (sécurité RugCheck) | 130 | -97 % | 82 % |
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 14 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T08:36:54Z [memecoins] ARRAKEEN refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-26T09:12:52Z 🟢 ACHAT [memecoins] 8vNF7pyB33EyUn6fJVi2j6RimGtV7DUaDYojRzmLpump 13,101 @ 0.00019181 (≈2.51$, stop 0.00015192) — $FlyTrader : COPIE 3 smart wallets — liq 30k$, âge 4 h, volume 1h 102k$ (0.7x), achats/ventes 1.3, 1h +84 %, aller-retour Jupiter −2.6 %
 2026-12-26T09:23:17Z ✅ VENTE [memecoins] 8vNF7pyB33EyUn6fJVi2j6RimGtV7DUaDYojRzmLpump 6,550 @ 0.00029261 P&L +0.65$ (+51.6 %) — take profit partiel à +54 %
 2026-12-26T09:54:02Z ✅ VENTE [memecoins] 8vNF7pyB33EyUn6fJVi2j6RimGtV7DUaDYojRzmLpump 6,550 @ 0.00031213 P&L +0.78$ (+61.8 %) — trailing stop touché
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-26T23:50:03Z 🟢 ACHAT [memecoins] 77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump 1,393 @ 0.0018191 (≈2.53$, stop 0.0014408) — $1SOL : liq 90k$, âge 1 h, volume 1h 443k$ (2.7x), achats/ventes 1.6, 1h +46 %, aller-retour Jupiter −1.7 %
 2026-12-27T01:23:45Z 🔴 VENTE [memecoins] 77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump 1,393 @ 0.00062102 P&L -1.68$ (-66.1 %) — stop-loss touché (-66 %)
 2026-12-27T01:35:48Z ⚖️ Réallocation : rien à déplacer cette semaine
+2026-12-27T02:09:07Z [memecoins] TORRES refusé : LP verrouillée 60 %
 ```
 
 ---
