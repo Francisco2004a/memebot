@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-27T18:11:23Z (UTC)_
+_Mis à jour automatiquement : 2026-12-27T18:20:51Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 10 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T13:49:03Z 🔴 VENTE [memecoins] hnnqquBhsDMByZ8mX2WUoxBTPGH8oL9Z7EbpsiCpump 10,364 @ 0.00019076 P&L -0.57$ (-22.4 %) — stop-loss touché (-21 %)
 2026-12-26T20:14:36Z [memecoins] ZANT refusé : LP verrouillée 61 %
 2026-12-26T20:56:47Z [memecoins] FRIED refusé : RugCheck danger : Low Liquidity
 2026-12-26T22:48:39Z 🟢 ACHAT [memecoins] BgHCnHmCWa9hsC9s9LaBuVCoLv36wNp2FRp57V3vpump 5,060 @ 0.00049907 (≈2.53$, stop 0.00039528) — $ZAPP : liq 46k$, âge 2 h, volume 1h 300k$ (3.3x), achats/ventes 7.1, 1h +35 %, aller-retour Jupiter −2.2 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de march
 2026-12-27T06:40:53Z [memecoins] Hedwig validé mais position trop petite (capital insuffisant)
 2026-12-27T12:22:52Z [memecoins] $250 refusé : RugCheck danger : Large Amount of LP Unlocked
 2026-12-27T16:10:58Z [memecoins] BridgePad refusé : RugCheck danger : Large Amount of LP Unlocked
+2026-12-27T18:16:09Z [memecoins] PERC validé mais position trop petite (capital insuffisant)
 ```
 
 ---
