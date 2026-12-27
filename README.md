@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-27T01:20:08Z (UTC)_
+_Mis à jour automatiquement : 2026-12-27T01:26:24Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **930.69 $** |
-| Depuis le départ (1000 $) | -6.93 % |
-| Ce mois-ci (2026-12) | **-6.93 %** (-69.31 $) |
-| Aujourd'hui | -0.02 % |
+| 💰 Total | **929.31 $** |
+| Depuis le départ (1000 $) | -7.07 % |
+| Ce mois-ci (2026-12) | **-7.07 %** (-70.69 $) |
+| Aujourd'hui | -0.17 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-27T01:20:08Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 394.88 $ | -1.28 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 175.32 $ | -12.34 % | 173.08 $ | 1/3 | ✅ active |
+| Memecoins | 173.94 $ | -13.03 % | 173.94 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,7 +29,6 @@ _Mis à jour automatiquement : 2026-12-27T01:20:08Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.08 | 47.34 | -3.59 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 181.48 | 136.95 | -1.52 $ | 2026-12-03 15:12 |
-| Memecoins | $1SOL | 0.00181906 | 0.001612 | 0.0014408 | -0.30 $ | 2026-12-26 23:50 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -40,10 +39,10 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 45 | 49 % | +0.80 $ | -1.83 $ | 0.42 | -0.54 $ | -24.38 $ | 0.97 $ |
+| Memecoins | 46 | 48 % | +0.80 $ | -1.82 $ | 0.40 | -0.57 $ | -26.06 $ | 0.98 $ |
 | Or | 6 | 33 % | +0.24 $ | -0.51 $ | 0.23 | -0.26 $ | -1.58 $ | 0.15 $ |
 | Lancements pump.fun | 46 | 20 % | +0.74 $ | -1.21 $ | 0.15 | -0.82 $ | -37.94 $ | 1.87 $ |
-| **Total** | 97 | 34 % | +0.75 $ | -1.39 $ | 0.28 | -0.66 $ | -63.89 $ | 2.99 $ |
+| **Total** | 98 | 34 % | +0.75 $ | -1.39 $ | 0.27 | -0.67 $ | -65.57 $ | 3.00 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -51,6 +50,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-27 01:23 | Memecoins | $1SOL | -1.68 $ (-66.1 %) | $1SOL : liq 90k$, âge 1 h, volume 1h 443k$ (2.7x), achats/ventes 1.6, 1h +46 %, aller-retour Jupiter −1.7 % | stop-loss touché (-66 %) |
 | 12-26 23:24 | Memecoins | $BELIEVE | +0.00 $ (+0.2 %) | $BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 % | trailing stop touché |
 | 12-26 23:21 | Memecoins | $BELIEVE | +0.48 $ (+38.1 %) | $BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 % | take profit partiel à +40 % |
 | 12-26 22:53 | Memecoins | $$1PILLY | +0.11 $ (+8.7 %) | $$1PILLY : liq 48k$, âge 1 h, volume 1h 170k$ (2.3x), achats/ventes 4.0, 1h +60 %, aller-retour Jupiter −2.1 % | trailing stop touché |
@@ -65,7 +65,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-25 11:50 | Memecoins | $RACCT | -0.60 $ (-23.5 %) | $RACCT : COPIE 2 smart wallets — liq 30k$, âge 7 h, volume 1h 76k$ (0.5x), achats/ventes 1.2, 1h +38 %, aller-retour Jupiter −2.6 % | stop-loss touché (-22 %) |
 | 12-25 04:01 | Memecoins | $JESUS | +0.16 $ (+12.3 %) | $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 % | trailing stop touché |
 | 12-25 03:59 | Memecoins | $JESUS | +0.54 $ (+42.4 %) | $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 % | take profit partiel à +45 % |
-| 12-09 18:12 | Or | XAU | -0.40 $ (-0.3 %) | pullback haussier sur l'EMA21 (M15), score 8/10 : tendance H4 neutre, H1 haussière, ADX 16, RSI 51 | stop-loss touché (-1R) |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -81,7 +80,6 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T06:17:00Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,5uLyNFoQPCibrMd9PU5n8DpKd2ZCuRrQzMkAwBdXpump,8e6pKPbBXHBYvSYWHNLEBjHVPt6AFov86M9jm5FBpump,gdXviK7kvwaTL6ddr7J1y9vdPVuYdndxe9UtArSpump,6znsUP3cXZmUSJzqgNCu8YZbgJDhEyNp4NCjL29MN2sL,3w9ZRjTaN7sXkoDHL3He8J38NgHq93BSfNPrpL5cpump,bGZUgWaU8aEUwUjSWbaDZycnWuMAe2WExPXF7bjZgAJ,6PtAzBSZCUepr4Z6hHmvAvxwsLRkLgzF3kvWEKWTdn5i,3CdcYeSBdrDuKxGK9UVXrCan9y3dCRfDPvTtNC8Ppump,FYCPmcGAVndCSN7vhmK7VUkKkahXQanFqMD16vRad8v9,4NSX83pLeQEMhDGEq3ZCZPk7bSrQU5BAnwXUQDiYpump,B4tsr81G1tHE2tncxWDBnDVjbCVB8EGusi1QwcESpump,HFjdt6uSDydW7SApgq2ZoeDhbeYKco3tWCj4er7spump,FwxmEajbhtNwTPj7CU3LQHE2JZXHmHmuiLSTVuuCpump,AZQvdohUQvguNULCh4d4mBiogq97Z65B2vubMN3KHQ5M,3ASCTa8koibgoaw2utSrnNmYKxi2hMgo9Y1jQS7RaTMZ,46as4rvANwx6A5YueAbRAHFdvFqtV8UvHHjvFNCzpump,DVeN59wG8hznWonjTznqy1AgkDRHkTUXLg3XE9o1pump,APt1ZYDcQfdTy6KE2HVGFBXJbkQuynMBkqV2MaEoL3Gc: 429 https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,5uLyNFoQPCibrMd9PU5n8DpKd2ZCuRrQzMkAwBdXpump,8e6pKPbBXHBYvSYWHNLEBjHVPt6AFov86M9jm5FBpump,gdXviK7kvwaTL6ddr7J1y9vdPVuYdndxe9UtArSpump,6znsUP3cXZmUSJzqgNCu8YZbgJDhEyNp4NCjL29MN2sL,3w9ZRjTaN7sXkoDHL3He8J38NgHq93BSfNPrpL5cpump,bGZUgWaU8aEUwUjSWbaDZycnWuMAe2WExPXF7bjZgAJ,6PtAzBSZCUepr4Z6hHmvAvxwsLRkLgzF3kvWEKWTdn5i,3CdcYeSBdrDuKxGK9UVXrCan9y3dCRfDPvTtNC8Ppump,FYCPmcGAVndCSN7vhmK7VUkKkahXQanFqMD16vRad8v9,4NSX83pLeQEMhDGEq3ZCZPk7bSrQU5BAnwXUQDiYpump,B4tsr81G1tHE2tncxWDBnDVjbCVB8EGusi1QwcESpump,HFjdt6uSDydW7SApgq2ZoeDhbeYKco3tWCj4er7spump,FwxmEajbhtNwTPj7CU3LQHE2JZXHmHmuiLSTVuuCpump,AZQvdohUQvguNULCh4d4mBiogq97Z65B2vubMN3KHQ5M,3ASCTa8koibgoaw2utSrnNmYKxi2hMgo9Y1jQS7RaTMZ,46as4rvANwx6A5YueAbRAHFdvFqtV8UvHHjvFNCzpump,DVeN59wG8hznWonjTznqy1AgkDRHkTUXLg3XE9o1pump,APt1ZYDcQfdTy6KE2HVGFBXJbkQuynMBkqV2MaEoL3Gc)
 2026-12-26T06:20:10Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,71nALjW12SpXV5SQ5BqYYFRdb1bLF5ETepZ8bYM3pump,9anx4ysgHgrMmz4SMsQMDHiaGqqquxMGs5DVnqEuD9DM,91YKLgi4zWtJvcTSxN9gXbdAmv2xroPcYeqEswYtaDEv,E4wXqMDf9qgbUYuNEpxM1pfNVh1tYSuDes2vGHeMpump,135iJEmkL2KCRULifeLg9PVCxzFc6qKpe7yigVVchnhU,AuLFM5rjTyKvSdWGo67PHkAY6gx9nCzSmtiibXPYGALd,DpoovNLAXYxWpPQpeyCjMF8JHVf5foZeAoHpatExpump,A5XbLEGnLauhcqANHrqviyTW8weq5Q4Skn5ejLsJQ7P5,Go3RmVhhVXZ36AmmfYXwC2oQ5cv3t4no1YFCWqgYpump,6SKLj8Ev6maLXW1JwG5QhV9a9q1vZVmNTRwHqidy7Rtg,FSVe2KRQ77eywoWWcTAuV76c2423Jrku9TCz5U9Apump,2kfiS49Mhrw53JGbh1H6EBDHUrs5912NZuCGX5ZSV9Nz,ENS9wtYCs2ui2x2AMkNFwrLdUrQya1VgE7kgtBUqbvSi,6vW5yzEJJ4wrSTSMMui4W12EFNAvUvK7vcnEX8zhfPTK,FYCFRkAhzZeD7LN6yPVydjDwQNHb1wP39srahhTxpump,6V6tpUfEQrEaRPby1tkGvAPLyvtmRLhCwnhxcXVjkzwW,43nRzJJF36qYDAzPQQMzkLK8U1eoF2nnVAoqfHe5pump,HX68gudvpoRq3VkvmUC7BUix9XZPZaLUkGeiwCsJs7Ju: 429 https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,71nALjW12SpXV5SQ5BqYYFRdb1bLF5ETepZ8bYM3pump,9anx4ysgHgrMmz4SMsQMDHiaGqqquxMGs5DVnqEuD9DM,91YKLgi4zWtJvcTSxN9gXbdAmv2xroPcYeqEswYtaDEv,E4wXqMDf9qgbUYuNEpxM1pfNVh1tYSuDes2vGHeMpump,135iJEmkL2KCRULifeLg9PVCxzFc6qKpe7yigVVchnhU,AuLFM5rjTyKvSdWGo67PHkAY6gx9nCzSmtiibXPYGALd,DpoovNLAXYxWpPQpeyCjMF8JHVf5foZeAoHpatExpump,A5XbLEGnLauhcqANHrqviyTW8weq5Q4Skn5ejLsJQ7P5,Go3RmVhhVXZ36AmmfYXwC2oQ5cv3t4no1YFCWqgYpump,6SKLj8Ev6maLXW1JwG5QhV9a9q1vZVmNTRwHqidy7Rtg,FSVe2KRQ77eywoWWcTAuV76c2423Jrku9TCz5U9Apump,2kfiS49Mhrw53JGbh1H6EBDHUrs5912NZuCGX5ZSV9Nz,ENS9wtYCs2ui2x2AMkNFwrLdUrQya1VgE7kgtBUqbvSi,6vW5yzEJJ4wrSTSMMui4W12EFNAvUvK7vcnEX8zhfPTK,FYCFRkAhzZeD7LN6yPVydjDwQNHb1wP39srahhTxpump,6V6tpUfEQrEaRPby1tkGvAPLyvtmRLhCwnhxcXVjkzwW,43nRzJJF36qYDAzPQQMzkLK8U1eoF2nnVAoqfHe5pump,HX68gudvpoRq3VkvmUC7BUix9XZPZaLUkGeiwCsJs7Ju)
 2026-12-26T08:36:54Z [memecoins] ARRAKEEN refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-26T09:12:52Z 🟢 ACHAT [memecoins] 8vNF7pyB33EyUn6fJVi2j6RimGtV7DUaDYojRzmLpump 13,101 @ 0.00019181 (≈2.51$, stop 0.00015192) — $FlyTrader : COPIE 3 smart wallets — liq 30k$, âge 4 h, volume 1h 102k$ (0.7x), achats/ventes 1.3, 1h +84 %, aller-retour Jupiter −2.6 %
@@ -101,6 +99,7 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 2026-12-26T23:21:56Z ✅ VENTE [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 5,829 @ 0.00030113 P&L +0.48$ (+38.1 %) — take profit partiel à +40 %
 2026-12-26T23:24:57Z ✅ VENTE [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 5,829 @ 0.00021858 P&L +0.00$ (+0.2 %) — trailing stop touché
 2026-12-26T23:50:03Z 🟢 ACHAT [memecoins] 77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump 1,393 @ 0.0018191 (≈2.53$, stop 0.0014408) — $1SOL : liq 90k$, âge 1 h, volume 1h 443k$ (2.7x), achats/ventes 1.6, 1h +46 %, aller-retour Jupiter −1.7 %
+2026-12-27T01:23:45Z 🔴 VENTE [memecoins] 77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump 1,393 @ 0.00062102 P&L -1.68$ (-66.1 %) — stop-loss touché (-66 %)
 ```
 
 ---
