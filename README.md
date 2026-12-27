@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-27T12:19:50Z (UTC)_
+_Mis à jour automatiquement : 2026-12-27T12:35:50Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 8 | -82 % | 75 % |
 | refusé (sécurité RugCheck) | 133 | -97 % | 82 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 9 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 10 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 65 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T10:49:32Z [memecoins] Freenet refusé : LP verrouillée 59 %
 2026-12-26T13:47:45Z 🟢 ACHAT [memecoins] hnnqquBhsDMByZ8mX2WUoxBTPGH8oL9Z7EbpsiCpump 10,364 @ 0.00024444 (≈2.53$, stop 0.0001936) — $WLCCC : liq 31k$, âge 22 h, volume 1h 22k$ (2.8x), achats/ventes 3.1, 1h +41 %, aller-retour Jupiter −2.6 %
 2026-12-26T13:49:03Z 🔴 VENTE [memecoins] hnnqquBhsDMByZ8mX2WUoxBTPGH8oL9Z7EbpsiCpump 10,364 @ 0.00019076 P&L -0.57$ (-22.4 %) — stop-loss touché (-21 %)
 2026-12-26T20:14:36Z [memecoins] ZANT refusé : LP verrouillée 61 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de march
 2026-12-27T05:42:37Z [memecoins] Rogalik validé mais position trop petite (capital insuffisant)
 2026-12-27T06:13:59Z [memecoins] BUNKER refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-27T06:40:53Z [memecoins] Hedwig validé mais position trop petite (capital insuffisant)
+2026-12-27T12:22:52Z [memecoins] $250 refusé : RugCheck danger : Large Amount of LP Unlocked
 ```
 
 ---
