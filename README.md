@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-27T01:26:24Z (UTC)_
+_Mis à jour automatiquement : 2026-12-27T01:35:48Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -80,7 +80,6 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T06:20:10Z [memecoins] scan impossible (https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,71nALjW12SpXV5SQ5BqYYFRdb1bLF5ETepZ8bYM3pump,9anx4ysgHgrMmz4SMsQMDHiaGqqquxMGs5DVnqEuD9DM,91YKLgi4zWtJvcTSxN9gXbdAmv2xroPcYeqEswYtaDEv,E4wXqMDf9qgbUYuNEpxM1pfNVh1tYSuDes2vGHeMpump,135iJEmkL2KCRULifeLg9PVCxzFc6qKpe7yigVVchnhU,AuLFM5rjTyKvSdWGo67PHkAY6gx9nCzSmtiibXPYGALd,DpoovNLAXYxWpPQpeyCjMF8JHVf5foZeAoHpatExpump,A5XbLEGnLauhcqANHrqviyTW8weq5Q4Skn5ejLsJQ7P5,Go3RmVhhVXZ36AmmfYXwC2oQ5cv3t4no1YFCWqgYpump,6SKLj8Ev6maLXW1JwG5QhV9a9q1vZVmNTRwHqidy7Rtg,FSVe2KRQ77eywoWWcTAuV76c2423Jrku9TCz5U9Apump,2kfiS49Mhrw53JGbh1H6EBDHUrs5912NZuCGX5ZSV9Nz,ENS9wtYCs2ui2x2AMkNFwrLdUrQya1VgE7kgtBUqbvSi,6vW5yzEJJ4wrSTSMMui4W12EFNAvUvK7vcnEX8zhfPTK,FYCFRkAhzZeD7LN6yPVydjDwQNHb1wP39srahhTxpump,6V6tpUfEQrEaRPby1tkGvAPLyvtmRLhCwnhxcXVjkzwW,43nRzJJF36qYDAzPQQMzkLK8U1eoF2nnVAoqfHe5pump,HX68gudvpoRq3VkvmUC7BUix9XZPZaLUkGeiwCsJs7Ju: 429 https://api.dexscreener.com/tokens/v1/solana/5gXkGQd3oEagc7gkRi2m19gpn9zNnkJyxqu5k2w6pump,FYgaJcuqXyL7RWdpgUHcxc2Lx74hDUyhuvEAAMv8pump,FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump,71nALjW12SpXV5SQ5BqYYFRdb1bLF5ETepZ8bYM3pump,9anx4ysgHgrMmz4SMsQMDHiaGqqquxMGs5DVnqEuD9DM,91YKLgi4zWtJvcTSxN9gXbdAmv2xroPcYeqEswYtaDEv,E4wXqMDf9qgbUYuNEpxM1pfNVh1tYSuDes2vGHeMpump,135iJEmkL2KCRULifeLg9PVCxzFc6qKpe7yigVVchnhU,AuLFM5rjTyKvSdWGo67PHkAY6gx9nCzSmtiibXPYGALd,DpoovNLAXYxWpPQpeyCjMF8JHVf5foZeAoHpatExpump,A5XbLEGnLauhcqANHrqviyTW8weq5Q4Skn5ejLsJQ7P5,Go3RmVhhVXZ36AmmfYXwC2oQ5cv3t4no1YFCWqgYpump,6SKLj8Ev6maLXW1JwG5QhV9a9q1vZVmNTRwHqidy7Rtg,FSVe2KRQ77eywoWWcTAuV76c2423Jrku9TCz5U9Apump,2kfiS49Mhrw53JGbh1H6EBDHUrs5912NZuCGX5ZSV9Nz,ENS9wtYCs2ui2x2AMkNFwrLdUrQya1VgE7kgtBUqbvSi,6vW5yzEJJ4wrSTSMMui4W12EFNAvUvK7vcnEX8zhfPTK,FYCFRkAhzZeD7LN6yPVydjDwQNHb1wP39srahhTxpump,6V6tpUfEQrEaRPby1tkGvAPLyvtmRLhCwnhxcXVjkzwW,43nRzJJF36qYDAzPQQMzkLK8U1eoF2nnVAoqfHe5pump,HX68gudvpoRq3VkvmUC7BUix9XZPZaLUkGeiwCsJs7Ju)
 2026-12-26T08:36:54Z [memecoins] ARRAKEEN refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-26T09:12:52Z 🟢 ACHAT [memecoins] 8vNF7pyB33EyUn6fJVi2j6RimGtV7DUaDYojRzmLpump 13,101 @ 0.00019181 (≈2.51$, stop 0.00015192) — $FlyTrader : COPIE 3 smart wallets — liq 30k$, âge 4 h, volume 1h 102k$ (0.7x), achats/ventes 1.3, 1h +84 %, aller-retour Jupiter −2.6 %
 2026-12-26T09:23:17Z ✅ VENTE [memecoins] 8vNF7pyB33EyUn6fJVi2j6RimGtV7DUaDYojRzmLpump 6,550 @ 0.00029261 P&L +0.65$ (+51.6 %) — take profit partiel à +54 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 2026-12-26T23:24:57Z ✅ VENTE [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 5,829 @ 0.00021858 P&L +0.00$ (+0.2 %) — trailing stop touché
 2026-12-26T23:50:03Z 🟢 ACHAT [memecoins] 77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump 1,393 @ 0.0018191 (≈2.53$, stop 0.0014408) — $1SOL : liq 90k$, âge 1 h, volume 1h 443k$ (2.7x), achats/ventes 1.6, 1h +46 %, aller-retour Jupiter −1.7 %
 2026-12-27T01:23:45Z 🔴 VENTE [memecoins] 77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump 1,393 @ 0.00062102 P&L -1.68$ (-66.1 %) — stop-loss touché (-66 %)
+2026-12-27T01:35:48Z ⚖️ Réallocation : rien à déplacer cette semaine
 ```
 
 ---
