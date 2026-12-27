@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-27T06:01:38Z (UTC)_
+_Mis à jour automatiquement : 2026-12-27T06:17:26Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -72,15 +72,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 21 | -99 % | 86 % |
 | acheté (copie) | 7 | -83 % | 71 % |
-| refusé (sécurité RugCheck) | 130 | -97 % | 82 % |
+| refusé (sécurité RugCheck) | 131 | -97 % | 82 % |
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 12 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 56 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 75 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T09:23:17Z ✅ VENTE [memecoins] 8vNF7pyB33EyUn6fJVi2j6RimGtV7DUaDYojRzmLpump 6,550 @ 0.00029261 P&L +0.65$ (+51.6 %) — take profit partiel à +54 %
 2026-12-26T09:54:02Z ✅ VENTE [memecoins] 8vNF7pyB33EyUn6fJVi2j6RimGtV7DUaDYojRzmLpump 6,550 @ 0.00031213 P&L +0.78$ (+61.8 %) — trailing stop touché
 2026-12-26T10:49:32Z [memecoins] Freenet refusé : LP verrouillée 59 %
 2026-12-26T13:47:45Z 🟢 ACHAT [memecoins] hnnqquBhsDMByZ8mX2WUoxBTPGH8oL9Z7EbpsiCpump 10,364 @ 0.00024444 (≈2.53$, stop 0.0001936) — $WLCCC : liq 31k$, âge 22 h, volume 1h 22k$ (2.8x), achats/ventes 3.1, 1h +41 %, aller-retour Jupiter −2.6 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 56 tokens analysés → 0 passent les filtres de march
 2026-12-27T01:35:48Z ⚖️ Réallocation : rien à déplacer cette semaine
 2026-12-27T02:09:07Z [memecoins] TORRES refusé : LP verrouillée 60 %
 2026-12-27T05:42:37Z [memecoins] Rogalik validé mais position trop petite (capital insuffisant)
+2026-12-27T06:13:59Z [memecoins] BUNKER refusé : RugCheck danger : Creator history of rugged tokens
 ```
 
 ---
