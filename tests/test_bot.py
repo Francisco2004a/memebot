@@ -1082,10 +1082,47 @@ class LaunchSrc:
         return out
 
 
+import copy as _copy
+
+CFG_IMMEDIAT = _copy.deepcopy(CFG)
+CFG_IMMEDIAT["lancements"]["attente_minutes"] = 0      # pour tester les sorties sans la salle d'attente
+
+
 class TestLaunches(unittest.TestCase):
-    def ctx(self, st, src, now):
-        return {"st": st, "cfg": CFG, "broker": PaperBroker(st), "prices": {}, "src": src,
+    def ctx(self, st, src, now, cfg=None):
+        return {"st": st, "cfg": cfg or CFG_IMMEDIAT, "broker": PaperBroker(st), "prices": {}, "src": src,
                 "buys_allowed": True, "now_s": now}
+
+    def test_salle_d_attente(self):
+        """Un lancement n'est acheté que s'il vit encore après le délai d'attente."""
+        from bot.strategies import launches
+        st, src = fresh(), LaunchSrc()
+        src.new = [{"mint": "VIVANT", "name": "v", "symbol": "VIV", "price_sol": 1e-7, "mcap_sol": 30, "dev_sol": 1},
+                   {"mint": "MORT", "name": "m", "symbol": "MOR", "price_sol": 1e-7, "mcap_sol": 30, "dev_sol": 1}]
+        src.trades = {}
+        launches.run(self.ctx(st, src, 1000, CFG))
+        mk = st["markets"]["lancements"]
+        self.assertEqual(list(mk["positions"]), [])                     # personne n'est acheté tout de suite
+        self.assertEqual(sorted(st["last_eval"]["lancements_attente"]), ["MORT", "VIVANT"])
+        src.new = []
+        src.trades = {"VIVANT": {"price_sol": 1.2e-7, "n": 4}}          # seul VIVANT s'échange encore
+        plus_tard = 1000 + int(CFG["lancements"]["attente_minutes"] * 60) + 5
+        launches.run(self.ctx(st, src, plus_tard, CFG))
+        self.assertEqual(list(mk["positions"]), ["VIVANT"])
+        self.assertIn("toujours échangé", mk["positions"]["VIVANT"]["reason"])
+        self.assertEqual(st["last_eval"]["lancements_attente"], {})
+
+    def test_salle_d_attente_refuse_ce_qui_baisse(self):
+        from bot.strategies import launches
+        st, src = fresh(), LaunchSrc()
+        cfg = _copy.deepcopy(CFG)
+        cfg["lancements"]["survie_hausse_min_pct"] = 10
+        src.new = [{"mint": "A", "name": "a", "symbol": "AAA", "price_sol": 1e-7, "mcap_sol": 30, "dev_sol": 1}]
+        src.trades = {}
+        launches.run(self.ctx(st, src, 1000, cfg))
+        src.new, src.trades = [], {"A": {"price_sol": 1.05e-7, "n": 4}}   # +5 %, moins que les 10 % exigés
+        launches.run(self.ctx(st, src, 1000 + int(cfg["lancements"]["attente_minutes"] * 60) + 5, cfg))
+        self.assertEqual(list(st["markets"]["lancements"]["positions"]), [])
 
     def test_buy_take_profit_and_trailing(self):
         from bot.strategies import launches
@@ -1121,8 +1158,8 @@ class TestLaunchesDexPrice(unittest.TestCase):
         from bot.strategies import launches
         st, src = fresh(), LaunchSrc()
         src.new = [{"mint": "A", "name": "a", "symbol": "AAA", "price_sol": 1e-7, "mcap_sol": 30, "dev_sol": 1}]
-        ctx = lambda now: {"st": st, "cfg": CFG, "broker": PaperBroker(st), "prices": {}, "src": src,
-                           "buys_allowed": True, "now_s": now}
+        ctx = lambda now: {"st": st, "cfg": CFG_IMMEDIAT, "broker": PaperBroker(st), "prices": {},
+                           "src": src, "buys_allowed": True, "now_s": now}
         launches.run(ctx(1000))
         entry = st["markets"]["lancements"]["positions"]["A"]["entry_price"]
         src.dex_best_pairs = lambda mints: {"A": {"priceUsd": str(entry * 1.6), "txns": {"m5": {"buys": 9, "sells": 4}}}}

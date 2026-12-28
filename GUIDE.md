@@ -196,6 +196,18 @@ Honnêteté : on n'observe que 3 prix par token, donc les mèches entre deux rel
 en dollars suppose qu'on aurait pu prendre **tous** ces tokens (faux : le capital est limité). C'est un ordre
 de grandeur pour comparer les filtres entre eux, pas un gain réel. Fichier : `data/regrets.json`.
 
+## ⏳ La salle d'attente des lancements
+Sur 46 lancements pump.fun achetés à la seconde, **15 ont cessé d'être échangés** et sont partis
+à moitié prix : un tiers. J'ai cherché un filtre d'entrée qui sauverait la stratégie — market cap
+du lancement, achat du créateur — aucun ne marche : toutes les tranches perdent de l'argent.
+
+Le bot n'achète donc plus au moment du lancement. Il note le jeton, **attend 4 minutes**, et ne
+l'achète que s'il est **encore échangé** et revenu au moins à son prix de lancement. Un lancement
+qui meurt dans les quatre premières minutes ne sera jamais acheté.
+
+`attente_minutes: 0` dans config.yaml ramène l'ancien comportement. Le cerveau peut régler ce délai
+(0 à 15 min) et le seuil de hausse exigé, et les annuler si ça ne marche pas mieux.
+
 ## 🔬 Le laboratoire (onglet Cerveau)
 Chaque trade clos garde la vraie courbe de prix qu'il a vécue. Le laboratoire la **rejoue** avec
 d'autres réglages de sortie — stop plus serré, bénéfice partiel plus tard, trailing plus large —

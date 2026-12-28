@@ -20,6 +20,7 @@ VENTE :
 import time
 
 from .. import risk
+from ..funnel import feed
 
 
 def sol_usd(src, prices):
@@ -105,6 +106,13 @@ def run(ctx):
     for k in [k for k, v in seen.items() if now - v > 86400]:
         del seen[k]
     buys = [x for x in st["last_eval"].get("lancements_buys", []) if now - x < 3600]
+    # ---- salle d'attente : on laisse passer les premières minutes avant d'acheter ----
+    # 33 % des lancements achetés à la seconde cessaient d'être échangés et partaient à
+    # moitié prix. On note donc le lancement, et on ne l'achète que s'il vit encore après
+    # « attente_minutes ». Mettre 0 pour revenir à l'achat immédiat.
+    attente = float(c.get("attente_minutes", 0) or 0)
+    salle = st["last_eval"].setdefault("lancements_attente", {})
+    candidats = []
     for tok in data["new"]:
         mint = tok["mint"]
         if mint in seen:
@@ -114,6 +122,32 @@ def run(ctx):
         if not tok["symbol"] or tok["mcap_sol"] > c["mcap_max_sol"] or tok["dev_sol"] > c["achat_dev_max_sol"]:
             stats["refusés"] += 1
             continue
+        if attente <= 0:
+            candidats.append(tok)
+        else:
+            salle[mint] = {"t": now, "sym": tok["symbol"], "mcap": tok["mcap_sol"],
+                           "dev": tok["dev_sol"], "px0": tok["price_sol"]}
+    for mint, w in list(salle.items()):
+        age = (now - w["t"]) / 60
+        if age > attente + 10:
+            del salle[mint]                      # on l'a perdu de vue, on oublie
+            continue
+        if age < attente:
+            continue
+        del salle[mint]
+        echange = data["trades"].get(mint, {})
+        px_sol = echange.get("price_sol")
+        if not px_sol:
+            stats["refusés"] += 1
+            feed(st, "sniper", f"${w['sym']} abandonné : plus aucun échange après {attente:.0f} min")
+            continue                             # mort-né : exactement ce qu'on veut éviter
+        if px_sol < w["px0"] * (1 + c.get("survie_hausse_min_pct", 0) / 100):
+            stats["refusés"] += 1
+            continue
+        candidats.append({"mint": mint, "symbol": w["sym"], "mcap_sol": w["mcap"],
+                          "dev_sol": w["dev"], "price_sol": px_sol, "survivant": True})
+    for tok in candidats:
+        mint = tok["mint"]
         if not risk.can_open(st, cfg, "lancements", ctx["buys_allowed"]) or len(buys) >= c["achats_max_heure"]:
             break
         price = (data["trades"].get(mint, {}).get("price_sol") or tok["price_sol"]) * sol
@@ -122,10 +156,14 @@ def run(ctx):
         if value < cfg["risque"]["ordre_min_usd"] or price <= 0:
             break
         qty = value / (price * (1 + slip / 100))
-        reason = (f"${tok['symbol']} : lancement pump.fun il y a quelques secondes, "
+        quand = (f"toujours échangé {attente:.0f} min après son lancement" if tok.get("survivant")
+                 else "lancement pump.fun il y a quelques secondes")
+        reason = (f"${tok['symbol']} : {quand}, "
                   f"market cap {tok['mcap_sol']:.0f} SOL, achat du créateur {tok['dev_sol']:.1f} SOL")
         p = broker.buy("lancements", mint, price, qty, fee, slip, price * (1 - c["stop_pct"] / 100), reason,
-                       extra={"name": f"${tok['symbol']}", "opened_s": now, "last_trade_s": now})
+                       extra={"name": f"${tok['symbol']}", "opened_s": now, "last_trade_s": now,
+                              "met": {"mcap_sol": tok["mcap_sol"], "dev_sol": tok["dev_sol"],
+                                      "attente_min": attente}})
         if p:
             p["last_price"] = price
             buys.append(now)

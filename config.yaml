@@ -184,6 +184,9 @@ lancements:
   tp_partiel_pct: 40           # à +40 % on vend la moitié, stop au prix d'entrée
   tp_partiel_part: 0.5
   trailing_pct: 25
+  attente_minutes: 4           # on attend ce délai avant d'acheter : un lancement qui ne survit
+                               # pas 4 min ne sera jamais acheté (0 = achat immédiat, l'ancien mode)
+  survie_hausse_min_pct: 0     # et il doit au moins être revenu à son prix de lancement
   duree_max_minutes: 20        # on ne garde jamais plus de 20 min
   sans_echange_minutes: 5      # plus aucun échange -> sortie à moitié prix (honnête)
 

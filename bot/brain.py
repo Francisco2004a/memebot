@@ -53,6 +53,8 @@ TUNABLE = {
     ("lancements", "tp_partiel_pct"): (20, 150),
     ("lancements", "trailing_pct"): (10, 40),
     ("lancements", "duree_max_minutes"): (5, 60),
+    ("lancements", "attente_minutes"): (0, 15),
+    ("lancements", "survie_hausse_min_pct"): (-20, 40),
     ("lancements", "mcap_max_sol"): (30, 150),
     ("lancements", "mise_pct"): (1, 5),
     ("or", "score_min"): (5, 9),
