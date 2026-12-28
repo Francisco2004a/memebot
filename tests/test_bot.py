@@ -1110,7 +1110,11 @@ class TestLaunches(unittest.TestCase):
         launches.run(self.ctx(st, src, plus_tard, CFG))
         self.assertEqual(list(mk["positions"]), ["VIVANT"])
         self.assertIn("toujours échangé", mk["positions"]["VIVANT"]["reason"])
+        # MORT n'a pas encore de prix : on lui laisse quelques minutes de plus avant d'abandonner
+        self.assertEqual(list(st["last_eval"]["lancements_attente"]), ["MORT"])
+        launches.run(self.ctx(st, src, plus_tard + 5 * 60, CFG))
         self.assertEqual(st["last_eval"]["lancements_attente"], {})
+        self.assertEqual(list(mk["positions"]), ["VIVANT"])
 
     def test_salle_d_attente_refuse_ce_qui_baisse(self):
         from bot.strategies import launches

@@ -45,7 +45,10 @@ def run(ctx):
     if not sol:
         return
     fix_v2(st, mk)
-    data = listen(list(mk["positions"]), c["ecoute_secondes"])
+    # on suit les positions ET la salle d'attente : sans leur prix, les jetons en attente
+    # seraient tous déclarés morts, quoi qu'ils fassent vraiment.
+    attendus = list((st["last_eval"].get("lancements_attente") or {}))
+    data = listen(list(mk["positions"]) + attendus[:20], c["ecoute_secondes"])
     now = ctx.get("now_s") or time.time()
     fee, slip = c["frais_pct"], c["slippage_pct"]
     stats = st["last_eval"].setdefault("lancements", {"vus": 0, "refusés": 0, "achetés": 0})
@@ -53,9 +56,10 @@ def run(ctx):
     # Prix des tokens détenus : DexScreener (gratuit). Le flux d'échanges PumpPortal par token
     # n'arrive plus sans clé payante : sans cette source, tous les prix restaient figés.
     dex = getattr(src, "dex_best_pairs", None)
-    if dex and mk["positions"]:
+    a_suivre = list(mk["positions"]) + attendus[:25]
+    if dex and a_suivre:
         try:
-            pairs = dex(list(mk["positions"]))
+            pairs = dex(a_suivre)
         except Exception:  # noqa: BLE001
             pairs = {}
         for mint, pair in pairs.items():
@@ -138,8 +142,11 @@ def run(ctx):
         echange = data["trades"].get(mint, {})
         px_sol = echange.get("price_sol")
         if not px_sol:
+            if age < attente + 4:
+                salle[mint] = w                  # pas encore de prix : on lui laisse 4 min de plus
+                continue
             stats["refusés"] += 1
-            feed(st, "sniper", f"${w['sym']} abandonné : plus aucun échange après {attente:.0f} min")
+            feed(st, "sniper", f"${w['sym']} abandonné : plus aucun échange après {age:.0f} min")
             continue                             # mort-né : exactement ce qu'on veut éviter
         if px_sol < w["px0"] * (1 + c.get("survie_hausse_min_pct", 0) / 100):
             stats["refusés"] += 1
