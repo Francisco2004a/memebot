@@ -28,7 +28,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yaml
 
-from . import evolution, labo, regrets
+from . import avantage, evolution, labo, regrets
 from .report import LABELS
 from .state import MARKETS, iso
 
@@ -233,6 +233,10 @@ def summarize(st, cfg, days=30):
     except Exception:  # noqa: BLE001
         pass
     try:
+        out["avantage"] = {k: avantage.load().get(k) for k in ("battues", "total", "conclusion")}
+    except Exception:  # noqa: BLE001
+        pass
+    try:
         lb = labo.load()
         out["laboratoire"] = {m: {k: g.get(k) for k in ("trades", "reel", "meilleur", "actuel_mesure")}
                               for m, g in (lb.get("marches") or {}).items() if g.get("meilleur")}
@@ -419,6 +423,11 @@ def main():
             print(f"Laboratoire {m} : {g['trades']} trades rejoués, le meilleur réglage fait "
                   f"{g['meilleur']['moyenne']:+.1f} % contre {(g.get('actuel_mesure') or {}).get('moyenne', 0):+.1f} % "
                   f"aujourd'hui (réel {g.get('reel')} %)")
+
+    # 1quater) a-t-il un avantage ? comparaison à trois références bêtes
+    av = avantage.mesure(st, reg)
+    avantage.save(av)
+    print(f"Avantage : {av['battues']}/{av['total']} références battues — {av['conclusion']}")
 
     # 2) nouvelle analyse
     summary = summarize(st, cfg)

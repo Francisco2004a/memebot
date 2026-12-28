@@ -748,6 +748,31 @@ def labo_view(cfg):
             "face aux réglages d'aujourd'hui.</p>" + blocs)
 
 
+def avantage_view():
+    """Le verdict : ce bot bat-il des stratégies qui ne demandent aucun travail ?"""
+    try:
+        from . import avantage
+        a = avantage.load()
+    except Exception:  # noqa: BLE001
+        return ""
+    if not a or not a.get("verdicts"):
+        return ""
+    lignes = "".join(
+        f'<div class="ex"><span class="chip {"c-ok" if v["ecart"] > 0 else "c-ko"}">'
+        f'{v["ecart"]:+.1f}</span><div><b>contre {e(v["contre"])}</b>'
+        f'<div class="muted" style="font-size:11.5px">{e(v["detail"])}</div></div></div>'
+        for v in a["verdicts"])
+    gagne = a.get("battues", 0)
+    col = "--up" if gagne == a.get("total") else ("--wn" if gagne else "--dn")
+    return (f'<h2>⚖️ A-t-il un avantage ?</h2><div class="box">'
+            f'<div style="font-size:15px;margin-bottom:7px"><b style="color:rgb(var({col}))">'
+            f'{gagne} référence sur {a.get("total", 3)}</b> battue{"s" if gagne > 1 else ""}</div>'
+            f'{lignes}<p class="muted" style="font-size:11.5px;margin:8px 0 0">{e(a.get("conclusion", ""))}</p>'
+            f'<p class="muted" style="font-size:11px;margin:6px 0 0">Tout est en % de la mise, frais '
+            f'compris. La moyenne est tirée par quelques gros gains, c\'est la <b>médiane</b> qui dit ce '
+            f'qui arrive au trade ordinaire.</p></div>')
+
+
 def regrets_view(st):
     """Ce que sont devenus les tokens refusés : quels filtres nous coûtent de l'argent."""
     try:
@@ -873,7 +898,7 @@ def brain_view(st, cfg):
             f'<div class="muted" style="font-size:11px">{len(journal)} analyses · {kept} idées gardées · {killed} annulées</div></div></div>'
             f'<div class="synth">{net}</div><h2>Pensées</h2><div class="box">{thoughts}</div>'
             f'<h2>Expériences</h2><div class="box">{ex_html}</div>'
-            + regrets_view(st) + labo_view(cfg) + evolution_view()
+            + avantage_view() + regrets_view(st) + labo_view(cfg) + evolution_view()
             + f'<h2>Journal</h2><div class="box">{jr}</div>'
             '<p class="muted" style="font-size:11px;margin-top:12px">Le cerveau ajuste seul des réglages bornés (argent fictif), '
             'annule ce qui ne marche pas et choisit le style de l\'appli. Il ne touche ni au code ni au mode réel.</p>')

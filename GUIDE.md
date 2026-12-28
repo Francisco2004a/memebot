@@ -196,6 +196,20 @@ Honnêteté : on n'observe que 3 prix par token, donc les mèches entre deux rel
 en dollars suppose qu'on aurait pu prendre **tous** ces tokens (faux : le capital est limité). C'est un ordre
 de grandeur pour comparer les filtres entre eux, pas un gain réel. Fichier : `data/regrets.json`.
 
+## ⚖️ A-t-il un avantage ? (onglet Cerveau)
+Un bot n'a d'intérêt que s'il bat des stratégies qui ne demandent aucun travail. Le bot se compare
+donc en permanence à trois références, sur la même période et avec les mêmes frais :
+1. **acheter au hasard** parmi les jetons qu'il a vus, avec ses propres règles de sortie ;
+2. **garder du bitcoin** et ne plus y toucher ;
+3. **ne rien faire** du tout.
+
+Le verdict s'affiche en haut de l'onglet Cerveau, qu'il soit flatteur ou non. **Au 28 décembre il
+en bat une sur trois** : il fait jeu égal avec le hasard (−22,2 % contre −22,6 % par trade en
+médiane), il perd contre le bitcoin (−1,91 % contre +3,94 %) et il perd contre ne rien faire.
+
+La moyenne est tirée par quelques très gros gains — la médiane dit ce qui arrive au trade
+ordinaire, et c'est elle qui tranche. En dessous de 20 trades, aucune conclusion n'est tirée.
+
 ## 🎯 Pourquoi le stop ne tenait pas (décembre 2026)
 Le stop était réglé à 20 % sur les memecoins, mais la perte moyenne d'un trade perdant valait
 **47 %** de la mise. Sur 30 % pour les lancements, elle valait **59 %**. Attribution en dollars

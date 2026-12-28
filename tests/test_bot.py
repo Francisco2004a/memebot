@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from bot import brain, evolution, labo, regrets, risk, state
+from bot import avantage, brain, evolution, labo, regrets, risk, state
 from bot.broker import PaperBroker
 from bot.indicators import crossed_up_recently, ema, rsi
 from bot.main import run_once
@@ -786,6 +786,49 @@ class TestPrixFiables(unittest.TestCase):
         self.assertNotIn("M", mk["positions"])
         self.assertIn("stop-loss", st["closed_trades"][-1]["reason_out"])
         self.assertGreater(st["closed_trades"][-1]["pnl_pct"], -25)   # proche du stop réglé
+
+
+class TestAvantage(unittest.TestCase):
+    """Le bot doit dire franchement s'il ne bat pas des stratégies sans effort."""
+
+    def st_with(self, pnl_pct, n=25, btc=(42000, 46000), total=(1000, 980)):
+        st = fresh()
+        st["closed_trades"] = [{"market": "memecoins", "pnl": pnl_pct / 10, "pnl_pct": pnl_pct,
+                                "cost": 10, "symbol": "X", "closed": "2026-12-20T10:00:00Z"}
+                               for _ in range(n)]
+        st["equity_history"] = [{"t": "2026-12-06T00:00:00Z", "total": total[0], "btc": btc[0]},
+                                {"t": "2026-12-15T00:00:00Z", "total": (total[0] + total[1]) / 2,
+                                 "btc": (btc[0] + btc[1]) / 2},
+                                {"t": "2026-12-28T00:00:00Z", "total": total[1], "btc": btc[1]}]
+        return st
+
+    def reg(self, median_pct, n=30):
+        return {"agg": {"liquidité": {"n": n, "ech": [median_pct] * n}}}
+
+    def test_aucune_reference_battue_est_dit_franchement(self):
+        a = avantage.mesure(self.st_with(-20.0), self.reg(-5.0))
+        self.assertEqual(a["battues"], 0)
+        self.assertIn("ne bat aucune", a["conclusion"])
+        self.assertIn("ne rien faire", [v["contre"] for v in a["verdicts"]])
+
+    def test_les_trois_battues(self):
+        a = avantage.mesure(self.st_with(10.0, btc=(42000, 41000), total=(1000, 1100)),
+                            self.reg(-30.0))
+        self.assertEqual(a["battues"], 3)
+        self.assertIn("confirmer", a["conclusion"])
+
+    def test_pas_assez_de_trades_pour_conclure(self):
+        a = avantage.mesure(self.st_with(10.0, n=5), self.reg(-30.0, n=5))
+        self.assertIn("pas encore assez", a["conclusion"].lower())
+        self.assertNotIn("le hasard parmi les jetons vus", [v["contre"] for v in a["verdicts"]])
+
+    def test_mediane_et_moyenne_toutes_deux_rapportees(self):
+        st = self.st_with(-20.0)
+        st["closed_trades"][0]["pnl_pct"] = 900.0        # un seul énorme gagnant
+        a = avantage.mesure(st, self.reg(-5.0))
+        self.assertGreater(a["bot"]["moyenne"], 0)        # la moyenne devient positive
+        self.assertLess(a["bot"]["mediane"], 0)           # la médiane reste négative
+        self.assertEqual(a["battues"], 0)                 # et c'est la médiane qui tranche
 
 
 if __name__ == "__main__":
