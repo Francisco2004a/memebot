@@ -196,6 +196,21 @@ Honnêteté : on n'observe que 3 prix par token, donc les mèches entre deux rel
 en dollars suppose qu'on aurait pu prendre **tous** ces tokens (faux : le capital est limité). C'est un ordre
 de grandeur pour comparer les filtres entre eux, pas un gain réel. Fichier : `data/regrets.json`.
 
+## 💤 Le capital qui dort (et celui qui ne dort pas)
+Sur 929 $, **42 % seulement sont investis**. Vérification faite, marché par marché :
+
+- **Actions, 400 $** — ce capital ne dort pas du tout : il est investi à 100 % dans XLE et XLV
+  depuis le 3 décembre, soit −5,12 $ de latent. Zéro trade clos ne veut pas dire zéro activité,
+  c'est une stratégie de tendance lente qui n'a simplement pas encore vendu. Le tableau de bord
+  affiche désormais ce latent pour que ces 40 % ne soient plus invisibles.
+- **Crypto, 150 $** — là c'est vraiment du liquide. Le filtre de régime (bitcoin au-dessus de sa
+  moyenne 200 jours) bloque tout achat. Sur les trois dernières semaines ça a coûté environ 5,91 $,
+  mais trois semaines ne jugent pas un filtre fait pour éviter les marchés baissiers.
+
+Plutôt que de trancher à l'intuition, le bot **compte**. Il note chaque jour si le filtre bloque
+et où en est le bitcoin, et l'onglet Cerveau affiche ce que ces journées en liquide ont coûté ou
+évité, en dollars. Dans quelques mois le chiffre dira s'il faut garder ce filtre ou l'assouplir.
+
 ## ⚖️ A-t-il un avantage ? (onglet Cerveau)
 Un bot n'a d'intérêt que s'il bat des stratégies qui ne demandent aucun travail. Le bot se compare
 donc en permanence à trois références, sur la même période et avec les mêmes frais :

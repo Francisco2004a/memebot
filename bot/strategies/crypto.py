@@ -30,7 +30,7 @@ import math
 
 from .. import risk
 from ..indicators import atr, crossed_up_recently, ema, rsi, sma
-from ..state import log
+from ..state import log, now_utc
 
 
 def run(ctx):
@@ -48,6 +48,14 @@ def run(ctx):
         dcl = [x["c"] for x in daily]
         e200 = ema(dcl, 200)
         regime_ok = e200[-1] is not None and dcl[-1] > e200[-1]
+        # On garde une trace du filtre, jour par jour, pour savoir plus tard ce qu'il a coûté
+        # ou évité : 150 $ sont restés en liquide, il faut pouvoir le justifier avec des chiffres.
+        if e200[-1]:
+            journal = st.setdefault("regime_journal", {})
+            journal[now_utc().strftime("%Y-%m-%d")] = {"ouvert": bool(regime_ok),
+                                                       "btc": round(float(dcl[-1]), 2)}
+            for vieux in sorted(journal)[:-200]:
+                del journal[vieux]
     except Exception as e:  # noqa: BLE001
         log(st, f"[crypto] régime BTC indisponible ({e}) — pas de nouvel achat")
 
@@ -200,5 +208,5 @@ def run_tsmom(ctx):
 
 
 def state_day(st):
-    from ..state import now_utc
+
     return now_utc().strftime("%Y-%m-%d")

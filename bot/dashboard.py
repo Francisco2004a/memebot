@@ -748,6 +748,35 @@ def labo_view(cfg):
             "face aux réglages d'aujourd'hui.</p>" + blocs)
 
 
+def regime_view(st):
+    """Ce que le filtre de régime a coûté ou évité : 150 $ dorment, il faut le justifier."""
+    j = st.get("regime_journal") or {}
+    if len(j) < 5:
+        return ""
+    jours = sorted(j)
+    fermes = [d for d in jours if not j[d].get("ouvert")]
+    # mouvement du BTC sur les jours où le filtre bloquait, d'un jour au suivant
+    cout = 0.0
+    for i, d in enumerate(jours[:-1]):
+        if not j[d].get("ouvert"):
+            a, b = j[d].get("btc") or 0, j[jours[i + 1]].get("btc") or 0
+            if a > 0 and b > 0:
+                cout += (b / a - 1) * 100
+    cash = st["markets"]["crypto"]["cash"]
+    usd = cout / 100 * cash
+    bon = usd <= 0
+    return (f'<h2>Le filtre de régime</h2><div class="box">'
+            f'<div class="ex"><span class="chip {"c-ok" if bon else "c-ko"}">{-usd:+.2f} $</span>'
+            f'<div><b>{len(fermes)} jours sur {len(jours)} sans achat crypto</b>'
+            f'<div class="muted" style="font-size:11.5px">Pendant ces journées le bitcoin a fait '
+            f'{cout:+.1f} % au total. Rester en liquide a donc '
+            f'{"évité" if bon else "coûté"} {abs(usd):.2f} $ sur les {cash:.0f} $ en attente.'
+            f'</div></div></div>'
+            f'<p class="muted" style="font-size:11px;margin:7px 0 0">Ce filtre existe pour éviter '
+            f'les marchés baissiers. Quelques semaines ne suffisent pas à le juger — ce compteur sert '
+            f'à trancher plus tard, avec des chiffres plutôt qu\'une intuition.</p></div>')
+
+
 def avantage_view():
     """Le verdict : ce bot bat-il des stratégies qui ne demandent aucun travail ?"""
     try:
@@ -898,7 +927,7 @@ def brain_view(st, cfg):
             f'<div class="muted" style="font-size:11px">{len(journal)} analyses · {kept} idées gardées · {killed} annulées</div></div></div>'
             f'<div class="synth">{net}</div><h2>Pensées</h2><div class="box">{thoughts}</div>'
             f'<h2>Expériences</h2><div class="box">{ex_html}</div>'
-            + avantage_view() + regrets_view(st) + labo_view(cfg) + evolution_view()
+            + avantage_view() + regime_view(st) + regrets_view(st) + labo_view(cfg) + evolution_view()
             + f'<h2>Journal</h2><div class="box">{jr}</div>'
             '<p class="muted" style="font-size:11px;margin-top:12px">Le cerveau ajuste seul des réglages bornés (argent fictif), '
             'annule ce qui ne marche pas et choisit le style de l\'appli. Il ne touche ni au code ni au mode réel.</p>')

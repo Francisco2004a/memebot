@@ -831,6 +831,31 @@ class TestAvantage(unittest.TestCase):
         self.assertEqual(a["battues"], 0)                 # et c'est la médiane qui tranche
 
 
+class TestCapitalDormant(unittest.TestCase):
+    """Les 150 $ qui dorment en crypto doivent être justifiés par des chiffres."""
+
+    def test_journal_du_filtre_chiffre_son_cout(self):
+        from bot.dashboard import regime_view
+        st = fresh()
+        st["markets"]["crypto"]["cash"] = 150.0
+        # filtre fermé pendant que le bitcoin monte de 10 % : rester en liquide a coûté
+        st["regime_journal"] = {f"2026-12-{10 + i:02d}": {"ouvert": False, "btc": 40000 * (1.02 ** i)}
+                                for i in range(6)}
+        html = regime_view(st)
+        self.assertIn("coûté", html)
+        self.assertIn("jours sur", html)
+        # filtre fermé pendant que le bitcoin s'effondre : il a protégé
+        st["regime_journal"] = {f"2026-12-{10 + i:02d}": {"ouvert": False, "btc": 40000 * (0.95 ** i)}
+                                for i in range(6)}
+        self.assertIn("évité", regime_view(st))
+
+    def test_rien_tant_qu_il_n_y_a_pas_assez_de_jours(self):
+        from bot.dashboard import regime_view
+        st = fresh()
+        st["regime_journal"] = {"2026-12-10": {"ouvert": False, "btc": 40000}}
+        self.assertEqual(regime_view(st), "")
+
+
 if __name__ == "__main__":
     unittest.main()
 
