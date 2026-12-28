@@ -1,6 +1,6 @@
 # 🧪 Backtest — les règles du bot rejouées sur l'historique
 
-_Généré le 2026-12-28T14:23:26Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
+_Généré le 2026-12-28T14:31:32Z (UTC). Mêmes stratégies, même gestion du risque, frais et slippage inclus._
 
 ![actions.png](actions.png)
 
@@ -15,7 +15,7 @@ Période testée : 2024-07-21 → 2026-12-28
 |---|---|
 | Rendement total | **+142.5 %** |
 | Rendement annuel moyen | +43.8 % |
-| Bitcoin (acheter et garder) | -29.1 % |
+| Bitcoin (acheter et garder) | -28.8 % |
 | Pire baisse (drawdown max) | -26.8 % |
 | **Mois en bénéfice** | **33 %** des mois (8 mois sans aucune position) |
 | Meilleur / pire mois | +126.5 % / -8.6 % |
@@ -68,31 +68,31 @@ Période testée : 2024-07-21 → 2026-12-28
 ## 📈 Actions/ETF — Dual Momentum mensuel
 
 **Verdict : ✅ rentable sur la période**  
-Période testée : 2023-01-17 → 2026-12-24
+Période testée : 2023-01-18 → 2026-12-28
 
 | Indicateur | Résultat |
 |---|---|
-| Rendement total | **+111.1 %** |
-| Rendement annuel moyen | +20.9 % |
-| SPY (acheter et garder) | +86.1 % |
+| Rendement total | **+113.4 %** |
+| Rendement annuel moyen | +21.2 % |
+| SPY (acheter et garder) | +87.9 % |
 | Pire baisse (drawdown max) | -25.6 % |
 | **Mois en bénéfice** | **62 %** des mois (0 mois sans aucune position) |
 | Meilleur / pire mois | +14.3 % / -13.8 % |
-| 1re moitié / 2e moitié de la période | +49.4 % / +41.2 % |
+| 1re moitié / 2e moitié de la période | +49.4 % / +42.8 % |
 | Pauses déclenchées (−10 %/mois) | 1 |
 | Trades | 24 |
 | Taux de réussite | 38 % |
-| Gain moyen / perte moyenne | +75.16 $ / -12.61 $ |
-| Profit factor | 3.58 |
-| Espérance par trade (après frais) | +20.30 $ |
-| Frais payés | 13.54 $ |
+| Gain moyen / perte moyenne | +75.96 $ / -12.46 $ |
+| Profit factor | 3.66 |
+| Espérance par trade (après frais) | +20.70 $ |
+| Frais payés | 13.68 $ |
 
 <details><summary>Résultat mois par mois</summary>
 
 | Mois | Résultat |
 |---|---|
-| 2023-01 | 🟢 +0.2 % |
-| 2023-02 | 🔴 -6.1 % |
+| 2023-01 | 🟢 +1.3 % |
+| 2023-02 | 🔴 -6.2 % |
 | 2023-03 | 🔴 -0.5 % |
 | 2023-04 | 🟢 +1.4 % |
 | 2023-05 | 🟢 +4.2 % |
