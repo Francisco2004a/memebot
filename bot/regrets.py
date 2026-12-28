@@ -159,12 +159,38 @@ def close(reg, x, cfg_mc):
     reg["pending"].pop(x["m"], None)
 
 
+MAX_RATIO = 200      # au-delà, c'est un prix erroné de l'API, pas un vrai mouvement
+MAX_GAIN = 1000.0    # plafond du résultat simulé, en % : un seul point faux ne doit pas tout fausser
+
+
+def clean_path(price, path):
+    """Écarte les prix manifestement faux.
+
+    DexScreener renvoie parfois le prix d'une autre paire pour le même jeton : on a vu
+    0.0000431 -> 0.565 -> 0.0000606, soit un x13000 puis un retour. Pris au sérieux, un
+    seul de ces points donnait +2 200 000 % et noyait toutes les statistiques.
+    Un point hors de [entrée/200, entrée x200] est donc ignoré (0 reste « disparu »).
+    """
+    out = []
+    for p in (path or []):
+        if p is None or p == 0:
+            out.append(p)
+            continue
+        try:
+            p = float(p)
+        except (TypeError, ValueError):
+            out.append(None)
+            continue
+        out.append(None if (p > price * MAX_RATIO or p < price / MAX_RATIO) else p)
+    return out
+
+
 def simulate(price, path, c):
     """Rejoue les règles de sortie memecoins sur les prix observés. Retourne le résultat en %
     de la mise (None si rien d'observable). Prudent : les mèches entre deux relevés sont invisibles."""
     if price <= 0:
         return None
-    pts = [p for p in path if p is not None]
+    pts = [p for p in clean_path(price, path) if p is not None]
     if not pts:
         return None
     stop_pct = float(c.get("stop_pct", 20))
@@ -192,7 +218,7 @@ def simulate(price, path, c):
             stop = max(stop, high * (1 - trail / 100))
     if qty > 0:
         realise += qty * (pts[-1] / price - 1) * 100
-    return realise - 2 * frais                        # aller-retour
+    return max(-100.0, min(MAX_GAIN, realise - 2 * frais))   # aller-retour, résultat plafonné
 
 
 def stats(reg, mise_usd=50.0):
@@ -205,8 +231,10 @@ def stats(reg, mise_usd=50.0):
         ech = sorted(a.get("ech") or [])
         med = ech[len(ech) // 2] if ech else a["somme"] / a["n"]
         moy = a["somme"] / a["n"]
+        # le regret se calcule sur le token MÉDIAN, pas sur la somme : un seul token qui fait
+        # x50 ne doit pas faire croire qu'un filtre nous coûte une fortune.
         out.append({"filtre": f, "n": a["n"], "mediane_pct": round(med, 1), "moyenne_pct": round(moy, 1),
-                    "regret_usd": round(a["somme"] / 100 * mise_usd, 2),
+                    "regret_usd": round(med / 100 * mise_usd * a["n"], 2),
                     "part_gagnants": round(len([x for x in ech if x > 0]) / len(ech), 2) if ech else 0.0})
     out.sort(key=lambda d: -abs(d["regret_usd"]))
     return out
@@ -227,3 +255,20 @@ def resume(reg, st, top=5):
             "en_attente": len(reg.get("pending", {})),
             "reference_tokens_achetes": achat,
             "filtres": [d for d in s if d["filtre"] != "acheté"][:top]}
+
+
+def rebuild(reg, cfg_mc):
+    """Recalcule les agrégats à partir du jeu de données, en appliquant le nettoyage des prix.
+    Sert une fois, pour effacer les statistiques faussées par les prix aberrants."""
+    reg["agg"] = {}
+    for x in reg.get("replay", []):
+        res = simulate(x.get("px", 0), x.get("path") or [], cfg_mc)
+        x["res"] = None if res is None else round(res, 2)
+        a = reg["agg"].setdefault(x["f"], {"n": 0, "somme": 0.0, "gains": 0.0, "pertes": 0.0, "ech": []})
+        if res is None:
+            continue
+        a["n"] += 1
+        a["somme"] = round(a["somme"] + res, 2)
+        a["gains" if res > 0 else "pertes"] = round(a["gains" if res > 0 else "pertes"] + res, 2)
+        a["ech"] = (a["ech"] + [round(res, 1)])[-MAX_SAMPLE:]
+    return reg

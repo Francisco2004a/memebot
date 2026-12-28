@@ -49,6 +49,39 @@ def _slip(c, value, liquidity):
     return c["slippage_base_pct"] + impact
 
 
+def rejection_gap(c, met, label):
+    """À quelle distance ce token était-il de passer le filtre ? 0 = pile au seuil, 1 = très loin.
+
+    Sert à ne garder dans la mémoire des regrets que les tokens qui ont FAILLI passer. Garder
+    les autres ne nous apprend rien : un jeton à zéro liquidité n'aurait jamais été acheté, quels
+    que soient les réglages, et il noyait le jeu de données de l'évolution.
+    """
+    f = str(label or "").split()[0] if label else ""
+    try:
+        if f.startswith("liquidité"):
+            return 1 - met["liq"] / c["liquidite_min_usd"]
+        if f.startswith("âge"):
+            a = met["age_h"]
+            if a < 0:
+                return 1.0
+            return (1 - a / c["age_min_heures"]) if a < c["age_min_heures"] else (a / c["age_max_heures"] - 1)
+        if f.startswith("volume"):
+            return 1 - met["v1"] / c["volume_h1_min_usd"]
+        if f.startswith("accélération"):
+            return 1 - met["accel"] / c["acceleration_volume_min"]
+        if f.startswith("achats/ventes"):
+            return 1 - met["ratio"] / c["ratio_achats_ventes_min"]
+        if f.startswith("hausse"):
+            return met["ch1"] / c["hausse_h1_max_pct"] - 1
+        if f.startswith("5"):
+            return 1.0
+        if f.startswith("FDV"):
+            return 0.5
+    except (KeyError, TypeError, ZeroDivisionError):
+        return 1.0
+    return 0.9
+
+
 def pair_metrics(p, now_ms):
     """Les mesures d'un token au moment de la décision (servent aux filtres ET à la mémoire des regrets)."""
     liq = _num(p, "liquidity", "usd")
@@ -204,7 +237,7 @@ def run(ctx):
                   ratio_achats_ventes_min=1.0, volume_h1_min_usd=10000)
 
     passed = []
-    reg, notes = ctx.get("reg"), 0
+    reg, rejets = ctx.get("reg"), []
     for mint, p in cand_pairs.items():
         met = pair_metrics(p, now_ms)
         ok, info = check_pair(c, p, now_ms, met)
@@ -214,13 +247,19 @@ def run(ctx):
             via_copy = ok2
             if ok2:
                 ok, info = True, f"COPIE {copy[mint]} smart wallets — {info2}"
-        if not ok and reg is not None and notes < regrets.MAX_NEW_PER_PASS:
-            # mémoire des regrets : on garde le token refusé pour voir ce qu'il devient
-            notes += regrets.observe(reg, mint, (p.get("baseToken") or {}).get("symbol", mint[:6]),
-                                     _num(p, "priceUsd"), now_ms, info, met)
+        if not ok and reg is not None:
+            # mémoire des regrets : on ne retient que les tokens qui ont FAILLI passer
+            ecart = rejection_gap(c, met, info)
+            if ecart <= 0.6:
+                rejets.append((ecart, mint, (p.get("baseToken") or {}).get("symbol", mint[:6]),
+                               _num(p, "priceUsd"), info, met))
         if ok:
             accel = _num(p, "volume", "h1") / max(_num(p, "volume", "h6") / 6, 1)
             passed.append((accel + (1000 if mint in copy else 0), mint, p, info))
+    if reg is not None and rejets:
+        rejets.sort(key=lambda r: r[0])          # les plus proches du seuil d'abord
+        for _, mint, nom, prix, info, met in rejets[:regrets.MAX_NEW_PER_PASS]:
+            regrets.observe(reg, mint, nom, prix, now_ms, info, met)
     st["last_eval"]["memecoins_scan"] = {"t": iso(now), "scannés": len(cand_pairs), "filtrés": len(passed)}
     count(st, "scout", len(cand_pairs))
     count(st, "filter", len(cand_pairs) - len(passed))

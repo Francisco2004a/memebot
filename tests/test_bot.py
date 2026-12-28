@@ -563,6 +563,64 @@ class TestTableauDeBord(unittest.TestCase):
         self.assertEqual(px("x"), "—")
 
 
+class TestPrixAberrants(unittest.TestCase):
+    """Un prix faux de l'API ne doit plus fausser toutes les statistiques."""
+
+    def test_pic_impossible_ignore(self):
+        # cas réel observé : 0.0000431 -> 0.565 -> 0.0000606 (x13000 puis retour)
+        self.assertEqual(regrets.clean_path(1.014e-05, [4.309e-05, 0.565, 6.065e-05]),
+                         [4.309e-05, None, 6.065e-05])
+        self.assertEqual(regrets.clean_path(1.0, [0.0, None, 2.0]), [0.0, None, 2.0])  # 0 = disparu
+
+    def test_resultat_plafonne(self):
+        r = regrets.simulate(1.014e-05, [4.309e-05, 0.565, 6.065e-05], MC)
+        self.assertIsNotNone(r)
+        self.assertLessEqual(r, regrets.MAX_GAIN)
+        self.assertGreater(r, 100)                 # un vrai x4 reste un vrai gain
+        self.assertGreaterEqual(regrets.simulate(1.0, [0.0], MC), -100.0)
+
+    def test_regret_calcule_sur_la_mediane(self):
+        """Un seul token qui fait x10 ne doit pas faire croire qu'un filtre coûte une fortune."""
+        reg = regrets.empty()
+        reg["agg"]["liquidité"] = {"n": 100, "somme": 900.0, "gains": 1000.0, "pertes": -100.0,
+                                   "ech": [-20.0] * 99 + [1000.0]}
+        d = regrets.stats(reg, mise_usd=10)[0]
+        self.assertEqual(d["mediane_pct"], -20.0)
+        self.assertLess(d["regret_usd"], 0)        # le filtre protège, malgré la somme positive
+
+    def test_rebuild_efface_les_statistiques_faussees(self):
+        reg = regrets.empty()
+        reg["agg"]["liquidité"] = {"n": 9, "somme": 1e12, "gains": 1e12, "pertes": 0.0, "ech": [1e9]}
+        reg["replay"] = [{"m": "a", "f": "liquidité", "px": 1.0, "path": [1.2, 1.3, 1.1], "met": {}}]
+        regrets.rebuild(reg, MC)
+        self.assertEqual(reg["agg"]["liquidité"]["n"], 1)
+        self.assertLess(abs(reg["agg"]["liquidité"]["somme"]), 100)
+
+
+class TestEchantillonnage(unittest.TestCase):
+    """On ne retient que les tokens qui ont failli passer : les autres n'apprennent rien."""
+
+    def test_ecart_au_seuil(self):
+        from bot.strategies.memecoins import rejection_gap
+        c = CFG["memecoins"]
+        proche = rejection_gap(c, {"liq": c["liquidite_min_usd"] * 0.9}, "liquidité 27000$")
+        loin = rejection_gap(c, {"liq": 0.0}, "liquidité 0$")
+        self.assertAlmostEqual(proche, 0.1, places=2)
+        self.assertAlmostEqual(loin, 1.0, places=2)
+        self.assertLess(proche, loin)
+        # un token trop jeune est loin, un token un peu trop vieux est proche
+        self.assertGreater(rejection_gap(c, {"age_h": 0.02}, "âge 0.0 h"), 0.9)
+        self.assertLess(rejection_gap(c, {"age_h": c["age_max_heures"] * 1.1}, "âge 80 h"), 0.2)
+        self.assertEqual(rejection_gap(c, {}, "âge 5 h"), 1.0)          # mesure absente
+
+    def test_evolution_peut_regler_l_age_minimum(self):
+        self.assertIn(("memecoins", "age_min_heures"), brain.TUNABLE)
+        self.assertIn("age_min_heures", evolution.GENES)
+        genes = dict(evolution.genome_depart(MC), age_min_heures=0.01)
+        self.assertTrue(evolution.achete(genes, {"liq": 99e3, "age_h": 0.02, "accel": 3.0,
+                                                 "ratio": 2.0, "ch1": 5}))
+
+
 if __name__ == "__main__":
     unittest.main()
 

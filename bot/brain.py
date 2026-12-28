@@ -47,6 +47,7 @@ TUNABLE = {
     ("memecoins", "ratio_achats_ventes_min"): (1.0, 2.5),
     ("memecoins", "acceleration_volume_min"): (1.0, 3.0),
     ("memecoins", "age_max_heures"): (6, 168),
+    ("memecoins", "age_min_heures"): (0.05, 6),
     ("memecoins", "time_stop_heures"): (4, 48),
     ("lancements", "stop_pct"): (15, 50),
     ("lancements", "tp_partiel_pct"): (20, 150),
@@ -393,8 +394,10 @@ def main():
     reg = regrets.load()
     evo, evolved = evolution.maybe_run(reg, cfg, int(_time.time() * 1000))
     if evolved:
-        print(f"Évolution : génération {evo['generation']}, champion {evo['champion']['id']} "
-              f"({evo['champion']['score']}% par trade sur {evo['champion']['trades']} trades rejoués)")
+        c = evo.get("champion") or {}
+        note = f"{c['score']:+.1f} %" if c.get("score") is not None else "pas encore noté"
+        print(f"Évolution : génération {evo.get('generation')}, champion {c.get('id')} ({note} par trade "
+              f"sur {c.get('trades', 0)} trades rejoués)")
 
     # 2) nouvelle analyse
     summary = summarize(st, cfg)

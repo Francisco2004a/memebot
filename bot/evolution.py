@@ -31,7 +31,7 @@ from .state import iso
 PATH = os.path.join("data", "evolution.json")
 TAILLE = 8                 # taille de la population
 SURVIVANTS = 3
-TRADES_MIN = 8             # minimum de trades sur le jeu de données pour être noté
+TRADES_MIN = 5             # minimum de trades sur le jeu de données pour être noté
 OBS_MIN = 40               # on n'évolue pas avant d'avoir assez d'observations
 INTERVALLE_H = 6
 
@@ -39,6 +39,7 @@ INTERVALLE_H = 6
 GENES = {
     "liquidite_min_usd": (15000, 150000, True),
     "age_max_heures": (6, 168, True),
+    "age_min_heures": (0.05, 6, False),
     "hausse_h1_max_pct": (20, 150, True),
     "ratio_achats_ventes_min": (1.0, 2.5, False),
     "acceleration_volume_min": (1.0, 3.0, False),
@@ -46,7 +47,7 @@ GENES = {
     "tp_partiel_pct": (20, 100, True),
     "trailing_pct": (10, 35, True),
 }
-ENTREE = ("liquidite_min_usd", "age_max_heures", "hausse_h1_max_pct",
+ENTREE = ("liquidite_min_usd", "age_max_heures", "age_min_heures", "hausse_h1_max_pct",
           "ratio_achats_ventes_min", "acceleration_volume_min")
 
 
@@ -104,7 +105,7 @@ def achete(genes, met):
     """Ce génome aurait-il acheté ce token ? (mêmes filtres que la stratégie, avec SES seuils)"""
     try:
         return (met.get("liq", 0) >= genes["liquidite_min_usd"]
-                and 1 <= met.get("age_h", -1) <= genes["age_max_heures"]
+                and genes["age_min_heures"] <= met.get("age_h", -1) <= genes["age_max_heures"]
                 and met.get("accel", 0) >= genes["acceleration_volume_min"]
                 and met.get("ratio", 0) >= genes["ratio_achats_ventes_min"]
                 and 0 <= met.get("ch1", -999) <= genes["hausse_h1_max_pct"])
@@ -174,7 +175,10 @@ def maybe_run(reg, cfg, now_ms, path=None, seed=None):
 
 def proposals(evo, cfg, busy=(), maxi=1):
     """Les gènes du champion qui diffèrent nettement des réglages actuels, au format du cerveau."""
-    champ = (evo.get("champion") or {}).get("genes") or {}
+    champion = evo.get("champion") or {}
+    if champion.get("score") is None:
+        return []        # aucun génome n'a assez de trades rejoués : rien à proposer
+    champ = champion.get("genes") or {}
     busy = {p for s, p in busy if s == "memecoins"}
     out = []
     for g, v in champ.items():
@@ -187,9 +191,8 @@ def proposals(evo, cfg, busy=(), maxi=1):
             continue
         out.append({"section": "memecoins", "parametre": g, "valeur": v, "avant": cur,
                     "raison": f"évolution génération {evo.get('generation', 0)} : le génome "
-                              f"{(evo.get('champion') or {}).get('id', '?')} fait "
-                              f"{(evo.get('champion') or {}).get('score', 0):+.1f} % par trade "
-                              f"sur {(evo.get('champion') or {}).get('trades', 0)} trades rejoués",
+                              f"{champion.get('id', '?')} fait {champion.get('score', 0):+.1f} % par trade "
+                              f"sur {champion.get('trades', 0)} trades rejoués",
                     "source": "évolution"})
     out.sort(key=lambda c: -abs(c["valeur"] - c["avant"]) / max(abs(c["avant"]), 1))
     return out[:maxi]
