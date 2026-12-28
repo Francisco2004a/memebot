@@ -214,9 +214,16 @@ def gecko_trades(pool):
     return out
 
 
-def dex_best_pairs(mints):
-    """Pour chaque token, la paire la plus liquide. Retourne {mint: pair_dict}."""
-    best = {}
+def dex_best_pairs(mints, prefer=None):
+    """Pour chaque token, sa paire — celle qu'on suit déjà si on en suit une, sinon la plus liquide.
+
+    Un même jeton existe souvent sur plusieurs pools, à des prix différents. Prendre « la plus
+    liquide » à chaque passage faisait changer de pool en cours de position : le bot voyait
+    alors un saut de prix qui n'existait pas et vendait dessus. On garde donc le pool d'achat
+    (`prefer`) tant qu'il est là.
+    """
+    prefer = prefer or {}
+    best, epingle = {}, {}
     for i in range(0, len(mints), 30):
         chunk = mints[i:i + 30]
         pairs = get_json("https://api.dexscreener.com/tokens/v1/solana/" + ",".join(chunk)) or []
@@ -224,9 +231,13 @@ def dex_best_pairs(mints):
             mint = (p.get("baseToken") or {}).get("address")
             if not mint:
                 continue
+            if prefer.get(mint) and p.get("pairAddress") == prefer[mint]:
+                epingle[mint] = p
+                continue
             liq = (p.get("liquidity") or {}).get("usd") or 0
             if mint not in best or liq > ((best[mint].get("liquidity") or {}).get("usd") or 0):
                 best[mint] = p
+    best.update(epingle)          # le pool d'origine gagne toujours
     return best
 
 

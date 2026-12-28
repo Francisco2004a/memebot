@@ -57,9 +57,11 @@ def run(ctx):
     # n'arrive plus sans clé payante : sans cette source, tous les prix restaient figés.
     dex = getattr(src, "dex_best_pairs", None)
     a_suivre = list(mk["positions"]) + attendus[:25]
+    dex_px = {}                     # prix venant de DexScreener uniquement
     if dex and a_suivre:
         try:
-            pairs = dex(a_suivre)
+            pairs = dex(a_suivre, {m: mk["positions"][m].get("pool")
+                                   for m in mk["positions"] if mk["positions"][m].get("pool")})
         except Exception:  # noqa: BLE001
             pairs = {}
         for mint, pair in pairs.items():
@@ -72,6 +74,7 @@ def run(ctx):
             m5 = (pair.get("txns") or {}).get("m5") or {}
             data["trades"][mint] = {"price_sol": px / sol,
                                     "n": (m5.get("buys") or 0) + (m5.get("sells") or 0)}
+            dex_px[mint] = {"price_sol": px / sol, "pool": pair.get("pairAddress")}
 
     # ---- gestion des positions ----
     for mint, pos in list(mk["positions"].items()):
@@ -139,7 +142,10 @@ def run(ctx):
         if age < attente:
             continue
         del salle[mint]
-        echange = data["trades"].get(mint, {})
+        # On exige un prix DexScreener : les sorties s'y réfèrent aussi. Acheter au prix de la
+        # courbe de bonding PumpPortal puis sortir au prix DexScreener faisait apparaître des
+        # gains et des pertes qui n'existaient pas (jusqu'à 60 points en quelques secondes).
+        echange = dex_px.get(mint) or {}
         px_sol = echange.get("price_sol")
         if not px_sol:
             if age < attente + 4:
@@ -169,6 +175,7 @@ def run(ctx):
                   f"market cap {tok['mcap_sol']:.0f} SOL, achat du créateur {tok['dev_sol']:.1f} SOL")
         p = broker.buy("lancements", mint, price, qty, fee, slip, price * (1 - c["stop_pct"] / 100), reason,
                        extra={"name": f"${tok['symbol']}", "opened_s": now, "last_trade_s": now,
+                              "pool": tok.get("pool"),
                               "met": {"mcap_sol": tok["mcap_sol"], "dev_sol": tok["dev_sol"],
                                       "attente_min": attente}})
         if p:

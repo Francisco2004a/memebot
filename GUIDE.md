@@ -196,6 +196,35 @@ Honnêteté : on n'observe que 3 prix par token, donc les mèches entre deux rel
 en dollars suppose qu'on aurait pu prendre **tous** ces tokens (faux : le capital est limité). C'est un ordre
 de grandeur pour comparer les filtres entre eux, pas un gain réel. Fichier : `data/regrets.json`.
 
+## 🎯 Pourquoi le stop ne tenait pas (décembre 2026)
+Le stop était réglé à 20 % sur les memecoins, mais la perte moyenne d'un trade perdant valait
+**47 %** de la mise. Sur 30 % pour les lancements, elle valait **59 %**. Attribution en dollars
+sur les 98 premiers trades :
+
+| cause | $ | trades |
+|---|---|---|
+| stop respecté — le coût normal du risque | −38,19 | 45 |
+| **dépassement catastrophique du stop** | **−27,26** | **21** |
+| jeton mort, part du stop | −9,32 | 14 |
+| jeton mort, au-delà du stop (sortie à moitié prix) | −7,25 | 14 |
+| dépassement léger (latence, slippage) | −6,61 | 24 |
+| durée max, trailing | −1,73 | 6 |
+
+Le dépassement catastrophique représentait **42 % de la perte nette totale**. En regardant les
+courbes, la cause n'avait rien à voir avec le marché : une position passait de **+54 % à −71 %
+en 9 secondes**, une autre de −5,7 % à −66 % **en 1 seconde**. Trois bugs :
+
+1. **Le pool changeait en cours de route.** Un jeton vit sur plusieurs pools à des prix
+   différents. Le bot prenait « le plus liquide » à chaque passage : quand la liquidité basculait
+   d'un pool à l'autre, il voyait un saut de prix qui n'existait pas et vendait dessus. Il garde
+   désormais le pool d'achat tant qu'il existe.
+2. **Deux sources pour un même trade.** Les lancements étaient achetés au prix de la courbe de
+   bonding PumpPortal et revendus au prix DexScreener. L'écart entre les deux apparaissait comme
+   un gain ou une perte instantanée. La salle d'attente n'achète plus qu'à un prix DexScreener,
+   la même source que les sorties.
+3. **Aucun garde-fou.** Un prix divisé ou multiplié par plus de 5 en un passage est désormais
+   traité comme suspect : le bot ne décide rien et attend la confirmation du passage suivant.
+
 ## ⏳ La salle d'attente des lancements
 Sur 46 lancements pump.fun achetés à la seconde, **15 ont cessé d'être échangés** et sont partis
 à moitié prix : un tiers. J'ai cherché un filtre d'entrée qui sauverait la stratégie — market cap

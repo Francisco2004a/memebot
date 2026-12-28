@@ -23,9 +23,11 @@ import time
 
 from .. import regrets, risk
 from ..funnel import count, feed
-from ..state import iso, log, now_utc
+from ..state import fmt_px, iso, log, now_utc
 from . import wallets
 from .. import regime
+
+SAUT_MAX = 5.0          # au-delà, le prix a changé de source ou de pool, pas de marché
 
 BAD_RISK_WORDS = ("mint authority", "freeze authority", "top 10 holders", "single holder",
                   "high holder", "lp unlocked", "large amount of lp", "low liquidity",
@@ -201,7 +203,8 @@ def run(ctx):
     pairs = {}
     if held:
         try:
-            pairs = src.dex_best_pairs(held)
+            # on reste sur le pool où la position a été ouverte
+            pairs = src.dex_best_pairs(held, {m: mk["positions"][m].get("pool") for m in held})
         except Exception as e:  # noqa: BLE001
             log(st, f"[memecoins] prix indisponibles ({e})")
             pairs = None
@@ -218,6 +221,17 @@ def run(ctx):
             continue
         pos["missing"] = 0
         price, liq = _num(p, "priceUsd"), _num(p, "liquidity", "usd")
+        # Garde-fou : un prix qui fait un bond de plus de SAUT_MAX en un passage n'est pas un
+        # mouvement de marché, c'est une donnée fausse ou un changement de pool. On ne vend pas
+        # dessus, on attend la confirmation du passage suivant.
+        ancien = pos.get("last_price") or 0
+        if ancien > 0 and (price > ancien * SAUT_MAX or price < ancien / SAUT_MAX):
+            pos["suspect"] = pos.get("suspect", 0) + 1
+            if pos["suspect"] < 2:
+                log(st, f"[memecoins] {pos['name']} : prix suspect {fmt_px(ancien)} -> {fmt_px(price)}, "
+                        f"je ne décide rien ce passage")
+                continue
+        pos["suspect"] = 0
         prices[f"memecoins:{mint}"] = price
         pos["last_price"] = price
         pos["highest"] = max(pos["highest"], price)

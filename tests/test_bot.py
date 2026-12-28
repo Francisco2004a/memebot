@@ -178,7 +178,7 @@ class FakeMarket:
         self.meme_born[mint] = self.now_ms - 5 * 3_600_000
         return [mint]
 
-    def dex_best_pairs(self, mints):
+    def dex_best_pairs(self, mints, prefer=None):
         out = {}
         for m in mints:
             if m not in self.meme_prices:
@@ -273,7 +273,7 @@ class TestRegrets(unittest.TestCase):
             def __init__(self, px):
                 self.px = px
 
-            def dex_best_pairs(self, mints):
+            def dex_best_pairs(self, mints, prefer=None):
                 return {m: {"priceUsd": str(self.px[m])} for m in mints if m in self.px}
 
         self.assertEqual(regrets.due(reg, 0), [])                      # rien dû avant 1 h
@@ -712,6 +712,82 @@ class TestLaboratoire(unittest.TestCase):
         self.assertIsNotNone(rap2["marches"]["memecoins"]["ecart_controle"])
 
 
+class TestPrixFiables(unittest.TestCase):
+    """Le prix d'une position ne doit jamais sauter à cause de la source, seulement du marché."""
+
+    def test_pool_d_achat_conserve(self):
+        """Un jeton vit sur plusieurs pools à des prix différents : on garde celui de l'achat."""
+        from bot import sources
+        appels = {}
+
+        def faux_get(url):
+            appels["url"] = url
+            return [{"baseToken": {"address": "M"}, "pairAddress": "pool-A",
+                     "liquidity": {"usd": 10_000}, "priceUsd": "1.0"},
+                    {"baseToken": {"address": "M"}, "pairAddress": "pool-B",
+                     "liquidity": {"usd": 90_000}, "priceUsd": "60.0"}]
+        vrai, sources.get_json = sources.get_json, faux_get
+        try:
+            sans = sources.dex_best_pairs(["M"])
+            avec = sources.dex_best_pairs(["M"], {"M": "pool-A"})
+        finally:
+            sources.get_json = vrai
+        self.assertEqual(sans["M"]["pairAddress"], "pool-B")      # sans consigne : le plus liquide
+        self.assertEqual(avec["M"]["pairAddress"], "pool-A")      # avec : celui de l'achat
+        self.assertEqual(avec["M"]["priceUsd"], "1.0")
+
+    def test_bond_de_prix_ignore_un_passage(self):
+        """Un prix divisé par 60 en un passage n'est pas un marché : on ne vend pas dessus."""
+        from bot.strategies import memecoins
+        st = fresh()
+        mk = st["markets"]["memecoins"]
+        mk["positions"]["M"] = {"symbol": "M", "name": "$M", "qty": 1000.0, "entry_price": 1.0,
+                                "cost": 40.0, "fees": 0.4, "stop": 0.8, "initial_stop": 0.8,
+                                "highest": 1.0, "opened": "2026-12-28T10:00:00Z", "opened_ms": 0,
+                                "reason": "test", "tp_done": False, "realized": 0.0,
+                                "last_price": 1.0, "entry_liquidity": 50_000, "pool": "pool-A"}
+
+        class Src:
+            def __init__(self, px):
+                self.px = px
+
+            def dex_best_pairs(self, mints, prefer=None):
+                return {"M": {"priceUsd": str(self.px), "liquidity": {"usd": 50_000},
+                              "txns": {"m5": {"buys": 5, "sells": 5}}}}
+
+        def passe(px):
+            memecoins.run({"st": st, "cfg": CFG, "broker": PaperBroker(st), "prices": {},
+                           "src": Src(px), "buys_allowed": False, "scan": False, "now_ms": 10**6})
+
+        passe(0.016)                                   # divisé par 60 : suspect
+        self.assertIn("M", mk["positions"], "il ne doit pas vendre sur un prix aberrant")
+        self.assertTrue(any("suspect" in l for l in st["log"]))
+        passe(0.016)                                   # confirmé au passage suivant : on sort
+        self.assertNotIn("M", mk["positions"])
+
+    def test_vraie_baisse_declenche_bien_le_stop(self):
+        """Le garde-fou ne doit pas empêcher un stop normal de fonctionner."""
+        from bot.strategies import memecoins
+        st = fresh()
+        mk = st["markets"]["memecoins"]
+        mk["positions"]["M"] = {"symbol": "M", "name": "$M", "qty": 1000.0, "entry_price": 1.0,
+                                "cost": 40.0, "fees": 0.4, "stop": 0.8, "initial_stop": 0.8,
+                                "highest": 1.0, "opened": "2026-12-28T10:00:00Z", "opened_ms": 0,
+                                "reason": "test", "tp_done": False, "realized": 0.0,
+                                "last_price": 1.0, "entry_liquidity": 50_000, "pool": "pool-A"}
+
+        class Src:
+            def dex_best_pairs(self, mints, prefer=None):
+                return {"M": {"priceUsd": "0.78", "liquidity": {"usd": 50_000},
+                              "txns": {"m5": {"buys": 5, "sells": 5}}}}
+
+        memecoins.run({"st": st, "cfg": CFG, "broker": PaperBroker(st), "prices": {},
+                       "src": Src(), "buys_allowed": False, "scan": False, "now_ms": 10**6})
+        self.assertNotIn("M", mk["positions"])
+        self.assertIn("stop-loss", st["closed_trades"][-1]["reason_out"])
+        self.assertGreater(st["closed_trades"][-1]["pnl_pct"], -25)   # proche du stop réglé
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -803,7 +879,7 @@ class TestTsmomAndShadow(unittest.TestCase):
         mc.shadow_add(st, "A", "AAA", 1.0, 0, "acheté")  # doublon ignoré
 
         class Src:
-            def dex_best_pairs(self, mints):
+            def dex_best_pairs(self, mints, prefer=None):
                 return {"A": {"priceUsd": "1.3"}}  # B a disparu
         mc.shadow_resolve(st, Src(), 25 * 3_600_000)
         groups, pending = mc.shadow_stats(st)
@@ -1078,8 +1154,14 @@ class LaunchSrc:
 
     def pumpportal_launches(self, watch, seconds):
         out = {"new": self.new, "trades": self.trades}
-        self.new, self.trades = [], {}
+        self.new = []
         return out
+
+    def dex_best_pairs(self, mints, prefer=None):
+        """Même source que les sorties : prix en dollars, SOL à 200 $."""
+        return {m: {"priceUsd": str(t["price_sol"] * 200), "pairAddress": f"pool-{m}",
+                    "txns": {"m5": {"buys": t.get("n", 2), "sells": 0}}}
+                for m, t in self.trades.items() if m in mints and t.get("price_sol")}
 
 
 import copy as _copy
@@ -1166,7 +1248,8 @@ class TestLaunchesDexPrice(unittest.TestCase):
                            "src": src, "buys_allowed": True, "now_s": now}
         launches.run(ctx(1000))
         entry = st["markets"]["lancements"]["positions"]["A"]["entry_price"]
-        src.dex_best_pairs = lambda mints: {"A": {"priceUsd": str(entry * 1.6), "txns": {"m5": {"buys": 9, "sells": 4}}}}
+        src.dex_best_pairs = lambda mints, prefer=None: {
+            "A": {"priceUsd": str(entry * 1.6), "txns": {"m5": {"buys": 9, "sells": 4}}}}
         launches.run(ctx(1030))
         self.assertTrue(st["markets"]["lancements"]["positions"]["A"]["tp_done"])
         launches.run(ctx(1030 + 6 * 60))  # le token échange encore : pas de sortie à moitié prix
