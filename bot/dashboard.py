@@ -702,6 +702,52 @@ def terminal_log(st, n=40):
     return (f'<h2>Journal en direct</h2><div class="term2">{lignes}</div>')
 
 
+def labo_view(cfg):
+    """Le laboratoire : ce qu'auraient donné d'autres réglages de sortie, sur les vrais trades."""
+    try:
+        from . import labo
+        rap = labo.load()
+    except Exception:  # noqa: BLE001
+        return ""
+    blocs = ""
+    for m, g in (rap.get("marches") or {}).items():
+        if not g.get("combinaisons"):
+            blocs += (f'<div class="ex"><span class="chip c-test">{g.get("trades", 0)}</span><div>'
+                      f'<b>{e(LABELS.get(m, m))}</b><div class="muted" style="font-size:11.5px">'
+                      f'pas encore assez de trades avec courbe ({labo.MIN_TRADES} minimum)</div></div></div>')
+            continue
+        cur, best = g.get("actuel_mesure") or {}, g["meilleur"]
+        lignes = ""
+        for d in g["combinaisons"][:6]:
+            actuel_ = (d["stop"] == cur.get("stop") and d["tp"] == cur.get("tp")
+                       and d["trail"] == cur.get("trail"))
+            ecart = d["moyenne"] - (cur.get("moyenne") or 0)
+            lignes += (f'<div class="lab{" cur" if actuel_ else ""}">'
+                       f'<u>stop {d["stop"]} %</u><u>TP {d["tp"] or "aucun"}</u><u>trail {d["trail"]} %</u>'
+                       f'<b class="{cls(ecart)}">{ecart:+.1f} pts</b>'
+                       f'<i>{d["gagnants"] * 100:.0f} % gagnants</i></div>')
+        if cur:
+            lignes += (f'<div class="lab cur"><u>stop {cur["stop"]} %</u><u>TP {cur["tp"] or "aucun"}</u>'
+                       f'<u>trail {cur["trail"]} %</u><b>aujourd\'hui</b>'
+                       f'<i>{cur["gagnants"] * 100:.0f} % gagnants</i></div>')
+        ecart_ctrl = g.get("ecart_controle")
+        garde = ""
+        if ecart_ctrl is not None:
+            garde = (f'<p class="muted" style="font-size:11px;margin:7px 0 0">Contrôle : avec les réglages '
+                     f'd\'aujourd\'hui le laboratoire annonce {cur.get("moyenne", 0):+.1f} % alors que le bot '
+                     f'a vraiment fait {g.get("reel", 0):+.1f} %. Il est donc optimiste d\'environ '
+                     f'<b>{abs(ecart_ctrl):.0f} points</b> : compare les lignes entre elles, pas les valeurs '
+                     f'absolues.</p>')
+        blocs += (f'<h2>{e(LABELS.get(m, m))} <span class="muted">{g["trades"]} trades rejoués</span></h2>'
+                  f'<div class="box">{lignes}{garde}</div>')
+    if not blocs:
+        return ""
+    return ('<h2>🔬 Le laboratoire</h2><p class="muted" style="font-size:11.5px;margin:0 0 8px">'
+            "Chaque trade clos garde sa vraie courbe de prix. On la rejoue avec d'autres sorties pour voir "
+            "ce que ça aurait donné — sans rien risquer. L'écart est en points de pourcentage par trade, "
+            "face aux réglages d'aujourd'hui.</p>" + blocs)
+
+
 def regrets_view(st):
     """Ce que sont devenus les tokens refusés : quels filtres nous coûtent de l'argent."""
     try:
@@ -780,7 +826,7 @@ def evolution_view():
             'qui le teste en vrai et l&rsquo;annule si ça ne marche pas.</p>')
 
 
-def brain_view(st):
+def brain_view(st, cfg):
     """Onglet 🧠 : le cerveau en direct (niveau, réseau, pensées, expériences, journal) + thème choisi par l'IA."""
     try:
         with open("data/brain.json", encoding="utf-8") as fh:
@@ -827,7 +873,7 @@ def brain_view(st):
             f'<div class="muted" style="font-size:11px">{len(journal)} analyses · {kept} idées gardées · {killed} annulées</div></div></div>'
             f'<div class="synth">{net}</div><h2>Pensées</h2><div class="box">{thoughts}</div>'
             f'<h2>Expériences</h2><div class="box">{ex_html}</div>'
-            + regrets_view(st) + evolution_view()
+            + regrets_view(st) + labo_view(cfg) + evolution_view()
             + f'<h2>Journal</h2><div class="box">{jr}</div>'
             '<p class="muted" style="font-size:11px;margin-top:12px">Le cerveau ajuste seul des réglages bornés (argent fictif), '
             'annule ce qui ne marche pas et choisit le style de l\'appli. Il ne touche ni au code ni au mode réel.</p>')
@@ -968,7 +1014,7 @@ def build(st, cfg, prices, buys_allowed, block_reason):
                      if ready else "Le mode réel reste éteint tant que tous les critères ne sont pas verts.") + "</p>")
     log = e("\n".join(st["log"][-14:]))
     fx = fx_events(st)
-    brain_tab, theme = brain_view(st)
+    brain_tab, theme = brain_view(st, cfg)
     deflook = "cerveau" if theme.get("accent") else "neon"
 
     page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
@@ -1030,6 +1076,13 @@ padding:8px;max-height:340px;overflow-y:auto;font-family:var(--ff)}}
 .lg u{{color:rgb(var(--off));text-decoration:none;flex:none;font-size:9.5px}}
 .lg b{{flex:none;font-size:8.5px;letter-spacing:.08em;border:1px solid;border-radius:3px;padding:0 3px}}
 .lg span{{color:rgb(var(--mut));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.lab{{display:flex;flex-wrap:wrap;gap:3px 9px;align-items:baseline;font:11px var(--ff);
+padding:5px 6px;border-bottom:1px solid rgba(var(--a),.12);border-radius:4px}}
+.lab:last-of-type{{border-bottom:0}}
+.lab.cur{{background:rgba(var(--b),.1);border:1px solid rgba(var(--b),.4)}}
+.lab u{{color:rgb(var(--off));text-decoration:none;letter-spacing:.03em}}
+.lab b{{margin-left:auto;font-variant-numeric:tabular-nums}}
+.lab i{{font-style:normal;color:rgb(var(--off));font-size:10px;width:100%}}
 .hb{{display:flex;align-items:center;gap:8px;font-size:11.5px;margin:5px 0}}
 .hb u{{text-decoration:none;color:rgb(var(--mut));min-width:74px;flex:none}}
 .hb b{{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}}

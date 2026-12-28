@@ -196,6 +196,25 @@ Honnêteté : on n'observe que 3 prix par token, donc les mèches entre deux rel
 en dollars suppose qu'on aurait pu prendre **tous** ces tokens (faux : le capital est limité). C'est un ordre
 de grandeur pour comparer les filtres entre eux, pas un gain réel. Fichier : `data/regrets.json`.
 
+## 🔬 Le laboratoire (onglet Cerveau)
+Chaque trade clos garde la vraie courbe de prix qu'il a vécue. Le laboratoire la **rejoue** avec
+d'autres réglages de sortie — stop plus serré, bénéfice partiel plus tard, trailing plus large —
+et classe les combinaisons par ce qu'elles auraient rapporté. Sur des données vraies, sans rien
+risquer.
+
+Trois précautions, parce qu'un laboratoire qui se ment ne sert à rien :
+- **Les mèches invisibles.** La courbe n'a qu'un point par minute. Sans correction, un stop serré
+  paraîtrait toujours meilleur, puisqu'on ne voit pas les creux qui l'auraient déclenché. On
+  suppose donc entre deux points un creux proportionnel à l'agitation du jeton.
+- **Les jetons morts.** Quand un jeton cesse d'être échangé, la position part à moitié prix, quels
+  que soient les réglages. Le laboratoire le reproduit, sinon il annoncerait des gains impossibles.
+- **Le contrôle.** Chaque bloc affiche ce que le laboratoire prédit *avec les réglages actuels*
+  face à ce que le bot a *vraiment* fait. L'écart (une dizaine de points) est sa marge d'erreur :
+  compare les lignes entre elles, jamais les valeurs absolues.
+
+Le cerveau lit ce tableau et peut proposer un changement de sortie — mais seulement à partir de
+20 trades rejoués, et seulement si le gain dépasse 3 points. En dessous, il regarde sans toucher.
+
 ## 🧬 L'évolution (sélection naturelle des réglages)
 La mémoire des regrets est aussi un **jeu de données de backtest construit sur du vrai live et gratuit**.
 8 « génomes » (des jeux de réglages) s'affrontent dessus : chacun décide s'il aurait acheté chaque token avec

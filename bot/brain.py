@@ -28,7 +28,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yaml
 
-from . import evolution, regrets
+from . import evolution, labo, regrets
 from .report import LABELS
 from .state import MARKETS, iso
 
@@ -231,6 +231,12 @@ def summarize(st, cfg, days=30):
     except Exception:  # noqa: BLE001
         pass
     try:
+        lb = labo.load()
+        out["laboratoire"] = {m: {k: g.get(k) for k in ("trades", "reel", "meilleur", "actuel_mesure")}
+                              for m, g in (lb.get("marches") or {}).items() if g.get("meilleur")}
+    except Exception:  # noqa: BLE001
+        pass
+    try:
         evo = evolution.load()
         if evo.get("champion"):
             out["evolution"] = {"generation": evo["generation"], "champion": evo["champion"],
@@ -403,6 +409,15 @@ def main():
         print(f"Évolution : génération {evo.get('generation')}, champion {c.get('id')} ({note} par trade "
               f"sur {c.get('trades', 0)} trades rejoués)")
 
+    # 1ter) laboratoire : rejoue tous les vrais trades avec d'autres sorties
+    rapport = labo.analyse(st, cfg)
+    labo.save(rapport)
+    for m, g in (rapport.get("marches") or {}).items():
+        if g.get("meilleur"):
+            print(f"Laboratoire {m} : {g['trades']} trades rejoués, le meilleur réglage fait "
+                  f"{g['meilleur']['moyenne']:+.1f} % contre {(g.get('actuel_mesure') or {}).get('moyenne', 0):+.1f} % "
+                  f"aujourd'hui (réel {g.get('reel')} %)")
+
     # 2) nouvelle analyse
     summary = summarize(st, cfg)
     summary["experiences_en_cours"] = [x for x in brain["experiences"] if x["statut"] == "en test"]
@@ -422,6 +437,7 @@ def main():
         pris = {(c["section"], c["parametre"]) for c in changes}
         # 1) ce que la mémoire des regrets dit des filtres, 2) ce que l'évolution a trouvé
         for source in (regret_changes(summary, cfg, busy | pris)[:1],
+                       labo.propositions(rapport, cfg, busy | pris, maxi=1),
                        evolution.proposals(evo, cfg, busy | pris, maxi=1)):
             add = validate(source, cfg, busy | pris)
             changes += add

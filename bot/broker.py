@@ -65,6 +65,10 @@ class PaperBroker:
         courbe = thin(pos.get("hist"))
         if len(courbe) >= 3:
             trade["hist"] = courbe   # la forme du trade, relisible après coup
+        if pos.get("met"):
+            trade["met"] = pos["met"]        # ce que valait le jeton à l'achat : donnée d'apprentissage
+        if pos.get("initial_stop"):
+            trade["stop0"] = pos["initial_stop"]
         self.st["closed_trades"].append(trade)
         if fraction >= 0.999:
             del mk["positions"][symbol]

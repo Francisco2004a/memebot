@@ -359,6 +359,7 @@ def run(ctx):
         pos = broker.buy("memecoins", mint, price, qty, c["frais_pct"], slip, stop,
                          f"${name} : {info}, {why}",
                          extra={"name": f"${name}", "entry_liquidity": liq, "opened_ms": now_ms,
+                                "met": {k: round(float(v), 4) for k, v in (mesures.get(mint, (None, {}))[1] or {}).items()},
                                 "pair_url": p.get("url", ""), "pool": p.get("pairAddress")},
                          chart={"pool": p.get("pairAddress")})
         if pos:

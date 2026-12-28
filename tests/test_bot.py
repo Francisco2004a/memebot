@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from bot import brain, evolution, regrets, risk, state
+from bot import brain, evolution, labo, regrets, risk, state
 from bot.broker import PaperBroker
 from bot.indicators import crossed_up_recently, ema, rsi
 from bot.main import run_once
@@ -646,6 +646,70 @@ class TestEchantillonnage(unittest.TestCase):
         genes = dict(evolution.genome_depart(MC), age_min_heures=0.01)
         self.assertTrue(evolution.achete(genes, {"liq": 99e3, "age_h": 0.02, "accel": 3.0,
                                                  "ratio": 2.0, "ch1": 5}))
+
+
+class TestLaboratoire(unittest.TestCase):
+    """Rejouer les vrais trades avec d'autres sorties — sans se mentir."""
+
+    def trade(self, prix, **kw):
+        t = {"market": "memecoins", "entry": prix[0], "cost": 100.0, "fees": 0.5,
+             "pnl_pct": (prix[-1] / prix[0] - 1) * 100, "reason_out": "stop-loss touché",
+             "hist": [[i * 60, p] for i, p in enumerate(prix)]}
+        t.update(kw)
+        return t
+
+    def test_stop_touche(self):
+        r = labo.rejoue(self.trade([1.0, 0.95, 0.7, 0.6]), stop_pct=20, tp_pct=40, trail_pct=20)
+        self.assertLess(r, -19)
+        self.assertGreater(r, -25)
+
+    def test_tp_puis_trailing(self):
+        r = labo.rejoue(self.trade([1.0, 1.5, 2.0, 1.4]), stop_pct=20, tp_pct=40, trail_pct=20)
+        self.assertGreater(r, 30)
+
+    def test_stop_plus_large_change_le_resultat(self):
+        prix = [1.0, 0.82, 1.4, 1.6]          # il plonge puis remonte
+        serre = labo.rejoue(self.trade(prix), stop_pct=12, tp_pct=40, trail_pct=20)
+        large = labo.rejoue(self.trade(prix), stop_pct=40, tp_pct=40, trail_pct=20)
+        self.assertLess(serre, large)          # le stop serré sort avant la remontée
+
+    def test_jeton_mort_part_a_moitie_prix(self):
+        """Si le jeton a cessé d'être échangé, aucun réglage ne sauve la position."""
+        prix = [1.0, 1.1, 1.2]
+        vivant = labo.rejoue(self.trade(prix), stop_pct=20, tp_pct=90, trail_pct=20)
+        mort = labo.rejoue(self.trade(prix, reason_out="plus aucun échange : sortie à moitié prix"),
+                           stop_pct=20, tp_pct=90, trail_pct=20)
+        self.assertGreater(vivant, mort)
+        self.assertLess(mort, 0)
+
+    def test_creux_entre_deux_releves(self):
+        """Un stop serré ne doit pas paraître meilleur juste parce qu'on ne voit pas les mèches."""
+        self.assertGreater(labo.creux([1.0, 1.2, 0.9, 1.1]), 0)
+        self.assertEqual(labo.creux([1.0]), 0.0)
+
+    def test_grille_et_controle(self):
+        trades = [self.trade([1.0, 1.0 + (i % 5) / 10, 0.9 + (i % 3) / 10]) for i in range(12)]
+        g = labo.grille(trades, "memecoins", {"stop": 20, "tp": 40, "trail": 20})
+        self.assertEqual(g["trades"], 12)
+        self.assertTrue(g["combinaisons"])
+        # les réglages actuels figurent toujours dans la grille, pour pouvoir comparer
+        self.assertTrue(any(d["stop"] == 20 and d["tp"] == 40 and d["trail"] == 20
+                            for d in g["combinaisons"]))
+        self.assertEqual(g["combinaisons"], sorted(g["combinaisons"], key=lambda d: -d["moyenne"]))
+
+    def test_pas_assez_de_trades_pour_agir(self):
+        st = fresh()
+        st["closed_trades"] = [self.trade([1.0, 1.2, 0.8]) for _ in range(10)]
+        rap = labo.analyse(st, CFG)
+        g = rap["marches"]["memecoins"]
+        self.assertTrue(g["combinaisons"])                      # on affiche
+        self.assertEqual(labo.propositions(rap, CFG), [])       # mais on ne touche à rien
+        st["closed_trades"] = [self.trade([1.0, 1.2, 0.8]) for _ in range(labo.MIN_POUR_AGIR + 5)]
+        rap2 = labo.analyse(st, CFG)
+        for p in labo.propositions(rap2, CFG, maxi=3):
+            self.assertIn((p["section"], p["parametre"]), brain.TUNABLE)
+            self.assertEqual(p["source"], "laboratoire")
+        self.assertIsNotNone(rap2["marches"]["memecoins"]["ecart_controle"])
 
 
 if __name__ == "__main__":
