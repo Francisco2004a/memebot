@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-28T19:33:30Z (UTC)_
+_Mis à jour automatiquement : 2026-12-28T19:49:36Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **930.09 $** |
-| Depuis le départ (1000 $) | -6.99 % |
-| Ce mois-ci (2026-12) | **-6.99 %** (-69.91 $) |
-| Aujourd'hui | +0.08 % |
+| 💰 Total | **930.16 $** |
+| Depuis le départ (1000 $) | -6.98 % |
+| Ce mois-ci (2026-12) | **-6.98 %** (-69.84 $) |
+| Aujourd'hui | +0.09 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-28T19:33:30Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 395.66 $ | -1.08 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 395.73 $ | -1.07 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 173.94 $ | -13.03 % | 173.94 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-28T19:33:30Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.255 | 47.34 | -3.04 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 181.685 | 136.95 | -1.30 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 62.285 | 47.34 | -2.94 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 181.665 | 136.95 | -1.32 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
