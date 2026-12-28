@@ -53,8 +53,11 @@ def filter_key(label):
     return s[:28] or "inconnu"
 
 
+VERSION = 2       # 2 = agrégats recalculés après le correctif des prix aberrants
+
+
 def empty():
-    return {"pending": {}, "agg": {}, "replay": [], "maj": iso()}
+    return {"pending": {}, "agg": {}, "replay": [], "maj": iso(), "v": VERSION}
 
 
 def load(path=None):
@@ -66,8 +69,20 @@ def load(path=None):
         return empty()
     if not isinstance(r, dict):
         return empty()
+    ancienne = r.get("v", 1)      # à lire AVANT les valeurs par défaut, qui posent déjà v
     for k, v in empty().items():
         r.setdefault(k, v)
+    if ancienne < VERSION:
+        # une fois pour toutes : les anciens agrégats contenaient des prix aberrants
+        import yaml
+        try:
+            with open("config.yaml", encoding="utf-8") as f:
+                mc = yaml.safe_load(f)["memecoins"]
+            rebuild(r, mc)
+        except Exception:  # noqa: BLE001
+            r["agg"] = {}
+        r["v"] = VERSION
+        save(r, path)
     return r
 
 

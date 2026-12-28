@@ -177,8 +177,12 @@ def local_brain(summary, cfg, evo, brain):
     if reg.get("en_attente"):
         phrases.append(f"{reg['en_attente']} tokens sont encore sous observation.")
     if champ:
-        phrases.append(f"Mon meilleur génome ({champ.get('id')}) fait {champ.get('score', 0):+.1f} % "
-                       f"par trade sur {champ.get('trades', 0)} trades rejoués.")
+        note = champ.get("score")
+        phrases.append(
+            f"Mon meilleur génome ({champ.get('id')}) fait {note:+.1f} % par trade sur "
+            f"{champ.get('trades', 0)} trades rejoués." if note is not None
+            else f"Génération {evo.get('generation', 0)} : aucun génome n'a encore assez de trades "
+                 f"rejoués pour être noté.")
     pensees = [(f"Je compte, je compare, je recommence. {esp:+.3f} $ par trade sur {n}."
                 if n else "Rien de clôturé pour l'instant. J'observe et je note."),
                (f"« {fil[0]['filtre']} » : {fil[0]['n']} refus, {fil[0]['regret_usd']:+.0f} $. J'en tire une leçon."

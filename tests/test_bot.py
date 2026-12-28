@@ -588,6 +588,22 @@ class TestPrixAberrants(unittest.TestCase):
         self.assertEqual(d["mediane_pct"], -20.0)
         self.assertLess(d["regret_usd"], 0)        # le filtre protège, malgré la somme positive
 
+    def test_migration_automatique_des_anciens_fichiers(self):
+        """Un fichier d'avant le correctif est recalculé tout seul au premier chargement."""
+        import tempfile, os, json as _j
+        chemin = os.path.join(tempfile.mkdtemp(), "r.json")
+        vieux = {"pending": {}, "replay": [{"m": "a", "f": "liquidité", "px": 1.0,
+                                            "path": [1.2, 1.3, 1.1], "met": {}}],
+                 "agg": {"liquidité": {"n": 24493, "somme": 9.2e14, "gains": 9.2e14,
+                                       "pertes": 0.0, "ech": [1e9]}}}
+        with open(chemin, "w") as f:
+            _j.dump(vieux, f)
+        r = regrets.load(chemin)
+        self.assertEqual(r["v"], regrets.VERSION)
+        self.assertEqual(r["agg"]["liquidité"]["n"], 1)
+        with open(chemin) as f:                      # et c'est bien écrit sur le disque
+            self.assertEqual(_j.load(f)["v"], regrets.VERSION)
+
     def test_rebuild_efface_les_statistiques_faussees(self):
         reg = regrets.empty()
         reg["agg"]["liquidité"] = {"n": 9, "somme": 1e12, "gains": 1e12, "pertes": 0.0, "ech": [1e9]}
