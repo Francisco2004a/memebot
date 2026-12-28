@@ -90,7 +90,10 @@ def token_score(c, met):
              part(met.get("ratio", 0), c["ratio_achats_ventes_min"]),
              p_age,
              part(met.get("ch1", 0), c["hausse_h1_max_pct"], "<") if met.get("ch1", 0) > 0 else 0.6]
-    return int(round(sum(parts) / len(parts) * 100))
+    # la note est tirée vers le bas par le critère le plus faible : un jeton sans aucune
+    # liquidité ne doit pas afficher 83 sous prétexte qu'il coche les cinq autres cases.
+    moyenne, pire = sum(parts) / len(parts), min(parts)
+    return int(round(moyenne * (0.35 + 0.65 * pire) * 100))
 
 
 def rejection_gap(c, met, label):

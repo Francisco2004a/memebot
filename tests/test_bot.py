@@ -629,6 +629,17 @@ class TestEchantillonnage(unittest.TestCase):
         self.assertLess(rejection_gap(c, {"age_h": c["age_max_heures"] * 1.1}, "âge 80 h"), 0.2)
         self.assertEqual(rejection_gap(c, {}, "âge 5 h"), 1.0)          # mesure absente
 
+    def test_note_tiree_par_le_critere_le_plus_faible(self):
+        from bot.strategies.memecoins import token_score
+        c = CFG["memecoins"]
+        parfait = {"liq": c["liquidite_min_usd"] * 2, "v1": c["volume_h1_min_usd"] * 2,
+                   "accel": c["acceleration_volume_min"] * 2, "ratio": c["ratio_achats_ventes_min"] * 2,
+                   "age_h": c["age_min_heures"] + 1, "ch1": 5}
+        self.assertGreater(token_score(c, parfait), 90)
+        sans_liquidite = dict(parfait, liq=0.0)
+        self.assertLess(token_score(c, sans_liquidite), 45)      # une seule case vide suffit
+        self.assertLess(token_score(c, sans_liquidite), token_score(c, parfait))
+
     def test_evolution_peut_regler_l_age_minimum(self):
         self.assertIn(("memecoins", "age_min_heures"), brain.TUNABLE)
         self.assertIn("age_min_heures", evolution.GENES)
