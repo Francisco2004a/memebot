@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-27T23:52:01Z (UTC)_
+_Mis à jour automatiquement : 2026-12-28T00:01:21Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -9,7 +9,7 @@ _Mis à jour automatiquement : 2026-12-27T23:52:01Z (UTC)_
 | 💰 Total | **929.31 $** |
 | Depuis le départ (1000 $) | -7.07 % |
 | Ce mois-ci (2026-12) | **-7.07 %** (-70.69 $) |
-| Aujourd'hui | -0.17 % |
+| Aujourd'hui | +0.00 % |
 
 ![Courbe du capital](equity.svg)
 
