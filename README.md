@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-28T00:04:50Z (UTC)_
+_Mis à jour automatiquement : 2026-12-28T00:20:52Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 8 | -82 % | 75 % |
 | refusé (sécurité RugCheck) | 135 | -98 % | 82 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 69 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T22:51:51Z 🟢 ACHAT [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 4,678 @ 0.00053795 (≈2.52$, stop 0.00042608) — $$1PILLY : liq 48k$, âge 1 h, volume 1h 170k$ (2.3x), achats/ventes 4.0, 1h +60 %, aller-retour Jupiter −2.1 %
 2026-12-26T22:52:59Z ✅ VENTE [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 2,339 @ 0.00080383 P&L +0.61$ (+48.5 %) — take profit partiel à +51 %
 2026-12-26T22:53:31Z ✅ VENTE [memecoins] 2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump 2,339 @ 0.00058854 P&L +0.11$ (+8.7 %) — trailing stop touché
 2026-12-26T23:13:52Z 🟢 ACHAT [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 11,658 @ 0.00021676 (≈2.53$, stop 0.00017168) — $BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de march
 2026-12-27T21:12:49Z [memecoins] TESTNET validé mais position trop petite (capital insuffisant)
 2026-12-27T22:05:01Z [memecoins] RUSHPAD refusé : LP verrouillée 73 %
 2026-12-27T22:39:06Z [memecoins] MEOWZILLA refusé : RugCheck danger : Top 10 holders high ownership
+2026-12-28T00:18:03Z [memecoins] CLARK refusé : LP verrouillée 76 %
 ```
 
 ---
