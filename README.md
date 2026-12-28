@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-28T02:27:31Z (UTC)_
+_Mis à jour automatiquement : 2026-12-28T02:43:42Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 49 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-26T23:13:52Z 🟢 ACHAT [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 11,658 @ 0.00021676 (≈2.53$, stop 0.00017168) — $BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 %
 2026-12-26T23:21:56Z ✅ VENTE [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 5,829 @ 0.00030113 P&L +0.48$ (+38.1 %) — take profit partiel à +40 %
 2026-12-26T23:24:57Z ✅ VENTE [memecoins] HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump 5,829 @ 0.00021858 P&L +0.00$ (+0.2 %) — trailing stop touché
 2026-12-26T23:50:03Z 🟢 ACHAT [memecoins] 77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump 1,393 @ 0.0018191 (≈2.53$, stop 0.0014408) — $1SOL : liq 90k$, âge 1 h, volume 1h 443k$ (2.7x), achats/ventes 1.6, 1h +46 %, aller-retour Jupiter −1.7 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 49 tokens analysés → 0 passent les filtres de march
 2026-12-28T00:18:03Z [memecoins] CLARK refusé : LP verrouillée 76 %
 2026-12-28T02:15:31Z [memecoins] CLAVICULAR validé mais position trop petite (capital insuffisant)
 2026-12-28T02:23:07Z [memecoins] BONNIE validé mais position trop petite (capital insuffisant)
+2026-12-28T02:39:01Z [memecoins] RUSHMINE validé mais position trop petite (capital insuffisant)
 ```
 
 ---
