@@ -612,6 +612,96 @@ def constellation(st):
             f'<span><i style="background:rgba(var(--sf),.55)"></i>refusé</span></div>'
             f'<script>var PTS={json.dumps(pts, separators=(",", ":"))};</script>')
 
+STATIONS = [
+    ("scout", "SCOUT", "repère les jetons", "🛰"),
+    ("filter", "FILTRE", "élimine le bruit", "⚗"),
+    ("analyst", "ANALYSTE", "vérifie le contrat", "🔬"),
+    ("sniper", "SNIPER", "passe l'ordre", "⚡"),
+    ("guard", "GARDE", "surveille la position", "🛡"),
+    ("exit", "SORTIE", "encaisse ou coupe", "🚪"),
+]
+
+
+def usine(st):
+    """Le tapis roulant : combien de jetons passent par chaque poste, et ce qu'il reste."""
+    f = st.get("funnel", {}) or {}
+    sorties = len(st.get("closed_trades", []))
+    vals = {"scout": f.get("scout", 0), "filter": f.get("scout", 0) - f.get("filter", 0),
+            "analyst": f.get("analyst", 0), "sniper": f.get("sniper", 0),
+            "guard": f.get("guard", 0), "exit": sorties}
+    dernier = (st.get("last_eval") or {}).get("memecoins_scan") or {}
+    cartes = ""
+    for i, (k, nom, quoi, emo) in enumerate(STATIONS):
+        n = vals.get(k, 0)
+        suiv = vals.get(STATIONS[i + 1][0], 0) if i + 1 < len(STATIONS) else 0
+        taux = (suiv / n * 100) if n else 0
+        actif = n > 0
+        cartes += (f'<div class="stn{" on" if actif else ""}"><div class="sn">{emo} {nom}</div>'
+                   f'<div class="sv">{_milliers(n)}</div>'
+                   f'<div class="sq">{e(quoi)}</div>'
+                   + (f'<div class="sr">{taux:.2f} % passent</div>' if i + 1 < len(STATIONS) and n else
+                      '<div class="sr">&nbsp;</div>')
+                   + '</div>')
+        if i + 1 < len(STATIONS):
+            cartes += '<div class="tapis"><i></i><i></i><i></i></div>'
+    return (f'<h2>Le tapis roulant <span class="muted">{len(STATIONS)} postes</span></h2>'
+            f'<div class="conv">{cartes}</div>'
+            f'<p class="muted" style="font-size:11px;margin:6px 0 0">Dernier scan : '
+            f'{dernier.get("scannés", 0)} jetons examinés, {dernier.get("filtrés", 0)} retenus '
+            f'({e(str(dernier.get("t", ""))[11:16])} UTC). Fais glisser le tapis vers la gauche.</p>')
+
+
+def _milliers(n):
+    return f"{n / 1e6:.1f} M" if n >= 1e6 else (f"{n / 1000:.1f} k" if n >= 1000 else str(int(n)))
+
+
+def screener(st):
+    """Les meilleurs jetons du dernier scan, notés sur 100 comme sur un vrai terminal."""
+    rows = st.get("screener") or []
+    if not rows:
+        return ""
+    out = ""
+    for r in rows:
+        sc = int(r.get("score", 0))
+        col = "--up" if r.get("verdict") == "ACHAT" else ("--wn" if sc >= 60 else "--dn")
+        ch = r.get("ch1", 0)
+        out += (f'<div class="scr"><div class="sc1"><b>{e(str(r.get("nom", "?")))}</b>'
+                f'<span class="muted">{px(r.get("prix", 0))} $</span></div>'
+                f'<div class="sc2"><div class="scb"><i style="width:{sc}%;background:rgb(var({col}))"></i></div></div>'
+                f'<div class="sc3"><b style="color:rgb(var({col}))">{sc}</b>'
+                f'<u>{e(str(r.get("verdict", "")))}</u></div>'
+                f'<div class="sc4">liq {_milliers(r.get("liq", 0))}$ · vol ×{r.get("accel", 0)} · '
+                f'a/v {r.get("ratio", 0)} · 1 h <span class="{cls(ch)}">{ch:+.0f} %</span> · '
+                f'{r.get("age_h", 0):.1f} h</div></div>')
+    return (f'<h2>Screener <span class="muted">dernier scan</span></h2><div class="box">{out}'
+            f'<p class="muted" style="font-size:11px;margin:8px 0 0">Note sur 100 : à quel point le jeton '
+            f'remplit <b>tous</b> les critères. Elle ne décide rien seule — l\'achat exige que chacun '
+            f'soit vraiment franchi, d\'où le motif de refus à droite.</p></div>')
+
+
+TAGS = (("🟢 ACHAT", "--up", "ACHAT"), ("🔴 VENTE", "--dn", "VENTE"), ("😴", "--wn", "SOMMEIL"),
+        ("⏰", "--b", "RÉVEIL"), ("🚫", "--dn", "STOP"), ("✅", "--up", "OK"), ("⚖️", "--b", "ÉQUILIBRE"))
+
+
+def terminal_log(st, n=40):
+    """Le journal brut, comme une console qui défile."""
+    lignes = ""
+    for l in (st.get("log") or [])[-n:][::-1]:
+        txt, tag, col = str(l), "SCAN", "--off"
+        for marqueur, c, nom in TAGS:
+            if marqueur in txt:
+                tag, col = nom, c
+                break
+        heure = txt[11:19] if len(txt) > 19 else ""
+        corps = txt[21:] if len(txt) > 21 else txt
+        for marqueur, _, _ in TAGS:
+            corps = corps.replace(marqueur, "").strip()
+        lignes += (f'<div class="lg"><u>{e(heure)}</u>'
+                   f'<b style="color:rgb(var({col}));border-color:rgba(var({col}),.5)">{tag}</b>'
+                   f'<span>{e(corps[:150])}</span></div>')
+    return (f'<h2>Journal en direct</h2><div class="term2">{lignes}</div>')
+
+
 def regrets_view(st):
     """Ce que sont devenus les tokens refusés : quels filtres nous coûtent de l'argent."""
     try:
@@ -829,9 +919,19 @@ def build(st, cfg, prices, buys_allowed, block_reason):
     rows.sort(key=lambda r: r[0], reverse=True)
     act_html = "".join(r[1] for r in rows) or '<p class="muted">Aucune activité encore.</p>'
     act_top = "".join(r[1] for r in rows[:4]) or '<p class="muted">Aucune activité encore.</p>'
+    # on ne garde qu'une ligne « N tokens scannés » : répétée 20 fois elle noyait le reste
+    vus, utiles = set(), []
+    for x in reversed(feedl[-120:]):
+        cle = re.sub(r"\d+", "#", str(x.get("text", "")))
+        if cle in vus and "scannés" in cle:
+            continue
+        vus.add(cle)
+        utiles.append(x)
+        if len(utiles) >= 20:
+            break
     feed_html = "".join(
         f'<div class="fe"><span class="muted">{x["t"][11:16]}</span> <b>{e(x["agent"].capitalize())}</b> {e(x["text"])}</div>'
-        for x in reversed(feedl[-20:])) or '<p class="muted">En attente des premiers signaux.</p>'
+        for x in utiles) or '<p class="muted">En attente des premiers signaux.</p>'
 
     # ---------- Compte ----------
     mk_rows = ""
@@ -900,6 +1000,36 @@ body[data-look=obsidian] h2,body[data-look=paper] h2{{font-weight:400}}
 body[data-look=obsidian] .big,body[data-look=paper] .big{{letter-spacing:-2px}}
 body[data-look=paper] nav{{background:rgba(255,255,255,.93)}}
 body[data-look=paper] .term,body[data-look=paper] .box,body[data-look=paper] .card,body[data-look=paper] .bc,body[data-look=paper] .synth{{background:rgb(var(--bg2))}}
+.conv{{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}}
+.conv::-webkit-scrollbar{{display:none}}
+.stn{{flex:none;width:118px;border:1px solid rgba(var(--a),.28);border-radius:var(--rad);
+background:rgba(var(--sf),.04);padding:8px;opacity:.45}}
+.stn.on{{opacity:1;border-color:rgba(var(--b),.55);background:rgba(var(--b),.07)}}
+.sn{{font:10px var(--ff);letter-spacing:.1em;color:rgb(var(--mut))}}
+.sv{{font-size:21px;font-weight:700;letter-spacing:-.5px;margin:2px 0;font-variant-numeric:tabular-nums}}
+.sq{{font-size:10.5px;color:rgb(var(--off));line-height:1.25;min-height:26px}}
+.sr{{font:9.5px var(--ff);color:rgb(var(--b));letter-spacing:.05em;margin-top:3px}}
+.tapis{{flex:none;width:30px;display:flex;align-items:center;justify-content:center;gap:3px}}
+.tapis i{{width:4px;height:4px;border-radius:50%;background:rgba(var(--b),.75);animation:flux 1.6s linear infinite}}
+.tapis i:nth-child(2){{animation-delay:.25s}} .tapis i:nth-child(3){{animation-delay:.5s}}
+@keyframes flux{{0%,100%{{opacity:.15;transform:translateX(-5px)}}50%{{opacity:1;transform:translateX(5px)}}}}
+.scr{{border-bottom:1px solid rgba(var(--a),.14);padding:7px 0;display:grid;
+grid-template-columns:1fr 58px 68px;grid-template-areas:"a b c" "d d d";gap:3px 8px;align-items:center}}
+.scr:last-of-type{{border:0}}
+.sc1{{grid-area:a;display:flex;gap:7px;align-items:baseline;min-width:0}}
+.sc1 b{{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.sc1 span{{font-size:10.5px;flex:none}}
+.sc2{{grid-area:b}} .scb{{height:7px;border-radius:4px;background:rgba(var(--sf),.1);overflow:hidden}}
+.scb i{{display:block;height:100%;border-radius:4px}}
+.sc3{{grid-area:c;text-align:right}} .sc3 b{{font-size:15px;font-variant-numeric:tabular-nums}}
+.sc3 u{{display:block;font:8.5px var(--ff);color:rgb(var(--off));text-decoration:none;letter-spacing:.06em;text-transform:uppercase}}
+.sc4{{grid-area:d;font:10px var(--ff);color:rgb(var(--off));letter-spacing:.02em}}
+.term2{{background:rgba(var(--sf),.05);border:1px solid rgba(var(--a),.22);border-radius:var(--rad);
+padding:8px;max-height:340px;overflow-y:auto;font-family:var(--ff)}}
+.lg{{display:flex;gap:7px;align-items:baseline;font-size:10.5px;padding:2.5px 0;border-bottom:1px solid rgba(var(--sf),.05)}}
+.lg u{{color:rgb(var(--off));text-decoration:none;flex:none;font-size:9.5px}}
+.lg b{{flex:none;font-size:8.5px;letter-spacing:.08em;border:1px solid;border-radius:3px;padding:0 3px}}
+.lg span{{color:rgb(var(--mut));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .hb{{display:flex;align-items:center;gap:8px;font-size:11.5px;margin:5px 0}}
 .hb u{{text-decoration:none;color:rgb(var(--mut));min-width:74px;flex:none}}
 .hb b{{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}}
@@ -1035,10 +1165,13 @@ nav button{{background:none;border:0;color:rgb(var(--off));font-size:11px;displa
  <p class="muted" style="font-size:11px;margin-top:14px">Argent fictif · mis à jour {iso()[5:16].replace("T", " ")} UTC</p>
 </div>
 <div class="tab" id="t1">
+ {usine(st)}
+ {screener(st)}
  <h2>Copy funnel <span class="muted" style="text-transform:none">{nw} smart wallets suivis · {f['copy_signals']} signaux</span></h2>
  <div class="box">{funnel_html}</div>
  <h2>Bots <span class="muted">{len(BOTS)} en marche</span></h2><div class="box">{bot_rows}</div>
  <h2>Fil en direct</h2><div class="box">{feed_html}</div>
+ {terminal_log(st)}
 </div>
 <div class="tab" id="t4">{brain_tab}</div>
 <div class="tab" id="t2"><h2>Derniers trades <span class="muted">fiches</span></h2>{specimens(st, cfg)}<h2>Activité</h2><div class="box">{act_html}</div></div>

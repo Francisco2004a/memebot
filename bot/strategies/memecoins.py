@@ -49,6 +49,50 @@ def _slip(c, value, liquidity):
     return c["slippage_base_pct"] + impact
 
 
+def filter_key_court(c, met):
+    """Le premier critère qui bloque, en deux mots, pour le screener."""
+    for ok, mot in ((met.get("liq", 0) >= c["liquidite_min_usd"], "liquidité"),
+                    (c["age_min_heures"] <= met.get("age_h", -1) <= c["age_max_heures"], "âge"),
+                    (met.get("v1", 0) >= c["volume_h1_min_usd"], "volume"),
+                    (met.get("accel", 0) >= c["acceleration_volume_min"], "accélération"),
+                    (met.get("ratio", 0) >= c["ratio_achats_ventes_min"], "achats/ventes"),
+                    (met.get("ch1", 0) <= c["hausse_h1_max_pct"], "monté")):
+        if not ok:
+            return mot
+    return "sécurité"
+
+
+def token_score(c, met):
+    """Note de 0 à 100 : à quel point ce token remplit TOUS les critères d'achat.
+
+    Chaque critère vaut autant. 100 = il les remplit tous largement, 0 = il n'en remplit aucun.
+    C'est la note affichée dans le screener du tableau de bord ; elle ne décide rien toute
+    seule, l'achat exige toujours que chaque critère soit réellement franchi.
+    """
+    def part(valeur, seuil, sens=">"):
+        try:
+            if seuil in (None, 0):
+                return 1.0
+            r = valeur / seuil if sens == ">" else seuil / max(valeur, 1e-9)
+            return max(0.0, min(1.0, r))
+        except (TypeError, ZeroDivisionError):
+            return 0.0
+    age = met.get("age_h", -1)
+    if age < 0:
+        p_age = 0.0
+    elif age < c["age_min_heures"]:
+        p_age = max(0.0, age / c["age_min_heures"])
+    else:
+        p_age = max(0.0, min(1.0, c["age_max_heures"] / max(age, 1e-9)))
+    parts = [part(met.get("liq", 0), c["liquidite_min_usd"]),
+             part(met.get("v1", 0), c["volume_h1_min_usd"]),
+             part(met.get("accel", 0), c["acceleration_volume_min"]),
+             part(met.get("ratio", 0), c["ratio_achats_ventes_min"]),
+             p_age,
+             part(met.get("ch1", 0), c["hausse_h1_max_pct"], "<") if met.get("ch1", 0) > 0 else 0.6]
+    return int(round(sum(parts) / len(parts) * 100))
+
+
 def rejection_gap(c, met, label):
     """À quelle distance ce token était-il de passer le filtre ? 0 = pile au seuil, 1 = très loin.
 
@@ -237,9 +281,10 @@ def run(ctx):
                   ratio_achats_ventes_min=1.0, volume_h1_min_usd=10000)
 
     passed = []
-    reg, rejets = ctx.get("reg"), []
+    reg, rejets, mesures = ctx.get("reg"), [], {}
     for mint, p in cand_pairs.items():
         met = pair_metrics(p, now_ms)
+        mesures[mint] = (p, met)
         ok, info = check_pair(c, p, now_ms, met)
         via_copy = False
         if not ok and mint in copy:
@@ -260,6 +305,16 @@ def run(ctx):
         rejets.sort(key=lambda r: r[0])          # les plus proches du seuil d'abord
         for _, mint, nom, prix, info, met in rejets[:regrets.MAX_NEW_PER_PASS]:
             regrets.observe(reg, mint, nom, prix, now_ms, info, met)
+    retenus = {m for _, m, _, _ in passed}
+    tableau = sorted(((token_score(c, m_), mint, p_, m_) for mint, (p_, m_) in mesures.items()),
+                     key=lambda t: -t[0])[:8]
+    st["screener"] = [{"mint": mint, "nom": (p_.get("baseToken") or {}).get("symbol", mint[:6])[:14],
+                       "score": sc, "prix": _num(p_, "priceUsd"),
+                       "liq": round(m_.get("liq", 0)), "ch1": round(m_.get("ch1", 0), 1),
+                       "accel": round(m_.get("accel", 0), 2), "ratio": round(m_.get("ratio", 0), 2),
+                       "age_h": round(m_.get("age_h", 0), 2),
+                       "verdict": "ACHAT" if mint in retenus else filter_key_court(c, m_)}
+                      for sc, mint, p_, m_ in tableau]
     st["last_eval"]["memecoins_scan"] = {"t": iso(now), "scannés": len(cand_pairs), "filtrés": len(passed)}
     count(st, "scout", len(cand_pairs))
     count(st, "filter", len(cand_pairs) - len(passed))

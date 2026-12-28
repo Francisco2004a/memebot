@@ -139,6 +139,17 @@ Le tableau « Par marché » affiche « 😴 réveil dans 9 h » ou « ✅ ½ ta
 Les sécurités globales ne bougent pas : perte du jour > 3 % → plus aucun achat jusqu'au lendemain,
 baisse du mois > 10 % → arrêt total avec relance manuelle.
 
+## ⚙️ Le tapis roulant, le screener et le journal (onglet Bots)
+- **Le tapis roulant** — les 6 postes que traverse un jeton : Scout (il le repère), Filtre (il élimine
+  le bruit), Analyste (il vérifie le contrat), Sniper (il passe l'ordre), Garde (il surveille la
+  position), Sortie (il encaisse ou coupe). Chaque poste affiche combien de jetons sont passés et
+  quel pourcentage franchit l'étape suivante. Fais glisser le tapis vers la gauche.
+- **Le screener** — les 8 meilleurs jetons du dernier scan, notés sur 100. La note dit à quel point
+  le jeton remplit **tous** les critères à la fois ; elle ne décide rien toute seule, l'achat exige
+  que chacun soit vraiment franchi, d'où le motif de refus affiché à droite.
+- **Le journal en direct** — le flux brut, comme une console, avec les étiquettes ACHAT, VENTE,
+  SOMMEIL, RÉVEIL colorées.
+
 ## 🔎 Il a failli acheter, et le comparatif bitcoin
 - **Il a failli acheter** (onglet Compte) : les tokens recalés sur **un seul** critère, et de peu —
   « 28 k$ de liquidité au lieu de 30 k$ demandé ». La mémoire des regrets dira 24 h plus tard si
