@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-28T23:08:13Z (UTC)_
+_Mis à jour automatiquement : 2026-12-28T23:17:50Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 55 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-27T01:23:45Z 🔴 VENTE [memecoins] 77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump 1,393 @ 0.00062102 P&L -1.68$ (-66.1 %) — stop-loss touché (-66 %)
 2026-12-27T01:35:48Z ⚖️ Réallocation : rien à déplacer cette semaine
 2026-12-27T02:09:07Z [memecoins] TORRES refusé : LP verrouillée 60 %
 2026-12-27T05:42:37Z [memecoins] Rogalik validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 58 tokens analysés → 0 passent les filtres de march
 2026-12-28T04:22:27Z [memecoins] PCT validé mais position trop petite (capital insuffisant)
 2026-12-28T05:55:53Z [memecoins] 2027 refusé : LP verrouillée 76 %
 2026-12-28T19:19:27Z [memecoins] Max refusé : RugCheck : Copycat token
+2026-12-28T23:17:36Z [memecoins] warcoin validé mais position trop petite (capital insuffisant)
 ```
 
 ---
