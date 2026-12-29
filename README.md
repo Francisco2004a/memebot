@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-29T07:10:35Z (UTC)_
+_Mis à jour automatiquement : 2026-12-29T07:26:13Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 1 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 53 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 63 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-27T05:42:37Z [memecoins] Rogalik validé mais position trop petite (capital insuffisant)
 2026-12-27T06:13:59Z [memecoins] BUNKER refusé : RugCheck danger : Creator history of rugged tokens
 2026-12-27T06:40:53Z [memecoins] Hedwig validé mais position trop petite (capital insuffisant)
 2026-12-27T12:22:52Z [memecoins] $250 refusé : RugCheck danger : Large Amount of LP Unlocked
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 53 tokens analysés → 0 passent les filtres de march
 2026-12-28T23:17:36Z [memecoins] warcoin validé mais position trop petite (capital insuffisant)
 2026-12-29T04:44:32Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 2026-12-29T04:55:01Z [memecoins] TERREVA validé mais position trop petite (capital insuffisant)
+2026-12-29T07:17:08Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 ```
 
 ---
