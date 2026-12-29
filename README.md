@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-29T18:36:03Z (UTC)_
+_Mis à jour automatiquement : 2026-12-29T18:39:15Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **932.35 $** |
+| 💰 Total | **932.39 $** |
 | Depuis le départ (1000 $) | -6.76 % |
-| Ce mois-ci (2026-12) | **-6.76 %** (-67.65 $) |
-| Aujourd'hui | +0.30 % |
+| Ce mois-ci (2026-12) | **-6.76 %** (-67.61 $) |
+| Aujourd'hui | +0.31 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -18,7 +18,7 @@ _Mis à jour automatiquement : 2026-12-29T18:36:03Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 397.93 $ | -0.52 % | 0.00 $ | 2/2 | ✅ active |
+| Actions | 397.96 $ | -0.51 % | 0.00 $ | 2/2 | ✅ active |
 | Memecoins | 173.94 $ | -13.03 % | 173.94 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
@@ -27,8 +27,8 @@ _Mis à jour automatiquement : 2026-12-29T18:36:03Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 63.02 | 47.34 | -0.62 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 181.54 | 136.95 | -1.46 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 63.025 | 47.34 | -0.60 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 181.56 | 136.95 | -1.44 $ | 2026-12-03 15:12 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 8 | -82 % | 75 % |
 | refusé (sécurité RugCheck) | 143 | -97 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 54 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 54 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-27T22:05:01Z [memecoins] RUSHPAD refusé : LP verrouillée 73 %
 2026-12-27T22:39:06Z [memecoins] MEOWZILLA refusé : RugCheck danger : Top 10 holders high ownership
 2026-12-28T00:18:03Z [memecoins] CLARK refusé : LP verrouillée 76 %
 2026-12-28T02:15:31Z [memecoins] CLAVICULAR validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 54 tokens analysés → 0 passent les filtres de march
 2026-12-29T08:32:25Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-29T08:45:03Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-29T16:41:45Z [memecoins] WOFL refusé : LP verrouillée 23 %
+2026-12-29T18:38:54Z [memecoins] 2028 refusé : LP verrouillée 70 %
 ```
 
 ---
