@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-29T22:32:09Z (UTC)_
+_Mis à jour automatiquement : 2026-12-29T22:44:58Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 78 tokens analysés → 1 passent les filtres de marché._
+_Dernier scan memecoins : 57 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-28T02:23:07Z [memecoins] BONNIE validé mais position trop petite (capital insuffisant)
 2026-12-28T02:39:01Z [memecoins] RUSHMINE validé mais position trop petite (capital insuffisant)
 2026-12-28T04:22:27Z [memecoins] PCT validé mais position trop petite (capital insuffisant)
 2026-12-28T05:55:53Z [memecoins] 2027 refusé : LP verrouillée 76 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 78 tokens analysés → 1 passent les filtres de march
 2026-12-29T22:23:05Z [memecoins] 2027 validé mais position trop petite (capital insuffisant)
 2026-12-29T22:24:31Z [memecoins] MEME2027 refusé : LP verrouillée 75 %
 2026-12-29T22:31:55Z [memecoins] Max refusé : RugCheck : Copycat token
+2026-12-29T22:40:24Z [memecoins] QZEC validé mais position trop petite (capital insuffisant)
 ```
 
 ---
