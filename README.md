@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-29T22:13:12Z (UTC)_
+_Mis à jour automatiquement : 2026-12-29T22:29:00Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,14 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 8 | -82 % | 75 % |
 | refusé (sécurité RugCheck) | 144 | -96 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 61 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-27T22:39:06Z [memecoins] MEOWZILLA refusé : RugCheck danger : Top 10 holders high ownership
-2026-12-28T00:18:03Z [memecoins] CLARK refusé : LP verrouillée 76 %
 2026-12-28T02:15:31Z [memecoins] CLAVICULAR validé mais position trop petite (capital insuffisant)
 2026-12-28T02:23:07Z [memecoins] BONNIE validé mais position trop petite (capital insuffisant)
 2026-12-28T02:39:01Z [memecoins] RUSHMINE validé mais position trop petite (capital insuffisant)
@@ -100,6 +98,8 @@ _Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de march
 2026-12-29T08:45:03Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-29T16:41:45Z [memecoins] WOFL refusé : LP verrouillée 23 %
 2026-12-29T18:38:54Z [memecoins] 2028 refusé : LP verrouillée 70 %
+2026-12-29T22:23:05Z [memecoins] 2027 validé mais position trop petite (capital insuffisant)
+2026-12-29T22:24:31Z [memecoins] MEME2027 refusé : LP verrouillée 75 %
 ```
 
 ---
