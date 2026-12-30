@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-30T07:53:11Z (UTC)_
+_Mis à jour automatiquement : 2026-12-30T08:08:52Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-28T23:17:36Z [memecoins] warcoin validé mais position trop petite (capital insuffisant)
 2026-12-29T04:44:32Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 2026-12-29T04:55:01Z [memecoins] TERREVA validé mais position trop petite (capital insuffisant)
 2026-12-29T07:17:08Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-30T05:16:02Z [memecoins] HOGWARTS refusé : LP verrouillée 46 %
 2026-12-30T06:20:58Z [memecoins] AINN refusé : LP verrouillée 69 %
 2026-12-30T07:20:18Z [memecoins] Claudinator refusé : LP verrouillée 69 %
+2026-12-30T08:02:57Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 ```
 
 ---
