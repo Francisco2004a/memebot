@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-30T00:35:46Z (UTC)_
+_Mis à jour automatiquement : 2026-12-30T00:51:27Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 8 | -82 % | 75 % |
 | refusé (sécurité RugCheck) | 144 | -96 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-28T02:39:01Z [memecoins] RUSHMINE validé mais position trop petite (capital insuffisant)
 2026-12-28T04:22:27Z [memecoins] PCT validé mais position trop petite (capital insuffisant)
 2026-12-28T05:55:53Z [memecoins] 2027 refusé : LP verrouillée 76 %
 2026-12-28T19:19:27Z [memecoins] Max refusé : RugCheck : Copycat token
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de march
 2026-12-29T22:24:31Z [memecoins] MEME2027 refusé : LP verrouillée 75 %
 2026-12-29T22:31:55Z [memecoins] Max refusé : RugCheck : Copycat token
 2026-12-29T22:40:24Z [memecoins] QZEC validé mais position trop petite (capital insuffisant)
+2026-12-30T00:43:49Z [memecoins] BRIAN refusé : RugCheck danger : Large Amount of LP Unlocked
 ```
 
 ---
