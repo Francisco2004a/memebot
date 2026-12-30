@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-30T07:05:40Z (UTC)_
+_Mis à jour automatiquement : 2026-12-30T07:21:36Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 8 | -82 % | 75 % |
 | refusé (sécurité RugCheck) | 144 | -96 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 9 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 61 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-28T19:19:27Z [memecoins] Max refusé : RugCheck : Copycat token
 2026-12-28T23:17:36Z [memecoins] warcoin validé mais position trop petite (capital insuffisant)
 2026-12-29T04:44:32Z [memecoins] SI validé mais position trop petite (capital insuffisant)
 2026-12-29T04:55:01Z [memecoins] TERREVA validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 83 tokens analysés → 0 passent les filtres de march
 2026-12-30T00:43:49Z [memecoins] BRIAN refusé : RugCheck danger : Large Amount of LP Unlocked
 2026-12-30T05:16:02Z [memecoins] HOGWARTS refusé : LP verrouillée 46 %
 2026-12-30T06:20:58Z [memecoins] AINN refusé : LP verrouillée 69 %
+2026-12-30T07:20:18Z [memecoins] Claudinator refusé : LP verrouillée 69 %
 ```
 
 ---
