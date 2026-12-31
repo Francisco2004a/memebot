@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-31T01:41:59Z (UTC)_
+_Mis à jour automatiquement : 2026-12-31T01:51:15Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **929.36 $** |
-| Depuis le départ (1000 $) | -7.06 % |
-| Ce mois-ci (2026-12) | **-7.06 %** (-70.64 $) |
-| Aujourd'hui | -0.12 % |
+| 💰 Total | **928.93 $** |
+| Depuis le départ (1000 $) | -7.11 % |
+| Ce mois-ci (2026-12) | **-7.11 %** (-71.07 $) |
+| Aujourd'hui | -0.17 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-31T01:41:59Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 396.09 $ | -0.98 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 172.78 $ | -13.61 % | 170.48 $ | 1/3 | ✅ active |
+| Memecoins | 172.35 $ | -13.82 % | 172.35 $ | 0/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,7 +29,6 @@ _Mis à jour automatiquement : 2026-12-31T01:41:59Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.71 | 47.34 | -1.60 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 180.76 | 136.95 | -2.31 $ | 2026-12-03 15:12 |
-| Memecoins | $RAT | 0.000262113 | 0.0002419 | 0.0002076 | -0.20 $ | 2026-12-31 01:32 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -40,10 +39,10 @@ _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +
 |---|---|---|---|---|---|---|---|---|
 | Cryptos | 0 | – | – | – | – | – | – | – |
 | Actions | 0 | – | – | – | – | – | – | – |
-| Memecoins | 47 | 47 % | +0.80 $ | -1.79 $ | 0.40 | -0.57 $ | -27.02 $ | 1.00 $ |
+| Memecoins | 48 | 46 % | +0.80 $ | -1.74 $ | 0.39 | -0.58 $ | -27.65 $ | 1.01 $ |
 | Or | 6 | 33 % | +0.24 $ | -0.51 $ | 0.23 | -0.26 $ | -1.58 $ | 0.15 $ |
 | Lancements pump.fun | 46 | 20 % | +0.74 $ | -1.21 $ | 0.15 | -0.82 $ | -37.94 $ | 1.87 $ |
-| **Total** | 99 | 33 % | +0.75 $ | -1.38 $ | 0.27 | -0.67 $ | -66.53 $ | 3.01 $ |
+| **Total** | 100 | 33 % | +0.75 $ | -1.37 $ | 0.27 | -0.67 $ | -67.16 $ | 3.02 $ |
 
 _Une stratégie est coupée automatiquement si son espérance est négative sur 30 trades._
 
@@ -51,6 +50,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 | Fermé | Marché | Actif | P&L | Pourquoi l'achat | Pourquoi la vente |
 |---|---|---|---|---|---|
+| 12-31 01:48 | Memecoins | $RAT | -0.63 $ (-25.0 %) | $RAT : COPIE 2 smart wallets — liq 36k$, âge 6 h, volume 1h 61k$ (0.4x), achats/ventes 1.0, 1h +73 %, aller-retour Jupiter −2.4 % | stop-loss touché (-24 %) |
 | 12-31 00:49 | Memecoins | $MM | -0.96 $ (-38.1 %) | $MM : liq 38k$, âge 1 h, volume 1h 207k$ (2.6x), achats/ventes 1.7, 1h +53 %, aller-retour Jupiter −2.3 % | stop-loss touché (-37 %) |
 | 12-27 01:23 | Memecoins | $1SOL | -1.68 $ (-66.1 %) | $1SOL : liq 90k$, âge 1 h, volume 1h 443k$ (2.7x), achats/ventes 1.6, 1h +46 %, aller-retour Jupiter −1.7 % | stop-loss touché (-66 %) |
 | 12-26 23:24 | Memecoins | $BELIEVE | +0.00 $ (+0.2 %) | $BELIEVE : liq 30k$, âge 1 h, volume 1h 450k$ (4.6x), achats/ventes 4.8, 1h +21 %, aller-retour Jupiter −2.4 % | trailing stop touché |
@@ -65,7 +65,6 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | 12-26 02:44 | Memecoins | $PEPE++ | -0.57 $ (-22.4 %) | $PEPE++ : COPIE 4 smart wallets — liq 40k$, âge 2 h, volume 1h 138k$ (0.7x), achats/ventes 1.2, 1h +23 %, aller-retour Jupiter −1.4 % | stop-loss touché (-21 %) |
 | 12-25 19:40 | Memecoins | $wobbles | -0.66 $ (-26.0 %) | $wobbles : liq 36k$, âge 1 h, volume 1h 402k$ (5.3x), achats/ventes 4.6, 1h +58 %, aller-retour Jupiter −2.3 % | stop-loss touché (-25 %) |
 | 12-25 11:50 | Memecoins | $RACCT | -0.60 $ (-23.5 %) | $RACCT : COPIE 2 smart wallets — liq 30k$, âge 7 h, volume 1h 76k$ (0.5x), achats/ventes 1.2, 1h +38 %, aller-retour Jupiter −2.6 % | stop-loss touché (-22 %) |
-| 12-25 04:01 | Memecoins | $JESUS | +0.16 $ (+12.3 %) | $JESUS : liq 45k$, âge 1 h, volume 1h 175k$ (1.7x), achats/ventes 46.7, 1h +24 %, aller-retour Jupiter −2.2 % | trailing stop touché |
 
 ## 🐸 Les filtres memecoins marchent-ils ? (suivi 24 h)
 
@@ -81,7 +80,6 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-29T18:38:54Z [memecoins] 2028 refusé : LP verrouillée 70 %
 2026-12-29T22:23:05Z [memecoins] 2027 validé mais position trop petite (capital insuffisant)
 2026-12-29T22:24:31Z [memecoins] MEME2027 refusé : LP verrouillée 75 %
 2026-12-29T22:31:55Z [memecoins] Max refusé : RugCheck : Copycat token
@@ -101,6 +99,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-31T00:47:58Z 🟢 ACHAT [memecoins] 6bvaYFpx512RBzHE8E4Fhwd2T3haBNRdwNETcN1Kpump 7,489 @ 0.00033514 (≈2.51$, stop 0.00026544) — $MM : liq 38k$, âge 1 h, volume 1h 207k$ (2.6x), achats/ventes 1.7, 1h +53 %, aller-retour Jupiter −2.3 %
 2026-12-31T00:49:43Z 🔴 VENTE [memecoins] 6bvaYFpx512RBzHE8E4Fhwd2T3haBNRdwNETcN1Kpump 7,489 @ 0.00020868 P&L -0.96$ (-38.1 %) — stop-loss touché (-37 %)
 2026-12-31T01:32:00Z 🟢 ACHAT [memecoins] 3dCmpCZN7SZPenzih9JaR7x5kHJ8Qkmhndrm6zxYpump 9,523 @ 0.00026211 (≈2.50$, stop 0.0002076) — $RAT : COPIE 2 smart wallets — liq 36k$, âge 6 h, volume 1h 61k$ (0.4x), achats/ventes 1.0, 1h +73 %, aller-retour Jupiter −2.4 %
+2026-12-31T01:48:38Z 🔴 VENTE [memecoins] 3dCmpCZN7SZPenzih9JaR7x5kHJ8Qkmhndrm6zxYpump 9,523 @ 0.00019769 P&L -0.63$ (-25.0 %) — stop-loss touché (-24 %)
 ```
 
 ---
