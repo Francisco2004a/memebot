@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-31T13:48:48Z (UTC)_
+_Mis à jour automatiquement : 2026-12-31T14:04:35Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 7 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 67 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-30T15:00:47Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-30T16:09:43Z [memecoins] MM validé mais position trop petite (capital insuffisant)
 2026-12-30T22:45:23Z [memecoins] Max refusé : RugCheck : Copycat token
 2026-12-30T23:17:24Z [memecoins] SOCK validé mais position trop petite (capital insuffisant)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de march
 2026-12-31T09:17:19Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T09:30:05Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T13:46:06Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
+2026-12-31T14:01:46Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
