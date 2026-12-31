@@ -1,14 +1,14 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-31T18:02:02Z (UTC)_
+_Mis à jour automatiquement : 2026-12-31T18:05:17Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **924.78 $** |
-| Depuis le départ (1000 $) | -7.52 % |
-| Ce mois-ci (2026-12) | **-7.52 %** (-75.22 $) |
+| 💰 Total | **924.71 $** |
+| Depuis le départ (1000 $) | -7.53 % |
+| Ce mois-ci (2026-12) | **-7.53 %** (-75.29 $) |
 | Aujourd'hui | -0.62 % |
 
 ![Courbe du capital](equity.svg)
@@ -18,8 +18,8 @@ _Mis à jour automatiquement : 2026-12-31T18:02:02Z (UTC)_
 | Marché | Capital | Résultat | Cash | Positions | Stratégie |
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
-| Actions | 393.82 $ | -1.54 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 170.47 $ | -14.77 % | 170.47 $ | 0/3 | ✅ active |
+| Actions | 393.79 $ | -1.55 % | 0.00 $ | 2/2 | ✅ active |
+| Memecoins | 170.44 $ | -14.78 % | 168.00 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -27,8 +27,9 @@ _Mis à jour automatiquement : 2026-12-31T18:02:02Z (UTC)_
 
 | Marché | Actif | Entrée | Actuel | Stop | P&L | Ouvert |
 |---|---|---|---|---|---|---|
-| Actions | XLE | 63.1516 | 62.535 | 47.34 | -2.15 $ | 2026-12-03 15:12 |
-| Actions | XLV | 182.691 | 179.19 | 136.95 | -4.02 $ | 2026-12-03 15:12 |
+| Actions | XLE | 63.1516 | 62.534 | 47.34 | -2.16 $ | 2026-12-03 15:12 |
+| Actions | XLV | 182.691 | 179.16 | 136.95 | -4.06 $ | 2026-12-03 15:12 |
+| Memecoins | $2027 | 0.000276557 | 0.0002738 | 0.00021904 | -0.03 $ | 2026-12-31 18:05 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -74,13 +75,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 8 | -82 % | 75 % |
 | refusé (sécurité RugCheck) | 153 | -96 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 9 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 10 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 79 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-31T00:49:43Z 🔴 VENTE [memecoins] 6bvaYFpx512RBzHE8E4Fhwd2T3haBNRdwNETcN1Kpump 7,489 @ 0.00020868 P&L -0.96$ (-38.1 %) — stop-loss touché (-37 %)
 2026-12-31T01:32:00Z 🟢 ACHAT [memecoins] 3dCmpCZN7SZPenzih9JaR7x5kHJ8Qkmhndrm6zxYpump 9,523 @ 0.00026211 (≈2.50$, stop 0.0002076) — $RAT : COPIE 2 smart wallets — liq 36k$, âge 6 h, volume 1h 61k$ (0.4x), achats/ventes 1.0, 1h +73 %, aller-retour Jupiter −2.4 %
 2026-12-31T01:48:38Z 🔴 VENTE [memecoins] 3dCmpCZN7SZPenzih9JaR7x5kHJ8Qkmhndrm6zxYpump 9,523 @ 0.00019769 P&L -0.63$ (-25.0 %) — stop-loss touché (-24 %)
 2026-12-31T02:22:59Z 🟢 ACHAT [memecoins] HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump 7,454 @ 0.00033362 (≈2.49$, stop 0.00026424) — $AINY : liq 38k$, âge 1 h, volume 1h 432k$ (4.5x), achats/ventes 3.5, 1h +15 %, aller-retour Jupiter −2.3 %
@@ -100,6 +100,7 @@ _Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de march
 2026-12-31T16:44:22Z [memecoins] $LEANBOY refusé : LP verrouillée 76 %
 2026-12-31T16:46:05Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T17:17:45Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2026-12-31T18:05:03Z 🟢 ACHAT [memecoins] 6EXswafTjeCoJ89Fcuu7Zhkq4NFuixWq2rmQibphpump 8,894 @ 0.00027656 (≈2.46$, stop 0.00021904) — $2027 : COPIE 2 smart wallets — liq 35k$, âge 2 h, volume 1h 84k$ (2.8x), achats/ventes 1.1, 1h +24 %, aller-retour Jupiter −2.6 %
 ```
 
 ---
