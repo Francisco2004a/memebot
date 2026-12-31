@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-31T04:34:55Z (UTC)_
+_Mis à jour automatiquement : 2026-12-31T04:38:03Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 8 | -82 % | 75 % |
 | refusé (sécurité RugCheck) | 150 | -95 % | 81 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 8 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 9 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 83 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-30T00:43:49Z [memecoins] BRIAN refusé : RugCheck danger : Large Amount of LP Unlocked
 2026-12-30T05:16:02Z [memecoins] HOGWARTS refusé : LP verrouillée 46 %
 2026-12-30T06:20:58Z [memecoins] AINN refusé : LP verrouillée 69 %
 2026-12-30T07:20:18Z [memecoins] Claudinator refusé : LP verrouillée 69 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 76 tokens analysés → 0 passent les filtres de march
 2026-12-31T02:33:18Z 🔴 VENTE [memecoins] HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump 7,454 @ 0.00024788 P&L -0.65$ (-26.1 %) — stop-loss touché (-25 %)
 2026-12-31T04:33:37Z 🟢 ACHAT [memecoins] 8Q2GxR8EqCRBtXQydsHYpZ41UpseasHX4tMX5XBppump 9,180 @ 0.00026989 (≈2.48$, stop 0.00021376) — $PEPE2027 : liq 34k$, âge 1 h, volume 1h 204k$ (2.3x), achats/ventes 1.4, 1h +6 %, aller-retour Jupiter −2.6 %
 2026-12-31T04:33:45Z 🔴 VENTE [memecoins] 8Q2GxR8EqCRBtXQydsHYpZ41UpseasHX4tMX5XBppump 9,180 @ 0.0002064 P&L -0.60$ (-24.0 %) — stop-loss touché (-23 %)
+2026-12-31T04:37:50Z [memecoins] YUTO refusé : LP verrouillée 62 %
 ```
 
 ---
