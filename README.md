@@ -1,15 +1,15 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2026-12-31T01:32:22Z (UTC)_
+_Mis à jour automatiquement : 2026-12-31T01:41:59Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
 | | Valeur |
 |---|---|
-| 💰 Total | **929.48 $** |
-| Depuis le départ (1000 $) | -7.05 % |
-| Ce mois-ci (2026-12) | **-7.05 %** (-70.52 $) |
-| Aujourd'hui | -0.11 % |
+| 💰 Total | **929.36 $** |
+| Depuis le départ (1000 $) | -7.06 % |
+| Ce mois-ci (2026-12) | **-7.06 %** (-70.64 $) |
+| Aujourd'hui | -0.12 % |
 
 ![Courbe du capital](equity.svg)
 
@@ -19,7 +19,7 @@ _Mis à jour automatiquement : 2026-12-31T01:32:22Z (UTC)_
 |---|---|---|---|---|---|
 | Cryptos | 150.00 $ | +0.00 % | 150.00 $ | 0/4 | ✅ active |
 | Actions | 396.09 $ | -0.98 % | 0.00 $ | 2/2 | ✅ active |
-| Memecoins | 172.90 $ | -13.55 % | 170.48 $ | 1/3 | ✅ active |
+| Memecoins | 172.78 $ | -13.61 % | 170.48 $ | 1/3 | ✅ active |
 | Or | 148.42 $ | -1.05 % | 148.42 $ | 0/1 | ✅ active |
 | Lancements pump.fun | 62.06 $ | -37.94 % | 62.06 $ | 0/5 | ✅ active |
 
@@ -29,7 +29,7 @@ _Mis à jour automatiquement : 2026-12-31T01:32:22Z (UTC)_
 |---|---|---|---|---|---|---|
 | Actions | XLE | 63.1516 | 62.71 | 47.34 | -1.60 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 180.76 | 136.95 | -2.31 $ | 2026-12-03 15:12 |
-| Memecoins | $RAT | 0.000262113 | 0.0002547 | 0.0002076 | -0.08 $ | 2026-12-31 01:32 |
+| Memecoins | $RAT | 0.000262113 | 0.0002419 | 0.0002076 | -0.20 $ | 2026-12-31 01:32 |
 
 **Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
 _Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
@@ -77,7 +77,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 66 tokens analysés → 1 passent les filtres de marché._
+_Dernier scan memecoins : 80 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
