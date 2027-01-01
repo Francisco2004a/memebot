@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2027-01-01T16:14:13Z (UTC)_
+_Mis à jour automatiquement : 2027-01-01T16:30:03Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -72,15 +72,14 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 |---|---|---|---|
 | acheté | 29 | -100 % | 90 % |
 | acheté (copie) | 10 | -68 % | 70 % |
-| refusé (sécurité RugCheck) | 155 | -96 % | 81 % |
+| refusé (sécurité RugCheck) | 156 | -95 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 5 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 64 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-31T13:46:06Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
 2026-12-31T14:01:46Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T14:33:05Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T16:25:25Z [memecoins] SAM refusé : LP verrouillée 79 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 66 tokens analysés → 0 passent les filtres de march
 2027-01-01T13:51:26Z [memecoins] DIABLO validé mais position trop petite (capital insuffisant)
 2027-01-01T14:02:36Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2027-01-01T15:30:34Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2027-01-01T16:16:00Z [memecoins] GG validé mais position trop petite (capital insuffisant)
 ```
 
 ---
