@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2027-01-01T13:37:00Z (UTC)_
+_Mis à jour automatiquement : 2027-01-01T13:52:49Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 77 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-31T08:32:22Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T09:17:19Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T09:30:05Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T13:46:06Z [or] pullback refusé : tendance baissière (H4 baissière, H1 baissière)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 78 tokens analysés → 0 passent les filtres de march
 2027-01-01T07:29:59Z [memecoins] SIR refusé : LP verrouillée 76 %
 2027-01-01T08:31:26Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2027-01-01T12:15:56Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
+2027-01-01T13:51:26Z [memecoins] DIABLO validé mais position trop petite (capital insuffisant)
 ```
 
 ---
