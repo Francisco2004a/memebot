@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2027-01-01T14:55:36Z (UTC)_
+_Mis à jour automatiquement : 2027-01-01T15:11:23Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -30,8 +30,8 @@ _Mis à jour automatiquement : 2027-01-01T14:55:36Z (UTC)_
 | Actions | XLE | 63.1516 | 62.74 | 47.34 | -1.50 $ | 2026-12-03 15:12 |
 | Actions | XLV | 182.691 | 179.66 | 136.95 | -3.51 $ | 2026-12-03 15:12 |
 
-**Sélection ETF de 2026-12** : XLE, XLV (T-bills 12 mois -2.0 %)  
-_Classement momentum : XLE +23.9 %, XLV +21.5 %, XLP +13.6 %, XLF +10.3 %, XLB +7.7 %, XLI +5.5 %, DIA +4.6 %, IWM +4.5 %_
+**Sélection ETF de 2027-01** : XLE, XLV (T-bills 12 mois -2.3 %)  
+_Classement momentum : XLE +28.7 %, XLV +12.6 %, XLP +7.9 %, EWJ +3.2 %, SPY +1.2 %, XLK +1.2 %, XLB +0.5 %, QQQ -0.0 %_
 
 ## Statistiques (frais inclus)
 
@@ -76,7 +76,7 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 60 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 75 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
