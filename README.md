@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2027-01-01T08:27:53Z (UTC)_
+_Mis à jour automatiquement : 2027-01-01T08:43:49Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -76,11 +76,10 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 
 _Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 6 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 70 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-31T07:36:13Z 🟢 ACHAT [memecoins] 6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump 9,750 @ 0.00025322 (≈2.47$, stop 0.00020056) — $faucet : COPIE 2 smart wallets — liq 34k$, âge 1 h, volume 1h 525k$ (4.3x), achats/ventes 1.1, 1h +98 %, aller-retour Jupiter −2.5 %
 2026-12-31T07:38:41Z 🔴 VENTE [memecoins] 6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump 9,750 @ 0.00018908 P&L -0.64$ (-25.8 %) — stop-loss touché (-25 %)
 2026-12-31T08:32:22Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T09:17:19Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 79 tokens analysés → 0 passent les filtres de march
 2027-01-01T05:01:04Z [memecoins] free refusé : LP verrouillée 68 %
 2027-01-01T07:06:34Z [memecoins] SF validé mais position trop petite (capital insuffisant)
 2027-01-01T07:29:59Z [memecoins] SIR refusé : LP verrouillée 76 %
+2027-01-01T08:31:26Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 ```
 
 ---
