@@ -1,68 +1,6 @@
 {
  "journal": [
   {
-   "date": "2026-12-28T02:09:05Z",
-   "analyse": "Espérance actuelle : -0.669 $ par trade sur 98 trades (-65.58 $ au total). Le filtre « liquidité » a écarté 468 tokens pour -407 $ : il me protège. 1200 tokens sont encore sous observation. Génération 1 : aucun génome n'a encore assez de trades rejoués pour être noté.",
-   "pensees": [
-    "Je compte, je compare, je recommence. -0.669 $ par trade sur 98.",
-    "« liquidité » : 468 refus, -407 $. J'en tire une leçon.",
-    "Génération 1 : la sélection continue sans moi."
-   ],
-   "changements": [],
-   "verdicts": [],
-   "autonome": true,
-   "evolution": {
-    "generation": 1,
-    "champion": "A0",
-    "score": null
-   },
-   "regrets": [
-    {
-     "filtre": "liquidité",
-     "n": 468,
-     "mediane_pct": -22.6,
-     "moyenne_pct": -20.0,
-     "regret_usd": -407.21,
-     "part_gagnants": 0.17
-    },
-    {
-     "filtre": "âge",
-     "n": 17,
-     "mediane_pct": 1.5,
-     "moyenne_pct": 127.2,
-     "regret_usd": 0.98,
-     "part_gagnants": 0.53
-    }
-   ],
-   "resultats": {
-    "crypto": {
-     "trades": 0,
-     "gagnants": 0,
-     "pnl_total": 0
-    },
-    "actions": {
-     "trades": 0,
-     "gagnants": 0,
-     "pnl_total": 0
-    },
-    "memecoins": {
-     "trades": 46,
-     "gagnants": 22,
-     "pnl_total": -26.06
-    },
-    "or": {
-     "trades": 6,
-     "gagnants": 2,
-     "pnl_total": -1.58
-    },
-    "lancements": {
-     "trades": 46,
-     "gagnants": 9,
-     "pnl_total": -37.94
-    }
-   }
-  },
-  {
    "date": "2026-12-28T02:40:46Z",
    "analyse": "Espérance actuelle : -0.669 $ par trade sur 98 trades (-65.58 $ au total). Le filtre « liquidité » a écarté 468 tokens pour -407 $ : il me protège. 1200 tokens sont encore sous observation. Génération 1 : aucun génome n'a encore assez de trades rejoués pour être noté.",
    "pensees": [
@@ -13908,6 +13846,76 @@
   },
   {
    "date": "2027-01-01T09:37:09Z",
+   "analyse": "Espérance actuelle : -0.669 $ par trade sur 105 trades (-70.25 $ au total). Le filtre « liquidité » a écarté 3304 tokens pour +1297 $ : il me coûte de l'argent. 546 tokens sont encore sous observation. Génération 17 : aucun génome n'a encore assez de trades rejoués pour être noté.",
+   "pensees": [
+    "Je compte, je compare, je recommence. -0.669 $ par trade sur 105.",
+    "« liquidité » : 3304 refus, +1297 $. J'en tire une leçon.",
+    "Génération 17 : la sélection continue sans moi."
+   ],
+   "changements": [],
+   "verdicts": [],
+   "autonome": true,
+   "evolution": {
+    "generation": 17,
+    "champion": "G11-6",
+    "score": null
+   },
+   "regrets": [
+    {
+     "filtre": "liquidité",
+     "n": 3304,
+     "mediane_pct": 10.7,
+     "moyenne_pct": 13.3,
+     "regret_usd": 1297.45,
+     "part_gagnants": 0.5
+    },
+    {
+     "filtre": "FDV/liquidité",
+     "n": 6,
+     "mediane_pct": 44.7,
+     "moyenne_pct": 32.7,
+     "regret_usd": 9.84,
+     "part_gagnants": 0.83
+    },
+    {
+     "filtre": "volume 1h",
+     "n": 13,
+     "mediane_pct": 15.6,
+     "moyenne_pct": 14.3,
+     "regret_usd": 7.44,
+     "part_gagnants": 0.62
+    }
+   ],
+   "resultats": {
+    "crypto": {
+     "trades": 0,
+     "gagnants": 0,
+     "pnl_total": 0
+    },
+    "actions": {
+     "trades": 0,
+     "gagnants": 0,
+     "pnl_total": 0
+    },
+    "memecoins": {
+     "trades": 53,
+     "gagnants": 22,
+     "pnl_total": -30.73
+    },
+    "or": {
+     "trades": 6,
+     "gagnants": 2,
+     "pnl_total": -1.58
+    },
+    "lancements": {
+     "trades": 46,
+     "gagnants": 9,
+     "pnl_total": -37.94
+    }
+   }
+  },
+  {
+   "date": "2027-01-01T09:43:33Z",
    "analyse": "Espérance actuelle : -0.669 $ par trade sur 105 trades (-70.25 $ au total). Le filtre « liquidité » a écarté 3304 tokens pour +1297 $ : il me coûte de l'argent. 546 tokens sont encore sous observation. Génération 17 : aucun génome n'a encore assez de trades rejoués pour être noté.",
    "pensees": [
     "Je compte, je compare, je recommence. -0.669 $ par trade sur 105.",
