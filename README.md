@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2027-01-01T21:44:52Z (UTC)_
+_Mis à jour automatiquement : 2027-01-01T22:00:25Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 11 | -76 % | 73 % |
 | refusé (sécurité RugCheck) | 157 | -95 % | 80 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 3 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 4 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 65 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 71 tokens analysés → 0 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-31T14:01:46Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T14:33:05Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T16:25:25Z [memecoins] SAM refusé : LP verrouillée 79 %
 2026-12-31T16:44:22Z [memecoins] $LEANBOY refusé : LP verrouillée 76 %
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 65 tokens analysés → 0 passent les filtres de march
 2027-01-01T14:02:36Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2027-01-01T15:30:34Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2027-01-01T16:16:00Z [memecoins] GG validé mais position trop petite (capital insuffisant)
+2027-01-01T21:53:03Z [memecoins] LM refusé : LP verrouillée 73 %
 ```
 
 ---
