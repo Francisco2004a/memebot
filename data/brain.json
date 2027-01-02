@@ -1,76 +1,6 @@
 {
  "journal": [
   {
-   "date": "2026-12-29T04:11:00Z",
-   "analyse": "Espérance actuelle : -0.669 $ par trade sur 98 trades (-65.58 $ au total). Le filtre « liquidité » a écarté 1622 tokens pour -1411 $ : il me protège. 652 tokens sont encore sous observation. Génération 5 : aucun génome n'a encore assez de trades rejoués pour être noté.",
-   "pensees": [
-    "Je compte, je compare, je recommence. -0.669 $ par trade sur 98.",
-    "« liquidité » : 1622 refus, -1411 $. J'en tire une leçon.",
-    "Génération 5 : la sélection continue sans moi."
-   ],
-   "changements": [],
-   "verdicts": [],
-   "autonome": true,
-   "evolution": {
-    "generation": 5,
-    "champion": "A0",
-    "score": null
-   },
-   "regrets": [
-    {
-     "filtre": "liquidité",
-     "n": 1622,
-     "mediane_pct": -22.6,
-     "moyenne_pct": -24.6,
-     "regret_usd": -1411.3,
-     "part_gagnants": 0.22
-    },
-    {
-     "filtre": "âge",
-     "n": 52,
-     "mediane_pct": -1.9,
-     "moyenne_pct": 61.5,
-     "regret_usd": -3.8,
-     "part_gagnants": 0.46
-    },
-    {
-     "filtre": "hausse 1h",
-     "n": 2,
-     "mediane_pct": 17.9,
-     "moyenne_pct": -2.4,
-     "regret_usd": 1.38,
-     "part_gagnants": 0.5
-    }
-   ],
-   "resultats": {
-    "crypto": {
-     "trades": 0,
-     "gagnants": 0,
-     "pnl_total": 0
-    },
-    "actions": {
-     "trades": 0,
-     "gagnants": 0,
-     "pnl_total": 0
-    },
-    "memecoins": {
-     "trades": 46,
-     "gagnants": 22,
-     "pnl_total": -26.06
-    },
-    "or": {
-     "trades": 6,
-     "gagnants": 2,
-     "pnl_total": -1.58
-    },
-    "lancements": {
-     "trades": 46,
-     "gagnants": 9,
-     "pnl_total": -37.94
-    }
-   }
-  },
-  {
    "date": "2026-12-29T05:01:59Z",
    "analyse": "Espérance actuelle : -0.669 $ par trade sur 98 trades (-65.58 $ au total). Le filtre « liquidité » a écarté 1637 tokens pour -1336 $ : il me protège. 657 tokens sont encore sous observation. Génération 5 : aucun génome n'a encore assez de trades rejoués pour être noté.",
    "pensees": [
@@ -13954,6 +13884,76 @@
      "moyenne_pct": 17.9,
      "regret_usd": 5418.63,
      "part_gagnants": 0.58
+    },
+    {
+     "filtre": "FDV/liquidité",
+     "n": 8,
+     "mediane_pct": 44.7,
+     "moyenne_pct": 35.4,
+     "regret_usd": 13.12,
+     "part_gagnants": 0.88
+    },
+    {
+     "filtre": "volume 1h",
+     "n": 19,
+     "mediane_pct": 18.8,
+     "moyenne_pct": 15.4,
+     "regret_usd": 13.11,
+     "part_gagnants": 0.63
+    }
+   ],
+   "resultats": {
+    "crypto": {
+     "trades": 0,
+     "gagnants": 0,
+     "pnl_total": 0
+    },
+    "actions": {
+     "trades": 0,
+     "gagnants": 0,
+     "pnl_total": 0
+    },
+    "memecoins": {
+     "trades": 53,
+     "gagnants": 22,
+     "pnl_total": -30.73
+    },
+    "or": {
+     "trades": 6,
+     "gagnants": 2,
+     "pnl_total": -1.58
+    },
+    "lancements": {
+     "trades": 46,
+     "gagnants": 9,
+     "pnl_total": -37.94
+    }
+   }
+  },
+  {
+   "date": "2027-01-02T13:12:09Z",
+   "analyse": "Espérance actuelle : -0.669 $ par trade sur 105 trades (-70.25 $ au total). Le filtre « liquidité » a écarté 3864 tokens pour +4977 $ : il me coûte de l'argent. 498 tokens sont encore sous observation. Mon meilleur génome (G21-2) fait +13.1 % par trade sur 5 trades rejoués.",
+   "pensees": [
+    "Je compte, je compare, je recommence. -0.669 $ par trade sur 105.",
+    "« liquidité » : 3864 refus, +4977 $. J'en tire une leçon.",
+    "Génération 22 : la sélection continue sans moi."
+   ],
+   "changements": [],
+   "verdicts": [],
+   "autonome": true,
+   "evolution": {
+    "generation": 22,
+    "champion": "G21-2",
+    "score": 13.14
+   },
+   "regrets": [
+    {
+     "filtre": "liquidité",
+     "n": 3864,
+     "mediane_pct": 35.1,
+     "moyenne_pct": 17.9,
+     "regret_usd": 4977.49,
+     "part_gagnants": 0.55
     },
     {
      "filtre": "FDV/liquidité",
