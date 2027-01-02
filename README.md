@@ -1,6 +1,6 @@
 # 🤖 MemeBot Pro — Multi-Marchés (mode fictif)
 
-_Mis à jour automatiquement : 2027-01-02T17:03:32Z (UTC)_
+_Mis à jour automatiquement : 2027-01-02T17:06:48Z (UTC)_
 
 **Statut :** 🟢 En marche (mode fictif)
 
@@ -74,13 +74,12 @@ _Une stratégie est coupée automatiquement si son espérance est négative sur 
 | acheté (copie) | 12 | -76 % | 75 % |
 | refusé (sécurité RugCheck) | 159 | -95 % | 79 % |
 
-_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 1 token(s) en attente de leur mesure à 24 h._
+_Les filtres sont utiles si les tokens refusés s'effondrent plus souvent que les tokens achetés. 2 token(s) en attente de leur mesure à 24 h._
 
-_Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de marché._
+_Dernier scan memecoins : 58 tokens analysés → 1 passent les filtres de marché._
 
 ## Journal (20 dernières lignes)
 ```
-2026-12-31T16:25:25Z [memecoins] SAM refusé : LP verrouillée 79 %
 2026-12-31T16:44:22Z [memecoins] $LEANBOY refusé : LP verrouillée 76 %
 2026-12-31T16:46:05Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
 2026-12-31T17:17:45Z [or] pullback refusé : tendance baissière (H4 baissière, H1 neutre)
@@ -100,6 +99,7 @@ _Dernier scan memecoins : 72 tokens analysés → 0 passent les filtres de march
 2027-01-01T16:16:00Z [memecoins] GG validé mais position trop petite (capital insuffisant)
 2027-01-01T21:53:03Z [memecoins] LM refusé : LP verrouillée 73 %
 2027-01-02T14:55:19Z [memecoins] XGames validé mais position trop petite (capital insuffisant)
+2027-01-02T17:06:35Z [memecoins] SX3 refusé : RugCheck danger : Top 10 holders high ownership
 ```
 
 ---
